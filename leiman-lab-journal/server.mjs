@@ -215,7 +215,7 @@ ${date ? `<meta property="article:published_time" content="${escaped(date)}">` :
 </head><body${bodyData}>
 <header class="site-header"><div class="container header-inner">
 <a class="identity" href="${lang === 'en' ? '/en/' : '/'}" aria-label="Leiman Lab — home">${logo}<span class="wordmark">LEIMAN <b>LAB</b></span></a>
-<nav aria-label="${lang === 'en' ? 'Main navigation' : 'Основная навигация'}"><a href="${lang === 'en' ? '/en/#journal' : '/#journal'}">${lang === 'en' ? 'Journal' : 'Журнал'}</a><a href="${lang === 'en' ? '/en/income-desk' : '/income-desk'}">INCOME</a><a href="/ai-index">AI INDEX</a><a href="/ai-film-awards">AI FILM AWARDS</a><a href="/predictions">PREDICTION OS</a><a href="/commons">COMMONS</a><a href="/about">${lang === 'en' ? 'Author' : 'Об авторе'}</a><a href="/search">${lang === 'en' ? 'Search (RU)' : 'Поиск'}</a><a class="locale-switch" href="${escaped(alternates.find(x => x.lang !== lang)?.href || (lang === 'en' ? '/' : '/en/'))}" lang="${lang === 'en' ? 'ru' : 'en'}">${lang === 'en' ? 'RU' : 'EN'}</a><a href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer"><span class="nav-long">Telegram</span><span class="nav-short">TG</span> ↗</a></nav>
+<nav aria-label="${lang === 'en' ? 'Main navigation' : 'Основная навигация'}"><a href="${lang === 'en' ? '/en/#journal' : '/#journal'}">${lang === 'en' ? 'Journal' : 'Журнал'}</a><a href="${lang === 'en' ? '/en/income-desk' : '/income-desk'}">INCOME</a><a href="/ai-index">AI INDEX</a><a href="/ai-film-awards">AI FILM AWARDS</a><a href="/predictions">PREDICTION OS</a><a href="${lang === 'en' ? '/en/rubrics/mao' : '/rubrics/mao'}">MAO</a><a href="/commons">COMMONS</a><a href="/about">${lang === 'en' ? 'Author' : 'Об авторе'}</a><a href="/search">${lang === 'en' ? 'Search (RU)' : 'Поиск'}</a><a class="locale-switch" href="${escaped(alternates.find(x => x.lang !== lang)?.href || (lang === 'en' ? '/' : '/en/'))}" lang="${lang === 'en' ? 'ru' : 'en'}">${lang === 'en' ? 'RU' : 'EN'}</a><a href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer"><span class="nav-long">Telegram</span><span class="nav-short">TG</span> ↗</a></nav>
 </div></header>
 ${content}
 <footer class="site-footer"><div class="container footer-inner">
@@ -257,7 +257,14 @@ function rubricNav(active) {
     `<a href="/rubrics/${escaped(r.slug)}"${active === r.slug ? ' class="active" aria-current="page"' : ''}>${escaped(r.title.toUpperCase())} <small>${count(r.slug)}</small></a>`).join('')}</nav>`;
 }
 
-function rubricView(r, origin) {
+function rubricView(r, origin, lang = "ru") {
+  if (r.slug === "mao") {
+    const en = lang === "en", prefix = en ? "/en" : "", title = en ? r.titleEn : r.title, description = en ? r.descriptionEn : r.description;
+    const list = published().filter(a => a.rubric === r.slug && (!en || hasEnglish(a))).map(a => localiseArticle(a,lang));
+    const content = `<main><header class="container article-head rubric-head"><a class="back mono" href="${prefix}/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">RESEARCH PROGRAM / MAO</span><span class="micro muted">${en ? "PROTOCOL v0.1 · HYPOTHESIS" : "ПРОТОКОЛ v0.1 · ГИПОТЕЗА"}</span></div><h1>${escaped(title)}</h1><p class="article-deck">${escaped(description)}</p></header><section class="container journal-section rubric-section"><div class="section-rule"><h2>${en ? "RESEARCH NOTES" : "ИССЛЕДОВАНИЯ"} <span class="accent">/</span></h2><span class="micro muted">${list.length}</span></div><div class="featured-story">${list.map(a=>card(a,"featured",lang)).join("")}</div></section></main>`;
+    const alternates = [{lang:"ru",href:origin+"/rubrics/mao"},{lang:"en",href:origin+"/en/rubrics/mao"}];
+    return page({lang,alternates,content,title:title+" — Leiman Lab",description,canonical:origin+prefix+"/rubrics/mao",cover:origin+socialCover(list[0]||published()[0]),bodyData:" data-page=\"rubric\"",noindex:!list.length});
+  }
   const list = published().filter(a => a.rubric === r.slug);
   const body = `<main>
   <header class="container article-head rubric-head"><a class="back mono" href="/#journal">← JOURNAL / LEIMAN LAB</a>
@@ -493,7 +500,7 @@ function articleView(a, origin, lang = 'ru') {
   <article itemscope itemtype="https://schema.org/Article">
     ${a.draft ? '<div class="draft-banner micro"><div class="container">ЧЕРНОВИК · ВИДЕН ТОЛЬКО ПО ПРЯМОЙ ССЫЛКЕ · ОПУБЛИКОВАТЬ: ⌘⇧E → «ОПУБЛИКОВАТЬ»</div></div>' : ''}
     <header class="container article-head"><a class="back mono" href="${english ? '/en/' : '/'}">← JOURNAL / LEIMAN LAB</a>
-      <div class="article-overline"><span class="pill micro">FIELD NOTE ${escaped(a.issue)}</span>${rubricBySlug.has(a.rubric) ? `<a class="micro rubric-link" href="/rubrics/${escaped(a.rubric)}">${escaped(english ? ({ai:'AI & TECHNOLOGY',mind:'MIND & PSYCHOLOGY',business:'BUSINESS & PRODUCTION',art:'ART & EXPERIMENTS'}[a.rubric] || 'RESEARCH') : rubricBySlug.get(a.rubric).title.toUpperCase())}</a>` : ''}<span class="micro muted">${escaped(a.section)}</span></div>
+      <div class="article-overline"><span class="pill micro">FIELD NOTE ${escaped(a.issue)}</span>${rubricBySlug.has(a.rubric) ? `<a class="micro rubric-link" href="${english && a.rubric === 'mao' ? '/en' : ''}\/rubrics/${escaped(a.rubric)}">${escaped(english ? ({ai:'AI & TECHNOLOGY',mind:'MIND & PSYCHOLOGY',business:'BUSINESS & PRODUCTION',art:'ART & EXPERIMENTS',mao:'MAO · BODY ARCHITECTURE'}[a.rubric] || 'RESEARCH') : rubricBySlug.get(a.rubric).title.toUpperCase())}</a>` : ''}<span class="micro muted">${escaped(a.section)}</span></div>
       <h1 itemprop="headline" data-edit="headline">${escaped(a.headline || a.title)}</h1>
       <p class="article-deck" itemprop="description" data-edit="deck">${escaped(a.deck || a.summary)}</p>
       <div class="article-byline micro"><span>ЛЕВ ЛЕЙМАН</span><span class="thin-sep"></span><time datetime="${escaped(a.date)}">${escaped(a.dateLabel)}</time>${a.updated ? `<span class="thin-sep"></span><a href="#changes">ОБНОВЛЕНО <time datetime="${escaped(a.updated)}">${escaped(dateLabel(a.updated))}</time></a>` : ''}<span class="thin-sep"></span><span>${escaped(a.readingMinutes)} МИН</span><span class="thin-sep"></span><span><b data-stat="views">${fmt(stats.views)}</b> <span data-plural="views">${plural(stats.views, ['ПРОСМОТР', 'ПРОСМОТРА', 'ПРОСМОТРОВ'])}</span></span><span class="thin-sep"></span><a href="#comments">♥ <b data-stat="likes">${fmt(stats.likes)}</b> · <b data-stat="comments">${fmt(stats.comments)}</b> КОММ.</a></div>
@@ -948,8 +955,9 @@ const server = http.createServer((req,res)=>{
       {path:'/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
       {path:'/en/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
       {path:'/commons',lastmod:'2026-11-18'},
+      {path:'/en/rubrics/mao',lastmod:'2026-11-29',alts:[{lang:'ru',path:'/rubrics/mao'},{lang:'en',path:'/en/rubrics/mao'}]},
       ...rubrics.map(r=>({path:'/rubrics/'+r.slug,items:pub.filter(a=>a.rubric===r.slug)}))
-        .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1)})),
+        .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(r.path==='/rubrics/mao'?{alts:[{lang:'ru',path:'/rubrics/mao'},{lang:'en',path:'/en/rubrics/mao'}]}:{})})),
       ...pub.map(a=>({path:'/articles/'+a.slug,lastmod:a.updated||a.date,alts:hasEnglish(a)?[{lang:'ru',path:'/articles/'+a.slug},{lang:'en',path:'/en/articles/'+a.slug}]:[]})),
       {path:'/en/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
       ...pub.filter(hasEnglish).map(a=>({path:'/en/articles/'+a.slug,lastmod:a.translations.en.translationPublished||a.translations.en.updated||a.updated||a.date,alts:[{lang:'ru',path:'/articles/'+a.slug},{lang:'en',path:'/en/articles/'+a.slug}]}))
@@ -1098,6 +1106,7 @@ const server = http.createServer((req,res)=>{
     const list=published().filter(a=>(a.tags||[]).some(t=>norm(t)===norm(tag)));
     if(list.length)return write(res,200,listPage({origin,path:tagUrl(tag),pill:'ТЕГ',title:`#${tag}`,list,empty:''}));
   }
+  if(pathname==='/en/rubrics/mao'||pathname==='/en/rubrics/mao/')return write(res,200,rubricView(rubricBySlug.get('mao'),origin,'en'));
   const rubricMatch=pathname.match(/^\/rubrics\/([a-z0-9-]+)\/?$/);
   if(rubricMatch && rubricBySlug.has(rubricMatch[1]))return write(res,200,rubricView(rubricBySlug.get(rubricMatch[1]),origin));
   const match=pathname.match(/^\/articles\/([a-z0-9-]+)\/?$/);

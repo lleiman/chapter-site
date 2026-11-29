@@ -18,5 +18,12 @@
     "slug": "art",
     "title": "Искусство и эксперименты",
     "description": "Работы, визуальные исследования и эксперименты, которые не помещаются в другие рубрики."
+  },
+  {
+    "slug": "mao",
+    "title": "MAO · Архитектура тела",
+    "description": "Muscular Architecture Optimization. Исследование мышечной архитектуры, силы, выносливости и визуальной формы.",
+    "titleEn": "MAO · Body architecture",
+    "descriptionEn": "Muscular Architecture Optimization. Research into muscle architecture, strength, endurance and visual form."
   }
 ]

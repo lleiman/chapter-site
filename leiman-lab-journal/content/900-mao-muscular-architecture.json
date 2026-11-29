@@ -1,0 +1,326 @@
+{
+  "slug": "mao-muscular-architecture",
+  "issue": "MAO-001",
+  "rubric": "mao",
+  "section": "BODY / RESEARCH",
+  "date": "2026-11-29",
+  "dateLabel": "29 NOV 2026",
+  "title": "MAO: как тренировка формирует архитектуру тела",
+  "headline": "MAO: как тренировка формирует архитектуру тела",
+  "cardTitle": "MAO / Архитектура тела",
+  "summary": "Исследовательская программа о региональной гипертрофии, амплитуде, координации, силе и выносливости. Первая версия протокола и проверяемые гипотезы.",
+  "description": "Исследовательская программа о региональной гипертрофии, амплитуде, координации, силе и выносливости. Первая версия протокола и проверяемые гипотезы.",
+  "deck": "Исследовательская программа о региональной гипертрофии, амплитуде, координации, силе и выносливости. Первая версия протокола и проверяемые гипотезы.",
+  "readingMinutes": 7,
+  "cover": "/assets/mao-001.svg",
+  "tags": [
+    "MAO",
+    "гипертрофия",
+    "биомеханика",
+    "силовые тренировки"
+  ],
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "Когда мы говорим о росте мышц, обычно имеем в виду массу, окружность или рабочий вес. Но два человека с одинаковой мышечной массой могут обладать совершенно разными пропорциями, силой и способностью выдерживать нагрузку. Меня интересует, насколько этими различиями можно управлять через устройство самой тренировки."
+    },
+    {
+      "type": "p",
+      "text": "Так возник MAO — Muscular Architecture Optimization, исследовательская программа Leiman Lab. Её цель — изучить, как сочетание нагрузки, амплитуды, длины мышцы под нагрузкой и координации влияет на распределение мышечного роста и функциональные качества тела."
+    },
+    {
+      "type": "h2",
+      "text": "01 / Вес и повторения"
+    },
+    {
+      "type": "p",
+      "text": "Современные обзоры, включая позицию ACSM 2026 года [1] и сетевой метаанализ Currier и коллег [2], показывают, что гипертрофия достижима в широком диапазоне нагрузок. Тяжёлые веса обычно лучше развивают максимальную силу; многоповторная работа может лучше развивать локальную выносливость в соответствующих задачах [3, 9]. Количество подходов и повторений — разные переменные, как и близость к отказу. Одинаковый прирост массы ещё ничего не говорит о равенстве других адаптаций."
+    },
+    {
+      "type": "h2",
+      "text": "02 / Амплитуда, длина мышцы и распределение роста"
+    },
+    {
+      "type": "p",
+      "text": "Если для увеличения рабочего веса приходится сокращать амплитуду или изменять траекторию, меняются суставные углы и профиль напряжения. Это не неизбежное свойство тяжёлых весов: при правильно подобранной нагрузке полную амплитуду можно сохранить. Метаанализ 2021 года обнаружил преимущество полной амплитуды для силы и гипертрофии нижних конечностей по сравнению с изученными частичными амплитудами [6]."
+    },
+    {
+      "type": "p",
+      "text": "В исследовании Maeo и коллег [7] разгибания рук над головой вызвали больший рост трицепса, чем разгибания при нейтральном положении плеча, несмотря на меньшую абсолютную нагрузку. Однако полная амплитуда сустава не равна большой длине мышцы. Метаанализ региональной гипертрофии 2025 года [8] выявил лишь небольшие и неопределённые различия между участками. Универсальное преимущество растянутого положения для любой мышцы пока не установлено."
+    },
+    {
+      "type": "h2",
+      "text": "03 / Глубокие мышцы и координация"
+    },
+    {
+      "type": "p",
+      "text": "Исходное предположение заключалось в том, что большой вес может ограничить участие мелких и глубоких мышц. Но низкопороговые двигательные единицы обычно рекрутируются первыми, а некоторые глубокие мышцы способны включаться ещё до движения [4, 5]. При лёгкой нагрузке по мере утомления могут подключаться высокопороговые единицы. Это не означает, что лёгкий вес автоматически охватывает больше мышц или что тяжёлый вес выключает стабилизаторы."
+    },
+    {
+      "type": "p",
+      "text": "Проверять следует иной механизм: изменяют ли вес, опора, направление усилия, амплитуда и утомление распределение мышечной работы и последующие адаптации. Непосредственная активация сама по себе не доказывает будущую гипертрофию."
+    },
+    {
+      "type": "aside",
+      "label": "MAO / RESEARCH QUESTION",
+      "text": "Может ли различная организация нагрузки при сопоставимом приросте мышечной массы приводить к измеримо различной пространственной геометрии мускулатуры, выносливости и визуальной форме?"
+    },
+    {
+      "type": "h2",
+      "text": "04 / MAO Protocol v0.1"
+    },
+    {
+      "type": "p",
+      "text": "Это предварительная тренировочная конструкция для здоровых тренированных взрослых, а не валидированная система и не персональное медицинское назначение. Цель — сохранить силовой стимул, одновременно развивая контролируемую амплитуду и локальную выносливость."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Цикл: 12 недель; основная работа 12–25 повторений, обычно около 40–70% 1ПМ, с индивидуальной коррекцией по усилию.",
+        "Силовой компонент: 4–8 повторений в устойчивых движениях; 1–3 повторения в запасе в рабочих подходах.",
+        "Начальный недельный объём: 10–14 рабочих подходов на группу с учётом косвенной нагрузки и восстановления; 2–3 воздействия на группу в неделю по переносимости.",
+        "Амплитуда: максимально доступная, контролируемая и безболезненная; работа на большой длине мышцы там, где это безопасно. Эксцентрическая фаза 2–3 секунды как способ стандартизации, а не доказанный оптимум.",
+        "Односторонние движения и отдельные задачи на стабилизацию; прогрессия сначала по качеству движения и повторениям, затем по весу. Отдых 2–3 минуты или больше для тяжёлых подходов.",
+        "При боли, нарушении техники или накоплении усталости уменьшать нагрузку; не стремиться к отказу во всех подходах."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "05 / Как проверить гипотезу"
+    },
+    {
+      "type": "p",
+      "text": "Первый этап — пилот. Сравнить 6–8 и 20–25 повторений в одинаковых односторонних упражнениях при сопоставимых числе подходов, амплитуде и близости к отказу; сторону распределить случайно. Это проверяет вклад режима нагрузки, а не всего пакета MAO. Амплитуду и выбор упражнений потребуется изучать отдельно, а затем сравнить комплексные программы. Внутрииндивидуальный дизайн не исключает перекрёстного переноса силовых адаптаций."
+    },
+    {
+      "type": "p",
+      "text": "Основные измерения: объём и региональная толщина мышц по МРТ или стандартизированному УЗИ, сила относительно массы тела, повторения с фиксированной абсолютной нагрузкой, стандартизированные фотографии и независимая оценка пропорций. Питание, сон, масса тела, положение камеры, освещение и время после тренировки должны быть сопоставимыми. Один участник даёт пилотные наблюдения, а не доказательство для популяции."
+    },
+    {
+      "type": "p",
+      "text": "Заранее фиксируем три гипотезы: H1 — режим нагрузки меняет региональный профиль роста при сопоставимом общем объёме; H2 — комплекс MAO улучшает выносливость и качество движения при сохранении силы в заданных пределах; H3 — изменения регионального роста связаны с воспроизводимыми различиями в визуальной оценке. Если различий нет или они укладываются в погрешность, гипотезы не получают поддержки."
+    },
+    {
+      "type": "h2",
+      "text": "06 / Зачем это исследование"
+    },
+    {
+      "type": "p",
+      "text": "Мышечная архитектура в физиологии имеет конкретный смысл: длина пучков, угол их перистости и пространственная организация. MAO использует более широкий рабочий термин, включая распределение массы, функцию и пропорции. Эстетическое предпочтение нельзя объявить биологическим законом. Пока нет доказательств, что многоповторный тренинг сам по себе создаёт более красивое тело; различия в телосложении спортсменов объясняются также генетикой, составом тела, питанием и спецификой спорта."
+    },
+    {
+      "type": "p",
+      "text": "На этой странице будут появляться версии протокола, данные наблюдений и результаты, в том числе отрицательные. Начинаем с вопроса о качестве адаптации и будем проверять, насколько им действительно можно управлять."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ACSM (2026). Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+      "type": "POSITION STAND"
+    },
+    {
+      "title": "Currier et al. (2023). Resistance training prescription for muscle strength and hypertrophy in healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37414459/",
+      "type": "NETWORK META-ANALYSIS"
+    },
+    {
+      "title": "Schoenfeld et al. (2021). Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33671664/",
+      "type": "REVIEW"
+    },
+    {
+      "title": "Grgic (2020). The Effects of Low-Load Vs. High-Load Resistance Training on Muscle Fiber Hypertrophy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706639/",
+      "type": "META-ANALYSIS"
+    },
+    {
+      "title": "Hodges & Richardson (1999). Transversus abdominis and the superficial abdominal muscles are controlled independently in a postural task",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10327176/",
+      "type": "EXPERIMENT"
+    },
+    {
+      "title": "Effects of range of motion on resistance training adaptations (2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34170576/",
+      "type": "META-ANALYSIS"
+    },
+    {
+      "title": "Maeo et al. (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+      "type": "EXPERIMENT"
+    },
+    {
+      "title": "Does Muscle Length Influence Regional Hypertrophy? (2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40570881/",
+      "type": "META-ANALYSIS"
+    },
+    {
+      "title": "Schoenfeld et al. (2015). Effects of Low- vs. High-Load Resistance Training on Muscle Strength and Hypertrophy in Well-Trained Men",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25853914/",
+      "type": "EXPERIMENT"
+    }
+  ],
+  "sourcesLabel": "НАУЧНЫЕ ИСТОЧНИКИ",
+  "sourceNote": "Обзор литературы и исследовательское предложение, 29 ноября 2026. Эффективность комплекса MAO не проверена; собственных результатов пока нет.",
+  "translations": {
+    "en": {
+      "title": "MAO: How Training Shapes the Architecture of the Body",
+      "headline": "MAO: How Training Shapes the Architecture of the Body",
+      "cardTitle": "MAO / Body architecture",
+      "summary": "A research program on regional hypertrophy, range of motion, coordination, strength and endurance. An initial protocol and testable hypotheses.",
+      "description": "A research program on regional hypertrophy, range of motion, coordination, strength and endurance. An initial protocol and testable hypotheses.",
+      "deck": "A research program on regional hypertrophy, range of motion, coordination, strength and endurance. An initial protocol and testable hypotheses.",
+      "section": "BODY / RESEARCH",
+      "readingMinutes": 7,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "When we talk about muscle growth, we usually mean mass, circumference or the weight on the bar. Yet two people with the same muscle mass can have different proportions, strength and ability to sustain physical work. I want to understand how much of that variation can be shaped by the design of training itself."
+        },
+        {
+          "type": "p",
+          "text": "This is the starting point for MAO — Muscular Architecture Optimization, a Leiman Lab research program exploring how load, range of motion, muscle length under tension and coordination affect the distribution of muscle growth and physical function."
+        },
+        {
+          "type": "h2",
+          "text": "01 / Load and repetitions"
+        },
+        {
+          "type": "p",
+          "text": "Recent reviews, including the 2026 ACSM position stand [1] and the network meta-analysis by Currier and colleagues [2], indicate that hypertrophy can be achieved across a wide range of loads. Heavy loads generally favor maximal strength, while higher-repetition training may improve local endurance in corresponding tasks [3, 9]. Sets, repetitions and proximity to failure are distinct variables. Comparable muscle growth does not imply equivalent adaptations in other outcomes."
+        },
+        {
+          "type": "h2",
+          "text": "02 / Range of motion, muscle length and the distribution of growth"
+        },
+        {
+          "type": "p",
+          "text": "When increasing load requires shortening the movement or changing its path, joint angles and the tension profile change. This is not inevitable with heavy loads: an appropriately selected load can preserve full range of motion. A 2021 meta-analysis found an advantage for full range of motion in strength and lower-limb hypertrophy compared with the partial ranges studied [6]."
+        },
+        {
+          "type": "p",
+          "text": "Maeo and colleagues [7] found greater triceps growth after overhead elbow extensions than after extensions in a neutral shoulder position, despite lower absolute loads. Full joint range of motion is not the same as training at long muscle lengths. A 2025 meta-analysis of regional hypertrophy [8] reported small, uncertain differences across muscle regions. A universal advantage of lengthened-position training for every muscle has not been established."
+        },
+        {
+          "type": "h2",
+          "text": "03 / Deep muscles and coordination"
+        },
+        {
+          "type": "p",
+          "text": "The initial idea was that heavy loading might restrict the involvement of smaller and deeper muscles. However, low-threshold motor units are typically recruited first, and some deep muscles can activate before movement begins [4, 5]. During low-load work, higher-threshold units may be recruited as fatigue develops. None of this means that lighter weights automatically engage more muscles or that heavy weights switch off stabilizers."
+        },
+        {
+          "type": "p",
+          "text": "A more testable mechanism is whether load, support, force direction, range of motion and fatigue change the distribution of muscular work and subsequent adaptations. Immediate muscle activation alone does not establish future hypertrophy."
+        },
+        {
+          "type": "aside",
+          "label": "MAO / RESEARCH QUESTION",
+          "text": "Can different ways of organizing resistance training produce measurably different spatial patterns of muscle growth, endurance and visual form despite comparable gains in total muscle mass?"
+        },
+        {
+          "type": "h2",
+          "text": "04 / MAO Protocol v0.1"
+        },
+        {
+          "type": "p",
+          "text": "This is a preliminary training framework for healthy, resistance-trained adults, not a validated system or individualized medical prescription. The goal is to retain a strength stimulus while developing controlled range of motion and local muscular endurance."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Cycle: 12 weeks; primary work at 12–25 repetitions, usually around 40–70% of one-repetition maximum, adjusted according to effort.",
+            "Strength component: 4–8 repetitions in stable movements; leave 1–3 repetitions in reserve in working sets.",
+            "Starting weekly volume: 10–14 working sets per muscle group, accounting for indirect work and recovery; 2–3 exposures per week as tolerated.",
+            "Use the largest controlled, pain-free range available and safe loading at long muscle lengths where appropriate. A 2–3-second eccentric phase standardizes technique; it is not a proven optimum.",
+            "Include unilateral movements and separate stabilization tasks; progress through movement quality and repetitions before adding load. Rest 2–3 minutes or longer for demanding heavy sets.",
+            "Reduce loading if pain, technical breakdown or accumulating fatigue occurs; do not pursue failure in every set."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / Testing the hypothesis"
+        },
+        {
+          "type": "p",
+          "text": "The first stage is a pilot: compare 6–8 versus 20–25 repetitions in identical unilateral exercises, with comparable set counts, range of motion and proximity to failure; randomize the side assignment. This tests the loading regime rather than the entire MAO package. Range of motion and exercise selection need separate experiments before comparing complete programs. A within-person design cannot rule out cross-education of strength."
+        },
+        {
+          "type": "p",
+          "text": "Primary measurements include muscle volume and regional thickness by MRI or standardized ultrasound, strength relative to body mass, repetitions at a fixed absolute load, standardized photographs and independent ratings of proportions. Nutrition, sleep, body mass, camera position, lighting and time since training should be comparable. A single participant yields pilot observations, not population-level evidence."
+        },
+        {
+          "type": "p",
+          "text": "Three hypotheses are specified in advance: H1 — loading regime alters regional growth patterns at comparable overall volume; H2 — the combined MAO framework improves endurance and movement quality while preserving strength within predefined limits; H3 — regional changes are associated with reproducible differences in visual ratings. If differences are absent or fall within measurement error, the hypotheses are not supported."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Why study this?"
+        },
+        {
+          "type": "p",
+          "text": "Muscle architecture has a specific physiological meaning: fascicle length, pennation angle and spatial organization. MAO uses a broader working concept that also includes mass distribution, function and proportions. Aesthetic preference cannot be treated as a biological law. There is no established evidence that high-repetition training alone produces a more attractive physique; athletes also differ in genetics, body composition, nutrition and sport-specific selection."
+        },
+        {
+          "type": "p",
+          "text": "This section will document protocol revisions, observations and results, including negative findings. We begin with a question about the quality of adaptation and will test how much control over it is actually possible."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ACSM (2026). Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+          "type": "POSITION STAND"
+        },
+        {
+          "title": "Currier et al. (2023). Resistance training prescription for muscle strength and hypertrophy in healthy adults",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37414459/",
+          "type": "NETWORK META-ANALYSIS"
+        },
+        {
+          "title": "Schoenfeld et al. (2021). Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33671664/",
+          "type": "REVIEW"
+        },
+        {
+          "title": "Grgic (2020). The Effects of Low-Load Vs. High-Load Resistance Training on Muscle Fiber Hypertrophy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706639/",
+          "type": "META-ANALYSIS"
+        },
+        {
+          "title": "Hodges & Richardson (1999). Transversus abdominis and the superficial abdominal muscles are controlled independently in a postural task",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10327176/",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Effects of range of motion on resistance training adaptations (2021)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34170576/",
+          "type": "META-ANALYSIS"
+        },
+        {
+          "title": "Maeo et al. (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Does Muscle Length Influence Regional Hypertrophy? (2025)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40570881/",
+          "type": "META-ANALYSIS"
+        },
+        {
+          "title": "Schoenfeld et al. (2015). Effects of Low- vs. High-Load Resistance Training on Muscle Strength and Hypertrophy in Well-Trained Men",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25853914/",
+          "type": "EXPERIMENT"
+        }
+      ],
+      "sourcesLabel": "SCIENTIFIC SOURCES",
+      "sourceNote": "Literature review and research proposal, 29 November 2026. The combined MAO framework has not been validated; no original results are available yet.",
+      "tags": [
+        "MAO",
+        "hypertrophy",
+        "biomechanics",
+        "resistance training"
+      ]
+    }
+  }
+}
