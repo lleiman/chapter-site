@@ -21,6 +21,7 @@ import { createUkTenders } from './uk-tenders.mjs';
 import { createOpportunityIndex } from './opportunity-index.mjs';
 import { createEconomicMemory } from './economic-memory.mjs';
 import { createBriefIntake } from './brief-intake.mjs';
+import { createSearchConsole, SearchConsoleError } from './search-console.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -28,6 +29,8 @@ const DIR = path.join(ROOT, 'content');
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const SEARCH_CONSOLE_CREDENTIALS = process.env.GSC_SERVICE_ACCOUNT_JSON;
+const searchConsole = createSearchConsole(SEARCH_CONSOLE_CREDENTIALS);
 const HISTORY_LIMIT = 100;
 // Google Search Console URL-prefix verification.
 // Set GOOGLE_SITE_VERIFICATION in Railway only after Google issues the token.
@@ -691,6 +694,13 @@ function analyticsView(origin) {
 
 async function adminApi(req, res, pathname) {
   if (!passwordOk(req)) { await new Promise(r => setTimeout(r, 800)); return sendJson(res, 401, { error: 'Неверный пароль' }); }
+  if (pathname === '/api/admin/seo-radar/performance' && req.method === 'GET') {
+    return sendJson(res, 200, await searchConsole.performance());
+  }
+  if (pathname === '/api/admin/seo-radar/inspection' && req.method === 'POST') {
+    const input = await readBody(req, 4096);
+    return sendJson(res, 200, await searchConsole.inspect(input?.url, input?.language));
+  }
   if (pathname === '/api/admin/login' && req.method === 'POST') return sendJson(res, 200, { ok: true });
   if (pathname === '/api/admin/opportunities/submissions' && req.method === 'GET') return sendJson(res, 200, { retentionDays: 30, submissions: intake.list() });
   if (pathname === '/api/admin/income/briefs' && req.method === 'GET') return sendJson(res, 200, { retentionDays: 30, briefs: briefs.list() });
@@ -917,6 +927,7 @@ const server = http.createServer((req,res)=>{
   }
   if (apiPath.startsWith('/api/admin/')) {
     return adminApi(req, res, apiPath).catch(err => {
+      if (err instanceof SearchConsoleError) return sendJson(res, err.status, { error: err.code, upstreamStatus: err.upstreamStatus });
       if (!(err instanceof EditError)) console.error('editor:', err);
       sendJson(res, err instanceof EditError ? err.code : 500, { error: err instanceof EditError ? err.message : 'Ошибка сервера' });
     });
@@ -1139,4 +1150,12 @@ const server = http.createServer((req,res)=>{
   return write(res,404,page({content:missing,title:'404 — Leiman Lab',description:'Страница не найдена',canonical:origin+pathname,cover:origin+asset('/assets/black-october-1200x630.png'),noindex:true}));
 });
 for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { engagement.flush(); process.exit(0); });
-server.listen(PORT,'0.0.0.0',()=>console.log(`LEIMAN LAB listening on :${PORT} (${articles.length} articles)`));
+server.listen(PORT,'0.0.0.0',()=>{
+  console.log(`LEIMAN LAB listening on :${PORT} (${articles.length} articles)`);
+  if (!SEARCH_CONSOLE_CREDENTIALS) return;
+  for (const [name, check] of [['Search Analytics', searchConsole.performance()], ['URL Inspection', searchConsole.inspect('https://leimanlab.com/')]]) {
+    check.then(() => console.log(`[SEO Radar] ${name} connected`)).catch(error => {
+      console.warn(`[SEO Radar] ${name} check failed (${error.code || 'unknown'}${error.upstreamStatus ? `, HTTP ${error.upstreamStatus}` : ''})`);
+    });
+  }
+});
