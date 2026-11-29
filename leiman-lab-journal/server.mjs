@@ -37,6 +37,7 @@ const HISTORY_LIMIT = 100;
 // Set GOOGLE_SITE_VERIFICATION in Railway only after Google issues the token.
 // The tag must remain available for Google's periodic ownership checks.
 const GOOGLE_SITE_VERIFICATION = String(process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+const BING_SITE_VERIFICATION = '2583B040246A7CD442C0C46825A76EEA';
 const PUBLIC_ORIGIN = (process.env.PUBLIC_URL || 'https://leimanlab.com').replace(/\/$/, '');
 const ogPngCache = new Map();
 const engagement = createEngagement(DATA_DIR);
@@ -207,6 +208,7 @@ function page({ content, title, description, canonical, cover, type = 'website',
 <meta name="theme-color" content="#0B0B0D"><meta name="color-scheme" content="dark">
 <meta name="description" content="${escaped(description)}">
 ${GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${escaped(GOOGLE_SITE_VERIFICATION)}">` : ''}
+${canonical === 'https://leimanlab.com/' ? `<meta name="msvalidate.01" content="${BING_SITE_VERIFICATION}">` : ''}
 <title>${escaped(title)}</title>
 <link rel="canonical" href="${escaped(canonical)}">${alternates.map(x => `<link rel="alternate" hreflang="${escaped(x.lang)}" href="${escaped(x.href)}">`).join('')}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="${escaped(type)}"><meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'ru_RU'}">
