@@ -215,12 +215,12 @@ ${date ? `<meta property="article:published_time" content="${escaped(date)}">` :
 </head><body${bodyData}>
 <header class="site-header"><div class="container header-inner">
 <a class="identity" href="${lang === 'en' ? '/en/' : '/'}" aria-label="Leiman Lab — home">${logo}<span class="wordmark">LEIMAN <b>LAB</b></span></a>
-<nav aria-label="${lang === 'en' ? 'Main navigation' : 'Основная навигация'}"><a href="${lang === 'en' ? '/en/#journal' : '/#journal'}">${lang === 'en' ? 'Journal' : 'Журнал'}</a><a href="${lang === 'en' ? '/en/income-desk' : '/income-desk'}">INCOME</a><a href="/ai-index">AI INDEX</a><a href="/ai-film-awards">AI FILM AWARDS</a><a href="/predictions">PREDICTION OS</a><a href="${lang === 'en' ? '/en/rubrics/mao' : '/rubrics/mao'}">MAO</a><a href="/commons">COMMONS</a><a href="/about">${lang === 'en' ? 'Author' : 'Об авторе'}</a><a href="/search">${lang === 'en' ? 'Search (RU)' : 'Поиск'}</a><a class="locale-switch" href="${escaped(alternates.find(x => x.lang !== lang)?.href || (lang === 'en' ? '/' : '/en/'))}" lang="${lang === 'en' ? 'ru' : 'en'}">${lang === 'en' ? 'RU' : 'EN'}</a><a href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer"><span class="nav-long">Telegram</span><span class="nav-short">TG</span> ↗</a></nav>
+<nav aria-label="${lang === 'en' ? 'Main navigation' : 'Основная навигация'}"><a href="${lang === 'en' ? '/en/#journal' : '/#journal'}">${lang === 'en' ? 'Journal' : 'Журнал'}</a><a href="${lang === 'en' ? '/en/income-desk' : '/income-desk'}">INCOME</a><a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a><a href="/ai-index">AI INDEX</a><a href="/ai-film-awards">AI FILM AWARDS</a><a href="/predictions">PREDICTION OS</a><a href="${lang === 'en' ? '/en/rubrics/mao' : '/rubrics/mao'}">MAO</a><a href="/commons">COMMONS</a><a href="/about">${lang === 'en' ? 'Author' : 'Об авторе'}</a><a href="/search">${lang === 'en' ? 'Search (RU)' : 'Поиск'}</a><a class="locale-switch" href="${escaped(alternates.find(x => x.lang !== lang)?.href || (lang === 'en' ? '/' : '/en/'))}" lang="${lang === 'en' ? 'ru' : 'en'}">${lang === 'en' ? 'RU' : 'EN'}</a><a href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer"><span class="nav-long">Telegram</span><span class="nav-short">TG</span> ↗</a></nav>
 </div></header>
 ${content}
 <footer class="site-footer"><div class="container footer-inner">
 <div><span class="footer-brand">LEIMAN LAB<span class="red-dot">.</span></span><div class="micro muted">RESEARCH · TECHNOLOGY · CREATIVE PRACTICE</div></div>
-<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">СТАТИСТИКА</a> · <a href="https://t.me/leimanleo" rel="noopener">COMMERCIAL INQUIRIES ↗</a></div>
+<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">СТАТИСТИКА</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · <a href="https://t.me/leimanleo" rel="noopener">COMMERCIAL INQUIRIES ↗</a></div>
 </div></footer>
 ${lang === 'en' ? '' : editorLoader}
 </body></html>`;
@@ -668,7 +668,7 @@ function analyticsView(origin) {
     <div class="analytics-head"><div class="eyebrow"><span class="red-square"></span>LEIMAN LAB / LIVE STATISTICS</div>
       <h1>АНАЛИТИКА<span class="accent">.</span></h1>
       <p>Чтения и взаимодействия с материалами журнала. Данные из собственной системы Leiman Lab, обновляются при каждом открытии страницы.</p>
-      <div class="analytics-actions"><a class="button button-line" href="/">← К ЖУРНАЛУ</a><a class="button button-primary" href="/analytics">ОБНОВИТЬ ↻</a></div>
+      <div class="analytics-actions"><a class="button button-line" href="/seo-radar">SEO RADAR ↗</a><a class="button button-line" href="/">← К ЖУРНАЛУ</a><a class="button button-primary" href="/analytics">ОБНОВИТЬ ↻</a></div>
     </div>
     <div class="analytics-kpis" aria-label="Суммарные показатели">
       <div><span>ПРОСМОТРЫ</span><strong>${value(total.views)}</strong></div>
@@ -943,6 +943,7 @@ const server = http.createServer((req,res)=>{
     const entries=[
       {path:'/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
       {path:'/about'},
+      ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-11-29',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
       {path:'/ai-index',lastmod:articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
       {path:'/ai-film-awards',lastmod:'2026-11-10'},
       {path:'/predictions',lastmod:'2026-11-25'},
@@ -972,6 +973,11 @@ const server = http.createServer((req,res)=>{
   if(pathname==='/commons'||pathname==='/commons/'){
     const content=readFileSync(path.join(PUBLIC,'assets','commons.html'),'utf8');
     return write(res,200,page({content,title:'Leiman Lab Commons — открытые исследования и управление',description:'Пилот открытой исследовательской лаборатории: конституция, программы, участники, предложения, решения, прозрачная система вклада и дорожная карта DAO.',canonical:origin+'/commons',cover:origin+'/assets/leiman-lab-monogram.png',extraStylesheet:'/assets/commons.css',bodyData:' data-page="commons"'}),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
+  }
+  if(/^\/(?:en\/)?seo-radar\/?$/.test(pathname)){
+    const lang=pathname.startsWith('/en/')?'en':'ru',en=lang==='en',prefix=en?'/en':'';
+    const template=readFileSync(path.join(PUBLIC,'assets','seo-radar-'+lang+'.html'),'utf8');
+    return write(res,200,page({lang,alternates:[{lang:'ru',href:origin+'/seo-radar'},{lang:'en',href:origin+'/en/seo-radar'}],content:template,title:en?'SEO & Distribution Radar — Leiman Lab':'SEO Radar: индексация, видимость и дистрибуция — Leiman Lab',description:en?'Open SEO research dashboard: technical checks, distribution metrics, search visibility and documented experiments.':'Открытый радар SEO: технический аудит, дистрибуция, поисковая видимость и измеримые эксперименты.',canonical:origin+prefix+'/seo-radar',cover:origin+socialCover(articleBySlug.get('seo-distribution-system')),extraStylesheet:'/assets/seo-radar.css',bodyData:' data-page="seo-radar"'}),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
   if(pathname==='/analytics'||pathname==='/analytics/')return write(res,200,analyticsView(origin),'text/html; charset=utf-8',{'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
   if(pathname==='/api/public/analytics')return sendJson(res,200,publicAnalyticsSnapshot());

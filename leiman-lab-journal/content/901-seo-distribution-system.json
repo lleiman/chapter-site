@@ -1,0 +1,298 @@
+{
+  "slug": "seo-distribution-system",
+  "issue": "SEO-001",
+  "rubric": "business",
+  "section": "RESEARCH / DISTRIBUTION",
+  "date": "2026-11-29",
+  "dateLabel": "29 NOV 2026",
+  "title": "Почему опубликованная статья остаётся невидимой: SEO & Distribution Radar",
+  "headline": "Почему опубликованная статья остаётся невидимой: SEO & Distribution Radar",
+  "seoTitle": "Почему сайт не получает поисковый трафик: SEO и индексация",
+  "cardTitle": "SEO & Distribution Radar",
+  "summary": "Открытый эксперимент Leiman Lab: техническая доступность, индексация, поисковая видимость и дистрибуция. Первый кейс MAO.",
+  "description": "Открытый эксперимент Leiman Lab: техническая доступность, индексация, поисковая видимость и дистрибуция. Первый кейс MAO.",
+  "deck": "Открытый эксперимент Leiman Lab: техническая доступность, индексация, поисковая видимость и дистрибуция. Первый кейс MAO.",
+  "readingMinutes": 5,
+  "cover": "/assets/seo-radar-001.svg",
+  "tags": [
+    "SEO",
+    "дистрибуция",
+    "индексация",
+    "аналитика"
+  ],
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "29 ноября 2026 года в Leiman Lab появился MAO — исследовательский проект о мышечной архитектуре. Сайт показывал один просмотр новой публикации. При этом статья была доступна в двух языковых версиях, имела поисковые метаданные и присутствовала в sitemap. Этот разрыв стал поводом для отдельного эксперимента: измерять не только производство контента, но и его движение к читателю."
+    },
+    {
+      "type": "p",
+      "text": "На момент первичного среза журнал содержал 12 статей и 42 URL в sitemap. Внутренний счётчик показывал 302 просмотра, из них 24 были отмечены Telegram UTM. Это накопленные показатели статей, а не поисковый трафик, число уникальных людей или данные Google. У MAO был один просмотр; по столь свежей странице нельзя делать выводы о долгосрочном спросе."
+    },
+    {
+      "type": "h2",
+      "text": "01 / Пять стадий видимости"
+    },
+    {
+      "type": "p",
+      "text": "Google различает обнаружение, сканирование, индексацию и показ результатов. Sitemap помогает обнаружить адреса, но не гарантирует их попадания в индекс. Даже индексированная страница может не получить ни одного показа по выбранному запросу. После показа ещё остаются клик и чтение [1–5]."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Техническая доступность: HTTP, robots, canonical, title, description, H1, языковые альтернативы.",
+        "Индексация: фактический статус URL по Search Console, отдельно от технических признаков.",
+        "Поисковая видимость: показы, запросы, клики, CTR и средняя позиция с указанным периодом.",
+        "Дистрибуция: внешние ссылки и переходы с размеченных каналов.",
+        "Вовлечение: просмотры, условные дочитывания и реакции по собственной методологии."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "02 / Как устроен радар"
+    },
+    {
+      "type": "p",
+      "text": "Первая версия радара загружает актуальный sitemap, проверяет реальные HTML-ответы страниц и сверяет языковые альтернативы. Технические флаги — повод для проверки, не оценка качества Google. Радар показывает отдельные агрегаты журнала и строит ссылки с UTM. Он принимает CSV из отчёта Search Console по страницам локально в браузере. Автоматическое получение данных Google пока не подключено; неизвестные значения остаются неизвестными. Отдельная проверка URL Inspection потребуется для подтверждения индексации [5, 6]."
+    },
+    {
+      "type": "p",
+      "text": "Открытый инструмент:",
+      "links": [
+        {
+          "label": "SEO & Distribution Radar",
+          "url": "/seo-radar"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "03 / MAO: первый эксперимент"
+    },
+    {
+      "type": "p",
+      "text": "Название MAO вводит новый термин. Пока люди не знают о проекте, они скорее формулируют запросы на языке знакомых тренировочных задач: большой вес или много повторений, амплитуда движения, региональная гипертрофия. Это гипотезы о намерении пользователя, не проверенная частотность."
+    },
+    {
+      "type": "p",
+      "text": "EXP-001: сохраняем авторский заголовок H1, адрес и основной текст статьи, но уточняем отдельные поисковые title и description для обеих языковых версий. Фиксируем дату вмешательства, после подтверждённого переобхода сравниваем поисковые показы и клики за сопоставимые 28-дневные периоды. У новой публикации полноценного периода до изменений нет, поэтому пока это исходная настройка, а не причинный A/B-тест. Google может выбрать другой заголовок в выдаче [2]."
+    },
+    {
+      "type": "p",
+      "text": "EXP-002: публикуем ссылки с отдельными метками для Telegram, Instagram и внешних материалов. Сравниваем переходы и дочитывания, когда метрики доступны. Пока в журнале явно выделен только Telegram. Отсутствие метки не доказывает, что переход был органическим."
+    },
+    {
+      "type": "h2",
+      "text": "04 / Протокол наблюдения"
+    },
+    {
+      "type": "list",
+      "items": [
+        "В день публикации фиксировать URL, версию, целевой запрос-гипотезу и технические ошибки.",
+        "После переобхода записывать статус индексации и дату проверки из Search Console.",
+        "Еженедельно экспортировать технический аудит и данные поиска по одинаковым периодам; хранить исходные выгрузки.",
+        "Не менять одновременно заголовок, контент, каналы и адрес, если цель — изолировать эффект одного изменения.",
+        "Через 28 дней сравнить показатели с базой; учитывать малую выборку, сезонность, возраст страницы и изменения выдачи."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "05 / Что будет считаться результатом"
+    },
+    {
+      "type": "p",
+      "text": "Цель проекта — выяснить, какие конкретные действия увеличивают обнаруживаемость и полезное внимание к исследованиям. Рост просмотров сам по себе недостаточен, если он получен за счёт нерелевантного трафика. Мы будем публиковать исходные значения, изменения и результаты, включая нулевые. Пока доступен технический слой и счётчики журнала. О влиянии вмешательства на Google говорить рано."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Search Central — How Search works",
+      "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google Search Central — SEO Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google Search Central — Build and submit a sitemap",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google Search Central — Ask Google to recrawl your website",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google Search Central — Get started with Search Console",
+      "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google — Search Console API reference",
+      "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Leiman Lab — Public analytics",
+      "url": "/analytics",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Leiman Lab — SEO & Distribution Radar",
+      "url": "/seo-radar",
+      "type": "SOURCE"
+    }
+  ],
+  "sourcesLabel": "ИСТОЧНИКИ И ДАННЫЕ",
+  "sourceNote": "Первичный срез 29 ноября 2026 года. Частотность запросов и фактическая индексация Google не подтверждены. Результаты экспериментов ещё не получены.",
+  "translations": {
+    "en": {
+      "title": "Why a Published Article Remains Invisible: SEO & Distribution Radar",
+      "headline": "Why a Published Article Remains Invisible: SEO & Distribution Radar",
+      "seoTitle": "Why a website gets no search traffic: SEO and indexing",
+      "cardTitle": "SEO & Distribution Radar",
+      "summary": "An open Leiman Lab experiment in technical eligibility, indexing, search visibility and distribution. The first MAO case.",
+      "description": "An open Leiman Lab experiment in technical eligibility, indexing, search visibility and distribution. The first MAO case.",
+      "deck": "An open Leiman Lab experiment in technical eligibility, indexing, search visibility and distribution. The first MAO case.",
+      "section": "RESEARCH / DISTRIBUTION",
+      "readingMinutes": 5,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "On 29 November 2026, Leiman Lab published MAO, a research project on muscle architecture. The journal recorded one view of the new article. Both language editions were accessible, had search metadata and appeared in the sitemap. That gap prompted a separate experiment: measuring how research travels from publication to its readers."
+        },
+        {
+          "type": "p",
+          "text": "At the initial snapshot the journal had 12 articles and 42 sitemap URLs. Its own counters showed 302 article views and 24 visits tagged as Telegram. These cumulative figures are not search traffic, unique people or Google data. MAO had one view; a newly published article cannot establish long-term demand."
+        },
+        {
+          "type": "h2",
+          "text": "01 / Five layers of visibility"
+        },
+        {
+          "type": "p",
+          "text": "Google distinguishes discovery, crawling, indexing and serving search results. A sitemap helps discovery but does not guarantee inclusion in the index. An indexed page may still receive no impressions for a query. A search impression is followed by further distinct outcomes: a click and reading [1–5]."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Technical eligibility: HTTP, robots directives, canonical, title, description, H1 and language alternates.",
+            "Indexing: URL status from Search Console, separate from technical checks.",
+            "Search visibility: impressions, queries, clicks, CTR and average position with a stated period.",
+            "Distribution: external links and visits from tagged channels.",
+            "Engagement: views, approximate reads and reactions under the journal’s own measurement rules."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "02 / How the radar works"
+        },
+        {
+          "type": "p",
+          "text": "The first radar version reads the current sitemap, inspects actual HTML responses and checks language-alternate relationships. Technical flags call for review; they are not Google quality scores. The radar displays aggregate journal metrics and generates UTM links. It accepts Search Console Pages CSV files locally in the browser. Automated Google data access is not connected yet; unknown values remain unknown. URL Inspection is required to confirm index status [5, 6]."
+        },
+        {
+          "type": "p",
+          "text": "Open research tool:",
+          "links": [
+            {
+              "label": "SEO & Distribution Radar",
+              "url": "/en/seo-radar"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "03 / MAO: the first experiment"
+        },
+        {
+          "type": "p",
+          "text": "MAO introduces an unfamiliar term. Until people know the project, they may search using familiar training questions: heavy weights versus high reps, range of motion or regional hypertrophy. These are hypotheses about search intent, not verified search volumes."
+        },
+        {
+          "type": "p",
+          "text": "EXP-001: retain the editorial H1, URL and main text while refining the search title and description in both languages. Record the intervention date; after a confirmed recrawl, compare search impressions and clicks over comparable 28-day windows. A newly published page lacks a full pre-intervention window, so this is initial setup rather than a causal A/B test. Google may choose a different title in search results [2]."
+        },
+        {
+          "type": "p",
+          "text": "EXP-002: publish links with distinct tags for Telegram, Instagram and external articles. Compare visits and approximate reads when metrics are available. The journal currently exposes explicit Telegram tracking only. An untagged visit is not necessarily organic search."
+        },
+        {
+          "type": "h2",
+          "text": "04 / Observation protocol"
+        },
+        {
+          "type": "list",
+          "items": [
+            "On publication, record the URL, version, target-query hypothesis and technical issues.",
+            "After recrawl, record index status and inspection date from Search Console.",
+            "Export technical audits and search metrics weekly using comparable time windows; retain original exports.",
+            "Avoid changing title, content, channels and URL at the same time when isolating a single intervention.",
+            "After 28 days, compare against the baseline, taking small samples, seasonality, page age and search changes into account."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / What counts as a result"
+        },
+        {
+          "type": "p",
+          "text": "The goal is to find which actions improve discoverability and meaningful attention to research. More views alone are insufficient if they come from irrelevant traffic. We will document baselines, interventions and outcomes, including null findings. The technical layer and journal counters are available today. It is too early to claim a Google search effect."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Search Central — How Search works",
+          "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Build and submit a sitemap",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Ask Google to recrawl your website",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Get started with Search Console",
+          "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google — Search Console API reference",
+          "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — Public analytics",
+          "url": "/analytics",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — SEO & Distribution Radar",
+          "url": "/en/seo-radar",
+          "type": "SOURCE"
+        }
+      ],
+      "sourcesLabel": "SOURCES AND DATA",
+      "sourceNote": "Baseline: 29 November 2026. Search volumes and actual Google index coverage are unverified. No experiment results yet.",
+      "tags": [
+        "SEO",
+        "distribution",
+        "indexing",
+        "analytics"
+      ]
+    }
+  }
+}

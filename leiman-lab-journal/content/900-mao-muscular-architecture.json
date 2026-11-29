@@ -9,7 +9,7 @@
   "headline": "MAO: как тренировка формирует архитектуру тела",
   "cardTitle": "MAO / Архитектура тела",
   "summary": "Исследовательская программа о региональной гипертрофии, амплитуде, координации, силе и выносливости. Первая версия протокола и проверяемые гипотезы.",
-  "description": "Исследовательская программа о региональной гипертрофии, амплитуде, координации, силе и выносливости. Первая версия протокола и проверяемые гипотезы.",
+  "description": "Как вес, число повторений и амплитуда влияют на гипертрофию, силу и выносливость. Исследования регионального роста мышц и протокол MAO v0.1.",
   "deck": "Исследовательская программа о региональной гипертрофии, амплитуде, координации, силе и выносливости. Первая версия протокола и проверяемые гипотезы.",
   "readingMinutes": 7,
   "cover": "/assets/mao-001.svg",
@@ -168,7 +168,7 @@
       "headline": "MAO: How Training Shapes the Architecture of the Body",
       "cardTitle": "MAO / Body architecture",
       "summary": "A research program on regional hypertrophy, range of motion, coordination, strength and endurance. An initial protocol and testable hypotheses.",
-      "description": "A research program on regional hypertrophy, range of motion, coordination, strength and endurance. An initial protocol and testable hypotheses.",
+      "description": "How load, repetitions and range of motion affect muscle hypertrophy, strength and endurance. Regional muscle growth research and the MAO v0.1 protocol.",
       "deck": "A research program on regional hypertrophy, range of motion, coordination, strength and endurance. An initial protocol and testable hypotheses.",
       "section": "BODY / RESEARCH",
       "readingMinutes": 7,
@@ -320,7 +320,16 @@
         "hypertrophy",
         "biomechanics",
         "resistance training"
-      ]
+      ],
+      "seoTitle": "Heavy weights vs high reps: muscle hypertrophy and range of motion (MAO)"
     }
-  }
+  },
+  "seoTitle": "Большой вес или много повторений: гипертрофия и амплитуда движения (MAO)",
+  "updated": "2026-11-29",
+  "changes": [
+    {
+      "date": "2026-11-29",
+      "text": "SEO-001: уточнены поисковые title и description в обеих языковых версиях; H1, URL и основной текст сохранены."
+    }
+  ]
 }
