@@ -5,6 +5,7 @@ import { testIncomeEngine } from './income-engine.mjs';
 import { testInternationalSources } from './international-sources.mjs';
 import { testOpportunityV2 } from './opportunity-v2.mjs';
 import { testCashPrizeDiscovery } from './bounty-search.mjs';
+import { indexNowKey, indexNowKeyPath, submitIndexNow } from '../indexnow.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -402,7 +403,7 @@ async function incomeBilingualTests() {
   assert.ok(sitemap.includes('xmlns:xhtml='));
   assert.ok(sitemap.includes('/en/articles/ai-income-opportunities'));
   assert.ok(sitemap.includes('hreflang="en"'));
-  assert.ok(!sitemap.includes('/en/articles/warhound'), 'no fake untranslated alternates');
+  assert.ok(!sitemap.includes('/en/articles/null-protocol-zero-record'), 'no fake untranslated alternates');
   const png=await get('/og/ai-income-opportunities.png');
   assert.equal(png.status,200);
   assert.equal(png.headers.get('content-type'),'image/png');
@@ -541,6 +542,26 @@ async function seoTests() {
   }
   const sitemap=await html('/sitemap.xml');
   assert.ok(sitemap.includes('<lastmod>2026-11-04</lastmod>'), 'sitemap modification dates');
+  for (const [tag, article] of [['Agentic AI', 'black-october'], ['AI creativity', 'period-poluraspada-novogo']]) {
+    const suffix = '/tags/'+encodeURIComponent(tag);
+    const redirect = await fetch(origin+suffix, { redirect: 'manual' });
+    assert.equal(redirect.status, 308);
+    assert.equal(redirect.headers.get('location'), '/en'+suffix);
+    const localized = await html('/en'+suffix);
+    assert.ok(localized.includes('rel="canonical" href="'+origin+'/en'+suffix+'"'));
+    assert.ok(localized.includes('href="/en/articles/'+article+'"'));
+  }
+  assert.equal((await get('/rss.xml')).headers.get('x-robots-tag'), 'noindex');
+  assert.equal(await (await get(indexNowKeyPath)).text(), indexNowKey);
+  const notified = await submitIndexNow('https://leimanlab.com', { '/before': 'v1', '/same': 'v1' }, { '/same': 'v1', '/after': 'v2' }, async (url, options) => {
+    assert.equal(url, 'https://api.indexnow.org/indexnow');
+    assert.deepEqual(JSON.parse(options.body).urlList, ['https://leimanlab.com/before', 'https://leimanlab.com/after']);
+    return new Response(null, { status: 202 });
+  });
+  assert.deepEqual(notified, { count: 2, status: 202 });
+  assert.equal((await get('/api/admin/seo-radar/history')).status, 401);
+  const history = await fetch(origin+'/api/admin/seo-radar/history', { headers: { 'X-Admin-Password': PASSWORD } });
+  assert.deepEqual(await history.json(), { collectedAt: null, rows: [] });
   const legacy=await fetch(origin+'/articles/ai-index-2026?utm_source=telegram',{redirect:'manual',headers:{'X-Forwarded-Host':'journal-web-production-bf39.up.railway.app'}});
   assert.equal(legacy.status,308,'legacy Railway host should redirect');
   assert.equal(legacy.headers.get('location'),'https://leimanlab.com/articles/ai-index-2026?utm_source=telegram');

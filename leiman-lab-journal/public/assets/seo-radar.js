@@ -20,9 +20,16 @@ const liveForm = q('seo-gsc-live');
 const indexStatuses = new Map();
 const numberFormat = new Intl.NumberFormat(en ? 'en' : 'ru', { maximumFractionDigits: 2 });
 const percentageFormat = new Intl.NumberFormat(en ? 'en' : 'ru', { style: 'percent', maximumFractionDigits: 2 });
+function renderMetrics(row, result) {
+  cell(row, numberFormat.format(result.clicks));
+  cell(row, numberFormat.format(result.impressions));
+  cell(row, percentageFormat.format(result.ctr));
+  cell(row, numberFormat.format(result.position));
+}
 liveForm.addEventListener('submit', async event => {
   event.preventDefault();
-  const inspection = event.submitter?.value === 'inspection';
+  const mode = event.submitter?.value || 'performance';
+  const inspection = mode === 'inspection';
   const status = q(inspection ? 'seo-inspection-status' : 'seo-gsc-status');
   const passwordField = q('seo-gsc-password');
   let password = passwordField.value;
@@ -45,7 +52,7 @@ liveForm.addEventListener('submit', async event => {
       options.headers['Content-Type'] = 'application/json';
       options.body = JSON.stringify({ url: q('seo-inspection-url').value.trim() || `${location.origin}/`, language: en ? 'en' : 'ru' });
     }
-    const response = await fetch(`/api/admin/seo-radar/${inspection ? 'inspection' : 'performance'}`, options);
+    const response = await fetch(`/api/admin/seo-radar/${mode}`, options);
     const data = await response.json();
     if (!response.ok) {
       if (response.status === 401) throw new Error(tr('Неверный пароль редактора.', 'Incorrect editor password.'));
@@ -63,6 +70,22 @@ liveForm.addEventListener('submit', async event => {
       return;
     }
 
+    if (mode === 'history') {
+      const historyRows = document.createDocumentFragment();
+      for (const result of [...data.rows].reverse()) {
+        const row = document.createElement('tr');
+        cell(row, result.date);
+        renderMetrics(row, result);
+        historyRows.append(row);
+      }
+      q('seo-history-rows').replaceChildren(historyRows);
+      q('seo-history').hidden = false;
+      status.textContent = data.collectedAt
+        ? `${tr('Последний сбор', 'Last collection')} · ${new Date(data.collectedAt).toLocaleString()} · ${data.rows.length} ${tr('дат', 'dates')}`
+        : tr('Первый сбор ещё не завершён.', 'The first collection is pending.');
+      return;
+    }
+
     const pageRows = document.createDocumentFragment();
     let count = 0;
     for (const result of data.rows) {
@@ -71,10 +94,7 @@ liveForm.addEventListener('submit', async event => {
       if (url.origin !== location.origin) continue;
       const row = document.createElement('tr');
       link(row, url.href, url.pathname + url.search);
-      cell(row, numberFormat.format(result.clicks));
-      cell(row, numberFormat.format(result.impressions));
-      cell(row, percentageFormat.format(result.ctr));
-      cell(row, numberFormat.format(result.position));
+      renderMetrics(row, result);
       pageRows.append(row);
       count++;
     }

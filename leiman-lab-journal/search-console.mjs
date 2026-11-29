@@ -16,6 +16,7 @@ export class SearchConsoleError extends Error {
 }
 
 const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+const analyticsUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(property)}/searchAnalytics/query`;
 
 export function createSearchConsole(credentialsJson, { request = fetch, now = Date.now } = {}) {
   let token;
@@ -74,10 +75,19 @@ export function createSearchConsole(credentialsJson, { request = fetch, now = Da
       const end = now() - 3 * dayMs;
       const startDate = googleDate.format(end - 27 * dayMs);
       const endDate = googleDate.format(end);
-      const result = await call(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(property)}/searchAnalytics/query`, {
+      const result = await call(analyticsUrl, {
         startDate, endDate, dimensions: ['page'], type: 'web', dataState: 'final', rowLimit: 25000,
       }, 'performance_failed');
       return { startDate, endDate, rows: result.rows ?? [] };
+    },
+    async dailyTotals(days) {
+      const end = now() - 3 * dayMs;
+      const startDate = googleDate.format(end - (days - 1) * dayMs);
+      const endDate = googleDate.format(end);
+      const result = await call(analyticsUrl, {
+        startDate, endDate, dimensions: ['date'], type: 'web', dataState: 'final', aggregationType: 'byProperty', rowLimit: days,
+      }, 'daily_totals_failed');
+      return (result.rows ?? []).map(({ keys, clicks, impressions, ctr, position }) => ({ date: keys[0], clicks, impressions, ctr, position }));
     },
     async inspect(value, language) {
       let url;

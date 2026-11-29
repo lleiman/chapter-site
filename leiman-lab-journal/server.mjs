@@ -22,6 +22,7 @@ import { createOpportunityIndex } from './opportunity-index.mjs';
 import { createEconomicMemory } from './economic-memory.mjs';
 import { createBriefIntake } from './brief-intake.mjs';
 import { createSearchConsole, SearchConsoleError } from './search-console.mjs';
+import { indexNowKey, indexNowKeyPath, submitIndexNow } from './indexnow.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -85,6 +86,8 @@ const writeJson = (file, data) => {
 };
 const overrideFile = slug => path.join(DATA_DIR, 'articles', `${slug}.json`);
 const SITE_FILE = path.join(DATA_DIR, 'site.json');
+const SEARCH_HISTORY_FILE = path.join(DATA_DIR, 'seo-search-history.json');
+const INDEXNOW_FILE = path.join(DATA_DIR, 'seo-indexnow.json');
 
 const gitArticles = new Map(readdirSync(DIR)
   .filter(n => /^\d{3}-[a-z0-9-]+\.json$/.test(n))
@@ -139,7 +142,7 @@ const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', '
 const dateLabel = iso => { const [y, m, d] = String(iso).split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const today = () => new Date().toISOString().slice(0, 10);
 const norm = s => String(s ?? '').toLowerCase().replace(/ё/g, 'е');
-const tagUrl = tag => `/tags/${encodeURIComponent(tag)}`;
+const tagUrl = (tag, lang = 'ru') => `${lang === 'en' ? '/en' : ''}/tags/${encodeURIComponent(tag)}`;
 let siteTexts = readJson(SITE_FILE) || {};
 // Content-hash query (?v=…) on assets: a replaced cover or stylesheet gets a new URL, so browsers and Telegram drop stale copies.
 const assetVersions = new Map();
@@ -286,17 +289,18 @@ function rubricView(r, origin, lang = "ru") {
 }
 
 /** Page with a big title and a list of cards: used for tags and search. */
-function listPage({ origin, path: pagePath, pill, title, deck, list, empty, extra = '', noindex = false }) {
+function listPage({ origin, path: pagePath, pill, title, deck, list, empty, extra = '', noindex = false, lang = 'ru' }) {
+  const en = lang === 'en';
   const body = `<main>
-  <header class="container article-head rubric-head"><a class="back mono" href="/#journal">← JOURNAL / LEIMAN LAB</a>
-    <div class="article-overline"><span class="pill micro">${escaped(pill)}</span><span class="micro muted">${list.length} ${plural(list.length, ['МАТЕРИАЛ', 'МАТЕРИАЛА', 'МАТЕРИАЛОВ'])}</span></div>
+  <header class="container article-head rubric-head"><a class="back mono" href="${en ? '/en' : ''}/#journal">← JOURNAL / LEIMAN LAB</a>
+    <div class="article-overline"><span class="pill micro">${escaped(pill)}</span><span class="micro muted">${list.length} ${en ? (list.length === 1 ? 'ARTICLE' : 'ARTICLES') : plural(list.length, ['МАТЕРИАЛ', 'МАТЕРИАЛА', 'МАТЕРИАЛОВ'])}</span></div>
     <h1>${escaped(title)}</h1>${deck ? `<p class="article-deck">${escaped(deck)}</p>` : ''}${extra}
   </header>
   <section class="container journal-section rubric-section">
-    ${list.length ? `<div class="featured-story">${list.map(a => card(a, 'featured')).join('')}</div>` : `<div class="rubric-empty"><p>${escaped(empty)}</p></div>`}
+    ${list.length ? `<div class="featured-story">${list.map(a => card(a, 'featured', lang)).join('')}</div>` : `<div class="rubric-empty"><p>${escaped(empty)}</p></div>`}
   </section>
   </main>`;
-  return page({ content: body, title: `${title} — Leiman Lab`, description: deck || title, canonical: origin + pagePath, cover: `${origin}${socialCover(list[0] || published()[0] || articles[0])}`, bodyData: ' data-page="list"', noindex });
+  return page({ lang, content: body, title: `${title} — Leiman Lab`, description: deck || title, canonical: origin + pagePath, cover: `${origin}${socialCover(list[0] || published()[0] || articles[0])}`, bodyData: ' data-page="list"', noindex });
 }
 
 function search(q) {
@@ -515,7 +519,7 @@ function articleView(a, origin, lang = 'ru') {
       <section class="sources"><div class="sources-head"><span class="eyebrow" data-edit="sourcesLabel">${escaped(a.sourcesLabel || 'ИСТОЧНИКИ / SOURCES')}</span><span class="micro muted">${(a.sources || []).length} LINKS</span></div>
       <ol>${(a.sources || []).map((s,i)=>`<li><a href="${escaped(s.url)}" rel="noopener noreferrer" target="_blank"><span data-edit="s.${i}">${escaped(s.title)}</span> ↗</a>${s.type ? `<span class="micro muted">${escaped(s.type)}</span>` : ''}</li>`).join('')}</ol>
       <p class="micro muted source-note" data-edit="sourceNote">${escaped(a.sourceNote || 'Факты относятся к дате публикации. В продолжающихся расследованиях оценки могут измениться. Заявления компаний помечены в тексте как заявления компаний.')}</p></section>
-      ${a.tags?.length ? `<nav class="tag-list" aria-label="Теги">${a.tags.map(t => `<a href="${escaped(tagUrl(t))}">#${escaped(t)}</a>`).join('')}</nav>` : ''}
+      ${a.tags?.length ? `<nav class="tag-list" aria-label="${english ? 'Tags' : 'Теги'}">${a.tags.map(t => `<a href="${escaped(tagUrl(t, lang))}">#${escaped(t)}</a>`).join('')}</nav>` : ''}
       ${changes.length ? `<section class="changes" id="changes"><div class="sources-head"><span class="eyebrow">ИСТОРИЯ ПРАВОК</span><span class="micro muted">${changes.length}</span></div><ul>${changes.map(c => `<li><time class="micro muted" datetime="${escaped(c.date)}">${escaped(dateLabel(c.date))}</time><span>${escaped(c.text)}</span></li>`).join('')}</ul></section>` : ''}
       <div class="share-row"><button class="button button-line ll-like" type="button" aria-pressed="false"><span class="ll-heart">♡</span> НРАВИТСЯ <b data-stat="likes">${fmt(stats.likes)}</b></button><a class="button button-primary" href="${escaped(share)}" target="_blank" rel="noopener noreferrer">ПОДЕЛИТЬСЯ В TELEGRAM ↗</a><button id="copy-link" class="button button-line" type="button" data-url="${escaped(pageUrl)}">КОПИРОВАТЬ ССЫЛКУ</button></div>
       <script>document.getElementById('copy-link')?.addEventListener('click',async e=>{try{await navigator.clipboard.writeText(e.currentTarget.dataset.url);e.currentTarget.textContent='ССЫЛКА СКОПИРОВАНА ✓'}catch(e){e.currentTarget.textContent='КОПИРОВАНИЕ НЕДОСТУПНО'}})</script>
@@ -697,6 +701,9 @@ async function adminApi(req, res, pathname) {
   if (pathname === '/api/admin/seo-radar/performance' && req.method === 'GET') {
     return sendJson(res, 200, await searchConsole.performance());
   }
+  if (pathname === '/api/admin/seo-radar/history' && req.method === 'GET') {
+    return sendJson(res, 200, readJson(SEARCH_HISTORY_FILE) ?? { collectedAt: null, rows: [] });
+  }
   if (pathname === '/api/admin/seo-radar/inspection' && req.method === 'POST') {
     const input = await readBody(req, 4096);
     return sendJson(res, 200, await searchConsole.inspect(input?.url, input?.language));
@@ -804,6 +811,96 @@ async function publicApi(req, res, pathname) {
     return sendJson(res, 200, engagement.deleteComment(slug, id, who, client, isEditor));
   }
   return sendJson(res, 405, { error: 'Method Not Allowed' });
+}
+
+function sitemapEntries() {
+  const pub=published();
+  const lastArticleDate=pub.map(a=>a.updated||a.date).sort().at(-1)||'2026-10-01';
+  return [
+    {path:'/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
+    {path:'/about'},
+    ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-11-29',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
+    {path:'/ai-index',lastmod:articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
+    {path:'/ai-film-awards',lastmod:'2026-11-10'},
+    {path:'/predictions',lastmod:'2026-11-25'},
+    {path:'/income-desk',lastmod:'2026-11-19',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
+    {path:'/en/income-desk',lastmod:'2026-11-19',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
+    {path:'/organism',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/organism'},{lang:'en',path:'/en/organism'}]},
+    {path:'/en/organism',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/organism'},{lang:'en',path:'/en/organism'}]},
+    {path:'/opportunities',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/opportunities'},{lang:'en',path:'/en/opportunities'}]},
+    {path:'/en/opportunities',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/opportunities'},{lang:'en',path:'/en/opportunities'}]},
+    {path:'/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
+    {path:'/en/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
+    {path:'/commons',lastmod:'2026-11-18'},
+    ...pub.some(a=>a.rubric==='mao'&&hasEnglish(a))?[{path:'/en/rubrics/mao',lastmod:'2026-11-29',alts:[{lang:'ru',path:'/rubrics/mao'},{lang:'en',path:'/en/rubrics/mao'}]}]:[],
+    ...rubrics.map(r=>({path:'/rubrics/'+r.slug,items:pub.filter(a=>a.rubric===r.slug)}))
+      .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(r.path==='/rubrics/mao'&&r.items.some(hasEnglish)?{alts:[{lang:'ru',path:'/rubrics/mao'},{lang:'en',path:'/en/rubrics/mao'}]}:{})})),
+    ...pub.map(a=>({path:'/articles/'+a.slug,lastmod:a.updated||a.date,alts:hasEnglish(a)?[{lang:'ru',path:'/articles/'+a.slug},{lang:'en',path:'/en/articles/'+a.slug}]:[]})),
+    {path:'/en/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
+    ...pub.filter(hasEnglish).map(a=>({path:'/en/articles/'+a.slug,lastmod:a.translations.en.updated||a.translations.en.translationPublished||a.updated||a.date,alts:[{lang:'ru',path:'/articles/'+a.slug},{lang:'en',path:'/en/articles/'+a.slug}]}))
+  ];
+}
+
+async function collectSearchHistory() {
+  const previous = readJson(SEARCH_HISTORY_FILE);
+  // The collection day turns over at 01:00 UTC (09:00 in Makassar).
+  const collectionDay = new Date(Date.now() - 3_600_000).toISOString().slice(0, 10);
+  if (previous?.collectionDay === collectionDay) return;
+  const recent = await searchConsole.dailyTotals(previous ? 14 : 90);
+  const byDate = new Map((previous?.rows ?? []).map(row => [row.date, row]));
+  for (const row of recent) byDate.set(row.date, row);
+  const rows = [...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  writeJson(SEARCH_HISTORY_FILE, { collectionDay, collectedAt: new Date().toISOString(), rows });
+  console.log(`[SEO Radar] Search history saved (${rows.length} dates, ${recent.length} returned by Google)`);
+}
+
+async function notifyIndexNow() {
+  const saved = readJson(INDEXNOW_FILE);
+  const pub = published();
+  const articlesByPath = new Map(pub.flatMap(article => {
+    const version = versionOf(article);
+    return [[`/articles/${article.slug}`, version], [`/en/articles/${article.slug}`, version]];
+  }));
+  const current = Object.fromEntries(sitemapEntries().map(entry => [entry.path, articlesByPath.get(entry.path) ?? entry.lastmod ?? 'listed']));
+  const restoredTags = ['Agentic AI', 'AI creativity'];
+  const initialChanges = new Set(['/seo-radar', '/en/seo-radar']);
+  for (const article of pub.filter(hasEnglish)) {
+    const english = localiseArticle(article, 'en');
+    if (english.tags?.length) initialChanges.add(`/en/articles/${article.slug}`);
+    for (const tag of restoredTags) {
+      if (!english.tags?.includes(tag)) continue;
+      const canonical = tagUrl(tag, 'en');
+      current[canonical] = [current[canonical], versionOf(article)].filter(Boolean).join(':');
+      initialChanges.add(canonical);
+    }
+  }
+  // On installation send pages changed by this release and baseline other existing URLs.
+  const previous = saved ?? Object.fromEntries(Object.entries(current).filter(([url]) => !initialChanges.has(url)));
+  const result = await submitIndexNow(PUBLIC_ORIGIN, previous, current);
+  if (!result.count) return;
+  writeJson(INDEXNOW_FILE, current);
+  console.log(`[SEO Radar] IndexNow accepted ${result.count} URLs (HTTP ${result.status})`);
+}
+
+function startSeoMaintenance() {
+  let running = false;
+  async function tick() {
+    if (running) return;
+    running = true;
+    try {
+      const tasks = [['IndexNow', notifyIndexNow()]];
+      if (SEARCH_CONSOLE_CREDENTIALS) tasks.push(['Search history', collectSearchHistory()]);
+      await Promise.all(tasks.map(([name, task]) => task.catch(error => {
+        const reason = error.code || (name === 'IndexNow' && /^IndexNow HTTP \d+$/.test(error.message) ? error.message : 'request failed');
+        console.warn(`[SEO Radar] ${name}: ${reason}`);
+      })));
+    } finally {
+      running = false;
+    }
+  }
+  // Give the new release time to serve the key on the public domain.
+  setTimeout(tick, 45_000).unref();
+  setInterval(tick, 15 * 60_000).unref();
 }
 
 const server = http.createServer((req,res)=>{
@@ -947,39 +1044,16 @@ const server = http.createServer((req,res)=>{
     return write(res,200,req.method==='HEAD'?'':body,'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});
   }
   if(pathname==='/health')return write(res,200,'OK','text/plain; charset=utf-8',{'Cache-Control':'no-store'});
+  if(pathname===indexNowKeyPath)return write(res,200,indexNowKey,'text/plain; charset=utf-8',{'Cache-Control':'public,max-age=300'});
   if(pathname==='/robots.txt')return write(res,200,`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,'text/plain; charset=utf-8');
   if(pathname==='/sitemap.xml'){
-    const pub=published();
-    const lastArticleDate=pub.map(a=>a.updated||a.date).sort().at(-1)||'2026-10-01';
-    const entries=[
-      {path:'/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
-      {path:'/about'},
-      ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-11-29',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
-      {path:'/ai-index',lastmod:articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
-      {path:'/ai-film-awards',lastmod:'2026-11-10'},
-      {path:'/predictions',lastmod:'2026-11-25'},
-      {path:'/income-desk',lastmod:'2026-11-19',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
-      {path:'/en/income-desk',lastmod:'2026-11-19',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
-      {path:'/organism',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/organism'},{lang:'en',path:'/en/organism'}]},
-      {path:'/en/organism',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/organism'},{lang:'en',path:'/en/organism'}]},
-      {path:'/opportunities',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/opportunities'},{lang:'en',path:'/en/opportunities'}]},
-      {path:'/en/opportunities',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/opportunities'},{lang:'en',path:'/en/opportunities'}]},
-      {path:'/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
-      {path:'/en/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
-      {path:'/commons',lastmod:'2026-11-18'},
-      {path:'/en/rubrics/mao',lastmod:'2026-11-29',alts:[{lang:'ru',path:'/rubrics/mao'},{lang:'en',path:'/en/rubrics/mao'}]},
-      ...rubrics.map(r=>({path:'/rubrics/'+r.slug,items:pub.filter(a=>a.rubric===r.slug)}))
-        .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(r.path==='/rubrics/mao'?{alts:[{lang:'ru',path:'/rubrics/mao'},{lang:'en',path:'/en/rubrics/mao'}]}:{})})),
-      ...pub.map(a=>({path:'/articles/'+a.slug,lastmod:a.updated||a.date,alts:hasEnglish(a)?[{lang:'ru',path:'/articles/'+a.slug},{lang:'en',path:'/en/articles/'+a.slug}]:[]})),
-      {path:'/en/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
-      ...pub.filter(hasEnglish).map(a=>({path:'/en/articles/'+a.slug,lastmod:a.translations.en.translationPublished||a.translations.en.updated||a.updated||a.date,alts:[{lang:'ru',path:'/articles/'+a.slug},{lang:'en',path:'/en/articles/'+a.slug}]}))
-    ];
+    const entries = sitemapEntries();
     const entriesXml=entries.map(e=>`<url><loc>${xmlSafe(origin+e.path)}</loc>${e.lastmod?`<lastmod>${xmlSafe(e.lastmod)}</lastmod>`:''}${(e.alts||[]).map(a=>`<xhtml:link rel="alternate" hreflang="${a.lang}" href="${xmlSafe(origin+a.path)}"/>`).join('')}</url>`).join('');
     return write(res,200,`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${entriesXml}</urlset>`,'application/xml; charset=utf-8');
   }
   if(pathname==='/rss.xml'){
     const items=published().map(a=>`<item><title>${xmlSafe(a.title)}</title><link>${origin}/articles/${a.slug}</link><guid>${origin}/articles/${a.slug}</guid><pubDate>${new Date(a.date+'T12:00:00Z').toUTCString()}</pubDate><description>${xmlSafe(a.summary)}</description></item>`).join('');
-    return write(res,200,`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Leiman Lab</title><link>${origin}/</link><description>Исследования, технологии и искусство</description><language>ru</language>${items}</channel></rss>`,'application/rss+xml; charset=utf-8');
+    return write(res,200,`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Leiman Lab</title><link>${origin}/</link><description>Исследования, технологии и искусство</description><language>ru</language>${items}</channel></rss>`,'application/rss+xml; charset=utf-8',{'X-Robots-Tag':'noindex'});
   }
   if(pathname==='/commons'||pathname==='/commons/'){
     const content=readFileSync(path.join(PUBLIC,'assets','commons.html'),'utf8');
@@ -1117,11 +1191,18 @@ const server = http.createServer((req,res)=>{
     const form=`<form class="search-form" action="/search" role="search"><input name="q" value="${escaped(q)}" placeholder="Например: Anduril, LiteLLM, агенты" aria-label="Поиск по журналу" autofocus><button class="button button-primary" type="submit">НАЙТИ</button></form>`;
     return write(res,200,listPage({origin,path:'/search'+(q?`?q=${encodeURIComponent(q)}`:''),pill:'ПОИСК',title:q?`«${q}»`:'Поиск по журналу',list:q?search(q):[],empty:q?'Ничего не нашлось. Попробуйте другое слово или посмотрите рубрики.':'Введите слово: имя, компанию, тему.',extra:form,noindex:true}));
   }
-  const tagMatch=pathname.match(/^\/tags\/([^/]+)\/?$/);
+  const tagMatch=pathname.match(/^\/(en\/)?tags\/([^/]+)\/?$/);
   if(tagMatch){
-    let tag='';try{tag=decodeURIComponent(tagMatch[1]);}catch{}
-    const list=published().filter(a=>(a.tags||[]).some(t=>norm(t)===norm(tag)));
-    if(list.length)return write(res,200,listPage({origin,path:tagUrl(tag),pill:'ТЕГ',title:`#${tag}`,list,empty:''}));
+    let tag='';try{tag=decodeURIComponent(tagMatch[2]);}catch{}
+    for (const lang of tagMatch[1] ? ['en'] : ['ru', 'en']) {
+      const candidates = lang === 'en' ? published().filter(hasEnglish).map(a=>localiseArticle(a, 'en')) : published();
+      const list = candidates.filter(a=>a.tags?.some(t=>norm(t)===norm(tag)));
+      if (!list.length) continue;
+      const title = list[0].tags.find(t=>norm(t)===norm(tag));
+      const canonical = tagUrl(title, lang);
+      if (canonical !== pathname) return write(res,308,'','text/plain; charset=utf-8',{Location:canonical+url.search});
+      return write(res,200,listPage({origin,path:canonical,lang,pill:lang==='en'?'TAG':'ТЕГ',title:`#${title}`,list,empty:''}));
+    }
   }
   if(pathname==='/en/rubrics/mao'||pathname==='/en/rubrics/mao/')return write(res,200,rubricView(rubricBySlug.get('mao'),origin,'en'));
   const rubricMatch=pathname.match(/^\/rubrics\/([a-z0-9-]+)\/?$/);
@@ -1152,6 +1233,7 @@ const server = http.createServer((req,res)=>{
 for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { engagement.flush(); process.exit(0); });
 server.listen(PORT,'0.0.0.0',()=>{
   console.log(`LEIMAN LAB listening on :${PORT} (${articles.length} articles)`);
+  if (process.env.RAILWAY_ENVIRONMENT_NAME === 'production' && PUBLIC_ORIGIN === 'https://leimanlab.com') startSeoMaintenance();
   if (!SEARCH_CONSOLE_CREDENTIALS) return;
   for (const [name, check] of [['Search Analytics', searchConsole.performance()], ['URL Inspection', searchConsole.inspect('https://leimanlab.com/')]]) {
     check.then(() => console.log(`[SEO Radar] ${name} connected`)).catch(error => {
