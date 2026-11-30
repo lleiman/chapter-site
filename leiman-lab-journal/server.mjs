@@ -23,6 +23,7 @@ import { createEconomicMemory } from './economic-memory.mjs';
 import { createBriefIntake } from './brief-intake.mjs';
 import { createSearchConsole, SearchConsoleError } from './search-console.mjs';
 import { indexNowKey, indexNowKeyPath, submitIndexNow } from './indexnow.mjs';
+import { buildIntelligence } from './seo-intelligence.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -89,6 +90,8 @@ const overrideFile = slug => path.join(DATA_DIR, 'articles', `${slug}.json`);
 const SITE_FILE = path.join(DATA_DIR, 'site.json');
 const SEARCH_HISTORY_FILE = path.join(DATA_DIR, 'seo-search-history.json');
 const INDEXNOW_FILE = path.join(DATA_DIR, 'seo-indexnow.json');
+const INTELLIGENCE_FILE = path.join(DATA_DIR,'seo-intelligence.json');
+const INSPECTION_FILE = path.join(DATA_DIR,'seo-inspection-map.json');
 
 const gitArticles = new Map(readdirSync(DIR)
   .filter(n => /^\d{3}-[a-z0-9-]+\.json$/.test(n))
@@ -700,6 +703,9 @@ function analyticsView(origin) {
 
 async function adminApi(req, res, pathname) {
   if (!passwordOk(req)) { await new Promise(r => setTimeout(r, 800)); return sendJson(res, 401, { error: 'Неверный пароль' }); }
+  if (pathname === '/api/admin/seo-radar/intelligence' && req.method === 'GET') {
+    return sendJson(res,200,buildIntelligence(readJson(INTELLIGENCE_FILE), seoInventory(),readJson(INSPECTION_FILE),seoAttribution()));
+  }
   if (pathname === '/api/admin/seo-radar/performance' && req.method === 'GET') {
     return sendJson(res, 200, await searchConsole.performance());
   }
@@ -843,6 +849,54 @@ function sitemapEntries() {
   ];
 }
 
+function seoInventory() {
+  const clusters = {'mao':'MAO','ai-index-2026':'AI Index','ai-film-competitions-2026':'AI Film Awards','ai-income-opportunities':'Income Intelligence','security-gap-ai-2026':'Cybersecurity','after-black-october':'Cybersecurity','black-october':'Cybersecurity','seo-distribution-system':'SEO & Distribution','attention-economy-ai-2026':'Attention Economy'};
+  return [...new Set(sitemapEntries().map(e=>e.path))].map(p=>{
+    const match=p.match(/^\/(?:en\/)?articles\/([^/]+)$/),a=match&&articleBySlug.get(match[1]);
+    const slug=a?.slug||'',cluster=slug==='mao-muscular-architecture'?'MAO':clusters[slug]||(a?.rubric==='mao'?'MAO':a?.rubric|| (p.includes('seo-radar')?'SEO & Distribution':p.includes('predictions')?'Prediction OS':p.includes('income-desk')||p.includes('opportunities')?'Income Intelligence':p.includes('ai-index')?'AI Index':p.includes('ai-film-awards')?'AI Film Awards':p.includes('/rubrics/mao')?'MAO':'Site'));
+    return {url:PUBLIC_ORIGIN+p,lang:p.startsWith('/en/')?'en':'ru',cluster,title:a?.title||p};
+  });
+}
+function seoAttribution() {
+  const allowed=new Set(['telegram','instagram','linkedin','newsletter','external','medium','reddit','vc','researchgate']);
+  const groups=new Map();
+  for(const a of published())for(const row of engagement.stats(a.slug).utm||[]){
+    const raw=String(row.tag).split(' / ')[0].toLowerCase(),source=raw==='(без метки)'?'untagged':allowed.has(raw)?raw:'other';
+    const k=a.slug+'|'+source,prev=groups.get(k)||{slug:a.slug,source,views:0,reads:0};
+    prev.views+=row.views||0;prev.reads+=row.reads||0;groups.set(k,prev);
+  }
+  return [...groups.values()].sort((a,b)=>b.views-a.views);
+}
+async function collectIntelligence() {
+  const day=new Date(Date.now()-3600000).toISOString().slice(0,10);
+  const prev=readJson(INTELLIGENCE_FILE);
+  if(prev?.collectionDay===day)return;
+  const data=await searchConsole.intelligence();
+  writeJson(INTELLIGENCE_FILE,{...data,collectionDay:day});
+  console.log('[SEO Radar] Intelligence saved ('+data.pages.rows.length+' pages, '+data.queries.rows.length+' queries, '+data.pairs.rows.length+' page-query rows)');
+}
+async function collectInspectionMap() {
+  const day=new Date(Date.now()-3600000).toISOString().slice(0,10);
+  const prev=readJson(INSPECTION_FILE)||{}, inventory=seoInventory();
+  const urls=Object.fromEntries(inventory.filter(x=>prev.urls?.[x.url]).map(x=>[x.url,prev.urls[x.url]]));
+  // Bound automated inspection work below the documented property quota. Errors
+  // are explicit and retried on the next collection day, not in a tight loop.
+  const pending=inventory.filter(x=>urls[x.url]?.attemptDay!==day).slice(0,100);
+  if(!pending.length)return;
+  for(let i=0;i<pending.length;i+=4){
+    await Promise.all(pending.slice(i,i+4).map(async x=>{
+      const checkedAt=new Date().toISOString();
+      try{
+        const result=await searchConsole.inspect(x.url,'en');
+        const d=result.status;
+        urls[x.url]={checkedAt,attemptDay:day,status:d?{verdict:d.verdict,coverageState:d.coverageState,lastCrawlTime:d.lastCrawlTime,googleCanonical:d.googleCanonical,userCanonical:d.userCanonical,robotsTxtState:d.robotsTxtState,indexingState:d.indexingState,pageFetchState:d.pageFetchState}:null};
+      }catch(error){urls[x.url]={checkedAt,attemptDay:day,error:error.code||'inspection_failed',previous:urls[x.url]?.status?{checkedAt:urls[x.url].checkedAt,status:urls[x.url].status}:null}}
+    }));
+    writeJson(INSPECTION_FILE,{updatedAt:new Date().toISOString(),urls});
+  }
+  const inspected=Object.values(urls).filter(x=>x.attemptDay===day);
+  console.log('[SEO Radar] Index map saved ('+inspected.length+'/'+inventory.length+' checked, '+inspected.filter(x=>x.status?.verdict==='PASS').length+' PASS, '+inspected.filter(x=>x.error).length+' errors)');
+}
 async function collectSearchHistory() {
   const previous = readJson(SEARCH_HISTORY_FILE);
   // The collection day turns over at 01:00 UTC (09:00 in Makassar).
@@ -891,7 +945,7 @@ function startSeoMaintenance() {
     running = true;
     try {
       const tasks = [['IndexNow', notifyIndexNow()]];
-      if (SEARCH_CONSOLE_CREDENTIALS) tasks.push(['Search history', collectSearchHistory()]);
+      if (SEARCH_CONSOLE_CREDENTIALS) tasks.push(['Search history', collectSearchHistory()],['Search intelligence', collectIntelligence()],['Index map',collectInspectionMap()]);
       await Promise.all(tasks.map(([name, task]) => task.catch(error => {
         const reason = error.code || (name === 'IndexNow' && /^IndexNow HTTP \d+$/.test(error.message) ? error.message : 'request failed');
         console.warn(`[SEO Radar] ${name}: ${reason}`);

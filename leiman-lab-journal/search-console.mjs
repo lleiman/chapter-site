@@ -71,6 +71,19 @@ export function createSearchConsole(credentialsJson, { request = fetch, now = Da
   }
 
   return {
+    async intelligence() {
+      const end = now() - 3 * dayMs;
+      const window = (offset) => ({ startDate: googleDate.format(end - (27 + offset) * dayMs), endDate: googleDate.format(end - offset * dayMs) });
+      const current = window(0), previous = window(28), limit = 5000;
+      const getRows = async (dates, dimensions) => {
+        const result = await call(analyticsUrl, { ...dates, dimensions, type:'web', dataState:'final', rowLimit:limit }, 'intelligence_failed');
+        return { rows:result.rows ?? [], limitReached:(result.rows ?? []).length >= limit };
+      };
+      const [pages, oldPages, queries, pairs] = await Promise.all([
+        getRows(current,['page']),getRows(previous,['page']),getRows(current,['query']),getRows(current,['page','query'])
+      ]);
+      return {current,previous,limit,pages,oldPages,queries,pairs,collectedAt:new Date(now()).toISOString()};
+    },
     async performance() {
       const end = now() - 3 * dayMs;
       const startDate = googleDate.format(end - 27 * dayMs);
