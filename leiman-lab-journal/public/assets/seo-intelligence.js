@@ -26,6 +26,8 @@ q('si-load').addEventListener('click',async()=>{
  if(!password){status.textContent=tr('Введите пароль редактора в разделе Google выше.','Enter the editor password in the Google section above.');q('seo-gsc-password').focus();return}
  b.disabled=true;status.textContent=tr('Загрузка сохранённого среза…','Loading saved snapshot…');
  try{const r=await fetch('/api/admin/seo-radar/intelligence',{headers:{'X-Admin-Password':password},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();const sel=q('si-cluster'),prev=sel.value;sel.replaceChildren(new Option(tr('Все направления','All clusters'),''));for(const c of data.clusters)sel.append(new Option(c.cluster,c.cluster));if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+ rows('si-activity',data.activity||[],(r,x)=>{cell(r,new Date(x.at).toLocaleString(en?'en-GB':'ru-RU',{timeZone:'Asia/Makassar'}));cell(r,x.kind);cell(r,x.details);cell(r,x.source==='railway-log'?tr('Журнал Railway','Railway log'):tr('Автоматически','Automatic'))});
+ q('si-activity').closest('section').hidden=false;
  status.textContent=data.collectedAt?data.current.startDate+' — '+data.current.endDate+' · '+tr('предыдущий период ','prior window ')+data.previous.startDate+' — '+data.previous.endDate+' · '+tr('сбор ','collected ')+new Date(data.collectedAt).toLocaleString()+' · '+data.queries.length+' '+tr('запросов','queries')+(data.limits?.limitReached?' · '+tr('достигнут лимит строк','row limit reached'):''):tr('Поисковый срез ещё не получен. Статусы индексации отображаются отдельно.','Search snapshot pending. Index statuses are shown separately.');render();
  }catch(e){status.textContent=tr('Ошибка: ','Error: ')+e.message}finally{b.disabled=false}
 });

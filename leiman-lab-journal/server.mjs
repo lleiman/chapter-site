@@ -92,6 +92,36 @@ const SEARCH_HISTORY_FILE = path.join(DATA_DIR, 'seo-search-history.json');
 const INDEXNOW_FILE = path.join(DATA_DIR, 'seo-indexnow.json');
 const INTELLIGENCE_FILE = path.join(DATA_DIR,'seo-intelligence.json');
 const INSPECTION_FILE = path.join(DATA_DIR,'seo-inspection-map.json');
+const SEO_JOURNAL_FILE = path.join(DATA_DIR,'seo-activity.json');
+// Historical events recovered from the Railway runtime logs. These are operational
+// observations, not reconstructed raw query data.
+const SEO_JOURNAL_BASELINE=[
+  {id:'baseline-gsc',at:'2026-11-29T15:20:07.067Z',kind:'connection',source:'railway-log',details:'Search Analytics + URL Inspection connected'},
+  {id:'baseline-history',at:'2026-11-29T15:38:26.492Z',kind:'history',source:'railway-log',details:'23 stored dates; 23 returned by Google'},
+  {id:'baseline-indexnow',at:'2026-11-29T15:38:26.492Z',kind:'indexnow',source:'railway-log',details:'16 URLs accepted; HTTP 202'},
+  {id:'baseline-history-2',at:'2026-11-30T01:05:43.710Z',kind:'history',source:'railway-log',details:'23 stored dates; 14 returned by Google'},
+  {id:'baseline-intelligence',at:'2026-11-30T11:22:41.905Z',kind:'intelligence',source:'railway-log',details:'23 page rows; 22 queries; 22 page-query rows'},
+  {id:'baseline-inspection',at:'2026-11-30T11:24:03.219Z',kind:'inspection',source:'railway-log',details:'46/46 checked; 42 PASS; 0 API errors'}
+];
+function seoActivity(){
+  const saved=readJson(SEO_JOURNAL_FILE);
+  return [...SEO_JOURNAL_BASELINE,...(Array.isArray(saved)?saved:[])].sort((a,b)=>b.at.localeCompare(a.at));
+}
+function recordSeoActivity(kind,details,state='success'){
+  try{
+    const saved=readJson(SEO_JOURNAL_FILE),events=Array.isArray(saved)?saved:[];
+    const at=new Date().toISOString();
+    // Suppress duplicate error records during the same UTC day.
+    if(state==='error'&&events.some(x=>x.kind===kind&&x.state===state&&x.details===details&&x.at.slice(0,10)===at.slice(0,10)))return;
+    events.push({id:kind+'-'+at,at,kind,source:'runtime',details,state});
+    writeJson(SEO_JOURNAL_FILE,events.slice(-1500));
+  }catch{console.warn('[SEO Radar] Activity journal write failed')}
+}
+function seoActivityHtml(lang){
+  const en=lang==='en',labels={connection:en?'Google APIs connected':'Подключены API Google',history:en?'Daily search history saved':'Сохранена история поиска',indexnow:en?'IndexNow accepted URLs':'IndexNow принял URL',intelligence:en?'Search snapshot saved':'Сохранён поисковый срез',inspection:en?'Index inspection completed':'Проверена карта индексации',failure:en?'Collection requires attention':'Ошибка сбора данных'};
+  // Public operational timeline contains timestamps and event types only.
+  return seoActivity().slice(0,12).map(x=>'<tr><td>'+escaped(new Date(x.at).toLocaleString(en?'en-GB':'ru-RU',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}))+'</td><td>'+escaped(labels[x.state==='error'?'failure':x.kind]||x.kind)+'</td><td>'+escaped(x.source==='railway-log'?(en?'Recovered from Railway log':'Восстановлено из журнала Railway'):(en?'Automatic':'Автоматически'))+'</td></tr>').join('');
+}
 
 const gitArticles = new Map(readdirSync(DIR)
   .filter(n => /^\d{3}-[a-z0-9-]+\.json$/.test(n))
@@ -704,7 +734,7 @@ function analyticsView(origin) {
 async function adminApi(req, res, pathname) {
   if (!passwordOk(req)) { await new Promise(r => setTimeout(r, 800)); return sendJson(res, 401, { error: 'Неверный пароль' }); }
   if (pathname === '/api/admin/seo-radar/intelligence' && req.method === 'GET') {
-    return sendJson(res,200,buildIntelligence(readJson(INTELLIGENCE_FILE), seoInventory(),readJson(INSPECTION_FILE),seoAttribution()));
+    return sendJson(res,200,{...buildIntelligence(readJson(INTELLIGENCE_FILE), seoInventory(),readJson(INSPECTION_FILE),seoAttribution()),activity:seoActivity()});
   }
   if (pathname === '/api/admin/seo-radar/performance' && req.method === 'GET') {
     return sendJson(res, 200, await searchConsole.performance());
@@ -873,6 +903,7 @@ async function collectIntelligence() {
   if(prev?.collectionDay===day)return;
   const data=await searchConsole.intelligence();
   writeJson(INTELLIGENCE_FILE,{...data,collectionDay:day});
+  recordSeoActivity('intelligence',data.pages.rows.length+' page rows; '+data.queries.rows.length+' queries; '+data.pairs.rows.length+' page-query rows');
   console.log('[SEO Radar] Intelligence saved ('+data.pages.rows.length+' pages, '+data.queries.rows.length+' queries, '+data.pairs.rows.length+' page-query rows)');
 }
 async function collectInspectionMap() {
@@ -895,6 +926,7 @@ async function collectInspectionMap() {
     writeJson(INSPECTION_FILE,{updatedAt:new Date().toISOString(),urls});
   }
   const inspected=Object.values(urls).filter(x=>x.attemptDay===day);
+  recordSeoActivity('inspection',inspected.length+'/'+inventory.length+' checked; '+inspected.filter(x=>x.status?.verdict==='PASS').length+' PASS; '+inspected.filter(x=>x.error).length+' API errors');
   console.log('[SEO Radar] Index map saved ('+inspected.length+'/'+inventory.length+' checked, '+inspected.filter(x=>x.status?.verdict==='PASS').length+' PASS, '+inspected.filter(x=>x.error).length+' errors)');
 }
 async function collectSearchHistory() {
@@ -907,6 +939,7 @@ async function collectSearchHistory() {
   for (const row of recent) byDate.set(row.date, row);
   const rows = [...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
   writeJson(SEARCH_HISTORY_FILE, { collectionDay, collectedAt: new Date().toISOString(), rows });
+  recordSeoActivity('history',rows.length+' stored dates; '+recent.length+' returned by Google');
   console.log(`[SEO Radar] Search history saved (${rows.length} dates, ${recent.length} returned by Google)`);
 }
 
@@ -935,6 +968,7 @@ async function notifyIndexNow() {
   const result = await submitIndexNow(PUBLIC_ORIGIN, previous, current);
   if (!result.count) return;
   writeJson(INDEXNOW_FILE, current);
+  recordSeoActivity('indexnow',result.count+' URLs accepted; HTTP '+result.status);
   console.log(`[SEO Radar] IndexNow accepted ${result.count} URLs (HTTP ${result.status})`);
 }
 
@@ -949,6 +983,7 @@ function startSeoMaintenance() {
       await Promise.all(tasks.map(([name, task]) => task.catch(error => {
         const reason = error.code || (name === 'IndexNow' && /^IndexNow HTTP \d+$/.test(error.message) ? error.message : 'request failed');
         console.warn(`[SEO Radar] ${name}: ${reason}`);
+        recordSeoActivity('failure',name+': '+reason,'error');
       })));
     } finally {
       running = false;
@@ -1117,7 +1152,7 @@ const server = http.createServer((req,res)=>{
   }
   if(/^\/(?:en\/)?seo-radar\/?$/.test(pathname)){
     const lang=pathname.startsWith('/en/')?'en':'ru',en=lang==='en',prefix=en?'/en':'';
-    const template=readFileSync(path.join(PUBLIC,'assets','seo-radar-'+lang+'.html'),'utf8');
+    const template=readFileSync(path.join(PUBLIC,'assets','seo-radar-'+lang+'.html'),'utf8').replace('<!--SEO_ACTIVITY_ROWS-->',seoActivityHtml(lang));
     return write(res,200,page({lang,alternates:[{lang:'ru',href:origin+'/seo-radar'},{lang:'en',href:origin+'/en/seo-radar'}],content:template,title:en?'SEO & Distribution Radar — Leiman Lab':'SEO Radar: индексация, видимость и дистрибуция — Leiman Lab',description:en?'Open SEO research dashboard: technical checks, distribution metrics, search visibility and documented experiments.':'Открытый радар SEO: технический аудит, дистрибуция, поисковая видимость и измеримые эксперименты.',canonical:origin+prefix+'/seo-radar',cover:origin+socialCover(articleBySlug.get('seo-distribution-system')),extraStylesheet:'/assets/seo-radar.css',bodyData:' data-page="seo-radar"'}),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
   if(pathname==='/analytics'||pathname==='/analytics/')return write(res,200,analyticsView(origin),'text/html; charset=utf-8',{'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
