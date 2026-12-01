@@ -1,0 +1,236 @@
+{
+  "slug": "seo-indexation-baseline",
+  "issue": "SEO-002",
+  "rubric": "business",
+  "section": "RESEARCH / DISTRIBUTION",
+  "date": "2026-12-01",
+  "dateLabel": "01 DEC 2026",
+  "title": "Индексация не равна видимости: первые данные SEO Radar",
+  "headline": "Индексация не равна видимости: первые данные SEO Radar",
+  "seoTitle": "Индексация сайта Google и поисковая видимость: первые результаты SEO Radar",
+  "cardTitle": "SEO Radar / 002",
+  "summary": "Два проверенных среза Google: 46 URL, 42 положительных статуса индексации и 23 строки поисковых показателей. Начало ежедневного исследовательского архива.",
+  "description": "Два проверенных среза Google: 46 URL, 42 положительных статуса индексации и 23 строки поисковых показателей. Начало ежедневного исследовательского архива.",
+  "deck": "Два проверенных среза Google: 46 URL, 42 положительных статуса индексации и 23 строки поисковых показателей. Начало ежедневного исследовательского архива.",
+  "readingMinutes": 5,
+  "cover": "/assets/seo-radar-002.svg",
+  "tags": [
+    "SEO",
+    "индексация",
+    "аналитика",
+    "дистрибуция"
+  ],
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "Когда мы открыли SEO Radar, исходной проблемой был почти нулевой трафик у новой статьи MAO. Через два дня стало возможным отделить две переменные, которые часто смешиваются: присутствие страницы в индексе и её видимость в выдаче. 30 ноября и 1 декабря Google вернул положительный результат проверки для 42 из 46 адресов, но поисковые показатели были получены только для 23 страниц."
+    },
+    {
+      "type": "h2",
+      "text": "01 / Два измерения"
+    },
+    {
+      "type": "p",
+      "text": "Первый полный обход URL Inspection завершился 30 ноября в 19:24 по времени Бали. Второй — 1 декабря в 09:14. В обоих случаях проверены 46 URL, 42 получили verdict PASS, ошибок API не было. Это снимок состояния индекса Google, а не обещание показов или оценка качества каждой страницы [1]. Четыре других результата необходимо разбирать по причинам исключения, не объявляя их автоматически техническими ошибками."
+    },
+    {
+      "type": "p",
+      "text": "В поисковом срезе Search Analytics за финальное 28-дневное окно на обе даты получены 23 строки страниц, 22 строки запросов и 22 пары «страница — запрос». Повторение количества строк не доказывает, что сами запросы, позиции и показы не изменились. Редкие запросы могут отсутствовать в ответе; статистика агрегируется и фильтруется [2]."
+    },
+    {
+      "type": "h2",
+      "text": "02 / Что показывает исходный срез"
+    },
+    {
+      "type": "p",
+      "text": "42/46 — около 91% положительных проверок индексации. Это ослабляет гипотезу о массовой технической блокировке сайта. Но у нас пока нет подтверждения, что остальные страницы обязательно должны находиться в индексе, и нет доказательств, что именно отсутствие поискового спроса объясняет слабую посещаемость MAO. Для этого нужны данные по конкретным запросам, страницам и датам."
+    },
+    {
+      "type": "h2",
+      "text": "03 / Исследовательская память"
+    },
+    {
+      "type": "p",
+      "text": "1 декабря в 16:03 по времени Бали сохранён первый полный архив из 46 URL: исходные поисковые строки, состояния индекса, версии публикаций, накопленные просмотры и метки каналов. Исследовательский архив закрыт для внешнего доступа. Публичный радар показывает события работы; редакционный слой хранит исходные данные. До этого момента существовали сохранённые оперативные снимки и серверный журнал, но не полный ежедневный архив."
+    },
+    {
+      "type": "p",
+      "text": "Следующие наблюдения будут сравнивать одинаковые метрики с учётом периодов и возраста материала. Перекрывающиеся 28-дневные окна нельзя складывать. Суммы показов по URL не обязательно равны показам по всему сайту. Изменение накопленных просмотров не является доказательством эффекта SEO."
+    },
+    {
+      "type": "h2",
+      "text": "04 / От видимости к проверяемым экспериментам"
+    },
+    {
+      "type": "p",
+      "text": "Мы регистрируем вмешательства, каналы с уникальными UTM-метками и наблюдения за внешним поисковым спросом. Для MAO пока нет полного периода до изменения поисковых метаданных. Поэтому задача EXP-001 остаётся описательной. Для будущих экспериментов важно фиксировать исходное состояние заранее и отслеживать подтверждённый переобход."
+    },
+    {
+      "type": "p",
+      "text": "Отдельный пилот AI Visibility Index включает 12 контрольных вопросов на двух языках без упоминания Leiman Lab. Каждое наблюдение должно содержать конкретную систему, модель, режим, контекст и проверяемый источник. Доля цитирования будет вычисляться только по выполненным тестам. На дату публикации таких измерений ещё нет. Внешний спрос также не измерен: Search Console отражает наблюдаемую видимость нашего сайта, а не частотность запросов рынка [2–4]."
+    },
+    {
+      "type": "h2",
+      "text": "05 / Что дальше"
+    },
+    {
+      "type": "p",
+      "text": "Следующий отчёт будет строиться на ежедневных снимках. Первую недельную и месячную публикации подготовим после накопления соответствующих периодов. Отсутствие результата является допустимым результатом наблюдения. Цель — установить, где именно теряется внимание читателя, и какие изменения дают воспроизводимый эффект."
+    },
+    {
+      "type": "p",
+      "text": "Инструмент исследования:",
+      "links": [
+        {
+          "label": "SEO & Distribution Radar",
+          "url": "/seo-radar"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Search Console — URL Inspection API",
+      "url": "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google Search Central — Search Console performance data filtering and limits",
+      "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google Ads API — Historical keyword metrics",
+      "url": "https://developers.google.com/google-ads/api/docs/keyword-planning/generate-historical-metrics",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Google Search Central — AI features and your website",
+      "url": "https://developers.google.com/search/docs/appearance/ai-features",
+      "type": "SOURCE"
+    },
+    {
+      "title": "Leiman Lab — SEO Radar activity journal",
+      "url": "/seo-radar",
+      "type": "DATA"
+    }
+  ],
+  "sourcesLabel": "ИСТОЧНИКИ И ДАННЫЕ",
+  "sourceNote": "Внутренние журналы Railway: 30.11.2026 11:22–11:24 UTC; 01.12.2026 01:13–01:14 и 08:03 UTC. Детальные поисковые данные закрыты. Результаты причинных экспериментов ещё отсутствуют.",
+  "translations": {
+    "en": {
+      "title": "Indexing Is Not Visibility: The First SEO Radar Observations",
+      "headline": "Indexing Is Not Visibility: The First SEO Radar Observations",
+      "seoTitle": "Google indexing vs search visibility: first SEO Radar results",
+      "cardTitle": "SEO Radar / 002",
+      "summary": "Two verified Google snapshots: 46 URLs, 42 positive index verdicts and 23 page-level search rows. The start of a daily research archive.",
+      "description": "Two verified Google snapshots: 46 URLs, 42 positive index verdicts and 23 page-level search rows. The start of a daily research archive.",
+      "deck": "Two verified Google snapshots: 46 URLs, 42 positive index verdicts and 23 page-level search rows. The start of a daily research archive.",
+      "section": "RESEARCH / DISTRIBUTION",
+      "readingMinutes": 5,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "When SEO Radar opened, the immediate problem was near-zero traffic to the new MAO article. Two days later it became possible to separate two often-confused variables: presence in Google's index and visibility in search results. On November 30 and December 1, 42 of 46 inspected URLs received a positive index verdict, while Search Analytics returned page metrics for only 23 rows."
+        },
+        {
+          "type": "h2",
+          "text": "01 / Two measurements"
+        },
+        {
+          "type": "p",
+          "text": "The first complete URL Inspection run finished on November 30 at 19:24 Bali time; the second on December 1 at 09:14. Both checked 46 URLs, returned PASS for 42, and reported no API errors. This is a snapshot of Google's indexed version, not a guarantee of impressions or an assessment of page quality [1]. The four other verdicts need case-specific review rather than automatic classification as technical faults."
+        },
+        {
+          "type": "p",
+          "text": "Search Analytics returned 23 page rows, 22 query rows and 22 page-query rows in its finalized 28-day window on both collection dates. Equal row counts do not establish that the queries, rankings or impressions remained unchanged. Rare queries can be omitted and the data are aggregated and filtered [2]."
+        },
+        {
+          "type": "h2",
+          "text": "02 / What the baseline tells us"
+        },
+        {
+          "type": "p",
+          "text": "42/46 is roughly 91% positive index inspections. That weakens the hypothesis of a site-wide technical block. It does not establish that all remaining URLs should be indexed, nor that low search demand explains MAO's limited readership. Those questions require page-, query- and date-specific observations."
+        },
+        {
+          "type": "h2",
+          "text": "03 / Research memory"
+        },
+        {
+          "type": "p",
+          "text": "On December 1 at 16:03 Bali time, the first full archive of 46 URLs was saved, including raw search rows, indexing states, article versions, cumulative views and channel attribution. The research archive is access-controlled. The public radar shows operational events; the editorial workspace retains the underlying data. Earlier operational snapshots and server logs existed, but a full daily archive did not."
+        },
+        {
+          "type": "p",
+          "text": "Subsequent observations will compare matching metrics with attention to reporting windows and page age. Overlapping 28-day windows must not be summed. Page-level impressions need not equal site-level impressions. Changes in cumulative views cannot demonstrate an SEO effect by themselves."
+        },
+        {
+          "type": "h2",
+          "text": "04 / From visibility to testable experiments"
+        },
+        {
+          "type": "p",
+          "text": "We register interventions, channels with unique UTM tags and external search-demand observations. MAO has no complete pre-intervention window for its metadata change, so EXP-001 remains descriptive. Future experiments should record the baseline in advance and document confirmed recrawls."
+        },
+        {
+          "type": "p",
+          "text": "A separate AI Visibility Index pilot defines 12 unbranded control questions in two languages. Each observation must record the system, model, mode, context and verifiable evidence. Citation rate will use completed tests only. No such measurements exist as of publication. Market search demand is also unmeasured: Search Console reflects observed site visibility, not market-wide keyword volume [2–4]."
+        },
+        {
+          "type": "h2",
+          "text": "05 / Next observations"
+        },
+        {
+          "type": "p",
+          "text": "Future reports will derive from daily snapshots. The first weekly and monthly publications require the corresponding observation windows. Null findings are valid observations. The goal is to locate where reader attention is lost and identify changes with reproducible effects."
+        },
+        {
+          "type": "p",
+          "text": "Research tool:",
+          "links": [
+            {
+              "label": "SEO & Distribution Radar",
+              "url": "/en/seo-radar"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Search Console — URL Inspection API",
+          "url": "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Search Console performance data filtering and limits",
+          "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Ads API — Historical keyword metrics",
+          "url": "https://developers.google.com/google-ads/api/docs/keyword-planning/generate-historical-metrics",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — AI features and your website",
+          "url": "https://developers.google.com/search/docs/appearance/ai-features",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — SEO Radar activity journal",
+          "url": "/en/seo-radar",
+          "type": "DATA"
+        }
+      ],
+      "sourcesLabel": "SOURCES AND DATA",
+      "sourceNote": "Internal Railway logs: Nov 30 11:22–11:24 UTC; Dec 1 01:13–01:14 and 08:03 UTC. Detailed search data are access-controlled. No causal experiment results yet.",
+      "tags": [
+        "SEO",
+        "indexing",
+        "analytics",
+        "distribution"
+      ]
+    }
+  }
+}

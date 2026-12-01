@@ -24,7 +24,7 @@ import { createBriefIntake } from './brief-intake.mjs';
 import { createSearchConsole, SearchConsoleError } from './search-console.mjs';
 import { indexNowKey, indexNowKeyPath, submitIndexNow } from './indexnow.mjs';
 import { buildIntelligence } from './seo-intelligence.mjs';
-import { createSeoResearch } from './seo-research.mjs';
+import { createSeoResearch, diagnose } from './seo-research.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -120,7 +120,7 @@ function recordSeoActivity(kind,details,state='success'){
   }catch{console.warn('[SEO Radar] Activity journal write failed')}
 }
 function seoActivityHtml(lang){
-  const en=lang==='en',labels={connection:en?'Google APIs connected':'Подключены API Google',history:en?'Daily search history saved':'Сохранена история поиска',indexnow:en?'IndexNow accepted URLs':'IndexNow принял URL',intelligence:en?'Search snapshot saved':'Сохранён поисковый срез',inspection:en?'Index inspection completed':'Проверена карта индексации',failure:en?'Collection requires attention':'Ошибка сбора данных'};
+  const en=lang==='en',labels={archive:en?'Research archive saved':'Сохранён исследовательский архив',connection:en?'Google APIs connected':'Подключены API Google',history:en?'Daily search history saved':'Сохранена история поиска',indexnow:en?'IndexNow accepted URLs':'IndexNow принял URL',intelligence:en?'Search snapshot saved':'Сохранён поисковый срез',inspection:en?'Index inspection completed':'Проверена карта индексации',failure:en?'Collection requires attention':'Ошибка сбора данных'};
   // Public operational timeline contains timestamps and event types only.
   return seoActivity().slice(0,12).map(x=>'<tr><td>'+escaped(new Date(x.at).toLocaleString(en?'en-GB':'ru-RU',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}))+'</td><td>'+escaped(labels[x.state==='error'?'failure':x.kind]||x.kind)+'</td><td>'+escaped(x.source==='railway-log'?(en?'Recovered from Railway log':'Восстановлено из журнала Railway'):(en?'Automatic':'Автоматически'))+'</td></tr>').join('');
 }
@@ -990,6 +990,16 @@ async function notifyIndexNow() {
   console.log(`[SEO Radar] IndexNow accepted ${result.count} URLs (HTTP ${result.status})`);
 }
 
+let lastDoctorStamp='';
+function logIndexDoctor(){
+  const inspection=readJson(INSPECTION_FILE);
+  if(!inspection?.updatedAt||inspection.updatedAt===lastDoctorStamp)return;
+  const pending=seoInventory().map(x=>({...x,index:inspection.urls?.[x.url]})).filter(x=>x.index?.status?.verdict&&x.index.status.verdict!=='PASS');
+  // Owner-only Railway runtime diagnostics; only sitemap paths and Google index status.
+  console.log('[SEO Radar] Index Doctor: '+pending.length+' non-PASS inspected URLs');
+  for(const x of pending)console.log('[SEO Radar] Index Doctor '+JSON.stringify({path:new URL(x.url).pathname,verdict:x.index.status.verdict,coverage:x.index.status.coverageState,diagnosis:diagnose(x).code,canonicalMatches:x.index.status.googleCanonical?x.index.status.googleCanonical===x.url:null}));
+  lastDoctorStamp=inspection.updatedAt;
+}
 function archiveSeoResearch(){
   const raw=readJson(INTELLIGENCE_FILE),inspection=readJson(INSPECTION_FILE),inventory=seoInventory(),attribution=seoAttribution();
   const versions=published().flatMap(a=>[{url:PUBLIC_ORIGIN+'/articles/'+a.slug,version:versionOf(a),title:a.seoTitle||a.title},...(hasEnglish(a)?[{url:PUBLIC_ORIGIN+'/en/articles/'+a.slug,version:versionOf(localiseArticle(a,'en')),title:localiseArticle(a,'en').seoTitle||localiseArticle(a,'en').title}]:[])]);
@@ -1009,7 +1019,7 @@ function startSeoMaintenance() {
         console.warn(`[SEO Radar] ${name}: ${reason}`);
         recordSeoActivity('failure',name+': '+reason,'error');
       })));
-      if(SEARCH_CONSOLE_CREDENTIALS){try{archiveSeoResearch()}catch{recordSeoActivity('failure','Research archive write failed','error')}}
+      if(SEARCH_CONSOLE_CREDENTIALS){try{archiveSeoResearch();logIndexDoctor()}catch{recordSeoActivity('failure','Research archive or diagnostic write failed','error')}}
     } finally {
       running = false;
     }

@@ -102,6 +102,20 @@
     {
       "type": "p",
       "text": "Цель проекта — выяснить, какие конкретные действия увеличивают обнаруживаемость и полезное внимание к исследованиям. Рост просмотров сам по себе недостаточен, если он получен за счёт нерелевантного трафика. Мы будем публиковать исходные значения, изменения и результаты, включая нулевые. Пока доступен технический слой и счётчики журнала. О влиянии вмешательства на Google говорить рано."
+    },
+    {
+      "type": "h2",
+      "text": "Обновление от 1 декабря 2026 года"
+    },
+    {
+      "type": "p",
+      "text": "На момент запуска автоматический доступ к Google ещё не работал. Сейчас Search Analytics и URL Inspection подключены, первая полная карта индексации получена, ежедневное архивирование запущено. Итоги первого проверенного среза опубликованы в следующей записи.",
+      "links": [
+        {
+          "label": "SEO-002 — первые данные индексации",
+          "url": "/articles/seo-indexation-baseline"
+        }
+      ]
     }
   ],
   "sources": [
@@ -241,6 +255,20 @@
         {
           "type": "p",
           "text": "The goal is to find which actions improve discoverability and meaningful attention to research. More views alone are insufficient if they come from irrelevant traffic. We will document baselines, interventions and outcomes, including null findings. The technical layer and journal counters are available today. It is too early to claim a Google search effect."
+        },
+        {
+          "type": "h2",
+          "text": "Update: December 1, 2026"
+        },
+        {
+          "type": "p",
+          "text": "Automated Google access was unavailable at launch. Search Analytics and URL Inspection are now connected; the first full index map has been collected and daily archiving has started. The next note documents the first verified observations.",
+          "links": [
+            {
+              "label": "SEO-002 — the first indexing observations",
+              "url": "/en/articles/seo-indexation-baseline"
+            }
+          ]
         }
       ],
       "sources": [
@@ -292,7 +320,9 @@
         "distribution",
         "indexing",
         "analytics"
-      ]
+      ],
+      "updated": "2026-12-01"
     }
-  }
+  },
+  "updated": "2026-12-01"
 }
