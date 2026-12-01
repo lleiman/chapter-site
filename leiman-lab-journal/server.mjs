@@ -24,6 +24,7 @@ import { createBriefIntake } from './brief-intake.mjs';
 import { createSearchConsole, SearchConsoleError } from './search-console.mjs';
 import { indexNowKey, indexNowKeyPath, submitIndexNow } from './indexnow.mjs';
 import { buildIntelligence } from './seo-intelligence.mjs';
+import { createSeoResearch } from './seo-research.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -93,6 +94,7 @@ const INDEXNOW_FILE = path.join(DATA_DIR, 'seo-indexnow.json');
 const INTELLIGENCE_FILE = path.join(DATA_DIR,'seo-intelligence.json');
 const INSPECTION_FILE = path.join(DATA_DIR,'seo-inspection-map.json');
 const SEO_JOURNAL_FILE = path.join(DATA_DIR,'seo-activity.json');
+const seoResearch = createSeoResearch(DATA_DIR,{origin:PUBLIC_ORIGIN});
 // Historical events recovered from the Railway runtime logs. These are operational
 // observations, not reconstructed raw query data.
 const SEO_JOURNAL_BASELINE=[
@@ -733,6 +735,22 @@ function analyticsView(origin) {
 
 async function adminApi(req, res, pathname) {
   if (!passwordOk(req)) { await new Promise(r => setTimeout(r, 800)); return sendJson(res, 401, { error: 'Неверный пароль' }); }
+  if (pathname === '/api/admin/seo-radar/research' && req.method === 'GET') {
+    const intelligence=buildIntelligence(readJson(INTELLIGENCE_FILE),seoInventory(),readJson(INSPECTION_FILE),seoAttribution());
+    const campaigns=published().flatMap(a=>(engagement.stats(a.slug).utm||[]).map(r=>({slug:a.slug,tag:r.tag,views:r.views,reads:r.reads})));
+    return sendJson(res,200,seoResearch.getWorkspace(intelligence,campaigns));
+  }
+  if (pathname === '/api/admin/seo-radar/research' && req.method === 'POST') {
+    if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
+    if(req.headers['sec-fetch-site']==='cross-site'||(req.headers.origin&&req.headers.origin!==PUBLIC_ORIGIN))return sendJson(res,403,{error:'Cross-site write blocked'});
+    const input=await readBody(req,12000);
+    try{return sendJson(res,200,{record:seoResearch.add(input,seoInventory())})}catch(e){return sendJson(res,400,{error:e.message})}
+  }
+  const archiveMatch=pathname.match(/^\/api\/admin\/seo-radar\/archive\/(\d{4}-\d{2}-\d{2})$/);
+  if(archiveMatch&&req.method==='GET'){
+    const data=seoResearch.loadDay(archiveMatch[1]);
+    return sendJson(res,data?200:404,data||{error:'Archive not found'});
+  }
   if (pathname === '/api/admin/seo-radar/intelligence' && req.method === 'GET') {
     return sendJson(res,200,{...buildIntelligence(readJson(INTELLIGENCE_FILE), seoInventory(),readJson(INSPECTION_FILE),seoAttribution()),activity:seoActivity()});
   }
@@ -857,7 +875,7 @@ function sitemapEntries() {
   return [
     {path:'/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
     {path:'/about'},
-    ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-11-29',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
+    ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-12-01',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
     {path:'/ai-index',lastmod:articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
     {path:'/ai-film-awards',lastmod:'2026-11-10'},
     {path:'/predictions',lastmod:'2026-11-25'},
@@ -972,6 +990,12 @@ async function notifyIndexNow() {
   console.log(`[SEO Radar] IndexNow accepted ${result.count} URLs (HTTP ${result.status})`);
 }
 
+function archiveSeoResearch(){
+  const raw=readJson(INTELLIGENCE_FILE),inspection=readJson(INSPECTION_FILE),inventory=seoInventory(),attribution=seoAttribution();
+  const versions=published().flatMap(a=>[{url:PUBLIC_ORIGIN+'/articles/'+a.slug,version:versionOf(a),title:a.seoTitle||a.title},...(hasEnglish(a)?[{url:PUBLIC_ORIGIN+'/en/articles/'+a.slug,version:versionOf(localiseArticle(a,'en')),title:localiseArticle(a,'en').seoTitle||localiseArticle(a,'en').title}]:[])]);
+  const saved=seoResearch.capture({raw,inspection,intelligence:buildIntelligence(raw,inventory,inspection,attribution),audience:publicAnalyticsSnapshot(),inventory,versions,activity:seoActivity()});
+  if(saved){recordSeoActivity('archive','Daily research snapshot '+saved.day+'; '+saved.checked+'/'+saved.urls+' inspected; '+saved.queries+' queries');console.log('[SEO Radar] Research archive saved ('+saved.day+', '+saved.urls+' URLs)')}
+}
 function startSeoMaintenance() {
   let running = false;
   async function tick() {
@@ -985,6 +1009,7 @@ function startSeoMaintenance() {
         console.warn(`[SEO Radar] ${name}: ${reason}`);
         recordSeoActivity('failure',name+': '+reason,'error');
       })));
+      if(SEARCH_CONSOLE_CREDENTIALS){try{archiveSeoResearch()}catch{recordSeoActivity('failure','Research archive write failed','error')}}
     } finally {
       running = false;
     }
