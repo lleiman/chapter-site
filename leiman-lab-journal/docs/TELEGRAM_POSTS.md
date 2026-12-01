@@ -10,7 +10,7 @@
 
 Собрал, по каким признакам читатели узнают ИИ-текст и как править. В конце статьи — бесплатный скил для Claude и ChatGPT: проверяет черновик по этому списку.
 
-https://journal-production-3e67.up.railway.app/articles/human-voice?utm_source=telegram&utm_medium=messenger&utm_campaign=human-voice&utm_content=post
+https://leimanlab.com/articles/human-voice?utm_source=telegram&utm_medium=messenger&utm_campaign=human-voice&utm_content=post
 
 ## 002 / WARHOUND
 
@@ -27,7 +27,7 @@ BIOTECH · DEFENSE
 
 Интересно будет увидеть, удастся ли воспроизводить не только генетические характеристики, но и результаты подготовки — и какой ценой для самих животных.
 
-https://journal-production-3e67.up.railway.app/articles/warhound
+https://leimanlab.com/articles/warhound?utm_source=telegram&utm_medium=messenger&utm_campaign=warhound&utm_content=tg-post-01
 
 ## 001 / BLACK OCTOBER
 
@@ -42,8 +42,11 @@ AI-агенты уже используются в реальных атаках
 
 Собрал факты, ссылки и собственные наблюдения.
 
-https://journal-production-3e67.up.railway.app/articles/black-october
+https://leimanlab.com/articles/black-october?utm_source=telegram&utm_medium=messenger&utm_campaign=black-october&utm_content=tg-post-01
 
 ## Напоминание
 
 Домен проверен 23.10.2026: обе статьи отвечают HTTP 200, OG и картинки 1200×630 на месте. Старый адрес теперь отдаёт новую версию сайта. Если Telegram показывает старую карточку «Чёрного октября», обновить кэш через @WebpageBot (отправить ему ссылку).
+
+## Правило для всех новых анонсов
+Только канонический leimanlab.com и UTM согласно [DISTRIBUTION_RULES.md](DISTRIBUTION_RULES.md). Архивные посты не подтверждают фактическую атрибуцию исторических посещений.

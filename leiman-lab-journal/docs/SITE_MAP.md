@@ -39,3 +39,6 @@ Other projects (research book, Consciousness Map, expeditions) are not assumed a
 
 ## Visual standard (01.12.2026)
 PAPER v2 is mandatory for all editorial routes, including home, rubric, lists/tags, search, about and every RU/EN article. The base server applies one theme independent of article slug. Product routes retain their own interfaces. See VISUAL_SYSTEM.md and tests/smoke.mjs.
+
+## Дистрибуция
+Обязательная политика: [DISTRIBUTION_RULES.md](DISTRIBUTION_RULES.md). /seo-radar — реестр кампаний, /analytics — агрегаты; проверять фактическую реализацию, не считать запланированные функции готовыми.

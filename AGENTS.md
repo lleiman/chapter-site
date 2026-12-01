@@ -1,0 +1,2 @@
+# Repository agent entry point
+For all work on LEIMAN LAB Journal (branch `leiman-lab-journal`, directory `leiman-lab-journal/`), first read [leiman-lab-journal/AGENTS.md](leiman-lab-journal/AGENTS.md) and every applicable document listed there. This applies to all maintenance, editing, publishing, design and analytics tasks. Do not modify unrelated projects. If the docs cannot be read, do not modify production. Verify live deployment and record checks. No agent may treat previous chat or a cached summary as the source of truth.
