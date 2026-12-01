@@ -18,3 +18,5 @@ Updated 2026-12-01. Scope: this directory and descendants. Entry point for any A
 
 ## Mandatory preflight — every task, every agent
 Before any read-for-change, edit, publish, deploy, analytics or design task, read this file and the current required documentation; do not rely on memory or prior chat. Read docs/DISTRIBUTION_RULES.md for all releases and links. Check branch, live implementation and persistent overrides. Record which docs were read, checks performed, changes and unresolved blockers in the handoff/final report. Never claim a successful deploy without live verification. If a client cannot access the docs, stop before modifying production and report the missing access.
+
+- Technical guard: `npm start` and `npm run check` invoke `scripts/preflight.mjs`; it validates presence of the contract, not human/agent comprehension. Run `npm run check` and `npm test` before deployment. For distribution changes run `npm run test:distribution` as well.

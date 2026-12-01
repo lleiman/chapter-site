@@ -11,6 +11,8 @@ import { readFileSync, readdirSync, statSync, writeFileSync, renameSync, mkdirSy
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createEngagement, EngagementError } from './engagement.mjs';
+import { createSiteAnalytics } from './site-analytics.mjs';
+import { articleAttribution, tagSource } from './traffic-sources.mjs';
 import { createCommons, CommonsError } from './commons.mjs';
 import { createOpportunityIntake } from './opportunities.mjs';
 import { createIncomeEngine } from './income-engine.mjs';
@@ -44,6 +46,7 @@ const BING_SITE_VERIFICATION = '2583B040246A7CD442C0C46825A76EEA';
 const PUBLIC_ORIGIN = (process.env.PUBLIC_URL || 'https://leimanlab.com').replace(/\/$/, '');
 const ogPngCache = new Map();
 const engagement = createEngagement(DATA_DIR);
+const siteAnalytics = createSiteAnalytics(DATA_DIR);
 const commons = createCommons(DATA_DIR);
 const intake = createOpportunityIntake(DATA_DIR);
 const briefs = createBriefIntake(DATA_DIR);
@@ -269,6 +272,7 @@ ${content}
 <div><span class="footer-brand">LEIMAN LAB<span class="red-dot">.</span></span><div class="micro muted">RESEARCH · TECHNOLOGY · CREATIVE PRACTICE</div></div>
 <div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">СТАТИСТИКА</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · <a href="https://t.me/leimanleo" rel="noopener">COMMERCIAL INQUIRIES ↗</a></div>
 </div></footer>
+${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
 ${lang === 'en' ? '' : editorLoader}
 </body></html>`;
 }
@@ -711,7 +715,16 @@ function publicAnalyticsSnapshot() {
   });
   const fields=['views','reads','likes','comments','telegramViews','telegramReads','downloads'];
   const totals=Object.fromEntries(fields.map(k=>[k,items.reduce((n,x)=>n+x[k],0)]));
-  return {updatedAt:new Date().toISOString(),period:'all-time',totals,articles:items};
+  const groups={};
+  for(const a of published()){
+    const stat=engagement.stats(a.slug);let v=0,r=0;
+    for(const row of stat.utm||[]){
+      const source=tagSource(row.tag),g=groups[source]||={views:0,reads:0};g.views+=row.views||0;g.reads+=row.reads||0;v+=row.views||0;r+=row.reads||0;
+    }
+    const unknown=groups.unknown||={views:0,reads:0};unknown.views+=Math.max(0,stat.views-v);unknown.reads+=Math.max(0,stat.reads-r);
+  }
+  const sources=Object.entries(groups).map(([source,x])=>({source,...x})).sort((a,b)=>b.views-a.views);
+  return {updatedAt:new Date().toISOString(),period:'all-time',totals,articles:items,sources,site:siteAnalytics.snapshot()};
 }
 
 function analyticsView(origin) {
@@ -739,10 +752,21 @@ function analyticsView(origin) {
       <div><span>УСЛОВНАЯ ДОЛЯ</span><strong>${percent(total.reads,total.views)}</strong></div>
       <div><span>ПОСЕЩЕНИЯ ПО UTM TELEGRAM</span><strong>${value(total.telegramViews)}</strong></div>
     </div>
+    <section class="analytics-report"><div class="analytics-label"><h2>ИСТОЧНИКИ СТАТЕЙ</h2><span>UTM + наблюдаемый реферер для новых событий</span></div>
+      <div class="analytics-table-wrap"><table><thead><tr><th>Источник</th><th>Просмотры</th><th>Дочитывания</th></tr></thead><tbody>${stats.sources.map(s=>`<tr><th>${escaped(s.source)}</th><td>${value(s.views)}</td><td>${value(s.reads)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="analytics-note">unknown — источник не определён. Исторические неразмеченные посещения нельзя восстановить. Реферер не равен доказанному переходу из конкретного поста.</p>
+    </section>
+    <section class="analytics-report"><div class="analytics-label"><h2>ВЕСЬ САЙТ · ДНЕВНАЯ ДИНАМИКА</h2><span>С начала нового учёта ${escaped(stats.site.startedAt.slice(0,10))} UTC</span></div>
+      <p>Зарегистрированные посещения страниц: ${value(stats.site.views)}. Отдельный счётчик, не суммировать со старыми просмотрами статей.</p>
+      <div class="analytics-table-wrap"><table><thead><tr><th>День UTC</th><th>Посещения</th></tr></thead><tbody>${stats.site.days.slice(-30).reverse().map(d=>`<tr><th>${escaped(d.date)}</th><td>${value(d.views)} <span aria-hidden="true" style="display:inline-block;height:8px;background:#8399b0;width:${Math.round(100*d.views/Math.max(1,...stats.site.days.map(x=>x.views)))}px"></span></td></tr>`).join('')}</tbody></table></div>
+      <div class="analytics-table-wrap"><table><thead><tr><th>Источник</th><th>Посещения</th></tr></thead><tbody>${Object.entries(stats.site.sources).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<tr><th>${escaped(s)}</th><td>${value(n)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="analytics-table-wrap"><table><thead><tr><th>Страница</th><th>Посещения</th></tr></thead><tbody>${Object.entries(stats.site.pages).sort((a,b)=>b[1]-a[1]).slice(0,30).map(([p,n])=>`<tr><th><a href="${escaped(p)}">${escaped(p)}</a></th><td>${value(n)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="analytics-note">Приблизительно один визит на каноническую страницу с IP+UA за день UTC; дедупликация в памяти, перезапуск может дать повтор. Боты распознаются по UA. Редакторские проверки исключаются при активном редакторе. История до нового счётчика недоступна. Хранятся агрегаты, не сырые IP или URL рефереров.</p>
+    </section>
     <section class="analytics-report"><div class="analytics-label"><h2>ПУБЛИКАЦИИ</h2><span>${stats.articles.length} МАТЕРИАЛОВ · ВСЁ ВРЕМЯ</span></div>
       <div class="analytics-table-wrap"><table><thead><tr><th>Статья</th><th>Просмотры</th><th>Дочитали</th><th>Доля</th><th>Telegram</th><th>♥</th><th>Комм.</th><th>Скачали</th></tr></thead><tbody>${rows}</tbody></table></div>
     </section>
-    <p class="analytics-note"><b>Методология.</b> Просмотр считается не чаще раза на посетителя за сутки для каждой статьи, без распознанных ботов. «Дочитали» означает не менее 30 секунд видимого текста либо прокрутку примерно 75% текста, это не гарантированное полное прочтение. Telegram учитывается по явным UTM-меткам. История до установки счётчика, данные Google Search Console, главная страница и сам AI Index сюда не входят.</p>
+    <p class="analytics-note"><b>Методология.</b> Просмотр считается не чаще раза на посетителя за сутки для каждой статьи, без распознанных ботов. «Дочитали» означает не менее 30 секунд видимого текста либо прокрутку примерно 75% текста, это не гарантированное полное прочтение. Telegram учитывается по явным UTM-меткам. История до установки счётчика, данные Google Search Console, главная страница и AI Index не входят в исторический счётчик статей; новый отдельный счётчик выше.</p>
     <p class="analytics-note">Только агрегированная статистика опубликованных статей. Эта страница доступна без пароля, но закрыта от индексации. Для поисковых показов, запросов и кликов: <a href="https://search.google.com/search-console/" rel="noopener noreferrer" target="_blank">Google Search Console ↗</a>.</p>
   </main>`;
   return page({content,title:'Аналитика публикаций — Leiman Lab',
@@ -873,8 +897,8 @@ async function publicApi(req, res, pathname) {
   if (req.method !== 'GET' && !String(req.headers['content-type'] || '').startsWith('application/json')) return sendJson(res, 415, { error: 'Нужен JSON' });
   const body = req.method === 'GET' ? {} : await readBody(req, 16 * 1024);
   const who = String(body.visitor || visitor || '').slice(0, 64);
-  if (req.method === 'POST' && kind === 'views') return sendJson(res, 200, engagement.view(slug, client, ua, body.utm));
-  if (req.method === 'POST' && kind === 'reads') return sendJson(res, 200, engagement.markRead(slug, client, ua, body.utm));
+  if (req.method === 'POST' && kind === 'views') return sendJson(res, 200, engagement.view(slug, client, ua, articleAttribution(body.utm,body.referrerHost)));
+  if (req.method === 'POST' && kind === 'reads') return sendJson(res, 200, engagement.markRead(slug, client, ua, articleAttribution(body.utm,body.referrerHost)));
   if (req.method === 'POST' && kind === 'likes') return sendJson(res, 200, engagement.toggleLike(slug, who, client));
   if (req.method === 'POST' && kind === 'comments' && !id) {
     const comment = engagement.addComment(slug, body, client, articleBySlug.get(slug).paragraphs.length);
@@ -925,10 +949,9 @@ function seoInventory() {
   });
 }
 function seoAttribution() {
-  const allowed=new Set(['telegram','instagram','linkedin','newsletter','external','medium','reddit','vc','researchgate']);
   const groups=new Map();
   for(const a of published())for(const row of engagement.stats(a.slug).utm||[]){
-    const raw=String(row.tag).split(' / ')[0].toLowerCase(),source=raw==='(без метки)'?'untagged':allowed.has(raw)?raw:'other';
+    const source=tagSource(row.tag);
     const k=a.slug+'|'+source,prev=groups.get(k)||{slug:a.slug,source,views:0,reads:0};
     prev.views+=row.views||0;prev.reads+=row.reads||0;groups.set(k,prev);
   }
@@ -1221,6 +1244,13 @@ const server = http.createServer((req,res)=>{
     return write(res,200,page({lang,alternates:[{lang:'ru',href:origin+'/seo-radar'},{lang:'en',href:origin+'/en/seo-radar'}],content:template,title:en?'SEO & Distribution Radar — Leiman Lab':'SEO Radar: индексация, видимость и дистрибуция — Leiman Lab',description:en?'Open SEO research dashboard: technical checks, distribution metrics, search visibility and documented experiments.':'Открытый радар SEO: технический аудит, дистрибуция, поисковая видимость и измеримые эксперименты.',canonical:origin+prefix+'/seo-radar',cover:origin+socialCover(articleBySlug.get('seo-distribution-system')),extraStylesheet:'/assets/seo-radar.css',bodyData:' data-page="seo-radar"'}),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
   if(pathname==='/analytics'||pathname==='/analytics/')return write(res,200,analyticsView(origin),'text/html; charset=utf-8',{'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
+  if(pathname==='/api/public/site-view'&&req.method==='POST'){
+    if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
+    const body=await readBody(req,4096);
+    if(!sitemapEntries().some(e=>e.path===body.page))return sendJson(res,400,{error:'Unknown public page'});
+    siteAnalytics.record(body.page,siteAnalytics.source(body.source,body.referrerHost),clientKey(req),req.headers['user-agent']||'');
+    return sendJson(res,200,{ok:true});
+  }
   if(pathname==='/api/public/analytics')return sendJson(res,200,publicAnalyticsSnapshot());
   if(pathname==='/')return write(res,200,home(origin));
   if(pathname==='/en')return write(res,308,'','text/plain; charset=utf-8',{Location:'/en/'});

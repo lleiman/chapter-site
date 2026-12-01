@@ -8,7 +8,7 @@ const minus=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')-n*dayms).toISOString().sl
 const num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const sum=(arr,key)=>arr.reduce((n,r)=>n+(num(r[key])?r[key]:0),0);
 const safe=(s,n=300)=>String(s??'').trim().slice(0,n);
-const sources=['telegram','instagram','linkedin','newsletter','external','medium','reddit','vc','researchgate'];
+const sources=['telegram','instagram','linkedin','newsletter','external','medium','reddit','vc','researchgate','substack'];
 const engines=['ChatGPT','Perplexity','Gemini','Claude','Google AI Overviews','Copilot'];
 const themes=[
  ['MAO','ru','большой вес или много повторений'],['MAO','en','heavy weights vs high reps'],['MAO','ru','амплитуда движения гипертрофия'],['MAO','en','regional muscle hypertrophy'],
@@ -119,9 +119,9 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   }else if(kind==='campaign'){
    const channel=safe(input.channel,30),slug=url.match(/\/articles\/([a-z0-9-]+)$/)?.[1],title=safe(input.title,80),status=safe(input.status,30);
    if(!known.has(url)||!slug||!sources.includes(channel)||!title||!['planned','published'].includes(status))throw Error('Invalid campaign');
-   const code='ll-'+id.slice(0,8),target=new URL(url);target.searchParams.set('utm_source',channel);target.searchParams.set('utm_medium','referral');target.searchParams.set('utm_campaign',code);
+   const code='ll-'+id.slice(0,8),target=new URL(url);target.searchParams.set('utm_source',channel);const medium=({telegram:'messenger',instagram:'social',linkedin:'social',reddit:'social',substack:'email',newsletter:'email'}[channel]||'referral');target.searchParams.set('utm_medium',medium);target.searchParams.set('utm_campaign',code);
    const proof=evidenceUrl(input.evidence),publishedAt=validDate(input.date)?input.date:null;if(status==='published'&&(!proof||!publishedAt))throw Error('Published campaign needs date and public URL');
-   rec={id,at,url,slug,title,channel,code,tag:channel+' / referral / '+code,link:target.href,status,publishedAt,evidence:proof||null};l.campaigns.push(rec);
+   rec={id,at,url,slug,title,channel,code,tag:channel+' / '+medium+' / '+code,link:target.href,status,publishedAt,evidence:proof||null};l.campaigns.push(rec);
   }else if(kind==='campaign_publish'){
    const i=l.campaigns.findIndex(c=>c.id===input.id),proof=evidenceUrl(input.evidence);if(i<0||!proof||!validDate(input.date))throw Error('Invalid publication record');
    rec=l.campaigns[i]={...l.campaigns[i],status:'published',publishedAt:input.date,evidence:proof,updatedAt:at};

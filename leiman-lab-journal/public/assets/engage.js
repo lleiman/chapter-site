@@ -342,6 +342,7 @@ function refresh() { renderMarks(); renderList(); }
 new MutationObserver(() => { selectButton.hidden = true; closePopover(); refresh(); })
   .observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
+let referrerHost='';try{referrerHost=new URL(document.referrer).hostname}catch{}
 // ---------- UTM tags ----------
 // Read utm_* from the address, keep them for this tab (the read event comes later), then remove them
 // from the address bar so a reader who shares the link does not credit their visitors to the post.
@@ -379,7 +380,7 @@ const utm = (() => {
     if (visibleMs >= READ_MS || (scrolled && share >= READ_SHARE)) {
       done = true;
       clearInterval(timer);
-      api('POST', `/api/reads/${slug}`, { utm }).catch(() => {});
+      api('POST', `/api/reads/${slug}`, { utm, referrerHost }).catch(() => {});
     }
   }
   const timer = setInterval(check, 1000);
@@ -389,7 +390,7 @@ const utm = (() => {
 })();
 
 // ---------- Start ----------
-api('POST', `/api/views/${slug}`, { utm }).then(r => setStat('views', r.views)).catch(() => {});
+api('POST', `/api/views/${slug}`, { utm, referrerHost }).then(r => setStat('views', r.views)).catch(() => {});
 fetch(`/api/engagement/${slug}?visitor=${encodeURIComponent(visitor)}`)
   .then(r => r.json())
   .then(data => { state.comments = data.list || []; state.liked = !!data.liked; setCounts(data); renderLike(); refresh(); })

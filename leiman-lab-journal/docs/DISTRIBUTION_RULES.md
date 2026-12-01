@@ -9,3 +9,6 @@
 - Сравнивать охват, переходы, условные дочитывания, скачивания и целевые действия отдельно, за одинаковые 24ч/7д/30д. Google Search Console измеряет поисковые клики и показы, не все посещения.
 - UTM имеет приоритет; реферер — лишь наблюдаемый домен. Неизвестный источник не приписывать VC/Google. Не восстанавливать историю искусственно. Сохранять /data и старые счётчики, не хранить сырые IP или полный реферер. Публично только агрегаты.
 - Перед релизом проверять генераторы ссылок, документацию, аналитику и фактический deploy. Записывать результаты и ограничения. 
+
+## Implementation (2026-12-01)
+Public /analytics adds grouped article sources from existing UTM and new observed referrers; unknown includes missing historic tags. Separate site counter covers sitemap pages, distinct approximate daily page visits, UTC, retained up to 400 observed days; no historical backfill. Site and article metrics are not additive. Existing campaign tags remain unchanged; new campaigns use standardized medium. External platform impressions and true conversion attribution still require separately connected/imported data.

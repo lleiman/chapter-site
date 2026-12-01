@@ -126,3 +126,6 @@ npm start
 
 ## Обязательный вход для агентов и дистрибуция (01.12.2026)
 Перед любой задачей читать AGENTS.md и актуальные docs, включая [DISTRIBUTION_RULES.md](docs/DISTRIBUTION_RULES.md). Это единый стандарт UTM и публикации. Старые ссылки Railway в исторических разделах README — только история, не шаблон для новых анонсов.
+
+## Distribution analytics (01.12.2026)
+`/analytics` and `/api/public/analytics` include article source aggregates and separate daily site counters (`/data/site-analytics.json`). No raw visitor identities or referrer URLs in public output. Legacy engagement stays intact. Coverage is sitemap pages using JavaScript; dedup resets on service restart. UTC days. Source metadata may be missing. `npm start` runs documentation preflight; it does not prove agents read the docs. External platform metrics require further integration.

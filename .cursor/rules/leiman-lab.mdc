@@ -1,0 +1,5 @@
+---
+description: Mandatory LEIMAN LAB journal maintenance contract
+alwaysApply: true
+---
+For tasks concerning LEIMAN LAB, read @leiman-lab-journal/AGENTS.md and the referenced documentation before editing, publishing, deployment or analytics. Never rely on a cached summary. Preserve persistent data, canonical URLs and distribution UTM. Verify live results and report blockers.
