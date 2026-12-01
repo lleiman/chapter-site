@@ -1246,10 +1246,11 @@ const server = http.createServer((req,res)=>{
   if(pathname==='/analytics'||pathname==='/analytics/')return write(res,200,analyticsView(origin),'text/html; charset=utf-8',{'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
   if(pathname==='/api/public/site-view'&&req.method==='POST'){
     if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
-    const body=await readBody(req,4096);
-    if(!sitemapEntries().some(e=>e.path===body.page))return sendJson(res,400,{error:'Unknown public page'});
-    siteAnalytics.record(body.page,siteAnalytics.source(body.source,body.referrerHost),clientKey(req),req.headers['user-agent']||'');
-    return sendJson(res,200,{ok:true});
+    return readBody(req,4096).then(body=>{
+      if(!body||!sitemapEntries().some(e=>e.path===body.page))return sendJson(res,400,{error:'Unknown public page'});
+      siteAnalytics.record(body.page,siteAnalytics.source(body.source,body.referrerHost),clientKey(req),req.headers['user-agent']||'');
+      return sendJson(res,200,{ok:true});
+    }).catch(err=>sendJson(res,err.code||400,{error:'Invalid analytics event'}));
   }
   if(pathname==='/api/public/analytics')return sendJson(res,200,publicAnalyticsSnapshot());
   if(pathname==='/')return write(res,200,home(origin));
