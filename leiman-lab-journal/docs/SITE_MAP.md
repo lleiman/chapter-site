@@ -36,3 +36,6 @@ Other projects (research book, Consciousness Map, expeditions) are not assumed a
 - Publish: verify sources → RU/EN → review schema/claims → cover → commit → live deploy, article body, navigation, OG, languages, sitemap checks → record status.
 - Style: Swiss editorial system, clear typography, restrained graphics; distinguish schematic from data. See VISUAL_SYSTEM.md.
 - Maintain this map after any rubric, route, data source, product or publishing change. Check implementation instead of relying on the snapshot.
+
+## Visual standard (01.12.2026)
+PAPER v2 is mandatory for all editorial routes, including home, rubric, lists/tags, search, about and every RU/EN article. The base server applies one theme independent of article slug. Product routes retain their own interfaces. See VISUAL_SYSTEM.md and tests/smoke.mjs.

@@ -77,6 +77,7 @@ async function main() {
   await incomeDeskRoutesTest();
   await incomeOpsRoutesTest();
   await allArticleTranslationsTest();
+  await editorialPaperThemeTest();
   await passwordlessAnalyticsTests();
   await commonsTests();
   await aiIndexTests();
@@ -127,6 +128,27 @@ async function allArticleTranslationsTest() {
   console.log('✓ all '+slugs.length+' Russian journal articles have indexable, content-complete English editions');
 }
 
+
+
+async function editorialPaperThemeTest() {
+  const routes = ['/', '/en/', '/about', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao'];
+  for (const file of readdirSync('content').filter(f => /^\\d{3}-.*\\.json$/.test(f))) {
+    const a=JSON.parse(readFileSync(path.join('content',file),'utf8'));
+    if(a.draft) continue;
+    routes.push('/articles/'+a.slug);
+    if(a.translations?.en?.paragraphs?.length) routes.push('/en/articles/'+a.slug);
+  }
+  for(const route of routes){
+    const res=await get(route); assert.equal(res.status,200,route+' status');
+    const page=await res.text();
+    assert.ok(page.includes('data-theme="paper"'),route+' shared paper theme');
+    assert.ok(page.includes('name="color-scheme" content="light"'),route+' browser light theme');
+    assert.ok(page.includes('/assets/editorial-paper.css'),route+' shared editorial stylesheet');
+  }
+  const stylesheet=await (await get('/assets/editorial-paper.css')).text();
+  assert.ok(stylesheet.includes('body[data-theme="paper"]')&&!stylesheet.includes('data-slug='),'paper stylesheet must never depend on an article slug');
+  console.log('✓ paper design across '+routes.length+' editorial routes');
+}
 
 async function incomeOpsRoutesTest(){
  const page=await get('/income-ops');
@@ -596,7 +618,7 @@ async function aiIndexTests() {
   assert.ok(article.includes('Калькулятор') || article.includes('калькулятор'), 'AI Index article');
   assert.ok(article.includes('Я собрал AI Index'), 'article should use the first-person author voice');
   assert.ok(!article.includes('Мы собрали AI Index'), 'remove collective author voice');
-  assert.ok(article.includes('ai-index-article.css') && article.includes('ai-index-cover.svg'), 'paper styling and cover');
+  assert.ok(article.includes('editorial-paper.css') && article.includes('ai-index-cover.svg'), 'shared paper styling and cover');
   const home = await html('/');
   assert.ok(home.includes('href="/ai-index"') && home.includes('href="/articles/ai-index-2026"'), 'AI Index navigation and story card');
   const map = await html('/sitemap.xml');

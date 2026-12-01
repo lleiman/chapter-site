@@ -1,0 +1,74 @@
+/* LEIMAN LAB / PAPER v2 — shared editorial theme. No article slug selectors. */
+body[data-theme="paper"]{--ink:#f2f0e9;--panel:#e8e5de;--paper:#181817;--soft:#55514a;--quiet:#746d65;--line:#cac6bd;background:#f2f0e9;color:#181817}
+body[data-theme="paper"] .site-header{background:#f2f0e9;border-color:#cac6bd}
+body[data-theme="paper"] .site-header nav a{color:#373530}
+body[data-theme="paper"] .site-header nav a:hover{color:#ad1f2e}
+body[data-theme="paper"] .site-header .ll-sign .tile.light{background:#181817}
+body[data-theme="paper"] .site-header .wordmark{color:#181817}
+body[data-theme="paper"] .article-head{padding-top:50px}
+body[data-theme="paper"] .article-head h1{max-width:1040px}
+body[data-theme="paper"] .article-deck{font-family:Georgia,serif;color:#46413d;line-height:1.5}
+body[data-theme="paper"] .feature-image img{border-color:#cac6bd}
+body[data-theme="paper"] .article-prose{max-width:830px}
+body[data-theme="paper"] .article-prose>p{font:19px/1.82 Georgia,"Times New Roman",serif;color:#34312d;letter-spacing:0}
+body[data-theme="paper"] .article-prose>p.body-lead{font-size:clamp(23px,2.5vw,29px);line-height:1.51;color:#141413}
+body[data-theme="paper"] .article-prose h2{font:730 clamp(33px,4vw,49px)/1.12 Inter,Arial,sans-serif;letter-spacing:-.065em;color:#181817;max-width:790px}
+body[data-theme="paper"] .article-prose p a{color:#a82331}
+body[data-theme="paper"] .article-prose p a:hover{color:#66151e}
+body[data-theme="paper"] .article-prose ul{color:#34312d;font-family:Georgia,serif;font-size:19px}
+body[data-theme="paper"] .callout{border-color:#b32434;background:#e4dfd7;color:#181817}
+body[data-theme="paper"] .callout p{color:#24211e}
+body[data-theme="paper"] .sources li{border-color:#d5d0c7;color:#3e3934}
+body[data-theme="paper"] .sources li a{color:#2b2927}
+body[data-theme="paper"] .sources li a:hover{color:#a82331}
+body[data-theme="paper"] .tg-follow{background:#e4dfd7}
+body[data-theme="paper"] .tg-follow p{color:#2c2823}
+body[data-theme="paper"] .button-line{border-color:#aaa49b;color:#282420}
+body[data-theme="paper"] .button-line:hover{color:#fff;background:#ad1f2e}
+body[data-theme="paper"] .story-info p{color:#55504b}
+body[data-theme="paper"] .story-card h3{color:#171717}
+body[data-theme="paper"] .story-image{border-color:#bdb8ae}
+body[data-theme="paper"] .story-foot .read-link{color:#191817}
+body[data-theme="paper"] .site-footer{background:#e5e1d8}
+body[data-theme="paper"] .site-footer a,body[data-theme="paper"] .site-footer .micro{color:#6e6963}
+body[data-theme="paper"] .ll-comments{color:#24211e}
+body[data-theme="paper"] .ll-comment p.ll-text{color:#34312d}
+@media(max-width:760px){body[data-theme="paper"] .article-prose>p{font-size:18px;line-height:1.72}body[data-theme="paper"] .article-prose>p.body-lead{font-size:22px}}
+
+body[data-theme="paper"]{color-scheme:light}
+
+/* Shared chrome and non-prose components; cover art retains its original colors. */
+html:has(body[data-theme="paper"]){color-scheme:light;background:#f2f0e9}
+body[data-theme="paper"]{--red:#b32434;--ink:#f2f0e9;--panel:#e8e5de;--paper:#181817;--soft:#55514a;--quiet:#6c655d;--line:#cac6bd;color-scheme:light}
+body[data-theme="paper"] .button-primary,body[data-theme="paper"] .button-primary:hover,body[data-theme="paper"] .ll-select-btn,body[data-theme="paper"] .draft-banner{color:#fff}
+body[data-theme="paper"] .button-primary:hover{background:#921a28;border-color:#921a28}
+body[data-theme="paper"] .ll-like b{color:inherit}
+body[data-theme="paper"] .site-header nav,body[data-theme="paper"] .intro-visual,body[data-theme="paper"] .intro-visual:before{border-color:var(--line)}
+body[data-theme="paper"] .intro-visual:after{background:var(--line)}
+body[data-theme="paper"] .story-image{background:var(--panel)}
+body[data-theme="paper"] .rubric-nav a{color:var(--soft)}
+body[data-theme="paper"] .rubric-nav a.active{color:white}
+body[data-theme="paper"] .about-page-text p,body[data-theme="paper"] .article-prose .ll-empty{color:var(--soft)}
+body[data-theme="paper"] .article-prose p,body[data-theme="paper"] .article-prose li{overflow-wrap:break-word}
+body[data-theme="paper"] .article-prose a:not(.button):hover{color:#921a28}
+body[data-theme="paper"] .kit{background:#ebe5dc;border:1px solid #c6b7a8;border-left:4px solid var(--red);box-shadow:none}
+body[data-theme="paper"] .kit:after{border-color:#c6b7a8}
+body[data-theme="paper"] .kit-head,body[data-theme="paper"] .kit-meta,body[data-theme="paper"] .kit-actions .micro{color:var(--soft)}
+body[data-theme="paper"] .kit-badge{color:var(--red)}
+body[data-theme="paper"] .kit-title{color:var(--paper)}
+body[data-theme="paper"] .article-prose .kit p{color:#34312d}
+body[data-theme="paper"] .edit-comparison{background:#eeebe4;border-color:var(--line)}
+body[data-theme="paper"] .compare-caption{color:var(--soft);border-color:var(--line)}
+body[data-theme="paper"] .compare-caption span:first-child,body[data-theme="paper"] .compare-after .micro{color:var(--red)}
+body[data-theme="paper"] .compare-before{background:#e5e1d8;border-color:var(--line)}
+body[data-theme="paper"] .compare-before .micro{color:var(--quiet)}
+body[data-theme="paper"] .article-prose .edit-comparison p,body[data-theme="paper"] .article-prose .edit-comparison .compare-after p,body[data-theme="paper"] .article-prose .edit-comparison .compare-note{color:#34312d;border-color:var(--line)}
+body[data-theme="paper"] .compare-link{color:#a82331!important}
+body[data-theme="paper"] .report-paper,body[data-theme="paper"] .report-paper .report-index{background:var(--ink);color:var(--paper)}
+body[data-theme="paper"] .report-paper .report-index{border-right:1px solid var(--line)}
+body[data-theme="paper"] .report-paper .report-kicker,body[data-theme="paper"] .report-paper .report-status{color:var(--quiet);border-color:var(--line)}
+body[data-theme="paper"] .report-paper .report-nav,body[data-theme="paper"] .report-paper .report-nav a{border-color:var(--line);color:var(--soft)}
+body[data-theme="paper"] .report-paper .report-nav a:hover,body[data-theme="paper"] .report-paper .report-nav a.current{color:var(--red)}
+body[data-theme="paper"] .report-paper .full .pill{background:transparent;color:var(--soft)}
+body[data-theme="paper"] .ll-form input,body[data-theme="paper"] .ll-form textarea{background:#faf8f2;color:var(--paper)}
+@media(max-width:700px){body[data-theme="paper"] .report-paper .report-index{border-right:0;border-bottom:1px solid var(--line)}}

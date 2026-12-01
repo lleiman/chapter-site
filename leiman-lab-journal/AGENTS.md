@@ -4,10 +4,11 @@ Updated 2026-12-01. Scope: this directory and descendants. Entry point for any A
 1. [docs/SITE_MAP.md](docs/SITE_MAP.md): editorial and product map, ownership boundaries.
 2. [docs/EDITORIAL_RULES.md](docs/EDITORIAL_RULES.md): writing and verification.
 3. [docs/MAO_ROADMAP.md](docs/MAO_ROADMAP.md): MAO issues, hypotheses, experiments and status.
-4. docs/VISUAL_SYSTEM.md, README.md, docs/DEPLOY.md. Historical docs/STATE_AND_HANDOFF.md may be stale.
+4. [docs/VISUAL_SYSTEM.md](docs/VISUAL_SYSTEM.md) — PAPER v2, обязательный светлый дизайн для всех статей; README.md, docs/DEPLOY.md. Historical docs/STATE_AND_HANDOFF.md may be stale.
 5. Inspect relevant current source, live pages, branch head and active Railway deployment. If documentation conflicts with verified implementation, record the discrepancy and update it.
 ## Operating contract
 - Canonical site https://leimanlab.com; repo lleiman/chapter-site, branch leiman-lab-journal, app root leiman-lab-journal/. Do not work on main or unrelated projects. Railway journal-web deploys this branch. Verify configuration before changes.
+- All journal articles and editorial pages use the shared PAPER v2 theme (warm white background, dark type, red accent). Never add per-slug style rules. All RU/EN releases must pass `editorialPaperThemeTest` and live visual checks; see docs/VISUAL_SYSTEM.md. Product dashboards remain separately styled.
 - Add article as numbered content/*.json with unique slug and issue; RU + translations.en in same file. Match current schema, check sources and dates, keep existing slugs stable. Distinguish corrections from new issues.
 - Read content/rubrics.json and server.mjs routes before changing structure. Draft true is not private: direct URL can expose it. Keep internal instructions in docs/ outside public/ and content/. No credentials, sensitive participant data or secrets in Git or pages. Repo visibility is separate; verify access controls before adding confidential material.
 - Git is baseline; Railway /data article/site overrides take precedence. Preserve user edits, engagement, comments and persistent state. Never clear them to make a release appear correct.

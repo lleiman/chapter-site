@@ -49,3 +49,7 @@ Pilot source atlas: `/opportunities` and `/en/opportunities`. Official directori
 CV pilot: explicit consent, separate contact opt-in, encrypted local records on a mounted volume, deletion token, automatic retention cleanup, operator access behind `ADMIN_PASSWORD`. No AI analysis, automatic applications or payment checkout is running. Avoid using protected data in ranking or redistributing profiles. A product launch still needs legal, privacy, threat-model, accessibility and abuse reviews.
 
 Pricing ranges and opportunity-score weights in article 009 are hypotheses requiring user tests.
+
+## Editorial theme (01 December 2026)
+
+All RU/EN articles and editorial index pages use shared PAPER v2; no slug-dependent styles. Validate via `editorialPaperThemeTest`, then visually inspect the public desktop/mobile render. Dedicated product interfaces have separate styles. See VISUAL_SYSTEM.md.

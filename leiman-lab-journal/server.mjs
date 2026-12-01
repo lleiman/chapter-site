@@ -238,11 +238,13 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.code==='
 if(on||/[?&]edit(=|&|$)/.test(location.search))load()})()</script>`;
 
 function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
+  // All editorial pages use the paper design. Product interfaces retain their own theme.
+  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search)"/.test(bodyData);
   const structured = schema ? `<script type="application/ld+json">${jsonSafe(schema)}</script>` : '';
   return `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B0B0D"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="${paper ? '#f2f0e9' : '#0B0B0D'}"><meta name="color-scheme" content="${paper ? 'light' : 'dark'}">
 <meta name="description" content="${escaped(description)}">
 ${GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${escaped(GOOGLE_SITE_VERIFICATION)}">` : ''}
 ${canonical === 'https://leimanlab.com/' ? `<meta name="msvalidate.01" content="${BING_SITE_VERIFICATION}">` : ''}
@@ -256,8 +258,8 @@ ${canonical === 'https://leimanlab.com/' ? `<meta name="msvalidate.01" content="
 <meta property="og:image" content="${escaped(cover)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="${cover?.includes('.svg') ? 'image/svg+xml' : 'image/png'}"><meta name="twitter:card" content="summary_large_image">
 ${date ? `<meta property="article:published_time" content="${escaped(date)}">` : ''}${modified ? `<meta property="article:modified_time" content="${escaped(modified)}">` : ''}${noindex ? '<meta name="robots" content="noindex">' : ''}
-<link rel="stylesheet" href="${asset('/assets/site.css')}">${extraStylesheet ? `<link rel="stylesheet" href="${escaped(asset(extraStylesheet))}">` : ''}${structured}
-</head><body${bodyData}>
+<link rel="stylesheet" href="${asset('/assets/site.css')}">${extraStylesheet ? `<link rel="stylesheet" href="${escaped(asset(extraStylesheet))}">` : ''}${paper ? `<link rel="stylesheet" href="${escaped(asset('/assets/editorial-paper.css'))}">` : ''}${structured}
+</head><body${bodyData}${paper ? ' data-theme="paper"' : ''}>
 <header class="site-header"><div class="container header-inner">
 <a class="identity" href="${lang === 'en' ? '/en/' : '/'}" aria-label="Leiman Lab — home">${logo}<span class="wordmark">LEIMAN <b>LAB</b></span></a>
 <nav aria-label="${lang === 'en' ? 'Main navigation' : 'Основная навигация'}"><a href="${lang === 'en' ? '/en/#journal' : '/#journal'}">${lang === 'en' ? 'Journal' : 'Журнал'}</a><a href="${lang === 'en' ? '/en/income-desk' : '/income-desk'}">INCOME</a><a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a><a href="/ai-index">AI INDEX</a><a href="/ai-film-awards">AI FILM AWARDS</a><a href="/predictions">PREDICTION OS</a><a href="${lang === 'en' ? '/en/rubrics/mao' : '/rubrics/mao'}">MAO</a><a href="/commons">COMMONS</a><a href="/about">${lang === 'en' ? 'Author' : 'Об авторе'}</a><a href="/search">${lang === 'en' ? 'Search (RU)' : 'Поиск'}</a><a class="locale-switch" href="${escaped(alternates.find(x => x.lang !== lang)?.href || (lang === 'en' ? '/' : '/en/'))}" lang="${lang === 'en' ? 'ru' : 'en'}">${lang === 'en' ? 'RU' : 'EN'}</a><a href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer"><span class="nav-long">Telegram</span><span class="nav-short">TG</span> ↗</a></nav>
@@ -473,7 +475,7 @@ function paperCommentAnchors(a) {
 }
 
 function paperResearchView(a, origin) {
-  // Trusted authored JSON: special layout does not affect existing dark editions.
+  // Trusted authored JSON: retain special report layout within the shared paper theme.
   const pageUrl = origin + '/articles/' + a.slug;
   const stats = engagement.counts(a.slug);
   const share = 'https://t.me/share/url?url='+encodeURIComponent(pageUrl)+'&text='+encodeURIComponent(a.title);
@@ -485,18 +487,18 @@ function paperResearchView(a, origin) {
     ['#incident-response','После взлома'], ['#sources','Источники']
   ];
   const navigation = sections.map(pair=>'<a href="'+pair[0]+'">'+escaped(pair[1])+'</a>').join('');
-  const footerLink = '<div class="report-related">Эта статья продолжает <a href="/articles/black-october">«Чёрный октябрь»</a>. Оригинальная публикация остаётся в прежнем тёмном оформлении. Продолжение исследования: <a href="/articles/security-gap-ai-2026">«Временной разрыв безопасности»</a>.</div>';
+  const footerLink = '<div class="report-related">Эта статья продолжает <a href="/articles/black-october">«Чёрный октябрь»</a>. Продолжение исследования: <a href="/articles/security-gap-ai-2026">«Временной разрыв безопасности»</a>.</div>';
   const content = '<main>'+draftBanner+
     '<div class="report-paper"><aside class="report-index" aria-label="Навигация по исследованию">'+
     '<div class="report-index-inner"><div class="report-brand">LEIMAN LAB<span style="color:#c72b34">.</span></div>'+
     '<div class="report-kicker">RESEARCH / PAPER EDITION 004</div>'+
     (a.draft?'<div class="report-status">РЕДАКЦИОННЫЙ ПРЕДПРОСМОТР</div>':'')+
     '<nav class="report-nav">'+navigation+
-    '<a class="current" href="/articles/black-october">Первая часть · тёмная ↗</a></nav>'+
+    '<a class="current" href="/articles/black-october">Первая часть ↗</a></nav>'+
     '<div class="report-kicker">30 OCT 2026 / LEV LEIMAN</div></div></aside>'+
     '<div class="report-main"><div class="report-toolbar">'+
     '<a href="/">← ЖУРНАЛ</a><span>004 / SPECIAL REPORT</span>'+
-    '<a href="/articles/black-october">ТЁМНАЯ ПЕРВАЯ ЧАСТЬ ↗</a></div>'+
+    '<a href="/articles/black-october">ПЕРВАЯ ЧАСТЬ ↗</a></div>'+
     '<div class="paper-stats micro" aria-label="Реакции на исследование">'+
     '<span><b data-stat="views">'+fmt(stats.views)+'</b> просмотров</span>'+
     '<span>♥ <b data-stat="likes">'+fmt(stats.likes)+'</b> лайков</span>'+
@@ -588,7 +590,7 @@ function articleView(a, origin, lang = 'ru') {
   if (english) body = translateArticleChrome(body);
   const description = a.description || a.summary;
   const alternates = hasEnglish(a) ? [{lang:'ru',href:origin+'/articles/'+a.slug},{lang:'en',href:origin+'/en/articles/'+a.slug}] : [];
-  return page({lang,alternates,content:body,title:`${a.seoTitle || a.title} — Leiman Lab`,description,canonical:pageUrl,cover:`${origin}${socialCover(a)}`,type:'article',date:a.date,modified:a.updated,noindex:!!a.draft,extraStylesheet:['period-poluraspada-novogo','ai-film-competitions-2026','security-gap-ai-2026','future-beyond-text'].includes(a.slug)?'/assets/period-poluraspada-light.css':['ai-index-2026','attention-economy-ai-2026'].includes(a.slug)?'/assets/ai-index-article.css':'',bodyData:` data-page="article" data-slug="${escaped(a.slug)}" data-version="${versionOf(a)}"`,schema:{'@context':'https://schema.org','@graph':[makeSocialSchema(a,origin,lang),{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:english?'Journal':'Журнал',item:origin+(english?'/en/':'/')},{'@type':'ListItem',position:2,name:a.title,item:pageUrl}]}]}});
+  return page({lang,alternates,content:body,title:`${a.seoTitle || a.title} — Leiman Lab`,description,canonical:pageUrl,cover:`${origin}${socialCover(a)}`,type:'article',date:a.date,modified:a.updated,noindex:!!a.draft,bodyData:` data-page="article" data-slug="${escaped(a.slug)}" data-version="${versionOf(a)}"`,schema:{'@context':'https://schema.org','@graph':[makeSocialSchema(a,origin,lang),{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:english?'Journal':'Журнал',item:origin+(english?'/en/':'/')},{'@type':'ListItem',position:2,name:a.title,item:pageUrl}]}]}});
 }
 
 function translateArticleChrome(html) {
