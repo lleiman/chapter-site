@@ -1,0 +1,37 @@
+# LEIMAN LAB — Site map / карта сайта
+Version 1.0 · 2026-12-01. Internal. Owner: Lev Leiman. Entry: ../AGENTS.md. Snapshot based on inspected journal routes, not exhaustive cross-account audit.
+## Mission and rubrics
+Independent journal and research/product laboratory: primary-source explanations, research hypotheses and results, practical tools with visible limitations. RU/EN articles share slug and content record. Rubrics in content/rubrics.json; products separate.
+| Rubric / slug | Route | Scope |
+|---|---|---|
+| ИИ и технологии / ai | /rubrics/ai | Models, agents, infrastructure, security, biotech; verified status and mechanisms. |
+| Сознание и психология / mind | /rubrics/mind | Consciousness, behavior, psychology, digital psychotechnologies; separate philosophy and empirical evidence. |
+| Продакшен и бизнес / business | /rubrics/business | AI production, product cases, economics and lessons; protect client data. |
+| Искусство и эксперименты / art | /rubrics/art | Creative and visual research; label generated/conceptual images. |
+| MAO / mao | /rubrics/mao, /en/rubrics/mao | Muscle architecture, biomechanics, performance, neuromuscular control, morphological stability; MAO_ROADMAP.md. |
+## Products and support
+Routes observed in server.mjs/navigation. Dynamic products may depend on other services: inspect modules, sources, actual freshness and authentication. English support varies by product.
+| Route | Purpose / maintenance boundary |
+|---|---|
+| /, /en/ | Journal front pages, articles and navigation. |
+| /articles/:slug, /en/articles/:slug | Article SSR, sources, revisions, comments, social metadata. |
+| /rubrics/:slug, /tags/:tag, /en/tags/:tag, /search | Discovery and classification; published-only lists. |
+| /ai-index | Model and use-case comparison; verify versions, prices, benchmarks, licenses. |
+| /ai-film-awards | AI film awards/festivals; verify dates, eligibility and prizes. |
+| /predictions | Prediction OS; distinguish hypotheses, forecasts, outcomes, verified statistics. Never silently rewrite past predictions. |
+| /income-desk, /en/income-desk | Income Intelligence, grants, contracts, opportunities; deadlines and primary sources. |
+| /opportunities, /en/opportunities | Opportunity discovery/submission; privacy and source validation. |
+| /income-ops | Operations; inspect actual behavior and authorization before editing. |
+| /organism, /en/organism | Organism product; inspect source and preserve data/model semantics. |
+| /seo-radar, /en/seo-radar | SEO monitoring; distinguish real Search Console data from estimates, preserve private diagnostics/admin protections. |
+| /commons | Community/governance; inspect commons.mjs and permissions. |
+| /analytics | Aggregate publication stats, noindex; protect visitor data. |
+| /about, /privacy, /en/privacy | Author and privacy information; match actual practices. |
+| /health, /robots.txt, /sitemap.xml, /rss.xml, /og/:slug.png | Health, discovery, feeds and previews. |
+Other projects (research book, Consciousness Map, expeditions) are not assumed active routes in this service. Add once located or explicitly mark planned.
+## Technical workflow
+- Node 20.9+, server.mjs SSR, content/*.json, content/rubrics.json, public/assets/site.css, Sharp for raster OG, tests/smoke.mjs and product-specific tests. README and old handoff may lag code.
+- Railway leiman-lab-journal / journal-web; branch leiman-lab-journal, root leiman-lab-journal/. Auto deploy on pushes affecting app. ADMIN_PASSWORD in Railway variables; never disclose values. /data overrides and engagement persist.
+- Publish: verify sources → RU/EN → review schema/claims → cover → commit → live deploy, article body, navigation, OG, languages, sitemap checks → record status.
+- Style: Swiss editorial system, clear typography, restrained graphics; distinguish schematic from data. See VISUAL_SYSTEM.md.
+- Maintain this map after any rubric, route, data source, product or publishing change. Check implementation instead of relying on the snapshot.

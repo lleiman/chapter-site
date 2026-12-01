@@ -1,0 +1,16 @@
+# AGENTS.md — LEIMAN LAB JOURNAL
+Updated 2026-12-01. Scope: this directory and descendants. Entry point for any AI agent or human maintaining this project. Living internal handoff.
+## Read in order
+1. [docs/SITE_MAP.md](docs/SITE_MAP.md): editorial and product map, ownership boundaries.
+2. [docs/EDITORIAL_RULES.md](docs/EDITORIAL_RULES.md): writing and verification.
+3. [docs/MAO_ROADMAP.md](docs/MAO_ROADMAP.md): MAO issues, hypotheses, experiments and status.
+4. docs/VISUAL_SYSTEM.md, README.md, docs/DEPLOY.md. Historical docs/STATE_AND_HANDOFF.md may be stale.
+5. Inspect relevant current source, live pages, branch head and active Railway deployment. If documentation conflicts with verified implementation, record the discrepancy and update it.
+## Operating contract
+- Canonical site https://leimanlab.com; repo lleiman/chapter-site, branch leiman-lab-journal, app root leiman-lab-journal/. Do not work on main or unrelated projects. Railway journal-web deploys this branch. Verify configuration before changes.
+- Add article as numbered content/*.json with unique slug and issue; RU + translations.en in same file. Match current schema, check sources and dates, keep existing slugs stable. Distinguish corrections from new issues.
+- Read content/rubrics.json and server.mjs routes before changing structure. Draft true is not private: direct URL can expose it. Keep internal instructions in docs/ outside public/ and content/. No credentials, sensitive participant data or secrets in Git or pages. Repo visibility is separate; verify access controls before adding confidential material.
+- Git is baseline; Railway /data article/site overrides take precedence. Preserve user edits, engagement, comments and persistent state. Never clear them to make a release appear correct.
+- Work on current head, use atomic commits, never force-push. Run npm ci where needed, npm run check and npm test from app root when possible. If not run, disclose. Verify actual deploy commit and live RU/EN, rubric, home, OG, canonical/hreflang, sitemap and relevant product routes. Never report publication from Git success alone.
+- Editorial: distinguish evidence, interpretation, hypotheses and original results; verify citations, dates and populations; no invented metrics. Avoid universal claims and artificial hooks. Human-participant research requires consent, privacy and appropriate ethics review.
+- After any meaningful change update affected docs and append dated status/next step to roadmap or handoff. Record blockers and tests not run. Use repo, not chat transcript, for continuity.

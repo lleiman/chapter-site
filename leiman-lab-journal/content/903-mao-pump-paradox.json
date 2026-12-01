@@ -1,0 +1,322 @@
+{
+  "slug": "mao-pump-paradox",
+  "issue": "MAO-002",
+  "rubric": "mao",
+  "section": "BODY / RESEARCH",
+  "date": "2026-12-01",
+  "dateLabel": "01 DEC 2026",
+  "title": "Парадокс пампа: временный объём и долговечность физической формы",
+  "headline": "Парадокс пампа: временный объём и долговечность физической формы",
+  "cardTitle": "MAO 002 / Парадокс пампа",
+  "summary": "Что увеличивает объём мышц после тренировки, что известно о механике кожи и как проверить гипотезу морфологической стабильности.",
+  "description": "Что увеличивает объём мышц после тренировки, что известно о механике кожи и как проверить гипотезу морфологической стабильности.",
+  "deck": "Что увеличивает объём мышц после тренировки, что известно о механике кожи и как проверить гипотезу морфологической стабильности.",
+  "readingMinutes": 6,
+  "cover": "/assets/mao-002.svg",
+  "tags": [
+    "MAO",
+    "памп",
+    "гипертрофия",
+    "кожа",
+    "морфологическая стабильность"
+  ],
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "После нескольких подходов на руки тело в зеркале выглядит иначе. Мышца увеличилась, кожа натянулась, контур стал заметнее. Через некоторое время часть этой формы исчезнет. Меня интересует, что именно в этом изменении относится к развитию тела, а что к его текущему физиологическому состоянию."
+    },
+    {
+      "type": "p",
+      "text": "В первом выпуске MAO мы поставили вопрос о пространственной архитектуре мышечного роста. Теперь добавим временное измерение: как долго сохраняются изменения формы и успевают ли окружающие ткани адаптироваться к ним. Исходный повод — привычное в зале явление, которое называют пампом."
+    },
+    {
+      "type": "h2",
+      "text": "01 / Из чего складывается памп"
+    },
+    {
+      "type": "p",
+      "text": "При работе мышцы растёт потребность в кислороде и энергетических субстратах. Сосуды расширяются, а сокращения влияют на приток и отток крови. Вместе с перераспределением жидкости это может временно увеличить объём ткани [1, 2]. Усиленный кровоток необходим для работы мышцы, однако окружность руки не измеряет доставку питательных веществ. Запасы гликогена и связанные с ними изменения содержания воды создают дополнительную изменчивость объёма на другом временном масштабе [8]."
+    },
+    {
+      "type": "p",
+      "text": "Памп возникает в течение тренировки; восстановление исходного объёма зависит от нагрузки и человека. От него следует отличать отёк после непривычной или повреждающей работы, который может сохраняться дольше. Damas и коллеги показали, что ранние изменения площади поперечного сечения мышцы у нетренированных мужчин частично объяснялись отёком [4]. Это важная оговорка для измерений роста."
+    },
+    {
+      "type": "h2",
+      "text": "02 / Помогает ли набухание растить мышцу?"
+    },
+    {
+      "type": "p",
+      "text": "В исследовании Hirono и коллег 22 нетренированных молодых мужчины выполняли разгибания ног в течение шести недель. Увеличение толщины мышцы после первого занятия было связано с последующим ростом [3]. Это аргумент в пользу исследования пампа как возможного маркера ответа на нагрузку. Однако корреляция не показывает, что набухание вызвало гипертрофию: оба явления могут зависеть от тренировочного стимула."
+    },
+    {
+      "type": "p",
+      "text": "Обзор 2025 года заключает, что убедительных доказательств самостоятельной роли клеточного набухания и пампа в гипертрофии пока нет [2]. Поэтому оценивать тренировку только по наполненности мышцы не стоит."
+    },
+    {
+      "type": "h2",
+      "text": "03 / Что происходит с кожей"
+    },
+    {
+      "type": "p",
+      "text": "Кожа способна деформироваться и восстанавливать форму. Её механические свойства определяются, среди прочего, организацией коллагеновых и эластических волокон. Исследование 2019 года показало ухудшение восстановления кожи после деформации с возрастом, особенно на участках, подверженных воздействию солнца [5]. Длительные и значительные изменения объёма тела могут сопровождаться изменениями соединительной ткани: у пациентов после массивного похудения обнаружены различия в составе дермы [7]."
+    },
+    {
+      "type": "p",
+      "text": "Можно предположить, что многократные колебания мышечного объёма создают механическую нагрузку на кожу. Но переносить данные о старении или массивном похудении на обычный тренировочный памп некорректно: масштаб, продолжительность и история растяжения различаются. В рассмотренных работах нет прямой проверки, приводит ли обычный памп к долговременной дряблости кожи."
+    },
+    {
+      "type": "p",
+      "text": "Есть данные и в противоположном направлении. В японском 16-недельном исследовании 61 женщина среднего возраста была распределена между аэробной и силовой программами. Оба режима улучшили ряд показателей кожи; увеличение толщины дермы наблюдалось в силовой группе [6]. Работа не выделяла воздействие пампа и не позволяет переносить результат на всех людей, но показывает, почему нельзя считать силовую нагрузку однозначно вредной для кожи."
+    },
+    {
+      "type": "h2",
+      "text": "04 / Морфологическая стабильность"
+    },
+    {
+      "type": "p",
+      "text": "В MAO вводим рабочий термин Morphological Stability: способность сохранять измеримые пропорции при обычных физиологических колебаниях объёма и на более длительном интервале. Здесь важно отличать временную изменчивость формы от устойчивых изменений тканей. Быстрая потеря воды не эквивалентна снижению жировой или мышечной массы и сама по себе не доказывает необратимое растяжение кожи."
+    },
+    {
+      "type": "aside",
+      "label": "MAO / H4 · TISSUE ADAPTATION SYNCHRONY",
+      "text": "Проверяемая гипотеза: при сопоставимом долговременном изменении мышечной массы величина и длительность повторяющегося острого увеличения объёма могут быть связаны с изменением механических свойств окружающей кожи. Направление и величина эффекта неизвестны. Отдельно проверяем, объясняется ли связь возрастом, ультрафиолетом, составом тела или другими факторами."
+    },
+    {
+      "type": "h2",
+      "text": "05 / Как это проверить"
+    },
+    {
+      "type": "p",
+      "text": "На первом этапе достаточно описать динамику пампа. В рандомизированном перекрёстном пилоте участник выполняет привычные упражнения для одной группы мышц в двух режимах нагрузки с сопоставимым числом рабочих подходов, амплитудой и субъективной близостью к отказу. Порядок занятий случайный, между ними полное восстановление. Это сравнение режимов, а не изолированная манипуляция пампом."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Окружность в отмеченной анатомической точке и толщина мышцы по УЗИ: до нагрузки, сразу после, через 15, 30, 60 и 120 минут; дополнительно через 24 часа, если возможно.",
+        "Одинаковые положение тела, техника измерения, время суток, температура, нормальная гидратация и питание. Не применять обезвоживание или искусственно усиливать отёк.",
+        "Основной показатель пилота — относительное изменение окружности и время возвращения в пределы исходной погрешности. УЗИ не измеряет синтез мышечного белка.",
+        "Долгосрочный этап — отдельно: повторные измерения кожи кутометром, оценка мышечной массы и состава тела, контроль возраста, ультрафиолета и истории изменения веса. Нужны расчёт выборки, этическое согласование для исследования с участниками и заранее зафиксированный анализ."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Пилот не проверяет старение кожи и не доказывает долгосрочную пользу или вред пампа. Если в будущем после контроля смешивающих факторов связь с механическими свойствами кожи не обнаружится, гипотеза H4 не получит поддержки."
+    },
+    {
+      "type": "h2",
+      "text": "06 / Практический смысл"
+    },
+    {
+      "type": "p",
+      "text": "Пока нет оснований избегать обычного пампа или специально добиваться его ради роста. Для сравнения физической формы полезнее измерения в покое, после восстановления и при сопоставимых условиях. Снимок после тренировки тоже имеет смысл, если он явно обозначен как снимок острого состояния."
+    },
+    {
+      "type": "p",
+      "text": "В MAO мы хотим описывать тело как траекторию, а не как удачный кадр. Следующий выпуск посвящён геометрии мышечного роста: какие различия между участками мышцы можно измерить и как отделить их от временного изменения объёма."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Joyner & Casey (2015). Regulation of increased blood flow (hyperemia) to muscles during exercise.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25834232/",
+      "type": "REVIEW"
+    },
+    {
+      "title": "Load-induced human skeletal muscle hypertrophy: Mechanisms, myths, and misconceptions (2025).",
+      "url": "https://doi.org/10.1016/j.jshs.2025.101104",
+      "type": "REVIEW"
+    },
+    {
+      "title": "Hirono et al. (2022). Relationship Between Muscle Swelling and Hypertrophy Induced by Resistance Training.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31904714/",
+      "type": "OBSERVATIONAL ASSOCIATION"
+    },
+    {
+      "title": "Damas et al. (2016). Early resistance training-induced increases in muscle cross-sectional area are concomitant with edema-induced muscle swelling.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26280652/",
+      "type": "EXPERIMENT"
+    },
+    {
+      "title": "Ageing significantly impacts the biomechanical function and structural composition of skin (2019).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31152614/",
+      "type": "EXPERIMENT"
+    },
+    {
+      "title": "Nishikori et al. (2023). Resistance training rejuvenates aging skin by reducing circulating inflammatory factors and enhancing dermal extracellular matrices.",
+      "url": "https://doi.org/10.1038/s41598-023-37207-9",
+      "type": "TRAINING STUDY"
+    },
+    {
+      "title": "Biomechanical properties of skin in massive weight loss patients (2010).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20401759/",
+      "type": "CLINICAL STUDY"
+    },
+    {
+      "title": "Muscle Glycogen Assessment and Relationship with Body Hydration Status: A Narrative Review (2023).",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9823884/",
+      "type": "REVIEW"
+    }
+  ],
+  "sourcesLabel": "НАУЧНЫЕ ИСТОЧНИКИ",
+  "sourceNote": "Обзор литературы и исследовательская гипотеза, 1 декабря 2026. Собственных экспериментальных данных пока нет. Связь обычного пампа с долговременной дряблостью кожи не установлена.",
+  "translations": {
+    "en": {
+      "title": "The Pump Paradox: Temporary Volume and the Durability of Physical Form",
+      "headline": "The Pump Paradox: Temporary Volume and the Durability of Physical Form",
+      "cardTitle": "MAO 002 / The Pump Paradox",
+      "summary": "What makes muscles swell after training, what is known about skin mechanics, and how to test morphological stability.",
+      "description": "What makes muscles swell after training, what is known about skin mechanics, and how to test morphological stability.",
+      "deck": "What makes muscles swell after training, what is known about skin mechanics, and how to test morphological stability.",
+      "section": "BODY / RESEARCH",
+      "readingMinutes": 6,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "After a few sets of arm exercises, the body in the mirror looks different. The muscle is fuller, the skin is taut, and the outline is more pronounced. Some of that shape will disappear as time passes. I want to understand which part reflects physical development and which part reflects the body's current physiological state."
+        },
+        {
+          "type": "p",
+          "text": "The first MAO issue introduced the spatial architecture of muscle growth. This issue adds a temporal dimension: how long changes in shape persist and whether surrounding tissues adapt to them. Our starting point is a familiar experience in the gym: the pump."
+        },
+        {
+          "type": "h2",
+          "text": "01 / What produces the pump?"
+        },
+        {
+          "type": "p",
+          "text": "Working muscle requires more oxygen and energy substrates. Blood vessels dilate while contractions affect both blood inflow and outflow. Together with fluid redistribution, this can temporarily increase tissue volume [1, 2]. Increased blood flow supports muscular work, but arm circumference does not measure nutrient delivery. Glycogen storage and associated changes in water content add variation on a different timescale [8]."
+        },
+        {
+          "type": "p",
+          "text": "The pump develops during a workout; recovery of baseline size depends on the exercise and individual. It should be distinguished from edema following unfamiliar or damaging exercise, which can persist longer. Damas and colleagues found that early increases in muscle cross-sectional area in untrained men were partly associated with edema [4]. This matters whenever we measure growth."
+        },
+        {
+          "type": "h2",
+          "text": "02 / Does swelling promote muscle growth?"
+        },
+        {
+          "type": "p",
+          "text": "Hirono and colleagues followed 22 untrained young men performing knee extensions over six weeks. The increase in muscle thickness after the first session was associated with subsequent growth [3]. This supports investigating the pump as a potential marker of training response. It does not demonstrate that swelling caused hypertrophy: both may reflect the training stimulus."
+        },
+        {
+          "type": "p",
+          "text": "A 2025 review concluded that convincing evidence for an independent hypertrophic effect of cell swelling or the pump remains lacking [2]. The sensation of muscle fullness is therefore an insufficient measure of training effectiveness."
+        },
+        {
+          "type": "h2",
+          "text": "03 / What happens to the skin?"
+        },
+        {
+          "type": "p",
+          "text": "Skin can deform and recover its shape. Its mechanical properties depend in part on collagen and elastic fiber organization. A 2019 study reported age-related impairment in recovery from deformation, particularly at sun-exposed sites [5]. Large, sustained changes in body volume can coincide with connective-tissue changes: studies of patients after massive weight loss report differences in dermal composition [7]."
+        },
+        {
+          "type": "p",
+          "text": "Repeated fluctuations in muscle volume could plausibly impose mechanical strain on skin. But extrapolating from aging or massive weight loss to an ordinary training pump is inappropriate: the scale, duration and history of stretching differ. The literature reviewed here does not directly test whether ordinary exercise-induced pumps cause long-term skin laxity."
+        },
+        {
+          "type": "p",
+          "text": "There is evidence pointing in the opposite direction. A 16-week Japanese study allocated 61 middle-aged women to aerobic or resistance training. Both modes improved several skin measures, with an increase in dermal thickness observed in the resistance group [6]. The study did not isolate the pump or establish generalizability to all populations, but illustrates why resistance training cannot simply be assumed to harm skin."
+        },
+        {
+          "type": "h2",
+          "text": "04 / Morphological stability"
+        },
+        {
+          "type": "p",
+          "text": "MAO introduces Morphological Stability as a working concept: the capacity to maintain measurable proportions during ordinary physiological fluctuations in tissue volume and over longer intervals. Temporary variation must be distinguished from persistent tissue change. Rapid water loss is not equivalent to fat or muscle loss, and does not in itself demonstrate irreversible skin stretching."
+        },
+        {
+          "type": "aside",
+          "label": "MAO / H4 · TISSUE ADAPTATION SYNCHRONY",
+          "text": "Testable hypothesis: given comparable long-term changes in muscle mass, the magnitude and duration of repeated acute increases in volume may be associated with changes in the mechanical properties of surrounding skin. The direction and magnitude are unknown. We must separately test whether age, ultraviolet exposure, body composition or other factors explain the relationship."
+        },
+        {
+          "type": "h2",
+          "text": "05 / How to test it"
+        },
+        {
+          "type": "p",
+          "text": "The first stage is to characterize the pump itself. In a randomized crossover pilot, a participant performs familiar exercises for the same muscle group using two loading regimes, with comparable working-set counts, range of motion and perceived proximity to failure. Session order is randomized and sessions are separated by full recovery. This compares training regimes rather than independently manipulating the pump."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Circumference at a marked anatomical site and muscle thickness by ultrasound: before exercise, immediately after, at 15, 30, 60 and 120 minutes, and at 24 hours if feasible.",
+            "Standardize body position, measurement technique, time of day, temperature, normal hydration and nutrition. Do not induce dehydration or deliberately amplify edema.",
+            "Primary pilot measures: relative circumference change and time to return within baseline measurement error. Ultrasound does not measure muscle protein synthesis.",
+            "A separate longitudinal stage requires repeated skin cutometry, measurement of muscle mass and body composition, control for age, UV exposure and weight history, sample-size planning, appropriate ethics review for human-participant research and a prespecified analysis."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The pilot does not test skin aging or establish the long-term benefits or harms of the pump. If future work finds no association with skin mechanics after accounting for confounders, H4 will remain unsupported."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Practical implications"
+        },
+        {
+          "type": "p",
+          "text": "There is currently no reason to avoid an ordinary pump or deliberately pursue it for muscle growth. Comparisons of physical development are more informative when measurements are taken at rest, after recovery and under comparable conditions. A post-workout photograph is useful too, provided it is clearly labeled as an acute state."
+        },
+        {
+          "type": "p",
+          "text": "MAO aims to describe the body as a trajectory rather than a favorable snapshot. The next issue examines the geometry of muscle growth: which regional differences can be measured, and how to distinguish them from temporary changes in volume."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Joyner & Casey (2015). Regulation of increased blood flow (hyperemia) to muscles during exercise.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25834232/",
+          "type": "REVIEW"
+        },
+        {
+          "title": "Load-induced human skeletal muscle hypertrophy: Mechanisms, myths, and misconceptions (2025).",
+          "url": "https://doi.org/10.1016/j.jshs.2025.101104",
+          "type": "REVIEW"
+        },
+        {
+          "title": "Hirono et al. (2022). Relationship Between Muscle Swelling and Hypertrophy Induced by Resistance Training.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31904714/",
+          "type": "OBSERVATIONAL ASSOCIATION"
+        },
+        {
+          "title": "Damas et al. (2016). Early resistance training-induced increases in muscle cross-sectional area are concomitant with edema-induced muscle swelling.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26280652/",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Ageing significantly impacts the biomechanical function and structural composition of skin (2019).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31152614/",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Nishikori et al. (2023). Resistance training rejuvenates aging skin by reducing circulating inflammatory factors and enhancing dermal extracellular matrices.",
+          "url": "https://doi.org/10.1038/s41598-023-37207-9",
+          "type": "TRAINING STUDY"
+        },
+        {
+          "title": "Biomechanical properties of skin in massive weight loss patients (2010).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20401759/",
+          "type": "CLINICAL STUDY"
+        },
+        {
+          "title": "Muscle Glycogen Assessment and Relationship with Body Hydration Status: A Narrative Review (2023).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9823884/",
+          "type": "REVIEW"
+        }
+      ],
+      "sourcesLabel": "SCIENTIFIC SOURCES",
+      "sourceNote": "Literature review and research hypothesis, 1 December 2026. No original experimental data are available. A link between ordinary exercise-induced pumps and long-term skin laxity has not been established.",
+      "tags": [
+        "MAO",
+        "muscle pump",
+        "hypertrophy",
+        "skin",
+        "morphological stability"
+      ]
+    }
+  }
+}
