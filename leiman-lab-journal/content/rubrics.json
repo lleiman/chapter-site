@@ -25,5 +25,12 @@
     "description": "Muscular Architecture Optimization. Исследование мышечной архитектуры, силы, выносливости и визуальной формы.",
     "titleEn": "MAO · Body architecture",
     "descriptionEn": "Muscular Architecture Optimization. Research into muscle architecture, strength, endurance and visual form."
+  },
+  {
+    "slug": "future",
+    "title": "FUTURE · Как понимать будущее",
+    "description": "Исследования человеческого мышления, восприятия и самостоятельности в условиях технологических изменений.",
+    "titleEn": "FUTURE · Understanding the future",
+    "descriptionEn": "Research on human cognition, perception and agency in a changing technological environment."
   }
 ]

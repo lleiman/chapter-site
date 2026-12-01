@@ -9,6 +9,7 @@ Independent journal and research/product laboratory: primary-source explanations
 | Продакшен и бизнес / business | /rubrics/business | AI production, product cases, economics and lessons; protect client data. |
 | Искусство и эксперименты / art | /rubrics/art | Creative and visual research; label generated/conceptual images. |
 | MAO / mao | /rubrics/mao, /en/rubrics/mao | Muscle architecture, biomechanics, performance, neuromuscular control, morphological stability; MAO_ROADMAP.md. |
+| FUTURE / future | /rubrics/future, /en/rubrics/future | Human cognition, perception, agency, technological adaptation; FUTURE_ROADMAP.md. |
 ## Products and support
 Routes observed in server.mjs/navigation. Dynamic products may depend on other services: inspect modules, sources, actual freshness and authentication. English support varies by product.
 | Route | Purpose / maintenance boundary |

@@ -1,0 +1,318 @@
+{
+  "slug": "future-beyond-text",
+  "issue": "FUTURE-001",
+  "rubric": "future",
+  "section": "FUTURE / COGNITION",
+  "date": "2026-12-01",
+  "dateLabel": "01 DEC 2026",
+  "title": "Как понимать будущее, когда ИИ производит знание быстрее человека",
+  "headline": "Как понимать будущее, когда ИИ производит знание быстрее человека",
+  "seoTitle": "Как ИИ меняет человеческое понимание знания",
+  "cardTitle": "FUTURE 001 / Beyond Text",
+  "summary": "Почему машинные доказательства трудно осмыслить и как диаграммы, симуляции, звук и тактильные интерфейсы могут расширить человеческое понимание.",
+  "description": "Почему машинные доказательства трудно осмыслить и как диаграммы, симуляции, звук и тактильные интерфейсы могут расширить человеческое понимание.",
+  "deck": "Почему машинные доказательства трудно осмыслить и как диаграммы, симуляции, звук и тактильные интерфейсы могут расширить человеческое понимание.",
+  "readingMinutes": 5,
+  "cover": "/assets/future-001.svg",
+  "tags": [
+    "FUTURE",
+    "ИИ",
+    "когнитивная трансляция",
+    "человеческое мышление",
+    "визуализация данных"
+  ],
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "20 ноября 2026 года математик Левент Альпёге объявил, что вместе с Claude получил предполагаемое доказательство гипотезы Римана и её обобщения для L-функций Дирихле. Результат опубликовали на языке формальных доказательств Lean. В архиве оказалось около 17 миллионов строк кода. Через пять дней Люк Серно, его коллеги и Claude подготовили сокращённую версию — около 76 тысяч строк. 27 ноября математик Майкл Рубинштейн представил 45-страничное руководство по её изучению. Некоторые ключевые теоремы в нём по-прежнему опираются на формальное доказательство. [1, 11]"
+    },
+    {
+      "type": "p",
+      "text": "По сообщениям математиков, независимые машинные проверки завершились успешно. Институт Клэя по-прежнему указывает гипотезу как нерешённую задачу; машинная проверка не равнозначна окончательному научному признанию. [2]"
+    },
+    {
+      "type": "p",
+      "text": "Меня интересует, что происходит с человеком в этой истории. Между получением результата и его пониманием возникает отдельный этап работы. Даже если формальная проверка не находит ошибок, кому-то ещё предстоит объяснить, почему доказательство устроено именно так, какие идеи в нём существенны и что из них следует."
+    },
+    {
+      "type": "h2",
+      "text": "Сколько знания способен охватить человек"
+    },
+    {
+      "type": "p",
+      "text": "Проблема появилась задолго до нынешних нейросетей. В 2016 году Марейн Хёле, Оливер Кулльман и Виктор Марек с помощью вычислительных методов решили задачу о булевых пифагоровых тройках. Проверяемое машинное доказательство заняло почти 200 терабайт. [3] В философии науки Пол Хамфрис исследовал подобные ограничения под понятием эпистемической непрозрачности: вычислительный процесс может быть слишком сложным для полного осмысления отдельным исследователем. [4]"
+    },
+    {
+      "type": "p",
+      "text": "В октябре 2026 года Теренс Тао предложил концепцию Math 2.0, в которой развитие математического понимания остаётся самостоятельной целью даже при автоматизации решения задач. [5] Мне кажется, это касается и других наук. Если объём машинных результатов будет расти быстрее наших возможностей их изучать, привычного формата научной статьи окажется недостаточно для некоторых задач."
+    },
+    {
+      "type": "h2",
+      "text": "От текста к моделям"
+    },
+    {
+      "type": "p",
+      "text": "Возьмём биологическую систему. В тексте можно описать каждую молекулу, её свойства и взаимодействия. Но для понимания пространственной структуры иногда достаточно увидеть модель, а для исследования динамики — изменить условия и понаблюдать за поведением системы."
+    },
+    {
+      "type": "p",
+      "text": "В 1987 году Джилл Ларкин и Герберт Саймон показали, почему диаграммы в определённых задачах позволяют работать с информацией эффективнее последовательного описания: пространственная организация сокращает поиск и делает некоторые отношения непосредственно доступными восприятию. [6] В 2011 году Брет Виктор предложил Explorable Explanations — тексты, внутри которых читатель может менять предпосылки, проверять альтернативы и исследовать последствия. [7]"
+    },
+    {
+      "type": "p",
+      "text": "В 2018 году Майкл О'Коннор и коллеги представили систему интерактивной молекулярной динамики в виртуальной реальности. Участники могли наблюдать структуру молекул, взаимодействовать с ними и исследовать изменения, рассчитываемые физической моделью. [8] Такие интерфейсы позволяют использовать пространственные навыки при работе с объектами, недоступными непосредственному наблюдению."
+    },
+    {
+      "type": "p",
+      "text": "Для научного материала я бы проектировал несколько взаимосвязанных представлений: исходные данные и формальное описание, граф зависимостей, интерактивную модель и объяснение. Читатель должен иметь возможность переходить от общей картины к конкретному аргументу, а затем к источнику. График полезен там, где показывает отношения; текст и формулы сохраняют необходимые определения и ограничения."
+    },
+    {
+      "type": "h2",
+      "text": "Можно ли воспринимать данные телом"
+    },
+    {
+      "type": "p",
+      "text": "В 1969 году Пол Бах-и-Рита и коллеги опубликовали работу о сенсорном замещении: изображение с камеры передавалось через тактильную стимуляцию кожи. [9] NASA сегодня использует сонификацию, преобразуя параметры астрономических наблюдений в звук. [10] Оба подхода показывают, что определённые свойства данных можно кодировать в разных сенсорных каналах."
+    },
+    {
+      "type": "p",
+      "text": "Представим интерактивную модель, в которой пользователь ощущает изменение сопротивления при приближении системы к границе устойчивости. Звук сообщает о другой переменной, а пространственное движение показывает взаимосвязь элементов. Возможно, при обучении человек сможет распознавать сочетания этих сигналов быстрее, чем при чтении отдельных чисел. Это гипотеза о формировании навыка, которую предстоит проверить. Сенсорное замещение само по себе не доказывает, что абстрактные знания можно непосредственно передавать мозгу."
+    },
+    {
+      "type": "h2",
+      "text": "Когнитивная трансляция"
+    },
+    {
+      "type": "p",
+      "text": "Для дальнейшей работы предлагаю использовать термин «когнитивная трансляция»: преобразование сложного научного материала в представление, пригодное для конкретной человеческой задачи, с сохранением существенных зависимостей, ограничений и доступа к исходным данным."
+    },
+    {
+      "type": "p",
+      "text": "У метода есть уязвимость. Красивое объяснение может скрыть слабое допущение; наглядная симуляция может воспроизводить ошибочную модель. Поэтому я бы оценивал такие интерфейсы по тому, что способен сделать человек после их использования: предсказать поведение системы, найти ошибку, объяснить причинную связь и перенести знание на новую задачу."
+    },
+    {
+      "type": "p",
+      "text": "Для первого эксперимента можно взять модель распространения инфекции или связанную систему осцилляторов. Одной группе дать текст, другой — диаграммы, третьей — интерактивную симуляцию, четвёртой — симуляцию со звуковым кодированием. Уравнять исходный материал и время обучения, измерить понимание сразу и спустя неделю. Отдельно проверить уверенность участников: насколько она соответствует точности их ответов."
+    },
+    {
+      "type": "p",
+      "text": "Так я хочу начать FUTURE, новую рубрику LEIMAN LAB. В ней буду исследовать технологии и способы мышления, которые понадобятся человеку по мере изменения среды. Первое направление — инструменты, позволяющие осмыслять результаты, которые уже трудно охватить в исходном виде."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Michael Rubinstein — Alpöge/Claude proof of the Generalized Riemann Hypothesis (November 2026)",
+      "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+      "type": "RESEARCH NOTES"
+    },
+    {
+      "title": "Clay Mathematics Institute — Riemann Hypothesis",
+      "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+      "type": "OFFICIAL STATUS"
+    },
+    {
+      "title": "Heule, Kullmann & Marek (2016). Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer",
+      "url": "https://arxiv.org/abs/1605.00723",
+      "type": "RESEARCH"
+    },
+    {
+      "title": "Stanford Encyclopedia of Philosophy — Computer Simulations in Science (epistemic opacity)",
+      "url": "https://plato.stanford.edu/entries/simulations-science/",
+      "type": "REVIEW"
+    },
+    {
+      "title": "Terence Tao (2026). Math 2.0",
+      "url": "https://terrytao.wordpress.com/2026/10/10/math-2-0/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Larkin & Simon (1987). Why a Diagram is (Sometimes) Worth Ten Thousand Words",
+      "url": "https://doi.org/10.1111/j.1551-6708.1987.tb00863.x",
+      "type": "RESEARCH"
+    },
+    {
+      "title": "Bret Victor (2011). Explorable Explanations",
+      "url": "https://worrydream.com/ExplorableExplanations/",
+      "type": "CONCEPT"
+    },
+    {
+      "title": "O'Connor et al. (2018). Sampling molecular conformations and dynamics in a multiuser virtual reality framework",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29963636/",
+      "type": "RESEARCH"
+    },
+    {
+      "title": "Bach-y-Rita et al. (1969). Vision substitution by tactile image projection",
+      "url": "https://doi.org/10.1038/221963a0",
+      "type": "RESEARCH"
+    },
+    {
+      "title": "NASA — Data Sonifications",
+      "url": "https://www.nasa.gov/data-sonifications/",
+      "type": "PROJECT"
+    },
+    {
+      "title": "Associated Press (21 November 2026). Anthropic worker claims to have solved a Holy Grail of math problems with the help of AI",
+      "url": "https://apnews.com/article/4fe8b69a891f160f9e7f0c85af8c55c8",
+      "type": "REPORT"
+    }
+  ],
+  "sourcesLabel": "ИСТОЧНИКИ / SOURCES",
+  "sourceNote": "Обзор источников и авторская гипотеза, 1 декабря 2026. Доказательство гипотезы Римана заявлено; итоговое признание не установлено. Сенсорное кодирование сложного знания и предложенный эксперимент пока не проверены.",
+  "translations": {
+    "en": {
+      "title": "How to understand the future when AI produces knowledge faster than we can comprehend it",
+      "headline": "How to understand the future when AI produces knowledge faster than we can comprehend it",
+      "seoTitle": "AI and the Future of Human Understanding",
+      "cardTitle": "FUTURE 001 / Beyond Text",
+      "summary": "As AI generates complex scientific results, can diagrams, interactive simulations and sensory interfaces help humans understand them?",
+      "description": "As AI generates complex scientific results, can diagrams, interactive simulations and sensory interfaces help humans understand them?",
+      "deck": "As AI generates complex scientific results, can diagrams, interactive simulations and sensory interfaces help humans understand them?",
+      "section": "FUTURE / COGNITION",
+      "readingMinutes": 5,
+      "tags": [
+        "FUTURE",
+        "AI",
+        "cognitive translation",
+        "human cognition",
+        "data visualization"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "On November 20, 2026, mathematician Levent Alpöge announced that he and Claude had obtained a proposed proof of the Riemann hypothesis and its generalization to Dirichlet L-functions. The result was published in Lean, a formal proof language. The archive contained roughly 17 million lines of code. Five days later, Luke Sernau, colleagues and Claude released a condensed version of about 76,000 lines. On November 27, mathematician Michael Rubinstein published a 45-page study guide. Several essential theorems still depend on the formal proof. [1, 11]"
+        },
+        {
+          "type": "p",
+          "text": "Mathematicians report successful independent machine checks. The Clay Mathematics Institute still lists the hypothesis as unsolved; machine verification does not amount to final acceptance by the mathematical community. [2]"
+        },
+        {
+          "type": "p",
+          "text": "What interests me is the position of the human researcher in this process. Understanding the result has become a separate stage of work. Even when a formal checker finds no errors, someone still has to explain why the argument works, identify its essential ideas and work out what follows from them."
+        },
+        {
+          "type": "h2",
+          "text": "How much knowledge can one person grasp?"
+        },
+        {
+          "type": "p",
+          "text": "This problem predates contemporary AI. In 2016, Marijn Heule, Oliver Kullmann and Victor Marek solved the Boolean Pythagorean triples problem using computational methods. Their verifiable machine proof occupied nearly 200 terabytes. [3] In philosophy of science, Paul Humphreys examined related limitations under the concept of epistemic opacity: a computational process may exceed the ability of an individual researcher to examine it in full. [4]"
+        },
+        {
+          "type": "p",
+          "text": "In October 2026, Terence Tao proposed Math 2.0, a vision in which developing mathematical understanding remains an independent objective even as solving problems becomes automated. [5] I suspect the same issue applies to other sciences. If machine-generated results grow faster than our capacity to study them, the conventional scientific paper will no longer suffice for some tasks."
+        },
+        {
+          "type": "h2",
+          "text": "From text to models"
+        },
+        {
+          "type": "p",
+          "text": "Consider a biological system. A written account can describe individual molecules, their properties and interactions. A spatial model may make their arrangement easier to grasp. To investigate their dynamics, we could change the conditions and observe how the system behaves."
+        },
+        {
+          "type": "p",
+          "text": "In 1987, Jill Larkin and Herbert Simon examined why diagrams can make certain tasks more efficient than sequential descriptions. Spatial organization reduces search and makes some relationships directly perceptible. [6] In 2011, Bret Victor introduced Explorable Explanations, documents in which readers can change assumptions, test alternatives and inspect their consequences. [7]"
+        },
+        {
+          "type": "p",
+          "text": "In 2018, Michael O'Connor and colleagues presented an interactive molecular dynamics system in virtual reality. Participants could examine and manipulate molecular structures while observing changes calculated by a physical simulation. [8] Such interfaces bring our spatial abilities to bear on objects that we cannot directly observe."
+        },
+        {
+          "type": "p",
+          "text": "I would design scientific material as a set of connected representations: source data and formal descriptions, dependency graphs, interactive models and explanations. Readers should be able to move from an overview to a particular argument and then to its source. A diagram is useful when it exposes relationships; text and equations preserve definitions and constraints."
+        },
+        {
+          "type": "h2",
+          "text": "Can the body perceive data?"
+        },
+        {
+          "type": "p",
+          "text": "In 1969, Paul Bach-y-Rita and colleagues published a study of sensory substitution in which camera images were mapped onto tactile stimulation of the skin. [9] NASA now uses sonification to represent features of astronomical observations through sound. [10] Both approaches demonstrate that certain properties of data can be encoded through different sensory channels."
+        },
+        {
+          "type": "p",
+          "text": "Imagine an interactive model in which a user feels increasing resistance as the system approaches an instability threshold. Sound conveys another variable, while spatial movement reveals relationships among components. With training, a person might recognize combinations of these signals faster than by reading individual numbers. That is a hypothesis about skill acquisition, and it needs to be tested. Sensory substitution does not establish that abstract knowledge can be transmitted directly into the brain."
+        },
+        {
+          "type": "h2",
+          "text": "Cognitive translation"
+        },
+        {
+          "type": "p",
+          "text": "I propose cognitive translation as a working term for converting complex scientific material into a representation suited to a particular human task, while preserving essential dependencies, constraints and access to the original data."
+        },
+        {
+          "type": "p",
+          "text": "There is a weakness in this approach. An elegant explanation can conceal a questionable assumption; a convincing simulation may reproduce a flawed model. I would therefore evaluate these interfaces by what a person can do after using them: predict system behavior, detect an error, explain a causal relationship and transfer knowledge to a new problem."
+        },
+        {
+          "type": "p",
+          "text": "For an initial experiment, we could use a model of disease transmission or a system of coupled oscillators. One group would receive text, another diagrams, a third an interactive simulation and a fourth a simulation with sonification. We would hold the underlying material and study time constant, assess understanding immediately and again a week later, and compare participants' confidence with the accuracy of their answers."
+        },
+        {
+          "type": "p",
+          "text": "This is where I want to begin FUTURE, a new LEIMAN LAB series on technologies and ways of thinking that may become necessary as our environment changes. Its first line of inquiry concerns tools for making sense of results that are already difficult to grasp in their original form."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Michael Rubinstein — Alpöge/Claude proof of the Generalized Riemann Hypothesis (November 2026)",
+          "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+          "type": "RESEARCH NOTES"
+        },
+        {
+          "title": "Clay Mathematics Institute — Riemann Hypothesis",
+          "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+          "type": "OFFICIAL STATUS"
+        },
+        {
+          "title": "Heule, Kullmann & Marek (2016). Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer",
+          "url": "https://arxiv.org/abs/1605.00723",
+          "type": "RESEARCH"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy — Computer Simulations in Science (epistemic opacity)",
+          "url": "https://plato.stanford.edu/entries/simulations-science/",
+          "type": "REVIEW"
+        },
+        {
+          "title": "Terence Tao (2026). Math 2.0",
+          "url": "https://terrytao.wordpress.com/2026/10/10/math-2-0/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Larkin & Simon (1987). Why a Diagram is (Sometimes) Worth Ten Thousand Words",
+          "url": "https://doi.org/10.1111/j.1551-6708.1987.tb00863.x",
+          "type": "RESEARCH"
+        },
+        {
+          "title": "Bret Victor (2011). Explorable Explanations",
+          "url": "https://worrydream.com/ExplorableExplanations/",
+          "type": "CONCEPT"
+        },
+        {
+          "title": "O'Connor et al. (2018). Sampling molecular conformations and dynamics in a multiuser virtual reality framework",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29963636/",
+          "type": "RESEARCH"
+        },
+        {
+          "title": "Bach-y-Rita et al. (1969). Vision substitution by tactile image projection",
+          "url": "https://doi.org/10.1038/221963a0",
+          "type": "RESEARCH"
+        },
+        {
+          "title": "NASA — Data Sonifications",
+          "url": "https://www.nasa.gov/data-sonifications/",
+          "type": "PROJECT"
+        },
+        {
+          "title": "Associated Press (21 November 2026). Anthropic worker claims to have solved a Holy Grail of math problems with the help of AI",
+          "url": "https://apnews.com/article/4fe8b69a891f160f9e7f0c85af8c55c8",
+          "type": "REPORT"
+        }
+      ],
+      "sourcesLabel": "SOURCES",
+      "sourceNote": "Literature review and working hypothesis, December 1, 2026. The Riemann proof is a claim under review; final acceptance is not established. The proposed multisensory experiment has not yet been conducted."
+    }
+  }
+}
