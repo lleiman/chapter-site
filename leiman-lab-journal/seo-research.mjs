@@ -48,7 +48,14 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
  const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  const listDays=()=>{try{return readdirSync(archive).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(x=>x.slice(0,10)).sort()}catch{return []}};
  const loadDay=d=>validDate(d)?read(join(archive,d+'.json')):null;
- const state=()=>read(ledger,{experiments:seedExperiments,campaigns:[],demand:[],probes:[]});
+ const campaignSeed=[
+  {slug:'mao-muscular-architecture',lang:'ru',channel:'telegram',title:'MAO / вес или повторения',copy:'Большой вес и много повторений могут давать сопоставимый рост мышц. Но одинаковая масса ещё ничего не говорит о распределении роста, силе и выносливости. В MAO я предлагаю проверить это отдельно: амплитуда, длина мышцы, региональная гипертрофия и контроль движения. Первая версия протокола и гипотезы:'},
+  {slug:'mao-muscular-architecture',lang:'en',channel:'linkedin',title:'MAO / muscle architecture',copy:'Similar muscle growth does not imply identical strength, endurance or regional adaptation. MAO is an open research proposal on how load, range of motion and muscle length influence these outcomes. The first protocol separates established findings from testable hypotheses:'},
+  {slug:'seo-indexation-baseline',lang:'ru',channel:'telegram',title:'SEO-002 / первая карта индексации',copy:'У новой статьи был один просмотр. Вместо догадок мы подключили Google Search Console и проверили 46 адресов: у 42 положительный статус индексации, но поисковые показатели получены только для 23 строк страниц. Начинаем исследование того, как информация становится видимой. Первый срез и методология:'},
+  {slug:'seo-indexation-baseline',lang:'en',channel:'linkedin',title:'SEO-002 / indexing is not visibility',copy:'A published article had one recorded view. We connected Search Console and inspected 46 URLs: 42 returned PASS, while Search Analytics returned 23 page rows. Index coverage and search visibility are different measurements. Here is the baseline for our open research project:'}
+ ].map((c,i)=>{const id='seed-20261201-'+(i+1),code='ll-dec01-'+(i+1),url=origin+(c.lang==='en'?'/en':'')+'/articles/'+c.slug;const u=new URL(url);u.searchParams.set('utm_source',c.channel);u.searchParams.set('utm_medium','referral');u.searchParams.set('utm_campaign',code);return {...c,id,at:'2026-12-01',url,code,tag:c.channel+' / referral / '+code,link:u.href,status:'planned',publishedAt:null,evidence:null}});
+ const state=()=>{const saved=read(ledger,{experiments:seedExperiments,campaigns:[],demand:[],probes:[]});return {...saved,campaigns:[...campaignSeed.filter(c=>!saved.campaigns.some(x=>x.id===c.id)),...saved.campaigns]}};
+
  const snapSummary=s=>({day:s.day,archivedAt:s.archivedAt,window:s.raw.current,urls:s.inventory.length,checked:s.entries.filter(x=>x.index?.status?.verdict).length,pass:s.entries.filter(x=>x.index?.status?.verdict==='PASS').length,errors:s.entries.filter(x=>x.index?.error).length,queries:s.raw.queries?.rows?.length??0,observedPages:s.raw.pages?.rows?.length??0,clicks:sum(s.raw.pages?.rows||[],'clicks'),impressions:sum(s.raw.pages?.rows||[],'impressions'),views:s.audience?.totals?.views??null,reads:s.audience?.totals?.reads??null});
  function capture({raw,inspection,intelligence,audience,inventory,versions,activity}){
   const day=dayOf(now());
@@ -73,9 +80,9 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   const demand=themes.map(x=>({...x,source:'seed hypothesis',status:'unmeasured',trendsUrl:'https://trends.google.com/trends/explore?q='+encodeURIComponent(x.query)}));
   const campaigns=l.campaigns.map(c=>({...c,metrics:campaignStats.find(s=>s.slug===c.slug&&s.tag===c.tag)||null}));
   // Compare only a single eligible pre/post rolling window, never overlapping windows.
+  const history=days.map(d=>loadDay(d)).filter(Boolean);
   const experiments=l.experiments.map(e=>{
-   const history=days.map(d=>loadDay(d)).filter(Boolean); // bounded by actual archival days
-   const urls=[e.url,e.variantUrl].filter(Boolean);
+   const urls=[e.url,e.variantUrl,e.control].filter(Boolean);
    const before=e.start?history.filter(s=>s.raw.current?.endDate<e.start).at(-1):null;
    const eligibleStart=e.recrawl&&e.recrawl>=e.start?e.recrawl:null;
    const after=eligibleStart?history.find(s=>s.raw.current?.startDate>=eligibleStart):null;
@@ -84,6 +91,20 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   });
   const visibility=engines.map(engine=>{const items=l.probes.filter(x=>x.engine===engine&&x.result!=='unavailable');return {engine,observations:items.length,mentions:items.filter(x=>['mentioned','cited'].includes(x.result)).length,citations:items.filter(x=>x.result==='cited').length,rate:items.length?items.filter(x=>x.result==='cited').length/items.length:null}});
   return {archive:days.map(d=>snapSummary(loadDay(d))).reverse(),latest:latestSnap?snapSummary(latestSnap):null,doctor,opportunities,demand,externalDemand:l.demand,campaigns,experiments,probeQuestions:probes,probeObservations:l.probes,visibility,weekly:report(7,days),monthly:report(30,days),publicationStatus:'editorial review required'};
+ }
+ function persistReports(){
+  const days=listDays();if(!days.length)return [];
+  const saved=[];
+  for(const n of [7,30]){
+   const start=days[0],elapsed=Math.floor((Date.parse(days.at(-1))-Date.parse(start))/dayms)+1;
+   const complete=Math.floor(elapsed/n);if(complete<1)continue;
+   const end=minus(start,1-complete*n),windowDays=days.filter(d=>d<=end);
+   const summary=report(n,windowDays);
+   if(!summary||summary.end!==end||summary.observedDays<n)continue;
+   const target=join(root,'reports',n+'-'+end+'.json');if(read(target))continue;
+   write(target,{generatedAt:new Date(now()).toISOString(),status:'editorial review required',...summary});saved.push(n+'d/'+end);
+  }
+  return saved;
  }
  function canonicalUrl(v){try{const u=new URL(v);if(u.origin===origin&&!u.hash&&!u.search&&!u.username&&!u.password)return u.href}catch{}return ''}
  function evidenceUrl(v){try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return ''}
@@ -120,5 +141,5 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   if(Object.values(l).some(x=>x.length>5000))throw Error('Record capacity exceeded');
   write(ledger,l);return rec;
  }
- return {capture,getWorkspace,loadDay,add,report};
+ return {capture,getWorkspace,loadDay,add,report,persistReports};
 }

@@ -25,6 +25,7 @@ import { createSearchConsole, SearchConsoleError } from './search-console.mjs';
 import { indexNowKey, indexNowKeyPath, submitIndexNow } from './indexnow.mjs';
 import { buildIntelligence } from './seo-intelligence.mjs';
 import { createSeoResearch, diagnose } from './seo-research.mjs';
+import { runTechnicalAudit } from './seo-technical.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -95,6 +96,7 @@ const INTELLIGENCE_FILE = path.join(DATA_DIR,'seo-intelligence.json');
 const INSPECTION_FILE = path.join(DATA_DIR,'seo-inspection-map.json');
 const SEO_JOURNAL_FILE = path.join(DATA_DIR,'seo-activity.json');
 const seoResearch = createSeoResearch(DATA_DIR,{origin:PUBLIC_ORIGIN});
+const SEO_TECH_FILE=path.join(DATA_DIR,'seo-technical-audit.json');
 // Historical events recovered from the Railway runtime logs. These are operational
 // observations, not reconstructed raw query data.
 const SEO_JOURNAL_BASELINE=[
@@ -120,7 +122,7 @@ function recordSeoActivity(kind,details,state='success'){
   }catch{console.warn('[SEO Radar] Activity journal write failed')}
 }
 function seoActivityHtml(lang){
-  const en=lang==='en',labels={archive:en?'Research archive saved':'Сохранён исследовательский архив',connection:en?'Google APIs connected':'Подключены API Google',history:en?'Daily search history saved':'Сохранена история поиска',indexnow:en?'IndexNow accepted URLs':'IndexNow принял URL',intelligence:en?'Search snapshot saved':'Сохранён поисковый срез',inspection:en?'Index inspection completed':'Проверена карта индексации',failure:en?'Collection requires attention':'Ошибка сбора данных'};
+  const en=lang==='en',labels={technical:en?'Technical audit saved':'Сохранён технический аудит',report:en?'Research report draft saved':'Сохранён черновик отчёта',archive:en?'Research archive saved':'Сохранён исследовательский архив',connection:en?'Google APIs connected':'Подключены API Google',history:en?'Daily search history saved':'Сохранена история поиска',indexnow:en?'IndexNow accepted URLs':'IndexNow принял URL',intelligence:en?'Search snapshot saved':'Сохранён поисковый срез',inspection:en?'Index inspection completed':'Проверена карта индексации',failure:en?'Collection requires attention':'Ошибка сбора данных'};
   // Public operational timeline contains timestamps and event types only.
   return seoActivity().slice(0,12).map(x=>'<tr><td>'+escaped(new Date(x.at).toLocaleString(en?'en-GB':'ru-RU',{timeZone:'Asia/Makassar',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}))+'</td><td>'+escaped(labels[x.state==='error'?'failure':x.kind]||x.kind)+'</td><td>'+escaped(x.source==='railway-log'?(en?'Recovered from Railway log':'Восстановлено из журнала Railway'):(en?'Automatic':'Автоматически'))+'</td></tr>').join('');
 }
@@ -392,7 +394,7 @@ function home(origin) {
   <div class="about-copy"><p>${siteText('home.about.1')}</p>
   <p>${siteText('home.about.2')}</p>
   <div class="about-services"><span>AI-ПРОДАКШЕН</span><span>AI-ПРОДУКТЫ</span><span>R&D</span><span>СПЕЦПРОЕКТЫ</span></div>
-  <div class="about-links"><a class="button button-line" href="/about">ПОДРОБНЕЕ ОБ АВТОРЕ ↗</a><a class="button button-line" href="https://t.me/leimanleo">СВЯЗАТЬСЯ ПО ПРОЕКТУ ↗</a></div></div></section>
+  <div class="about-links"><a class="button button-line" href="/opportunities">ВАКАНСИИ, ГРАНТЫ И КОНТРАКТЫ ↗</a><a class="button button-line" href="/about">ПОДРОБНЕЕ ОБ АВТОРЕ ↗</a><a class="button button-line" href="https://t.me/leimanleo">СВЯЗАТЬСЯ ПО ПРОЕКТУ ↗</a></div></div></section>
   </main>`;
   return page({lang:'ru',alternates:[{lang:'ru',href:origin+'/'},{lang:'en',href:origin+'/en/'}],content:html,title:'Leiman Lab — журнал исследований, технологий и экспериментов',description:'ИИ, технологии, бизнес, психология, исследования сознания и искусство. Авторский журнал Льва Леймана.',canonical:`${origin}/`,cover:`${origin}${socialCover(featured)}`,bodyData:' data-page="home"',schema:{'@context':'https://schema.org','@type':'WebSite',name:'Leiman Lab',url:origin+'/','inLanguage':'ru'}});
 }
@@ -406,7 +408,7 @@ function englishHome(origin) {
     <div class="intro-actions"><a class="button button-primary" href="#journal">EXPLORE RESEARCH ↘</a><span class="micro muted">OBSERVATIONS · EXPERIMENTS · EVIDENCE</span></div>
     </div><div class="intro-visual" aria-hidden="true"><div class="visual-index mono">FIG. 001 / LL MONOGRAM</div><div class="large-mark">${logo}</div><span class="visual-code mono">[ 01 / OPEN SYSTEM ]</span></div></section>
     <section id="journal" class="container journal-section"><div class="section-rule"><h2>JOURNAL <span class="accent">/</span> <small>01</small></h2><span class="micro muted">${list.length} ENGLISH PUBLICATIONS</span></div><div class="featured-story">${list.map(a => card(a, 'featured', 'en')).join('')}</div></section>
-    <section class="container about-section"><div class="about-heading"><div class="eyebrow">02 / RESEARCH PRACTICE</div><h2>Questions.<br>Methods.<br><span class="accent">Results.</span></h2></div><div class="about-copy"><p>Leiman Lab is an independent research and creative technology journal.</p><p>Each research note separates sourced findings, interpretation and proposals. Full English editions appear here once editorially reviewed; the Russian archive remains available in the language selector.</p><div class="about-services"><span>AI RESEARCH</span><span>PRODUCTION</span><span>ECONOMICS</span><span>BEHAVIOUR</span></div><div class="about-links"><a class="button button-line" href="/about">ABOUT THE AUTHOR (RU) ↗</a></div></div></section></main>`;
+    <section class="container about-section"><div class="about-heading"><div class="eyebrow">02 / RESEARCH PRACTICE</div><h2>Questions.<br>Methods.<br><span class="accent">Results.</span></h2></div><div class="about-copy"><p>Leiman Lab is an independent research and creative technology journal.</p><p>Each research note separates sourced findings, interpretation and proposals. Full English editions appear here once editorially reviewed; the Russian archive remains available in the language selector.</p><div class="about-services"><span>AI RESEARCH</span><span>PRODUCTION</span><span>ECONOMICS</span><span>BEHAVIOUR</span></div><div class="about-links"><a class="button button-line" href="/en/opportunities">JOBS, GRANTS & CONTRACTS ↗</a><a class="button button-line" href="/about">ABOUT THE AUTHOR (RU) ↗</a></div></div></section></main>`;
   return page({content:body,title:'Leiman Lab — Independent Research Journal',description:'Independent research on AI, jobs and grants, technology, economics, psychology and creative practice.',canonical:origin+'/en/',cover:origin+socialCover(featured),bodyData:' data-page="home-en"',lang:'en',alternates:[{lang:'en',href:origin+'/en/'},{lang:'ru',href:origin+'/'}],schema:{'@context':'https://schema.org','@type':'WebSite',name:'Leiman Lab',url:origin+'/en/',inLanguage:'en-US'}});
 }
 
@@ -534,6 +536,20 @@ function articleView(a, origin, lang = 'ru') {
       +(b.tags||[]).filter(t=>(a.tags||[]).some(at=>norm(t)===norm(at))).length*5;
     return relevance(y)-relevance(x)||y.date.localeCompare(x.date);
   }).slice(0,2);
+  const researchLinks={
+    'seo-distribution-system':[['seo-indexation-baseline','ru'],['seo-indexation-baseline','en']],
+    'seo-indexation-baseline':[['seo-distribution-system','ru'],['seo-distribution-system','en']],
+    'mao-muscular-architecture':[['mao-pump-paradox','ru'],['mao-pump-paradox','en'],['seo-distribution-system','ru'],['seo-distribution-system','en']],
+    'mao-pump-paradox':[['mao-muscular-architecture','ru'],['mao-muscular-architecture','en']],
+    'ai-income-opportunities':[['@opportunities','ru'],['@opportunities','en']],
+    'ai-film-competitions-2026':[['@opportunities','ru'],['@opportunities','en']]
+  };
+  const contextual=(researchLinks[a.slug]||[]).filter(([,l])=>l===lang).map(([slug])=>{
+    if(slug==='@opportunities')return {href:(english?'/en':'')+'/opportunities',label:english?'Jobs, grants and funding directory':'Каталог вакансий, грантов и финансирования'};
+    const item=articleBySlug.get(slug);if(!item||item.draft||(english&&!hasEnglish(item)))return null;
+    return {href:(english?'/en':'')+'/articles/'+slug,label:localiseArticle(item,lang).title};
+  }).filter(Boolean);
+  const contextualBox=contextual.length?'<aside class="callout"><span class="micro accent">'+(english?'RELATED RESEARCH':'СВЯЗАННЫЕ ИССЛЕДОВАНИЯ')+'</span><ul>'+contextual.map(x=>'<li><a href="'+escaped(x.href)+'">'+escaped(x.label)+' ↗</a></li>').join('')+'</ul></aside>':'';
   const stats = engagement.counts(a.slug);
   const storyParts = a.story ? published().filter(x => x.story === a.story && (!english || hasEnglish(x))).map(x => localiseArticle(x, lang)).sort((x, y) => x.date.localeCompare(y.date)) : [];
   const storyBox = storyParts.length >= 2 && !a.draft ? `<aside class="story-box"><div class="micro muted">СЮЖЕТ</div><div class="story-title">${escaped(a.story)}</div><ol>${storyParts.map(x => x.slug === a.slug
@@ -552,7 +568,7 @@ function articleView(a, origin, lang = 'ru') {
     <div class="container feature-image"><img src="${escaped(asset(a.cover))}" width="1200" height="630" alt="Редакционная иллюстрация к статье ${escaped(a.cardTitle)}" fetchpriority="high">
     <div class="image-caption micro">LEIMAN LAB / ${escaped(a.issue)} &nbsp; · &nbsp; EDITORIAL ILLUSTRATION</div></div>
     <div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">RESEARCH NOTE<br>${escaped(a.issue)} / 2026</div><div class="aside-divider"></div><div class="mono small">LEIMAN<br>LAB<span class="accent">.</span></div></aside>
-    <div class="article-prose" itemprop="articleBody">${storyBox}${a.paragraphs.map(renderBlock).join('\n')}
+    <div class="article-prose" itemprop="articleBody">${storyBox}${a.paragraphs.map(renderBlock).join('\n')}${contextualBox}
       <section class="sources"><div class="sources-head"><span class="eyebrow" data-edit="sourcesLabel">${escaped(a.sourcesLabel || 'ИСТОЧНИКИ / SOURCES')}</span><span class="micro muted">${(a.sources || []).length} LINKS</span></div>
       <ol>${(a.sources || []).map((s,i)=>`<li><a href="${escaped(s.url)}" rel="noopener noreferrer" target="_blank"><span data-edit="s.${i}">${escaped(s.title)}</span> ↗</a>${s.type ? `<span class="micro muted">${escaped(s.type)}</span>` : ''}</li>`).join('')}</ol>
       <p class="micro muted source-note" data-edit="sourceNote">${escaped(a.sourceNote || 'Факты относятся к дате публикации. В продолжающихся расследованиях оценки могут измениться. Заявления компаний помечены в тексте как заявления компаний.')}</p></section>
@@ -738,7 +754,7 @@ async function adminApi(req, res, pathname) {
   if (pathname === '/api/admin/seo-radar/research' && req.method === 'GET') {
     const intelligence=buildIntelligence(readJson(INTELLIGENCE_FILE),seoInventory(),readJson(INSPECTION_FILE),seoAttribution());
     const campaigns=published().flatMap(a=>(engagement.stats(a.slug).utm||[]).map(r=>({slug:a.slug,tag:r.tag,views:r.views,reads:r.reads})));
-    return sendJson(res,200,seoResearch.getWorkspace(intelligence,campaigns));
+    return sendJson(res,200,{...seoResearch.getWorkspace(intelligence,campaigns),technical:readJson(SEO_TECH_FILE)});
   }
   if (pathname === '/api/admin/seo-radar/research' && req.method === 'POST') {
     if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
@@ -898,11 +914,11 @@ function sitemapEntries() {
 }
 
 function seoInventory() {
-  const clusters = {'mao':'MAO','ai-index-2026':'AI Index','ai-film-competitions-2026':'AI Film Awards','ai-income-opportunities':'Income Intelligence','security-gap-ai-2026':'Cybersecurity','after-black-october':'Cybersecurity','black-october':'Cybersecurity','seo-distribution-system':'SEO & Distribution','attention-economy-ai-2026':'Attention Economy'};
+  const clusters = {'mao':'MAO','ai-index-2026':'AI Index','ai-film-competitions-2026':'AI Film Awards','ai-income-opportunities':'Income Intelligence','security-gap-ai-2026':'Cybersecurity','after-black-october':'Cybersecurity','black-october':'Cybersecurity','seo-distribution-system':'SEO & Distribution','seo-indexation-baseline':'SEO & Distribution','attention-economy-ai-2026':'Attention Economy'};
   return [...new Set(sitemapEntries().map(e=>e.path))].map(p=>{
     const match=p.match(/^\/(?:en\/)?articles\/([^/]+)$/),a=match&&articleBySlug.get(match[1]);
     const slug=a?.slug||'',cluster=slug==='mao-muscular-architecture'?'MAO':clusters[slug]||(a?.rubric==='mao'?'MAO':a?.rubric|| (p.includes('seo-radar')?'SEO & Distribution':p.includes('predictions')?'Prediction OS':p.includes('income-desk')||p.includes('opportunities')?'Income Intelligence':p.includes('ai-index')?'AI Index':p.includes('ai-film-awards')?'AI Film Awards':p.includes('/rubrics/mao')?'MAO':'Site'));
-    return {url:PUBLIC_ORIGIN+p,lang:p.startsWith('/en/')?'en':'ru',cluster,title:a?.title||p};
+    return {url:PUBLIC_ORIGIN+p,lang:p.startsWith('/en/')?'en':'ru',cluster,title:a?(p.startsWith('/en/')?localiseArticle(a,'en').title:a.title):p};
   });
 }
 function seoAttribution() {
@@ -1000,6 +1016,17 @@ function logIndexDoctor(){
   for(const x of pending)console.log('[SEO Radar] Index Doctor '+JSON.stringify({path:new URL(x.url).pathname,verdict:x.index.status.verdict,coverage:x.index.status.coverageState,diagnosis:diagnose(x).code,canonicalMatches:x.index.status.googleCanonical?x.index.status.googleCanonical===x.url:null}));
   lastDoctorStamp=inspection.updatedAt;
 }
+async function collectTechnicalAudit(){
+  const day=new Date(Date.now()-3600000).toISOString().slice(0,10), inventory=seoInventory();
+  const fingerprint=createHash('sha256').update(JSON.stringify(inventory.map(x=>x.url))).digest('hex');
+  const prior=readJson(SEO_TECH_FILE);
+  if(prior?.day===day&&prior.fingerprint===fingerprint)return;
+  const result=await runTechnicalAudit(inventory,{origin:PUBLIC_ORIGIN});
+  writeJson(SEO_TECH_FILE,{...result,day,fingerprint});
+  recordSeoActivity('technical',result.counts.ok+'/'+result.counts.total+' HTTP 200; '+result.counts.flagged+' flagged');
+  console.log('[SEO Radar] Technical audit saved ('+result.counts.ok+'/'+result.counts.total+' HTTP 200; '+result.counts.flagged+' flagged)');
+  for(const x of result.results.filter(x=>x.issues.length))console.log('[SEO Radar] Technical issue '+JSON.stringify({path:new URL(x.url).pathname,http:x.http,issues:x.issues,inlinks:x.inlinks}));
+}
 function archiveSeoResearch(){
   const raw=readJson(INTELLIGENCE_FILE),inspection=readJson(INSPECTION_FILE),inventory=seoInventory(),attribution=seoAttribution();
   const versions=published().flatMap(a=>[{url:PUBLIC_ORIGIN+'/articles/'+a.slug,version:versionOf(a),title:a.seoTitle||a.title},...(hasEnglish(a)?[{url:PUBLIC_ORIGIN+'/en/articles/'+a.slug,version:versionOf(localiseArticle(a,'en')),title:localiseArticle(a,'en').seoTitle||localiseArticle(a,'en').title}]:[])]);
@@ -1012,14 +1039,14 @@ function startSeoMaintenance() {
     if (running) return;
     running = true;
     try {
-      const tasks = [['IndexNow', notifyIndexNow()]];
+      const tasks = [['IndexNow', notifyIndexNow()],['Technical audit',collectTechnicalAudit()]];
       if (SEARCH_CONSOLE_CREDENTIALS) tasks.push(['Search history', collectSearchHistory()],['Search intelligence', collectIntelligence()],['Index map',collectInspectionMap()]);
       await Promise.all(tasks.map(([name, task]) => task.catch(error => {
         const reason = error.code || (name === 'IndexNow' && /^IndexNow HTTP \d+$/.test(error.message) ? error.message : 'request failed');
         console.warn(`[SEO Radar] ${name}: ${reason}`);
         recordSeoActivity('failure',name+': '+reason,'error');
       })));
-      if(SEARCH_CONSOLE_CREDENTIALS){try{archiveSeoResearch();logIndexDoctor()}catch{recordSeoActivity('failure','Research archive or diagnostic write failed','error')}}
+      if(SEARCH_CONSOLE_CREDENTIALS){try{archiveSeoResearch();logIndexDoctor();const reports=seoResearch.persistReports();if(reports.length){recordSeoActivity('report','Saved '+reports.join(', '));console.log('[SEO Radar] Research reports saved ('+reports.join(', ')+')')}}catch{recordSeoActivity('failure','Research archive or diagnostic write failed','error')}}
     } finally {
       running = false;
     }
