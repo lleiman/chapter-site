@@ -13,7 +13,7 @@ RU/EN for each issue, stable ID, verified sources, status and corrections. Dates
 | ID | Target / status | RU / EN topic | Purpose |
 |---|---|---|---|
 | 001 | 2026-11-29 published | Архитектура тела / How Training Shapes the Architecture of the Body | Framework v0.1, H1–H3. /articles/mao-muscular-architecture |
-| 002 | 2026-12-01 release candidate; verify live | Парадокс пампа / The Pump Paradox | Acute vs durable volume; H4, pilot. /articles/mao-pump-paradox |
+| 002 | 2026-12-01 published; RU/EN and both rubric listings verified | Парадокс пампа / The Pump Paradox | Acute vs durable volume; H4, pilot. /articles/mao-pump-paradox |
 | 003 | Dec 3 planned | Геометрия мышечного роста / Geometry of Muscle Growth | Regional growth and measurement limits. |
 | 004 | Dec 6 planned | Амплитуда как инструмент архитектуры / Range of Motion | Joint angles vs muscle length, full and partial ROM. |
 | 005 | Dec 9 planned | Цена большого веса / The Cost of Heavy Loads | Strength specificity and technique tradeoffs. |
@@ -47,3 +47,6 @@ Before data collection: predefine endpoints, meaningful differences, reliability
 MAO Protocol, MAO Index (A architecture, S strength, E endurance, M mobility, C coordination, T tissue stability, P proportions), Body Map, Exercise Atlas, Longevity and Research Database. Separate metrics and uncertainty first; build only after feasibility/evidence review.
 ## Continuation
 Next after 002: issue 003, verify current literature; parallel: define EXP-03/04 measurement reliability. No original results or validated composite index yet. Dates after 002 proposed. Update this file after each verified release or hypothesis change.
+
+## Release log
+2026-12-01: MAO-002 live RU/EN, both rubric lists contain issue 002, H4 and article body present, canonical and OG metadata present. Commit 1a694397245575d0ebe00d70593b5c3bee48ff02. Full local npm tests and binary OG image checks not run in connector session. Next issue 003; experiments remain planned.
