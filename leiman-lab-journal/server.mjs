@@ -919,7 +919,7 @@ function sitemapEntries() {
     {path:'/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
     {path:'/about'},
     ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-12-01',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
-    {path:'/ai-index',lastmod:articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
+    {path:'/ai-index',lastmod:articleBySlug.get('ai-index-december-2026')?.date||articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
     {path:'/ai-film-awards',lastmod:'2026-11-10'},
     {path:'/predictions',lastmod:'2026-11-25'},
     {path:'/income-desk',lastmod:'2026-11-19',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
@@ -941,7 +941,7 @@ function sitemapEntries() {
 }
 
 function seoInventory() {
-  const clusters = {'mao':'MAO','ai-index-2026':'AI Index','ai-film-competitions-2026':'AI Film Awards','ai-income-opportunities':'Income Intelligence','security-gap-ai-2026':'Cybersecurity','after-black-october':'Cybersecurity','black-october':'Cybersecurity','seo-distribution-system':'SEO & Distribution','seo-indexation-baseline':'SEO & Distribution','attention-economy-ai-2026':'Attention Economy'};
+  const clusters = {'mao':'MAO','ai-index-2026':'AI Index','ai-index-december-2026':'AI Index','ai-film-competitions-2026':'AI Film Awards','ai-income-opportunities':'Income Intelligence','security-gap-ai-2026':'Cybersecurity','after-black-october':'Cybersecurity','black-october':'Cybersecurity','seo-distribution-system':'SEO & Distribution','seo-indexation-baseline':'SEO & Distribution','attention-economy-ai-2026':'Attention Economy'};
   return [...new Set(sitemapEntries().map(e=>e.path))].map(p=>{
     const match=p.match(/^\/(?:en\/)?articles\/([^/]+)$/),a=match&&articleBySlug.get(match[1]);
     const slug=a?.slug||'',cluster=slug==='mao-muscular-architecture'?'MAO':clusters[slug]||(a?.rubric==='mao'?'MAO':a?.rubric|| (p.includes('seo-radar')?'SEO & Distribution':p.includes('predictions')?'Prediction OS':p.includes('income-desk')||p.includes('opportunities')?'Income Intelligence':p.includes('ai-index')?'AI Index':p.includes('ai-film-awards')?'AI Film Awards':p.includes('/rubrics/mao')?'MAO':'Site'));
@@ -1353,7 +1353,7 @@ const server = http.createServer((req,res)=>{
   }
    if(pathname==='/ai-index'||pathname==='/ai-index/'){
      const content=readFileSync(path.join(PUBLIC,'assets','ai-index.html'),'utf8');
-     return write(res,200,page({content,title:'AI Index: какую нейросеть для чего использовать — Leiman Lab',description:'Независимый путеводитель по моделям ИИ: 20 систем, 14 сценариев, сравнение, калькулятор затрат, первоисточники и протокол испытаний. 4 ноября 2026.',canonical:origin+'/ai-index',cover:origin+socialCover(articleBySlug.get('ai-index-2026')),extraStylesheet:'/assets/ai-index.css',bodyData:' data-page="ai-index"',schema:{'@context':'https://schema.org','@type':'TechArticle',headline:'Какую нейросеть для чего использовать',datePublished:'2026-11-04',dateModified:'2026-11-04',author:{'@type':'Person',name:'Лев Лейман'},publisher:{'@type':'Organization',name:'Leiman Lab'},inLanguage:'ru'}}));
+     return write(res,200,page({content,title:'AI Index: какую нейросеть для чего использовать — Leiman Lab',description:'Независимый путеводитель по моделям ИИ: Каталог ИИ-моделей: 14 сценариев, бесплатные API, открытые веса, локальный запуск, сравнение и калькулятор затрат. Срез 2 декабря 2026.',canonical:origin+'/ai-index',cover:origin+socialCover(articleBySlug.get('ai-index-2026')),extraStylesheet:'/assets/ai-index.css',bodyData:' data-page="ai-index"',schema:{'@context':'https://schema.org','@type':'TechArticle',headline:'Какую нейросеть для чего использовать',datePublished:'2026-11-04',dateModified:'2026-12-02',author:{'@type':'Person',name:'Лев Лейман'},publisher:{'@type':'Organization',name:'Leiman Lab'},inLanguage:'ru'}}));
    }
   // Generate proper PNG Open Graph previews for articles with SVG editorial covers.
   const rasterOg=pathname.match(/^\/og\/(?:(en)\/)?([a-z0-9-]+)\.png$/);

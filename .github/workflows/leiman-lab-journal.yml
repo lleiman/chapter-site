@@ -3,6 +3,8 @@ name: Leiman Lab Journal — verify
 on:
   push:
     branches: [leiman-lab-journal]
+  pull_request:
+    branches: [leiman-lab-journal]
   workflow_dispatch:
 
 jobs:
@@ -25,6 +27,11 @@ jobs:
 
       - name: Validate server syntax
         run: npm run check
+
+      - name: Run journal and distribution tests
+        run: |
+          npm test
+          npm run test:distribution
 
       - name: Smoke test pages and Telegram thumbnails
         run: |

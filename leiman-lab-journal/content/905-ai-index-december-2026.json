@@ -1,0 +1,385 @@
+{
+  "slug": "ai-index-december-2026",
+  "issue": "905",
+  "rubric": "ai",
+  "section": "RESEARCH / AI INDEX 002",
+  "date": "2026-12-02",
+  "dateLabel": "02 DEC 2026",
+  "title": "Какую нейросеть для чего использовать в 2026 году: новый обзор",
+  "headline": "Какую нейросеть для чего использовать в 2026 году: новый обзор",
+  "seoTitle": "Какую нейросеть для чего использовать в 2026 году: декабрьский обзор",
+  "cardTitle": "AI Index / Декабрь 2026",
+  "summary": "Декабрьский AI Index: новые модели ИИ, бесплатные API, открытые веса, локальные нейросети, лицензии и выбор инструментов для работы.",
+  "description": "Декабрьский AI Index: новые модели ИИ, бесплатные API, открытые веса, локальные нейросети, лицензии и выбор инструментов для работы.",
+  "deck": "Декабрьский AI Index: новые модели ИИ, бесплатные API, открытые веса, локальные нейросети, лицензии и выбор инструментов для работы.",
+  "readingMinutes": 6,
+  "cover": "/assets/ai-index-002-ru.svg",
+  "tags": [
+    "ИИ",
+    "AI Index",
+    "нейросети",
+    "локальные модели",
+    "бесплатные нейросети"
+  ],
+  "featured": false,
+  "draft": false,
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "4 ноября я опубликовал первый AI Index: карту нейросетей по рабочим задачам с каталогом, сравнением и калькулятором стоимости результата. С тех пор сменились несколько поколений флагманских моделей, появились новые варианты с открытыми весами и специализированные системы. В декабрьском обзоре хочу ответить на практический вопрос: какую часть работы уже можно делать бесплатно или на собственном оборудовании?",
+      "links": [
+        {
+          "label": "Ноябрьское исследование",
+          "url": "/articles/ai-index-2026"
+        },
+        {
+          "label": "Открыть AI Index",
+          "url": "/ai-index"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Что появилось за месяц"
+    },
+    {
+      "type": "p",
+      "text": "9 ноября Anthropic представила Claude Fable 5.2 и Mythos 5.2. 17 ноября OpenAI выпустила GPT-6.2 Astra и Sol в API, а Microsoft представила MAI Image 2.7. На следующий день Google объявила Gemini 4 Neon, предназначенную в том числе для мультимодальных и агентных задач. [1–4]"
+    },
+    {
+      "type": "p",
+      "text": "В ноябрьской статье лидером Artificial Analysis Intelligence Index v5 была Gemini 4 Carbon. Уже 23 ноября в версии v5.0.1 лидировала Claude Fable 5.2 (Max, Default Fallback), 65 баллов, а GPT-6.2 Astra (Max) получила 62. Это исторический срез внешнего рейтинга. Смена версии методики и конфигурации не позволяет интерпретировать разницу как прямое улучшение на определённое число баллов. [13]"
+    },
+    {
+      "type": "p",
+      "text": "Для исследования я бы сравнивал Astra, Fable и Neon на одинаковом наборе источников. Для типовой разработки и редакторской работы начал бы с Sol и проверил, где более дорогая модель действительно сокращает число переделок. Это рекомендации для испытаний, а не результаты собственных тестов."
+    },
+    {
+      "type": "h2",
+      "text": "Бесплатная модель и бесплатный сервис"
+    },
+    {
+      "type": "p",
+      "text": "OpenRouter показывает бесплатные маршруты Nemotron 3 Ultra, ERNIE 5.5 Flash Preview и Nemotron 3.5 Super VL. У первых двух на дату проверки указаны нулевые цены входных и выходных токенов. Рейтинг популярности бесплатных моделей основан на трафике API и ничего сам по себе не говорит о качестве ответа. Бесплатные маршруты могут иметь лимиты, очереди и менять условия доступа. [8]",
+      "links": [
+        {
+          "label": "Актуальная коллекция бесплатных моделей",
+          "url": "https://openrouter.ai/collections/free-models"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Я разделяю четыре признака: бесплатный облачный доступ, открытые веса, самостоятельное развёртывание и лицензия. Модель может иметь открытые веса, но требовать дорогого сервера. И наоборот: бесплатный облачный интерфейс может работать на закрытой модели, причём данные уходят провайдеру. Перед коммерческим применением нужно проверить условия конкретной версии и сервиса."
+    },
+    {
+      "type": "h2",
+      "text": "Что можно запускать локально"
+    },
+    {
+      "type": "p",
+      "text": "20 ноября Thinking Machines Lab выпустила Inkling 2 Mini. В карточке указаны 26,4 млрд параметров, 5,4 млрд активных с учётом повторных проходов, текстовые и визуальные входы, контекст до миллиона токенов, лицензия Apache 2.0. Это интересный кандидат для самостоятельного развёртывания, но требования к памяти и скорость на конкретном компьютере ещё предстоит измерить. 1 декабря Amazon выпустила Ergo-1.0 и сделала веса доступными для самостоятельного размещения. Это не означает, что модель поместится на ноутбук. [5, 6]"
+    },
+    {
+      "type": "p",
+      "text": "Для первых локальных экспериментов можно начать с Gemma 4 E4B, Qwen 3.5 4B или DeepSeek-R1 7B из библиотеки Ollama, а при наличии подходящего оборудования рассмотреть gpt-oss-20b. Важно не перепутать компактный дистиллят с полной моделью и не принять размер файла весов за полное потребление памяти. [9]"
+    },
+    {
+      "type": "p",
+      "text": "Грубая нижняя оценка памяти весов плотной модели на 8 млрд параметров при четырёх битах на параметр составляет 4 ГБ. К ней добавляются служебные данные, контекст, буферы движка и другие компоненты. На практике надо проверять конкретную сборку, а не обещать запуск любой модели на устройстве с 8 ГБ памяти."
+    },
+    {
+      "type": "h2",
+      "text": "Изображения, видео, звук и работа с медиатекой"
+    },
+    {
+      "type": "p",
+      "text": "MAI Image 2.7 стоит включить в испытания на точное редактирование готового изображения. Для локальной генерации есть FLUX.1 Schnell с Apache 2.0. Для видео — Wan 2.2 TI2V-5B, для расшифровки речи — Whisper с MIT-лицензией на код и веса. Эти модели не являются прямыми эквивалентами самых новых облачных продуктов: у них разные возможности, ограничения и требования к оборудованию. [4, 10–12]"
+    },
+    {
+      "type": "p",
+      "text": "30 ноября Mistral представила Clipstral — модель эмбеддингов на 1,2 млрд параметров, которая помещает текст, изображения и видео в общее пространство представлений. Она интересна для продакшена: поиск по большой коллекции кадров и роликов по текстовому описанию может экономить время ещё до генерации. Clipstral не создаёт изображения и не заменяет видеогенератор. [7]"
+    },
+    {
+      "type": "h2",
+      "text": "Как я буду сравнивать инструменты"
+    },
+    {
+      "type": "p",
+      "text": "Для текста нужен набор документов с проверяемыми ответами, для изображения — одинаковая исходная сцена и точечная правка, для видео — одинаковый кадр и описание движения. В каждом случае считаем долю пригодных результатов, время оператора и итоговую стоимость. Например, если одна генерация стоит $0,10 и принимается одна из пяти, ожидаемая стоимость генераций на один пригодный результат равна $0,50, без учёта труда и при постоянной вероятности успеха."
+    },
+    {
+      "type": "p",
+      "text": "AI Index обновляется отдельными срезами. В каталоге теперь выделены бесплатные маршруты, открытые веса и кандидаты для локального запуска; непроверенные условия помечены отдельно. Это редакционная выборка, а не полный реестр всех моделей. Собственные испытания ещё не проведены, поэтому я не присваиваю моделям баллы лаборатории.",
+      "links": [
+        {
+          "label": "Каталог, сравнение и калькулятор",
+          "url": "/ai-index"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Для личного рабочего стека я бы оставил облачную модель для сложных исследований, локальную для повторяемых операций и отдельные специализированные инструменты для изображения, видео и звука. Стоимость такого стека имеет смысл сравнивать по реальному объёму работы, а не по количеству подписок."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "OpenAI — Model Release Notes",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Google — Gemini 4 Neon",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Microsoft — MAI Image 2.7",
+      "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Thinking Machines Lab — Inkling 2 Mini Model Card",
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "AWS — Amazon Ergo-1.0 Model Card",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Mistral — Multimodal Embed / Clipstral",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "OpenRouter — Free Models, December 2026",
+      "url": "https://openrouter.ai/collections/free-models",
+      "type": "LIVE CATALOGUE"
+    },
+    {
+      "title": "Ollama — Model Library",
+      "url": "https://ollama.com/library",
+      "type": "LIVE CATALOGUE"
+    },
+    {
+      "title": "Black Forest Labs — FLUX.1 Schnell",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Wan-AI — Wan2.2 TI2V-5B",
+      "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "OpenAI — Whisper",
+      "url": "https://github.com/openai/whisper",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Artificial Analysis — Intelligence Index",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+      "type": "INDEPENDENT BENCHMARK"
+    }
+  ],
+  "sourcesLabel": "ИСТОЧНИКИ / SOURCES",
+  "sourceNote": "Срез на 2 декабря 2026. Данные разработчиков и внешнего индекса, собственные тесты не проведены. Квоты и цены динамические.",
+  "translations": {
+    "en": {
+      "title": "Which AI Model Should You Use in 2026? December Update",
+      "headline": "Which AI Model Should You Use in 2026? December Update",
+      "seoTitle": "Which AI Model Should You Use in 2026? December Update",
+      "cardTitle": "AI Index / December 2026",
+      "summary": "December AI Index: new AI models, free APIs, open weights, local AI, licensing and task-based tool selection.",
+      "description": "December AI Index: new AI models, free APIs, open weights, local AI, licensing and task-based tool selection.",
+      "deck": "December AI Index: new AI models, free APIs, open weights, local AI, licensing and task-based tool selection.",
+      "section": "RESEARCH / AI INDEX 002",
+      "readingMinutes": 6,
+      "cover": "/assets/ai-index-002-en.svg",
+      "tags": [
+        "AI",
+        "AI Index",
+        "local AI",
+        "free AI models"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "On November 4, I published the first AI Index: a task-oriented map of AI systems, with a catalogue, comparison tool and cost-per-usable-output calculator. Since then, new flagship models, open-weight alternatives and specialized systems have arrived. This December review asks how much work can already be done without paying for cloud inference, or on hardware we control.",
+          "links": [
+            {
+              "label": "November review",
+              "url": "/en/articles/ai-index-2026"
+            },
+            {
+              "label": "Open AI Index (Russian)",
+              "url": "/ai-index"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "What arrived over the past month"
+        },
+        {
+          "type": "p",
+          "text": "Anthropic announced Claude Fable 5.2 and Mythos 5.2 on November 9. On November 17, OpenAI released GPT-6.2 Astra and Sol in the API, while Microsoft introduced MAI Image 2.7. Google announced Gemini 4 Neon the following day for multimodal and agentic workflows, among other uses. [1–4]"
+        },
+        {
+          "type": "p",
+          "text": "The November article recorded Gemini 4 Carbon as the leader of Artificial Analysis Intelligence Index v5. In the November 23 snapshot of v5.0.1, Claude Fable 5.2 (Max, Default Fallback) scored 65 and GPT-6.2 Astra (Max) scored 62. This is a historical external benchmark snapshot. Changes in methodology and configuration prevent interpreting the difference as a direct improvement of a fixed number of points. [13]"
+        },
+        {
+          "type": "p",
+          "text": "For research, I would compare Astra, Fable and Neon using the same sources. For everyday development and editorial work, I would start with Sol and test where a more expensive model genuinely reduces rework. These are candidates for evaluation, not results of our own tests."
+        },
+        {
+          "type": "h2",
+          "text": "Free models versus free services"
+        },
+        {
+          "type": "p",
+          "text": "OpenRouter lists free routes for Nemotron 3 Ultra, ERNIE 5.5 Flash Preview and Nemotron 3.5 Super VL. At the time of review the first two listed zero-priced input and output tokens. Its popularity ranking reflects API traffic, not response quality. Free routes may have changing quotas, queues or availability. [8]",
+          "links": [
+            {
+              "label": "Current free model collection",
+              "url": "https://openrouter.ai/collections/free-models"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "I distinguish four attributes: free hosted access, open weights, self-hosting and licensing. A model with open weights can require an expensive server; a free hosted service can run a proprietary model and transmit data to its provider. Check the exact version and service terms before commercial use."
+        },
+        {
+          "type": "h2",
+          "text": "What can run locally"
+        },
+        {
+          "type": "p",
+          "text": "Thinking Machines Lab released Inkling 2 Mini on November 20. Its model card specifies 26.4 billion parameters, 5.4 billion active parameters including repeated passes, text and image inputs, up to one million tokens of context and an Apache 2.0 license. It is a candidate for self-hosting, but memory and speed on individual computers remain to be measured. Amazon released Ergo-1.0 on December 1 with downloadable weights for self-hosting. That does not imply laptop compatibility. [5, 6]"
+        },
+        {
+          "type": "p",
+          "text": "For initial local experiments, consider Gemma 4 E4B, Qwen 3.5 4B or DeepSeek-R1 7B from Ollama, and gpt-oss-20b when hardware permits. A compact distillation is not the full model, and a weight file is not the whole memory budget. [9]"
+        },
+        {
+          "type": "p",
+          "text": "A rough lower bound for the weights of a dense eight-billion-parameter model at four bits per parameter is 4 GB. Metadata, context caches, runtime buffers and other components require additional memory. Test the actual build instead of promising that any model will run on an 8 GB machine."
+        },
+        {
+          "type": "h2",
+          "text": "Images, video, sound and media retrieval"
+        },
+        {
+          "type": "p",
+          "text": "MAI Image 2.7 belongs on the shortlist for precise edits to existing images. For local image generation, FLUX.1 Schnell has an Apache 2.0 license. Wan 2.2 TI2V-5B offers local video generation; Whisper offers transcription with MIT-licensed code and weights. These are not automatically equivalent to the latest hosted systems: capabilities, limits and hardware needs differ. [4, 10–12]"
+        },
+        {
+          "type": "p",
+          "text": "On November 30, Mistral announced Clipstral, a 1.2-billion-parameter embedding model that represents text, images and video in a shared space. For production, retrieving footage from a large collection by text description could save time before generation even begins. Clipstral does not generate images or replace video generation. [7]"
+        },
+        {
+          "type": "h2",
+          "text": "How I intend to compare the tools"
+        },
+        {
+          "type": "p",
+          "text": "For text, use a fixed document set with verifiable answers; for image editing, use the same source frame and requested change; for video, use the same frame and motion description. Measure usable-output rate, operator time and final cost. If a generation costs $0.10 and one in five attempts is accepted, expected generation cost per usable result is $0.50 before labor, assuming constant success probability."
+        },
+        {
+          "type": "p",
+          "text": "The AI Index now separates free routes, open weights and candidates for local execution; unverified access conditions are labeled separately. This is a curated selection, not an exhaustive registry. No independent Leiman Lab model tests have yet been completed, so I am not assigning laboratory scores.",
+          "links": [
+            {
+              "label": "Catalogue, comparisons and calculator (Russian)",
+              "url": "/ai-index"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For a personal working stack, I would keep a hosted model for demanding research, a local model for repetitive operations and specialized tools for images, video and sound. Compare the cost of this stack against actual workloads rather than the number of subscriptions."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Gemini 4 Neon",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Microsoft — MAI Image 2.7",
+          "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Thinking Machines Lab — Inkling 2 Mini Model Card",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "AWS — Amazon Ergo-1.0 Model Card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Multimodal Embed / Clipstral",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenRouter — Free Models, December 2026",
+          "url": "https://openrouter.ai/collections/free-models",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Ollama — Model Library",
+          "url": "https://ollama.com/library",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan-AI — Wan2.2 TI2V-5B",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — Intelligence Index",
+          "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+          "type": "INDEPENDENT BENCHMARK"
+        }
+      ],
+      "sourcesLabel": "SOURCES",
+      "sourceNote": "Snapshot dated December 2, 2026. Developer disclosures and external benchmarks; no original comparative tests. Quotas and prices may change.",
+      "translationPublished": "2026-12-02"
+    }
+  }
+}
