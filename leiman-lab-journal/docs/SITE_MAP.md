@@ -42,3 +42,6 @@ PAPER v2 is mandatory for all editorial routes, including home, rubric, lists/ta
 
 ## Дистрибуция
 Обязательная политика: [DISTRIBUTION_RULES.md](DISTRIBUTION_RULES.md). /seo-radar — реестр кампаний, /analytics — агрегаты; проверять фактическую реализацию, не считать запланированные функции готовыми.
+
+## AI Index December 2026 (release candidate)
+- Proposed new issue `/articles/ai-index-december-2026` and `/en/articles/ai-index-december-2026`, same AI Index product route; separate free API, open weights, local/self-host filters and curated catalogue. See `AI_INDEX_DECEMBER_2026.md` for source verification and release gate. This entry records candidate changes, not a verified production release.
