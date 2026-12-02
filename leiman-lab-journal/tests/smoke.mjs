@@ -6,6 +6,7 @@ import { testInternationalSources } from './international-sources.mjs';
 import { testOpportunityV2 } from './opportunity-v2.mjs';
 import { testCashPrizeDiscovery } from './bounty-search.mjs';
 import { indexNowKey, indexNowKeyPath, submitIndexNow } from '../indexnow.mjs';
+import { publishedCashAwards } from '../cash-awards.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -193,10 +194,11 @@ async function cashPrizeRoutesTest(){
  const endpoint=await get('/api/income/prizes/top');
  assert.equal(endpoint.status,200,'cash prize shortlist should load');
  const data=await endpoint.json();
- assert.equal(data.results.length,5);
+ const expected=publishedCashAwards(JSON.parse(readFileSync('content/cash-awards.json','utf8')));
+ assert.deepEqual(data.results.map(r=>r.id),expected.map(r=>r.id),'live shortlist follows current deadline and verification rules');
  assert.ok(data.results.every(r=>r.cashAward>0&&r.cashCurrency==='USD'),'all displayed prizes have stated money');
  assert.ok(data.results.every(r=>r.cashEvidence.startsWith('official_')&&!r.paymentGuaranteed));
- assert.ok(data.results.some(r=>r.id==='heygen-video-contest-2026'));
+ assert.ok(data.results.every(r=>r.deadlineDate>=new Date().toISOString().slice(0,10)),'expired awards must never appear');
  assert.ok(data.results.every(r=>!/(crypto|web3|akool|hackerone|github)/i.test(r.title)));
  for(const locale of ['/en/income-desk','/income-desk']){
   const page=await (await get(locale)).text();
@@ -213,13 +215,13 @@ async function cashPrizeRoutesTest(){
     locale+' collapsible See more initially closed');
   assert.ok(page.includes('id="id-feature-grants-results"'),locale+' dynamically loaded grant preview');
 
-  assert.equal((page.match(/<details class="id-award-row">/g)||[]).length,5,
-    'five compact editable prize details rows should render before JS');
-  assert.equal((page.match(/<summary class="id-award-summary">/g)||[]).length,5,
+  assert.equal((page.match(/<details class="id-award-row">/g)||[]).length,expected.length,
+    'currently eligible prize details rows should render before JS');
+  assert.equal((page.match(/<summary class="id-award-summary">/g)||[]).length,expected.length,
     'amounts, deadlines and organisers should be scannable without expansion');
-  assert.ok(page.includes('id-awards-footnote'),'conditional payout caveat should appear once beneath list');
+  if(expected.length)assert.ok(page.includes('id-awards-footnote'),'conditional payout caveat should appear once beneath list');
 
-  assert.ok(page.includes('HeyGen')&&page.includes('Higgsfield')&&page.includes('Runway'),'server renders real organiser prizes on first paint');
+  for(const r of expected)assert.ok(page.includes(r.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')),'current organiser prize rendered: '+r.id);
   assert.ok(page.includes('id="id-funded-grant-form"'),'official monetary grant search');
   assert.ok(page.includes('/assets/income-bounties.js'),'money grant browser logic');
   assert.ok(!page.includes('id="id-bounty-form"'),'old Github bounty widget must be removed');
