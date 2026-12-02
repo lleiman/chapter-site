@@ -612,6 +612,15 @@ async function aiIndexTests() {
     assert.equal(result.status, 200, asset + ' available');
     assert.ok((await result.text()).length > 100);
   }
+  assert.ok(index.includes('id="ai-access"'),'access classification control');
+  const indexJS=await html('/assets/ai-index.js');
+  for(const token of ['free-api','open-weights','self-host','local','inkling2mini','fluxschnell','ergo']) assert.ok(indexJS.includes(token),'AI index data: '+token);
+  for(const route of ['/articles/ai-index-december-2026','/en/articles/ai-index-december-2026']) {
+    const res=await get(route); assert.equal(res.status,200,route);
+    const page=await res.text(); assert.ok(page.includes('data-theme="paper"'),route+' paper');
+    assert.ok(page.includes('Inkling 2 Mini')&&page.includes('/ai-index'),route+' content');
+    assert.ok(page.includes('property="og:image"'),route+' OG');
+  }
   const aiArticle = await get('/articles/ai-index-2026');
   assert.equal(aiArticle.status, 200);
   const article = await aiArticle.text();

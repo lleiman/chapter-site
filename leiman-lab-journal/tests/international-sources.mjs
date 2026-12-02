@@ -37,7 +37,7 @@ export async function testInternationalSources(){
  assert.equal(second.body.sourceStatus,'cached');
  assert.equal(calls,1,'grant requests should be cached');
  const outage=createGrantSearch({fetcher:async()=>{throw Error('network')}});
- const fail=await outage.search({q:'distinct topic'},'test-fail');
+ const fail=await outage.search({q:'research'},'test-client');
  assert.equal(fail.status,503);
  assert.deepEqual(fail.body.results,[],'no fabricated grants on outage');
 
@@ -66,7 +66,9 @@ export async function testInternationalSources(){
  const ukAgain=await ukEngine.search({q:'research'},'uk-tester');
  assert.equal(ukCalls,1,'UK snapshot cache is shared across keywords');
  assert.equal(ukAgain.body.sourceStatus,'cached');
- const ukUnavailable=await createUkTenders({fetcher:async()=>{throw Error('unavailable')}}).search({q:'finance'},'uk-outage');
+ let outageCalls=0;
+ const ukUnavailable=await createUkTenders({fetcher:async()=>{outageCalls++;throw Error('unavailable')}}).search({q:'digital'},'uk-tester');
+ assert.equal(outageCalls,1,'a new UK provider instance must not inherit a previous instance cache');
  assert.equal(ukUnavailable.status,503);assert.deepEqual(ukUnavailable.body.results,[]);
 
  console.log('✓ verified international source policy registry, grant search, eligibility caveats and outage handling');

@@ -5,7 +5,6 @@
  */
 import {createHash} from 'node:crypto';
 const ENDPOINT='https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages';
-const cache=new Map(),rate=new Map();
 const TTL=45*60*1000;
 const str=(v,n=250)=>String(v??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 export function normalizeTender(release){
@@ -34,6 +33,8 @@ export function normalizeTender(release){
   checkedAt:new Date().toISOString()};
 }
 export function createUkTenders({fetcher=globalThis.fetch}={}){
+ // Cache and rate limits belong to this provider instance, including injected test fetchers.
+ const cache=new Map(),rate=new Map();
  async function search({q='',days=4}={},client='anonymous'){
   const k=createHash('sha256').update(String(client)).digest('hex'),now=Date.now();
   let v=rate.get(k)||{from:now,n:0};

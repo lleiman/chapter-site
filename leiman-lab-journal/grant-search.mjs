@@ -6,7 +6,6 @@
 import {createHash} from 'node:crypto';
 const endpoint='https://api.grants.gov/v1/api/search2';
 const TIMEOUT_MS=11000, CACHE_MS=45*60*1000, MAX_ENTRIES=35;
-const cache=new Map(),rate=new Map();
 function text(v,n=300){return String(v??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,n)}
 function date(v){
  const s=String(v||'').trim();
@@ -33,6 +32,8 @@ export function normalizeGrant(op){
    checkedAt:new Date().toISOString(),verification:'official_search_listing'};
 }
 export function createGrantSearch({fetcher=globalThis.fetch}={}){
+ // Cache and rate limits belong to this provider instance, including injected test fetchers.
+ const cache=new Map(),rate=new Map();
  async function search({q='',page=1,rows=20}={},client='anonymous'){
   const k=createHash('sha256').update(String(client)).digest('hex'),now=Date.now();
   const record=rate.get(k)||{time:now,n:0};

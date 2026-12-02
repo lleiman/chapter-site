@@ -38,3 +38,6 @@ Release gate: local git clone failed DNS; npm install/check/test, visual checks 
 Полный обзор: https://leimanlab.com/articles/ai-index-december-2026?utm_source=vc&utm_medium=referral&utm_campaign=ai-index-december-2026&utm_content=vc-post-01
 
 Интерактивный каталог: https://leimanlab.com/ai-index?utm_source=vc&utm_medium=referral&utm_campaign=ai-index-december-2026&utm_content=vc-catalog-01
+
+## 2026-12-02 — CI remediation
+Initial PR checks passed npm run check but failed tests/international-sources.mjs:70 (UK outage expected 503, actual 200). Root cause: module-wide cache reused across separate factory instances with different fetchers. Both UK tenders and US grants now scope cache/rate limits per provider instance; production singleton behavior is preserved. Strengthened outage regression tests to use the same search/client with a distinct instance, and added December article and catalogue smoke checks. CI and deployment status pending at time of commit; no production state touched.
