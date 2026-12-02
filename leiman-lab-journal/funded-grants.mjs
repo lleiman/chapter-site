@@ -7,7 +7,6 @@ const DETAIL_URL='https://api.grants.gov/v1/api/fetchOpportunity';
 const MAX_DETAILS=14,CACHE_MS=45*60*1000;
 const BLOCKED=/(?:\bcrypto(?:currency|currencies)?\b|\bweb3\b|\bblockchain\b|\btoken sale\b|\bNFTs?\b|\bDeFi\b|\bdigital assets?\b|\bsecurity bounty\b|\bbug bounty\b)/i;
 const NON_CASH=/(?:\bindemnity\b|\bindemnification\b|\binsurance coverage\b|\bloan guarantee\b|\bguaranteed loan\b|\bnoncash\b|\bnon[- ]cash\b|\bin[- ]kind only\b)/i;
-const cache=new Map(),rate=new Map();
 const money=s=>{
  if(typeof s==='number')return Number.isFinite(s)&&s>0?s:null;
  if(typeof s!=='string'||!/^\s*\$?[\d,]+(?:\.\d{1,2})?\s*$/.test(s))return null;
@@ -35,6 +34,8 @@ export function grantWithPublishedMoney(base,payload){
   notice:'The funding ceiling is a maximum available award under programme rules, not a prize, personal payment, or expected earnings.'};
 }
 export function createFundedGrantRadar({grantSearch,fetcher=globalThis.fetch}){
+ // Keep provider-specific state isolated across factory instances.
+ const cache=new Map(),rate=new Map();
  if(!grantSearch||typeof grantSearch.search!=='function')throw Error('grantSearch dependency required');
  async function search({q='art',page=1}={},client='anonymous'){
   const keyword=String(q||'').replace(/[<>]/g,'').trim().slice(0,75);

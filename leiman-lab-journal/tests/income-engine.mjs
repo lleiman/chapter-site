@@ -60,7 +60,7 @@ export async function testIncomeEngine(){
  const out=await engine.findJobs({q:'designer',country:'DE'},'test-b');
  assert.equal(out.body.results.length,0,'ineligible country jobs must not appear');
  const noProvider=createIncomeEngine({fetcher:async()=>{throw Error('network unavailable')}});
- const failed=await noProvider.findJobs({q:'a not cached query'},'test-c');
+ const failed=await noProvider.findJobs({q:'designer',skills:'Figma',country:'US'},'test-a');
  assert.equal(failed.status,503);
  assert.equal(failed.body.results.length,0,'must never invent listings');
  const plan=engine.plan({title:'Interactive exhibition',brief:'We need scientific research, interactive development, visual design and quality review.',budget:20000,currency:'USD'});

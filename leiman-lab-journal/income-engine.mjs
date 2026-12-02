@@ -9,8 +9,6 @@ import { createHash } from 'node:crypto';
 const PROVIDER = 'https://himalayas.app';
 const CACHE_TTL = 45 * 60 * 1000;
 const MAX_CACHE = 70;
-const cache = new Map();
-const clientRate = new Map();
 const CAPABILITIES = [
   {id:'research',label:'Research & Analysis',keywords:['research','survey','interview','study','data','analysis','market','ux'],human:'Research specialist',agent:'Research assistant'},
   {id:'strategy',label:'Strategy & Scope',keywords:['strategy','product','growth','campaign','requirements','planning','market'],human:'Strategist / producer',agent:'Planning assistant'},
@@ -78,7 +76,7 @@ export function normaliseJob(j){
     expiresAt:expires>0?new Date(expires*1000).toISOString():null,
     checkedAt:new Date().toISOString(),verification:'provider_feed'};
 }
-function permit(client){
+function permit(client,clientRate){
   const now=Date.now();
   if(clientRate.size>800)for(const [k,v] of clientRate)if(now-v.time>3600000)clientRate.delete(k);
   const item=clientRate.get(client)||{time:now,count:0};
@@ -87,8 +85,9 @@ function permit(client){
   return item.count<=50;
 }
 export function createIncomeEngine({fetcher=globalThis.fetch}={}){
+  const cache=new Map(),clientRate=new Map();
   async function findJobs(input={},client='anonymous'){
-    if(!permit(client))return {status:429,body:{error:'Too many searches. Please retry later.'}};
+    if(!permit(client,clientRate))return {status:429,body:{error:'Too many searches. Please retry later.'}};
     const q=normaliseQuery(input.q||'');
     const skills=normaliseQuery(input.skills||'');
     const country=String(input.country||'').trim().toUpperCase().slice(0,2);

@@ -68,7 +68,9 @@ export async function testCashPrizeDiscovery(){
  const second=await radar.search({q:'arts'},'test');
  assert.equal(second.body.sourceStatus,'cached');
  assert.equal(calls,2);assert.equal(searches,1);
- const offline=await createFundedGrantRadar({grantSearch:{search:async()=>({status:503})}}).search({q:'arts'},'offline');
+ let offlineSearches=0;
+ const offline=await createFundedGrantRadar({grantSearch:{search:async()=>{offlineSearches++;return {status:503}}}}).search({q:'arts'},'test');
+ assert.equal(offlineSearches,1,'a new radar instance must not reuse another provider cache');
  assert.equal(offline.status,503);assert.deepEqual(offline.body.results,[]);
  const tmp=mkdtempSync(path.join(tmpdir(),'cash-prize-index-test-'));
  try{
