@@ -263,7 +263,7 @@ async function opportunityV2RoutesTest(){
  let body=await indexResponse.json();
  assert.ok(Array.isArray(body.records),'index must return typed records');
  assert.ok(body.stats&&typeof body.stats.total==='number');
- assert.ok(body.disclaimer.includes('No applicant'),'must warn about unknown eligibility');
+ assert.match(body.disclaimer,/no applicant is considered legally eligible without source review/i,'must warn about unknown eligibility');
  const assess=await fetch(origin+'/api/income/assess',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({id:'invalid',profile:{residenceCountry:'US'}})});
  assert.equal(assess.status,404,'unknown indexed IDs must fail closed');
