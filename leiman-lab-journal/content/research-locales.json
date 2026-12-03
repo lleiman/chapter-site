@@ -1,0 +1,67 @@
+{
+  "es": {
+    "name": "Español",
+    "ui": [
+      "Abrir herramienta",
+      "Descargar HTML sin conexión",
+      "Herramienta interactiva",
+      "Fuentes",
+      "Actualizado",
+      "Artículos",
+      "Idiomas",
+      "El catálogo general tiene interfaz RU/EN."
+    ]
+  },
+  "pt-br": {
+    "name": "Português (Brasil)",
+    "ui": [
+      "Abrir ferramenta",
+      "Baixar HTML offline",
+      "Ferramenta interativa",
+      "Fontes",
+      "Atualizado",
+      "Artigos",
+      "Idiomas",
+      "O catálogo geral tem interface RU/EN."
+    ]
+  },
+  "ja": {
+    "name": "日本語",
+    "ui": [
+      "ツールを開く",
+      "オフラインHTMLを保存",
+      "インタラクティブツール",
+      "出典",
+      "更新日",
+      "記事",
+      "言語",
+      "総合カタログのUIはロシア語・英語です。"
+    ]
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "ui": [
+      "टूल खोलें",
+      "ऑफलाइन HTML डाउनलोड करें",
+      "इंटरैक्टिव टूल",
+      "स्रोत",
+      "अपडेट",
+      "लेख",
+      "भाषाएँ",
+      "मुख्य कैटलॉग का इंटरफेस रूसी और अंग्रेज़ी में है।"
+    ]
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "ui": [
+      "Buka alat",
+      "Unduh HTML offline",
+      "Alat interaktif",
+      "Sumber",
+      "Diperbarui",
+      "Artikel",
+      "Bahasa",
+      "Antarmuka katalog utama tersedia dalam bahasa Rusia dan Inggris."
+    ]
+  }
+}

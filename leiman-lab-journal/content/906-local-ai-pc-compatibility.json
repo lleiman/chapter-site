@@ -1,0 +1,746 @@
+{
+  "slug": "local-ai-pc-compatibility",
+  "issue": "906",
+  "rubric": "ai",
+  "story": "LOCAL AI",
+  "date": "2026-12-03",
+  "dateLabel": "03 DEC 2026",
+  "featured": false,
+  "draft": false,
+  "title": "Какие нейросети потянет твой компьютер? Проверяем, на что способен ПК в 2026 году",
+  "headline": "Какие нейросети потянет твой компьютер? Проверяем, на что способен ПК в 2026 году",
+  "seoTitle": "Какие нейросети потянет твой компьютер? Проверяем, на что способен ПК в 2026 году",
+  "cardTitle": "Какие нейросети потянет твой компьютер? Проверяем, на что способен ПК в 2026 году",
+  "description": "Карта возможностей локального ИИ: текст, документы, код, исследования, изображения, видео и речь. Проверь RAM, VRAM и конкретные сборки.",
+  "summary": "Карта возможностей локального ИИ: текст, документы, код, исследования, изображения, видео и речь. Проверь RAM, VRAM и конкретные сборки.",
+  "deck": "Карта возможностей локального ИИ: текст, документы, код, исследования, изображения, видео и речь. Проверь RAM, VRAM и конкретные сборки.",
+  "section": "RESEARCH / LOCAL AI 001",
+  "readingMinutes": 6,
+  "cover": "/assets/local-ai-001-ru.svg",
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "Компьютер, который не справляется с современной видеогенерацией, вполне может расшифровывать интервью, анализировать личные документы и помогать с кодом. Чтобы понять его реальную ценность, нужно начинать с задачи, а затем смотреть на память, модель и весь рабочий процесс. В первом выпуске LOCAL AI я собрал карту таких возможностей и инструмент для предварительной проверки своего оборудования."
+    },
+    {
+      "type": "h2",
+      "text": "Что можно делать без облака"
+    },
+    {
+      "type": "p",
+      "text": "Текстовый помощник может составить письмо, перевести абзац, классифицировать заметки или извлечь данные. Для этого попробуйте небольшие Qwen 3.5: в каталоге Ollama есть сборки 0.8B размером около 1.2–1.3 ГБ и 4B размером 3.3–4.0 ГБ. Поддержка изображения заявлена для этих сборок, но качество чтения сканов и понимания сложных схем требуется проверять."
+    },
+    {
+      "type": "p",
+      "text": "Для программирования начните с небольшого файла и тестов. DeepSeek-R1 7B (дистиллят, 4.7 ГБ в Ollama) и gpt-oss:20b (14 ГБ) можно рассматривать как кандидатов для рассуждений. Не следует выводить качество решения из количества параметров. Агенту понадобятся доступ к рабочей папке, песочница и возможность выполнить проверку."
+    },
+    {
+      "type": "h2",
+      "text": "Исследования и документы"
+    },
+    {
+      "type": "p",
+      "text": "Даже небольшая модель может работать с личной библиотекой PDF, если отдельный процесс извлечёт текст, разобьёт его на фрагменты, найдёт подходящие по запросу и передаст их модели. Это RAG. Для глубокого исследования открытого мира добавляются поиск в интернете, доступ к источникам, проверка цитат, повторный анализ и контроль ошибок. Полностью автономный офлайн-процесс ограничен заранее скачанным корпусом. Сам факт запуска сильной модели не создаёт полноценного исследователя."
+    },
+    {
+      "type": "h2",
+      "text": "Изображения, видео и звук"
+    },
+    {
+      "type": "p",
+      "text": "Для первых картинок на скромном GPU можно испытать оптимизированные сборки Stable Diffusion 1.5; для более тяжёлых визуальных задач — FLUX.1 Schnell, проверяя точный формат весов и лицензию. Генерация изображения, редактирование исходного кадра и сохранение персонажа между кадрами — три разные задачи."
+    },
+    {
+      "type": "p",
+      "text": "Whisper позволяет получить текст и субтитры из аудио локально. Его документация указывает ориентировочную потребность в VRAM от 1 ГБ для tiny/base до 10 ГБ для large. Видеогенерация значительно тяжелее. Wan2.2 TI2V-5B документирует работу с RTX 4090 на 24 ГБ при offload; это конкретный сценарий 720p, не универсальная гарантия скорости и качества."
+    },
+    {
+      "type": "h2",
+      "text": "Почему объём памяти не равен возможностям"
+    },
+    {
+      "type": "p",
+      "text": "Для дискретной GPU смотрите отдельно VRAM и RAM. Apple Silicon использует объединённую память, которую делят система, CPU и GPU. При CPU-запуске важны RAM и пропускная способность. Не складывайте RAM и VRAM как один быстрый пул. Файл весов — только часть потребления: добавляются контекст, KV-cache, буферы и другие компоненты."
+    },
+    {
+      "type": "p",
+      "text": "В инструменте укажите архитектуру, доступную память, запас и интересующую задачу. Он покажет подходящие для проверки сборки, границы применимости и план тестирования, но не измерит скорость вашего компьютера. Даже сборка, помещающаяся по размеру файла, может не загрузиться с заданным контекстом."
+    },
+    {
+      "type": "h2",
+      "text": "Как подтвердить результат"
+    },
+    {
+      "type": "p",
+      "text": "Выберите одну задачу, сохраните входные данные, точный тег модели, движок, параметры и условия. Для текста зафиксируйте скорость обработки и генерации, пиковую память и точность ответов; для изображений и видео — время до пригодного кадра, долю принятых результатов и разрешение. llama-bench помогает воспроизводимо измерять скорость LLM. В следующих выпусках будем строить карту возможностей по измерениям, а не по обещаниям производителей."
+    },
+    {
+      "type": "p",
+      "text": "Первоначальная версия Local AI Index использует документацию разработчиков и размеры сборок, проверенные 3 декабря. Собственные тесты пока не проведены. Начните с кандидата, который оставляет запас памяти, и короткого контрольного задания.",
+      "links": [
+        {
+          "label": "Декабрьский обзор AI Index",
+          "url": "/articles/ai-index-december-2026"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ollama — Qwen 3.5 builds",
+      "url": "https://ollama.com/library/qwen3.5",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Ollama — DeepSeek-R1 builds",
+      "url": "https://ollama.com/library/deepseek-r1",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Ollama — gpt-oss builds",
+      "url": "https://ollama.com/library/gpt-oss/tags",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "OpenAI — Whisper requirements",
+      "url": "https://github.com/openai/whisper",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Black Forest Labs — FLUX.1 Schnell",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Wan — Wan2.2 reference implementation",
+      "url": "https://github.com/Wan-Video/Wan2.2",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "llama.cpp — reproducible llama-bench",
+      "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Stable Diffusion v1-5 — model card",
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "type": "PRIMARY"
+    }
+  ],
+  "sourcesLabel": "ИСТОЧНИКИ",
+  "sourceNote": "Проверка документации: 03.12.2026. Не результаты собственных бенчмарков.",
+  "tags": [
+    "локальный ИИ",
+    "AI Index",
+    "VRAM",
+    "нейросети"
+  ],
+  "translations": {
+    "en": {
+      "title": "What AI Models Can My PC Run? Local AI Compatibility Guide 2026",
+      "headline": "What AI Models Can My PC Run? Local AI Compatibility Guide 2026",
+      "seoTitle": "What AI Models Can My PC Run? Local AI Compatibility Guide 2026",
+      "cardTitle": "What AI Models Can My PC Run? Local AI Compatibility Guide 2026",
+      "description": "Discover candidates for local text, documents, coding, research, image generation, video and speech. Check RAM, VRAM and specific builds.",
+      "summary": "Discover candidates for local text, documents, coding, research, image generation, video and speech. Check RAM, VRAM and specific builds.",
+      "deck": "Discover candidates for local text, documents, coding, research, image generation, video and speech. Check RAM, VRAM and specific builds.",
+      "section": "RESEARCH / LOCAL AI 001",
+      "readingMinutes": 6,
+      "cover": "/assets/local-ai-001-en.svg",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "A computer that struggles with contemporary video generation may still transcribe interviews, analyse private documents and help with code. To understand its practical value, start with the task, then examine memory, the model and the entire workflow. This first LOCAL AI issue introduces a capability map and a tool for preliminary hardware screening."
+        },
+        {
+          "type": "h2",
+          "text": "What can run without the cloud"
+        },
+        {
+          "type": "p",
+          "text": "A text assistant can draft email, translate paragraphs, classify notes or extract data. Small Qwen 3.5 builds are candidates: Ollama lists 0.8B builds around 1.2–1.3 GB and 4B builds around 3.3–4.0 GB. These builds list image input, but reading scans and interpreting complex diagrams still require testing."
+        },
+        {
+          "type": "p",
+          "text": "For coding, start with a small file and executable tests. DeepSeek-R1 7B (a distillation, 4.7 GB in Ollama) and gpt-oss:20b (14 GB) are reasoning candidates. Parameter count is not a measure of correctness. An agent also needs controlled access to a workspace, a sandbox and a way to run checks."
+        },
+        {
+          "type": "h2",
+          "text": "Research and documents"
+        },
+        {
+          "type": "p",
+          "text": "Even a small model can work with a personal PDF library if a separate pipeline extracts text, splits it into passages, retrieves relevant passages and supplies them to the model. This is RAG. Open-world deep research also needs web search, source access, citation verification, iterative analysis and error control. A fully offline process is limited to a downloaded corpus. Running a capable model does not automatically create a research agent."
+        },
+        {
+          "type": "h2",
+          "text": "Images, video and audio"
+        },
+        {
+          "type": "p",
+          "text": "For initial images on modest GPUs, test optimized Stable Diffusion 1.5 builds; FLUX.1 Schnell is a candidate for heavier visual workflows, with exact weights and license to be checked. Image generation, editing an existing frame and maintaining character consistency are distinct tasks."
+        },
+        {
+          "type": "p",
+          "text": "Whisper can produce local transcripts and subtitles. Its documentation lists approximate VRAM needs from 1 GB for tiny/base to 10 GB for large. Video is substantially more demanding. Wan2.2 TI2V-5B documents operation on an RTX 4090 with 24 GB using offload; this is a particular 720p configuration, not a guarantee of speed or quality."
+        },
+        {
+          "type": "h2",
+          "text": "Why memory alone does not define capability"
+        },
+        {
+          "type": "p",
+          "text": "For discrete GPUs, consider VRAM and RAM separately. Apple Silicon uses unified memory shared by the system, CPU and GPU. CPU inference depends on RAM and bandwidth. Do not add RAM and VRAM as if they formed one fast pool. The weight file is only part of the footprint: context, KV cache, buffers and other components add overhead."
+        },
+        {
+          "type": "p",
+          "text": "Enter the architecture, available memory, reserve and task in the tool. It shows candidate builds, limitations and test steps, not measured performance on your machine. Even a build whose file size fits may fail to load at a chosen context length."
+        },
+        {
+          "type": "h2",
+          "text": "How to confirm a result"
+        },
+        {
+          "type": "p",
+          "text": "Choose one task and record the inputs, exact model tag, runtime, settings and conditions. For text, record processing and generation speed, peak memory and answer accuracy; for images and video, time to usable output, acceptance rate and resolution. llama-bench supports reproducible LLM speed tests. Later issues will develop a measured capability map rather than relying on vendor promises."
+        },
+        {
+          "type": "p",
+          "text": "Local AI Index v0.1 uses developer documentation and build sizes checked on 3 December. The lab has not yet run hardware tests. Begin with a candidate that leaves memory headroom and a short control task.",
+          "links": [
+            {
+              "label": "December AI Index",
+              "url": "/en/articles/ai-index-december-2026"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ollama — Qwen 3.5 builds",
+          "url": "https://ollama.com/library/qwen3.5",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — DeepSeek-R1 builds",
+          "url": "https://ollama.com/library/deepseek-r1",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — gpt-oss builds",
+          "url": "https://ollama.com/library/gpt-oss/tags",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper requirements",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan — Wan2.2 reference implementation",
+          "url": "https://github.com/Wan-Video/Wan2.2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "llama.cpp — reproducible llama-bench",
+          "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Stable Diffusion v1-5 — model card",
+          "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourcesLabel": "SOURCES",
+      "sourceNote": "Documentation checked 3 December 2026. No original hardware benchmark results.",
+      "tags": [
+        "local AI",
+        "AI Index",
+        "VRAM",
+        "hardware"
+      ],
+      "translationPublished": "2026-12-03"
+    },
+    "es": {
+      "title": "¿Qué modelos de IA puede ejecutar mi PC? Guía de IA local 2026",
+      "headline": "¿Qué modelos de IA puede ejecutar mi PC? Guía de IA local 2026",
+      "seoTitle": "¿Qué modelos de IA puede ejecutar mi PC? Guía de IA local 2026",
+      "cardTitle": "¿Qué modelos de IA puede ejecutar mi PC? Guía de IA local 2026",
+      "description": "Comprueba qué tareas puedes intentar con tu RAM o VRAM: texto, documentos, código, imágenes, vídeo y audio.",
+      "summary": "Comprueba qué tareas puedes intentar con tu RAM o VRAM: texto, documentos, código, imágenes, vídeo y audio.",
+      "deck": "Comprueba qué tareas puedes intentar con tu RAM o VRAM: texto, documentos, código, imágenes, vídeo y audio.",
+      "section": "RESEARCH / LOCAL AI 001",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Un ordenador que no puede generar vídeo moderno todavía puede transcribir entrevistas, redactar textos o analizar documentos privados. Esta guía distingue un modelo que cabe en memoria de un flujo de trabajo que realmente resulta útil."
+        },
+        {
+          "type": "h2",
+          "text": "Texto, código y documentos"
+        },
+        {
+          "type": "p",
+          "text": "Prueba Qwen 3.5 0.8B (1,2–1,3 GB de archivo en Ollama) o 4B (3,3–4,0 GB). Para razonamiento, DeepSeek-R1 7B ocupa 4,7 GB y gpt-oss:20b 14 GB. Son tamaños de archivos, no memoria total ni garantía de calidad. Usa tareas cortas y pruebas de código ejecutables."
+        },
+        {
+          "type": "h2",
+          "text": "Investigación local"
+        },
+        {
+          "type": "p",
+          "text": "Un corpus de PDF necesita extracción de texto, fragmentación, recuperación de pasajes y una respuesta basada en ellos (RAG). Investigar fuentes nuevas requiere acceso a la web, herramientas y comprobación de citas. Sin internet solo puedes consultar el corpus disponible; una LLM no verifica automáticamente sus propias afirmaciones."
+        },
+        {
+          "type": "h2",
+          "text": "Imágenes, audio y vídeo"
+        },
+        {
+          "type": "p",
+          "text": "Stable Diffusion 1.5 optimizado y FLUX.1 Schnell son candidatos de imagen. Whisper indica aproximadamente 1 GB de VRAM para tiny/base y 10 GB para large. Wan2.2 TI2V-5B documenta un caso 720p en RTX 4090 con 24 GB y offload. No garantiza la misma velocidad en otro hardware."
+        },
+        {
+          "type": "h2",
+          "text": "Comprueba tu equipo"
+        },
+        {
+          "type": "p",
+          "text": "Separa VRAM de RAM; Apple Silicon comparte memoria unificada. Introduce memoria disponible y reserva en el perfil interactivo. El tamaño del archivo no incluye contexto, caché KV ni búferes. Comprueba la versión, el motor y la licencia. Registra memoria pico, velocidad y calidad en una tarea fija; llama-bench sirve para medir LLM. El laboratorio aún no ha medido estos equipos."
+        }
+      ],
+      "cover": "/assets/local-ai-001-en.svg",
+      "sources": [
+        {
+          "title": "Ollama — Qwen 3.5 builds",
+          "url": "https://ollama.com/library/qwen3.5",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — DeepSeek-R1 builds",
+          "url": "https://ollama.com/library/deepseek-r1",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — gpt-oss builds",
+          "url": "https://ollama.com/library/gpt-oss/tags",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper requirements",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan — Wan2.2 reference implementation",
+          "url": "https://github.com/Wan-Video/Wan2.2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "llama.cpp — reproducible llama-bench",
+          "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Stable Diffusion v1-5 — model card",
+          "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Documentation / no original hardware measurements."
+    },
+    "pt-br": {
+      "title": "Quais modelos de IA meu PC consegue rodar? Guia de IA local 2026",
+      "headline": "Quais modelos de IA meu PC consegue rodar? Guia de IA local 2026",
+      "seoTitle": "Quais modelos de IA meu PC consegue rodar? Guia de IA local 2026",
+      "cardTitle": "Quais modelos de IA meu PC consegue rodar? Guia de IA local 2026",
+      "description": "Descubra o que testar com sua RAM ou VRAM: texto, documentos, programação, imagens, vídeo e áudio.",
+      "summary": "Descubra o que testar com sua RAM ou VRAM: texto, documentos, programação, imagens, vídeo e áudio.",
+      "deck": "Descubra o que testar com sua RAM ou VRAM: texto, documentos, programação, imagens, vídeo e áudio.",
+      "section": "RESEARCH / LOCAL AI 001",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Um computador que não consegue gerar vídeos modernos pode transcrever entrevistas, redigir textos ou analisar documentos privados. É preciso separar carregar um modelo de concluir uma tarefa útil."
+        },
+        {
+          "type": "h2",
+          "text": "Texto, código e documentos"
+        },
+        {
+          "type": "p",
+          "text": "Qwen 3.5 0.8B ocupa 1,2–1,3 GB e 4B, 3,3–4,0 GB em arquivos do Ollama. DeepSeek-R1 7B ocupa 4,7 GB e gpt-oss:20b, 14 GB. Esses valores são tamanhos de arquivos, não memória total nem garantia de qualidade. Comece com tarefas curtas e testes de código."
+        },
+        {
+          "type": "h2",
+          "text": "Pesquisa local"
+        },
+        {
+          "type": "p",
+          "text": "Uma biblioteca PDF precisa de extração, divisão em trechos, recuperação e respostas com base nos trechos (RAG). Pesquisa aprofundada sobre fontes novas exige internet, ferramentas e verificação de citações. Offline, você depende do acervo disponível; carregar uma LLM não cria um pesquisador autônomo."
+        },
+        {
+          "type": "h2",
+          "text": "Imagem, áudio e vídeo"
+        },
+        {
+          "type": "p",
+          "text": "Stable Diffusion 1.5 otimizado e FLUX.1 Schnell são candidatos a imagens. Whisper indica cerca de 1 GB de VRAM para tiny/base e 10 GB para large. Wan2.2 TI2V-5B documenta 720p em RTX 4090 de 24 GB com offload, sem prometer a mesma velocidade em outra máquina."
+        },
+        {
+          "type": "h2",
+          "text": "Teste seu PC"
+        },
+        {
+          "type": "p",
+          "text": "Separe VRAM de RAM; Apple Silicon usa memória unificada. Informe memória disponível e reserva no perfil interativo. Arquivos de pesos não incluem contexto, cache KV ou buffers. Confira versão, motor e licença. Meça pico de memória, velocidade e qualidade em tarefa fixa; use llama-bench para LLM. Ainda não realizamos testes de hardware."
+        }
+      ],
+      "cover": "/assets/local-ai-001-en.svg",
+      "sources": [
+        {
+          "title": "Ollama — Qwen 3.5 builds",
+          "url": "https://ollama.com/library/qwen3.5",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — DeepSeek-R1 builds",
+          "url": "https://ollama.com/library/deepseek-r1",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — gpt-oss builds",
+          "url": "https://ollama.com/library/gpt-oss/tags",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper requirements",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan — Wan2.2 reference implementation",
+          "url": "https://github.com/Wan-Video/Wan2.2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "llama.cpp — reproducible llama-bench",
+          "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Stable Diffusion v1-5 — model card",
+          "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Documentation / no original hardware measurements."
+    },
+    "ja": {
+      "title": "自分のPCでどのAIモデルを動かせる？2026年ローカルAIガイド",
+      "headline": "自分のPCでどのAIモデルを動かせる？2026年ローカルAIガイド",
+      "seoTitle": "自分のPCでどのAIモデルを動かせる？2026年ローカルAIガイド",
+      "cardTitle": "自分のPCでどのAIモデルを動かせる？2026年ローカルAIガイド",
+      "description": "RAM・VRAMから、文章、資料分析、コード、画像、動画、音声の候補を調べる。",
+      "summary": "RAM・VRAMから、文章、資料分析、コード、画像、動画、音声の候補を調べる。",
+      "deck": "RAM・VRAMから、文章、資料分析、コード、画像、動画、音声の候補を調べる。",
+      "section": "RESEARCH / LOCAL AI 001",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "最新の動画生成が難しいPCでも、文字起こし、文章作成、個人資料の分析ができる可能性がある。モデルを読み込めることと、実用的な成果物を作れることは区別する必要がある。"
+        },
+        {
+          "type": "h2",
+          "text": "文章・コード・資料"
+        },
+        {
+          "type": "p",
+          "text": "OllamaのQwen 3.5 0.8Bは1.2～1.3 GB、4Bは3.3～4.0 GB。DeepSeek-R1 7Bは4.7 GB、gpt-oss:20bは14 GBのファイルサイズである。実行時メモリや品質を保証する数値ではない。短い課題と実行可能なコードテストから始める。"
+        },
+        {
+          "type": "h2",
+          "text": "ローカル調査"
+        },
+        {
+          "type": "p",
+          "text": "PDFからテキストを抽出し、分割し、関連箇所を検索してモデルに渡すRAGが必要になる。新しい情報源を調べるにはウェブ検索や引用検証も必要。完全オフラインでは事前に保存した資料が対象であり、モデル単体は自律的な研究者ではない。"
+        },
+        {
+          "type": "h2",
+          "text": "画像・音声・動画"
+        },
+        {
+          "type": "p",
+          "text": "最適化したStable Diffusion 1.5やFLUX.1 Schnellは画像生成の候補。Whisperの目安VRAMはtiny/baseで約1 GB、largeで約10 GB。Wan2.2 TI2V-5Bでは24 GBのRTX 4090とオフロードを用いる720pの実行例が公開されている。他の機器で同じ速度を保証しない。"
+        },
+        {
+          "type": "h2",
+          "text": "PCの確認方法"
+        },
+        {
+          "type": "p",
+          "text": "GPUのVRAMとRAMは別に扱う。Apple Siliconはユニファイドメモリを共有する。ツールに利用可能なメモリと予備容量を入力する。ウェイトのファイルサイズ以外にコンテキスト、KVキャッシュ、バッファが必要である。モデル、実行環境、ライセンスを確認し、固定課題でピークメモリ、速度、品質を測る。LLMの速度はllama-benchで計測できる。研究所の実機測定は未実施。"
+        }
+      ],
+      "cover": "/assets/local-ai-001-en.svg",
+      "sources": [
+        {
+          "title": "Ollama — Qwen 3.5 builds",
+          "url": "https://ollama.com/library/qwen3.5",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — DeepSeek-R1 builds",
+          "url": "https://ollama.com/library/deepseek-r1",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — gpt-oss builds",
+          "url": "https://ollama.com/library/gpt-oss/tags",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper requirements",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan — Wan2.2 reference implementation",
+          "url": "https://github.com/Wan-Video/Wan2.2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "llama.cpp — reproducible llama-bench",
+          "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Stable Diffusion v1-5 — model card",
+          "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Documentation / no original hardware measurements."
+    },
+    "hi": {
+      "title": "मेरे PC पर कौन-से AI मॉडल चल सकते हैं? स्थानीय AI गाइड 2026",
+      "headline": "मेरे PC पर कौन-से AI मॉडल चल सकते हैं? स्थानीय AI गाइड 2026",
+      "seoTitle": "मेरे PC पर कौन-से AI मॉडल चल सकते हैं? स्थानीय AI गाइड 2026",
+      "cardTitle": "मेरे PC पर कौन-से AI मॉडल चल सकते हैं? स्थानीय AI गाइड 2026",
+      "description": "RAM या VRAM के आधार पर टेक्स्ट, दस्तावेज़, कोड, चित्र, वीडियो और ऑडियो की संभावनाएँ देखें।",
+      "summary": "RAM या VRAM के आधार पर टेक्स्ट, दस्तावेज़, कोड, चित्र, वीडियो और ऑडियो की संभावनाएँ देखें।",
+      "deck": "RAM या VRAM के आधार पर टेक्स्ट, दस्तावेज़, कोड, चित्र, वीडियो और ऑडियो की संभावनाएँ देखें।",
+      "section": "RESEARCH / LOCAL AI 001",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "आधुनिक वीडियो बनाने में असमर्थ कंप्यूटर भी इंटरव्यू का टेक्स्ट, ईमेल या निजी दस्तावेज़ों का विश्लेषण कर सकता है। मॉडल लोड होना और उपयोगी काम पूरा होना अलग बातें हैं।"
+        },
+        {
+          "type": "h2",
+          "text": "टेक्स्ट, कोड और दस्तावेज़"
+        },
+        {
+          "type": "p",
+          "text": "Ollama में Qwen 3.5 0.8B की फाइल 1.2–1.3 GB और 4B की 3.3–4.0 GB है। DeepSeek-R1 7B 4.7 GB, gpt-oss:20b 14 GB है। ये फाइल आकार हैं, पूरी रनटाइम मेमोरी या गुणवत्ता की गारंटी नहीं। छोटे काम और चलने वाले कोड टेस्ट से शुरुआत करें।"
+        },
+        {
+          "type": "h2",
+          "text": "स्थानीय शोध"
+        },
+        {
+          "type": "p",
+          "text": "PDF का टेक्स्ट निकालकर छोटे हिस्से बनाने, प्रासंगिक अंश खोजने और मॉडल को देने की प्रक्रिया RAG है। नए स्रोतों पर गहरा शोध करने के लिए इंटरनेट, टूल और उद्धरण सत्यापन चाहिए। पूरी तरह ऑफलाइन शोध पहले से डाउनलोड किए स्रोतों तक सीमित है।"
+        },
+        {
+          "type": "h2",
+          "text": "चित्र, ऑडियो और वीडियो"
+        },
+        {
+          "type": "p",
+          "text": "Stable Diffusion 1.5 के अनुकूलित संस्करण और FLUX.1 Schnell चित्रों के विकल्प हैं। Whisper के tiny/base को लगभग 1 GB VRAM और large को 10 GB चाहिए। Wan2.2 TI2V-5B का 720p उदाहरण 24 GB RTX 4090 पर offload के साथ दर्ज है। दूसरे हार्डवेयर पर समान गति की गारंटी नहीं।"
+        },
+        {
+          "type": "h2",
+          "text": "अपना कंप्यूटर जाँचें"
+        },
+        {
+          "type": "p",
+          "text": "RAM और VRAM अलग रखें; Apple Silicon में साझा unified memory है। टूल में उपलब्ध मेमोरी और रिजर्व भरें। वेट फाइल में context, KV cache और buffer शामिल नहीं हैं। मॉडल, रनटाइम और लाइसेंस जाँचें। निश्चित काम पर अधिकतम मेमोरी, गति और गुणवत्ता मापें; LLM गति के लिए llama-bench उपयोग करें। लैब के हार्डवेयर परीक्षण अभी नहीं हुए हैं।"
+        }
+      ],
+      "cover": "/assets/local-ai-001-en.svg",
+      "sources": [
+        {
+          "title": "Ollama — Qwen 3.5 builds",
+          "url": "https://ollama.com/library/qwen3.5",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — DeepSeek-R1 builds",
+          "url": "https://ollama.com/library/deepseek-r1",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — gpt-oss builds",
+          "url": "https://ollama.com/library/gpt-oss/tags",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper requirements",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan — Wan2.2 reference implementation",
+          "url": "https://github.com/Wan-Video/Wan2.2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "llama.cpp — reproducible llama-bench",
+          "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Stable Diffusion v1-5 — model card",
+          "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Documentation / no original hardware measurements."
+    },
+    "id": {
+      "title": "Model AI apa yang bisa dijalankan PC saya? Panduan AI lokal 2026",
+      "headline": "Model AI apa yang bisa dijalankan PC saya? Panduan AI lokal 2026",
+      "seoTitle": "Model AI apa yang bisa dijalankan PC saya? Panduan AI lokal 2026",
+      "cardTitle": "Model AI apa yang bisa dijalankan PC saya? Panduan AI lokal 2026",
+      "description": "Periksa kemungkinan tugas teks, dokumen, kode, gambar, video, dan audio berdasarkan RAM atau VRAM.",
+      "summary": "Periksa kemungkinan tugas teks, dokumen, kode, gambar, video, dan audio berdasarkan RAM atau VRAM.",
+      "deck": "Periksa kemungkinan tugas teks, dokumen, kode, gambar, video, dan audio berdasarkan RAM atau VRAM.",
+      "section": "RESEARCH / LOCAL AI 001",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Komputer yang kesulitan membuat video modern masih dapat mentranskripsi wawancara, menulis teks, dan menganalisis dokumen pribadi. Kemampuan memuat model berbeda dari menyelesaikan pekerjaan yang berguna."
+        },
+        {
+          "type": "h2",
+          "text": "Teks, kode dan dokumen"
+        },
+        {
+          "type": "p",
+          "text": "Ukuran berkas Qwen 3.5 0.8B di Ollama sekitar 1,2–1,3 GB, 4B sekitar 3,3–4,0 GB. DeepSeek-R1 7B berukuran 4,7 GB, gpt-oss:20b 14 GB. Ini bukan kebutuhan memori total atau jaminan kualitas. Mulai dengan tugas singkat dan pengujian kode."
+        },
+        {
+          "type": "h2",
+          "text": "Riset lokal"
+        },
+        {
+          "type": "p",
+          "text": "Perpustakaan PDF memerlukan ekstraksi, pemotongan teks, pencarian bagian relevan dan pemberian konteks kepada model (RAG). Riset mendalam tentang sumber baru juga memerlukan internet, alat, dan verifikasi kutipan. Riset offline terbatas pada koleksi yang sudah tersedia."
+        },
+        {
+          "type": "h2",
+          "text": "Gambar, audio dan video"
+        },
+        {
+          "type": "p",
+          "text": "Stable Diffusion 1.5 yang dioptimalkan dan FLUX.1 Schnell adalah kandidat gambar. Whisper mencantumkan perkiraan 1 GB VRAM untuk tiny/base dan 10 GB untuk large. Wan2.2 TI2V-5B mendokumentasikan konfigurasi 720p dengan RTX 4090 24 GB dan offload. Ini bukan jaminan kecepatan perangkat lain."
+        },
+        {
+          "type": "h2",
+          "text": "Periksa perangkat"
+        },
+        {
+          "type": "p",
+          "text": "Pisahkan VRAM dan RAM; Apple Silicon menggunakan unified memory bersama. Masukkan memori tersedia dan cadangan di alat interaktif. Berkas bobot tidak mencakup konteks, cache KV dan buffer. Periksa versi, runtime, lisensi, lalu ukur puncak memori, kecepatan dan kualitas pada tugas tetap. llama-bench membantu mengukur LLM. Lab belum melakukan tes perangkat."
+        }
+      ],
+      "cover": "/assets/local-ai-001-en.svg",
+      "sources": [
+        {
+          "title": "Ollama — Qwen 3.5 builds",
+          "url": "https://ollama.com/library/qwen3.5",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — DeepSeek-R1 builds",
+          "url": "https://ollama.com/library/deepseek-r1",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Ollama — gpt-oss builds",
+          "url": "https://ollama.com/library/gpt-oss/tags",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper requirements",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan — Wan2.2 reference implementation",
+          "url": "https://github.com/Wan-Video/Wan2.2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "llama.cpp — reproducible llama-bench",
+          "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Stable Diffusion v1-5 — model card",
+          "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Documentation / no original hardware measurements."
+    }
+  }
+}
