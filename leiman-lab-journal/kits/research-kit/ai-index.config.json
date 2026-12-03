@@ -151,6 +151,34 @@
     "eleven": [
       "Expressive multilingual voice synthesis.",
       "Use voices only with required permissions."
+    ],
+    "gemini4live": [
+      "Real-time voice agents and dialogue.",
+      "Rolling out via Gemini Live API; check region and price."
+    ],
+    "gemini4translate": [
+      "Live speech translation across 70+ languages.",
+      "Rolling out across products; quality varies by language pair."
+    ],
+    "glm54": [
+      "Coding, agents and image input.",
+      "Available on Mistral Cloud; check rights and pricing."
+    ],
+    "fishs3": [
+      "Speech synthesis.",
+      "Paid cloud API; respect voice rights."
+    ],
+    "fishtranscribe2": [
+      "Audio transcription.",
+      "Promotional pricing through Dec 31; verify current rates."
+    ],
+    "fishstream2": [
+      "Streaming speech recognition for agents.",
+      "Session-based pricing; check the current rates."
+    ],
+    "voxtral3": [
+      "Transcription and speaker diarization.",
+      "Technical report on Dec 1; not a claim of a new model launch."
     ]
   },
   "tasks": [
@@ -198,7 +226,8 @@
         "ergo",
         "gptoss20",
         "nemotron3ultrafree",
-        "qwen35"
+        "qwen35",
+        "glm54"
       ]
     ],
     [
@@ -260,14 +289,21 @@
       "voice",
       "Синтез речи",
       "Voice synthesis",
-      []
+      [
+        "gemini4live",
+        "gemini4translate",
+        "fishs3"
+      ]
     ],
     [
       "transcription",
       "Расшифровка речи",
       "Transcription",
       [
-        "whisper"
+        "whisper",
+        "fishtranscribe2",
+        "fishstream2",
+        "voxtral3"
       ]
     ],
     [
@@ -291,7 +327,7 @@
     "ru": {
       "tag": "LEIMAN LAB / RESEARCH KIT 001",
       "deck": "Рабочий инструмент для выбора ИИ. Редакционная база, подбор стека, сравнение и экономика результата.",
-      "snapshot": "Снимок каталога: 02.12.2026 · приложение v0.1 · 03.12.2026. Не все карточки проверены в один день. Собственных тестов нет.",
+      "snapshot": "Обновление каталога: 03.12.2026 · v0.2. Не все карточки проверены в один день. Собственных тестов нет.",
       "catalog": "Каталог",
       "builder": "Подбор стека",
       "compare": "Сравнение",
@@ -377,7 +413,7 @@
     "en": {
       "tag": "LEIMAN LAB / RESEARCH KIT 001",
       "deck": "A working AI selection tool. Editorial catalogue, stack builder, comparisons and cost per usable output.",
-      "snapshot": "Catalogue snapshot: 2 Dec 2026 · app v0.1 · 3 Dec 2026. Individual check dates vary. No original lab benchmarks.",
+      "snapshot": "Catalogue update: 3 Dec 2026 · v0.2. Individual check dates vary. No original lab benchmarks.",
       "catalog": "Catalogue",
       "builder": "Stack builder",
       "compare": "Compare",
