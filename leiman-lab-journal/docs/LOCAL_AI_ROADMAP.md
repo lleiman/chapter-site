@@ -36,3 +36,6 @@ RU and EN initial release. ES and PT-BR pilot on the compatibility hub and issue
 
 ## Status / 2026-12-03
 Roadmap prepared, first issue and local profile release candidate prepared separately. Existing AI Index 38 entries unchanged. Primary-source sample refreshed for local use cases; no hardware tests conducted. Release requires full verification; no claims of published benchmark database or automatic scanner.
+
+## Release candidate 2026-12-03
+Owner requested all seven languages at once. First article and profile prepared for RU, EN, ES, PT-BR, JA, HI, ID. Local tool uses exact Ollama file sizes as screening data, not actual memory or speed. Image/video status stays conditional; no automatic hardware scanner and no measured hardware performance. Additional languages are machine-assisted editorial adaptations, not native-speaker-reviewed; global journal UI not localized. Track search outcomes before translating archives.

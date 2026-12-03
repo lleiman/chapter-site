@@ -15,3 +15,6 @@ Read AGENTS and current visual/editorial/distribution/deploy docs. Check live so
 
 ## 2026-12-03 implementation
 Source catalogue and active Railway inspected; article title differs from Git baseline, suggesting runtime override. Existing article records untouched. New links added to /ai-index. Local container DNS unavailable; source/runtime assembled with pure helper assertions in connector, full browser and npm suite not yet executed. No changes to existing article covers or PDF files. Deployment/live verification pending.
+
+## 2026-12-03 second module / release candidate
+Local AI profile is the next reusable Research Kit module. Source, configuration and generated file under kits/research-kit, scripts/build-local-ai.mjs; npm check verifies reproducibility. All seven language labels. Exact build file sizes checked against Ollama; unknown runtime memory and video compatibility not fabricated. Existing AI Index expands by seven cloud/audio entries; snapshot date 03.12, older individual evidence dates retained. Online iframe and offline download from article. PDF originals transferred to Drive but restricted; do not publish inaccessible PDF URLs. Release pending verification.

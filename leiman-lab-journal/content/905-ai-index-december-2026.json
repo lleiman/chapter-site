@@ -380,6 +380,781 @@
       "sourcesLabel": "SOURCES",
       "sourceNote": "Snapshot dated December 2, 2026. Developer disclosures and external benchmarks; no original comparative tests. Quotas and prices may change.",
       "translationPublished": "2026-12-02"
+    },
+    "es": {
+      "title": "Qué modelo de IA usar en 2026: actualización de diciembre",
+      "headline": "Qué modelo de IA usar en 2026: actualización de diciembre",
+      "seoTitle": "Qué modelo de IA usar en 2026: actualización de diciembre",
+      "cardTitle": "Qué modelo de IA usar en 2026: actualización de diciembre",
+      "description": "Nuevos modelos, API gratuitas, pesos abiertos y herramientas locales para elegir un flujo de trabajo.",
+      "summary": "Nuevos modelos, API gratuitas, pesos abiertos y herramientas locales para elegir un flujo de trabajo.",
+      "deck": "Nuevos modelos, API gratuitas, pesos abiertos y herramientas locales para elegir un flujo de trabajo.",
+      "section": "RESEARCH / AI INDEX 002",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "El 4 de noviembre publiqué el primer AI Index. Esta actualización del 3 de diciembre organiza los modelos por tarea y tipo de acceso. La pregunta práctica es qué trabajo merece una API de pago y qué se puede hacer gratis o en un equipo propio."
+        },
+        {
+          "type": "h2",
+          "text": "Qué cambió"
+        },
+        {
+          "type": "p",
+          "text": "El 9 de noviembre Anthropic anunció Claude Fable 5.2 y Mythos 5.2; el 17 llegaron GPT-6.2 Astra y Sol y MAI Image 2.7, y el 18 Gemini 4 Neon. Genie 4 llegó a la API de Gemini el 19. Thinking Machines presentó Inkling 2 Mini el 20 y Mistral anunció Clipstral el 30. Amazon Ergo-1.0 se lanzó el 1 de diciembre con pesos abiertos. No todos son modelos de chat: Clipstral sirve para búsqueda multimodal y Genie para mundos interactivos."
+        },
+        {
+          "type": "h2",
+          "text": "Actualización del 3 de diciembre"
+        },
+        {
+          "type": "p",
+          "text": "Google anunció Gemini 4 Live y Live Translate el día 2, con traducción en más de 70 idiomas. GLM-5.4 llegó a Mistral Cloud; Fish Audio presentó S3 Pro, Transcribe 2 Pro y Stream 2. Mistral publicó el análisis técnico de Voxtral Transcribe 3 el día 1. Las puntuaciones 65 de Fable 5.2 y 62 de Astra son un corte histórico del 23 de noviembre (AA v5.0.1); ahora AA usa v5.0.2."
+        },
+        {
+          "type": "h2",
+          "text": "Gratis, abierto y local"
+        },
+        {
+          "type": "p",
+          "text": "OpenRouter sigue mostrando rutas gratuitas para Nemotron 3 Ultra, ERNIE 5.5 Flash Preview y Nemotron 3.5 Super VL. Las cuotas pueden cambiar. Una API gratuita no implica pesos abiertos; los pesos descargables no garantizan una licencia comercial ni ejecución en un portátil. Para pruebas locales considera Qwen 3.5 4B, DeepSeek-R1 7B, Gemma 4 E4B o gpt-oss-20b. FLUX.1 Schnell, Wan2.2 y Whisper cubren imagen, vídeo y transcripción."
+        },
+        {
+          "type": "h2",
+          "text": "Cómo decidir"
+        },
+        {
+          "type": "p",
+          "text": "Compara la misma tarea con varias herramientas y mide resultados aceptados, tiempo de operador y coste. Si un intento cuesta 0,10 USD y aceptas uno de cada cinco, el coste esperado de generación es 0,50 USD, sin mano de obra, bajo probabilidad constante e intentos independientes. El Research Kit incluye catálogo, comparación, selección y calculadora, también descargables en HTML. No hemos realizado pruebas comparativas propias."
+        }
+      ],
+      "cover": "/assets/ai-index-002-en.svg",
+      "sources": [
+        {
+          "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Gemini 4 Neon",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Microsoft — MAI Image 2.7",
+          "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Thinking Machines Lab — Inkling 2 Mini Model Card",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "AWS — Amazon Ergo-1.0 Model Card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Multimodal Embed / Clipstral",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenRouter — Free Models, December 2026",
+          "url": "https://openrouter.ai/collections/free-models",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Ollama — Model Library",
+          "url": "https://ollama.com/library",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan-AI — Wan2.2 TI2V-5B",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — Intelligence Index",
+          "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+          "type": "INDEPENDENT BENCHMARK"
+        },
+        {
+          "title": "Google — Gemini 4 Live and Live Translate, 2 Dec",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Genie 4 in the API, 19 Nov",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — GLM-5.4 on Mistral Cloud, 2 Dec",
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — S3 Pro, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — Transcribe 2, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Voxtral Transcribe 3 technical report, 1 Dec",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — current Intelligence Index v5.0.2",
+          "url": "https://artificialanalysis.ai/",
+          "type": "INDEPENDENT BENCHMARK"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Editorial selection / no original benchmarks."
+    },
+    "pt-br": {
+      "title": "Qual modelo de IA usar em 2026? Atualização de dezembro",
+      "headline": "Qual modelo de IA usar em 2026? Atualização de dezembro",
+      "seoTitle": "Qual modelo de IA usar em 2026? Atualização de dezembro",
+      "cardTitle": "Qual modelo de IA usar em 2026? Atualização de dezembro",
+      "description": "Novos modelos, APIs gratuitas, pesos abertos e ferramentas locais para cada tarefa.",
+      "summary": "Novos modelos, APIs gratuitas, pesos abertos e ferramentas locais para cada tarefa.",
+      "deck": "Novos modelos, APIs gratuitas, pesos abertos e ferramentas locais para cada tarefa.",
+      "section": "RESEARCH / AI INDEX 002",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Em 4 de novembro publiquei o primeiro AI Index. Esta atualização de 3 de dezembro organiza os modelos por tarefa e acesso. A questão é quanto do trabalho pode ser feito gratuitamente ou em hardware próprio."
+        },
+        {
+          "type": "h2",
+          "text": "O que mudou"
+        },
+        {
+          "type": "p",
+          "text": "A Anthropic anunciou Claude Fable 5.2 e Mythos 5.2 em 9 de novembro. Em 17 chegaram GPT-6.2 Astra e Sol e MAI Image 2.7, em 18 Gemini 4 Neon e em 19 Genie 4 na API. Inkling 2 Mini foi anunciado em 20, Clipstral em 30 e Amazon Ergo-1.0 em 1 de dezembro, com pesos abertos. Clipstral busca imagens, vídeo e texto; Genie cria mundos interativos."
+        },
+        {
+          "type": "h2",
+          "text": "Atualização de 3 de dezembro"
+        },
+        {
+          "type": "p",
+          "text": "Em 2 de dezembro o Google anunciou Gemini 4 Live e Live Translate, com tradução para mais de 70 idiomas. GLM-5.4 chegou à Mistral Cloud. Fish Audio lançou S3 Pro, Transcribe 2 Pro e Stream 2; a Mistral publicou a análise técnica do Voxtral Transcribe 3 em 1 de dezembro. Os 65 pontos de Fable e 62 de Astra são o recorte histórico de 23 de novembro, AA v5.0.1; a metodologia atual é v5.0.2."
+        },
+        {
+          "type": "h2",
+          "text": "Gratuito, aberto e local"
+        },
+        {
+          "type": "p",
+          "text": "O OpenRouter ainda lista rotas gratuitas de Nemotron 3 Ultra, ERNIE 5.5 Flash Preview e Nemotron 3.5 Super VL. Cotas variam. API grátis não significa pesos abertos; pesos abertos não garantem licença comercial nem execução em notebook. Teste Qwen 3.5 4B, DeepSeek-R1 7B, Gemma 4 E4B e gpt-oss-20b conforme o equipamento. FLUX.1 Schnell, Wan2.2 e Whisper atendem a imagem, vídeo e transcrição."
+        },
+        {
+          "type": "h2",
+          "text": "Como escolher"
+        },
+        {
+          "type": "p",
+          "text": "Use tarefas iguais, registre resultados aceitos, tempo de trabalho e custo. Se cada tentativa custa US$ 0,10 e uma em cinco é aceita, o custo esperado é US$ 0,50 antes da mão de obra, com tentativas independentes e probabilidade constante. O Research Kit permite filtrar, comparar, escolher e calcular, inclusive em HTML offline. Não há testes comparativos próprios ainda."
+        }
+      ],
+      "cover": "/assets/ai-index-002-en.svg",
+      "sources": [
+        {
+          "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Gemini 4 Neon",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Microsoft — MAI Image 2.7",
+          "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Thinking Machines Lab — Inkling 2 Mini Model Card",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "AWS — Amazon Ergo-1.0 Model Card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Multimodal Embed / Clipstral",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenRouter — Free Models, December 2026",
+          "url": "https://openrouter.ai/collections/free-models",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Ollama — Model Library",
+          "url": "https://ollama.com/library",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan-AI — Wan2.2 TI2V-5B",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — Intelligence Index",
+          "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+          "type": "INDEPENDENT BENCHMARK"
+        },
+        {
+          "title": "Google — Gemini 4 Live and Live Translate, 2 Dec",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Genie 4 in the API, 19 Nov",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — GLM-5.4 on Mistral Cloud, 2 Dec",
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — S3 Pro, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — Transcribe 2, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Voxtral Transcribe 3 technical report, 1 Dec",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — current Intelligence Index v5.0.2",
+          "url": "https://artificialanalysis.ai/",
+          "type": "INDEPENDENT BENCHMARK"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Editorial selection / no original benchmarks."
+    },
+    "ja": {
+      "title": "2026年、どのAIモデルを使うべきか？12月版AI Index",
+      "headline": "2026年、どのAIモデルを使うべきか？12月版AI Index",
+      "seoTitle": "2026年、どのAIモデルを使うべきか？12月版AI Index",
+      "cardTitle": "2026年、どのAIモデルを使うべきか？12月版AI Index",
+      "description": "新しいAIモデル、無料API、公開ウェイト、ローカル実行を用途別に整理。",
+      "summary": "新しいAIモデル、無料API、公開ウェイト、ローカル実行を用途別に整理。",
+      "deck": "新しいAIモデル、無料API、公開ウェイト、ローカル実行を用途別に整理。",
+      "section": "RESEARCH / AI INDEX 002",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "11月4日に最初のAI Indexを公開した。12月3日の更新では、モデルを用途と利用条件で整理する。どの作業を有料APIに任せ、どこまで無料サービスや手元の機器で実行できるかを考えたい。"
+        },
+        {
+          "type": "h2",
+          "text": "11月からの変化"
+        },
+        {
+          "type": "p",
+          "text": "11月9日にClaude Fable 5.2とMythos 5.2、17日にGPT-6.2 Astra・SolとMAI Image 2.7、18日にGemini 4 Neon、19日にGemini APIのGenie 4が登場した。20日にInkling 2 Mini、30日にClipstral、12月1日に公開ウェイトのAmazon Ergo-1.0が発表された。Clipstralは画像・動画・文章の検索用で、Genieは対話的な世界の生成用である。"
+        },
+        {
+          "type": "h2",
+          "text": "12月3日の更新"
+        },
+        {
+          "type": "p",
+          "text": "12月2日にGoogleはGemini 4 Liveと70以上の言語に対応するLive Translateを発表した。GLM-5.4はMistral Cloudで利用可能になり、Fish AudioはS3 ProとTranscribe 2 Pro／Stream 2を発表した。Mistralは1日にVoxtral Transcribe 3の技術解説を公開した。Fableの65点、Astraの62点は11月23日のAA v5.0.1の記録であり、現在の方式はv5.0.2である。"
+        },
+        {
+          "type": "h2",
+          "text": "無料・公開ウェイト・ローカル"
+        },
+        {
+          "type": "p",
+          "text": "OpenRouterにはNemotron 3 Ultra、ERNIE 5.5 Flash Preview、Nemotron 3.5 Super VLの無料ルートが掲載されている。割当や利用条件は変わりうる。無料APIは公開ウェイトや商用許諾を意味しない。ローカル候補はQwen 3.5 4B、DeepSeek-R1 7B、Gemma 4 E4B、gpt-oss-20b。画像にはFLUX.1 Schnell、動画にはWan2.2、文字起こしにはWhisperを検討する。"
+        },
+        {
+          "type": "h2",
+          "text": "選び方"
+        },
+        {
+          "type": "p",
+          "text": "同じ課題で採用できた成果物の割合、作業時間、費用を比べる。1回0.10ドルで5回に1回成功するなら、独立試行と一定の成功率を仮定した生成費用は成果物1件あたり0.50ドル（人件費別）。Research Kitでは検索、比較、候補選定、費用計算ができ、HTMLを保存してオフラインでも使える。研究所独自の比較実験はまだ行っていない。"
+        }
+      ],
+      "cover": "/assets/ai-index-002-en.svg",
+      "sources": [
+        {
+          "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Gemini 4 Neon",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Microsoft — MAI Image 2.7",
+          "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Thinking Machines Lab — Inkling 2 Mini Model Card",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "AWS — Amazon Ergo-1.0 Model Card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Multimodal Embed / Clipstral",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenRouter — Free Models, December 2026",
+          "url": "https://openrouter.ai/collections/free-models",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Ollama — Model Library",
+          "url": "https://ollama.com/library",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan-AI — Wan2.2 TI2V-5B",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — Intelligence Index",
+          "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+          "type": "INDEPENDENT BENCHMARK"
+        },
+        {
+          "title": "Google — Gemini 4 Live and Live Translate, 2 Dec",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Genie 4 in the API, 19 Nov",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — GLM-5.4 on Mistral Cloud, 2 Dec",
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — S3 Pro, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — Transcribe 2, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Voxtral Transcribe 3 technical report, 1 Dec",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — current Intelligence Index v5.0.2",
+          "url": "https://artificialanalysis.ai/",
+          "type": "INDEPENDENT BENCHMARK"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Editorial selection / no original benchmarks."
+    },
+    "hi": {
+      "title": "2026 में कौन-सा AI मॉडल इस्तेमाल करें? दिसंबर अपडेट",
+      "headline": "2026 में कौन-सा AI मॉडल इस्तेमाल करें? दिसंबर अपडेट",
+      "seoTitle": "2026 में कौन-सा AI मॉडल इस्तेमाल करें? दिसंबर अपडेट",
+      "cardTitle": "2026 में कौन-सा AI मॉडल इस्तेमाल करें? दिसंबर अपडेट",
+      "description": "नए मॉडल, मुफ्त API, खुले वेट और स्थानीय AI के व्यावहारिक विकल्प।",
+      "summary": "नए मॉडल, मुफ्त API, खुले वेट और स्थानीय AI के व्यावहारिक विकल्प।",
+      "deck": "नए मॉडल, मुफ्त API, खुले वेट और स्थानीय AI के व्यावहारिक विकल्प।",
+      "section": "RESEARCH / AI INDEX 002",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "4 नवंबर को मैंने पहला AI Index प्रकाशित किया। 3 दिसंबर का अपडेट मॉडल को काम और उपलब्धता के आधार पर व्यवस्थित करता है। उद्देश्य यह समझना है कि किस काम के लिए भुगतान वाली API चाहिए और क्या मुफ्त या अपने कंप्यूटर पर किया जा सकता है।"
+        },
+        {
+          "type": "h2",
+          "text": "नवंबर के बाद क्या बदला"
+        },
+        {
+          "type": "p",
+          "text": "9 नवंबर को Claude Fable 5.2 और Mythos 5.2, 17 को GPT-6.2 Astra और Sol तथा MAI Image 2.7, 18 को Gemini 4 Neon और 19 को Gemini API में Genie 4 आया। 20 को Inkling 2 Mini, 30 को Clipstral और 1 दिसंबर को खुले वेट वाला Amazon Ergo-1.0 आया। Clipstral मीडिया खोज के लिए है; Genie इंटरैक्टिव दुनिया के लिए है।"
+        },
+        {
+          "type": "h2",
+          "text": "3 दिसंबर का अपडेट"
+        },
+        {
+          "type": "p",
+          "text": "2 दिसंबर को Google ने Gemini 4 Live और 70 से अधिक भाषाओं वाले Live Translate की घोषणा की। GLM-5.4 Mistral Cloud पर उपलब्ध हुआ; Fish Audio ने S3 Pro, Transcribe 2 Pro और Stream 2 पेश किए। 1 दिसंबर को Mistral ने Voxtral Transcribe 3 का तकनीकी विवरण दिया। Fable के 65 और Astra के 62 अंक 23 नवंबर के AA v5.0.1 के ऐतिहासिक परिणाम हैं; अब पद्धति v5.0.2 है।"
+        },
+        {
+          "type": "h2",
+          "text": "मुफ्त, खुले वेट और स्थानीय उपयोग"
+        },
+        {
+          "type": "p",
+          "text": "OpenRouter पर Nemotron 3 Ultra, ERNIE 5.5 Flash Preview और Nemotron 3.5 Super VL के मुफ्त रूट सूचीबद्ध हैं; कोटा बदल सकता है। मुफ्त API से खुले वेट या व्यावसायिक लाइसेंस सिद्ध नहीं होते। Qwen 3.5 4B, DeepSeek-R1 7B, Gemma 4 E4B और gpt-oss-20b स्थानीय परीक्षण के विकल्प हैं। चित्रों के लिए FLUX.1 Schnell, वीडियो के लिए Wan2.2 और ट्रांसक्रिप्शन के लिए Whisper देखें।"
+        },
+        {
+          "type": "h2",
+          "text": "चुनने की विधि"
+        },
+        {
+          "type": "p",
+          "text": "एक ही काम पर उपयोगी परिणामों का अनुपात, ऑपरेटर का समय और लागत मापें। हर प्रयास 0.10 डॉलर और सफलता दर 20% हो तो स्वतंत्र प्रयासों व स्थिर संभावना पर एक उपयोगी परिणाम की अपेक्षित लागत 0.50 डॉलर है, श्रम अलग। Research Kit में कैटलॉग, तुलना, विकल्प और कैलकुलेटर हैं; HTML ऑफलाइन भी चल सकता है। लैब ने अपने तुलनात्मक परीक्षण अभी नहीं किए हैं।"
+        }
+      ],
+      "cover": "/assets/ai-index-002-en.svg",
+      "sources": [
+        {
+          "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Gemini 4 Neon",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Microsoft — MAI Image 2.7",
+          "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Thinking Machines Lab — Inkling 2 Mini Model Card",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "AWS — Amazon Ergo-1.0 Model Card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Multimodal Embed / Clipstral",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenRouter — Free Models, December 2026",
+          "url": "https://openrouter.ai/collections/free-models",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Ollama — Model Library",
+          "url": "https://ollama.com/library",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan-AI — Wan2.2 TI2V-5B",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — Intelligence Index",
+          "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+          "type": "INDEPENDENT BENCHMARK"
+        },
+        {
+          "title": "Google — Gemini 4 Live and Live Translate, 2 Dec",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Genie 4 in the API, 19 Nov",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — GLM-5.4 on Mistral Cloud, 2 Dec",
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — S3 Pro, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — Transcribe 2, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Voxtral Transcribe 3 technical report, 1 Dec",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — current Intelligence Index v5.0.2",
+          "url": "https://artificialanalysis.ai/",
+          "type": "INDEPENDENT BENCHMARK"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Editorial selection / no original benchmarks."
+    },
+    "id": {
+      "title": "Model AI apa yang sebaiknya digunakan pada 2026? Edisi Desember",
+      "headline": "Model AI apa yang sebaiknya digunakan pada 2026? Edisi Desember",
+      "seoTitle": "Model AI apa yang sebaiknya digunakan pada 2026? Edisi Desember",
+      "cardTitle": "Model AI apa yang sebaiknya digunakan pada 2026? Edisi Desember",
+      "description": "Model terbaru, API gratis, bobot terbuka, dan AI lokal berdasarkan kebutuhan kerja.",
+      "summary": "Model terbaru, API gratis, bobot terbuka, dan AI lokal berdasarkan kebutuhan kerja.",
+      "deck": "Model terbaru, API gratis, bobot terbuka, dan AI lokal berdasarkan kebutuhan kerja.",
+      "section": "RESEARCH / AI INDEX 002",
+      "readingMinutes": 4,
+      "translationPublished": "2026-12-03",
+      "updated": "2026-12-03",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Pada 4 November saya menerbitkan AI Index pertama. Pembaruan 3 Desember mengelompokkan model menurut tugas dan akses. Pertanyaan praktisnya: pekerjaan mana yang memerlukan API berbayar dan mana yang bisa dilakukan gratis atau dengan komputer sendiri?"
+        },
+        {
+          "type": "h2",
+          "text": "Perubahan sejak November"
+        },
+        {
+          "type": "p",
+          "text": "Anthropic mengumumkan Claude Fable 5.2 dan Mythos 5.2 pada 9 November. GPT-6.2 Astra dan Sol serta MAI Image 2.7 muncul pada 17, Gemini 4 Neon pada 18, Genie 4 di Gemini API pada 19, Inkling 2 Mini pada 20, Clipstral pada 30, dan Amazon Ergo-1.0 dengan bobot terbuka pada 1 Desember. Clipstral untuk pencarian multimedia, Genie untuk dunia interaktif."
+        },
+        {
+          "type": "h2",
+          "text": "Pembaruan 3 Desember"
+        },
+        {
+          "type": "p",
+          "text": "Pada 2 Desember Google mengumumkan Gemini 4 Live dan Live Translate untuk lebih dari 70 bahasa. GLM-5.4 tersedia di Mistral Cloud, Fish Audio memperkenalkan S3 Pro, Transcribe 2 Pro dan Stream 2. Pada 1 Desember Mistral menerbitkan pembahasan teknis Voxtral Transcribe 3. Skor 65 Fable dan 62 Astra adalah catatan historis 23 November, AA v5.0.1; metode sekarang v5.0.2."
+        },
+        {
+          "type": "h2",
+          "text": "Gratis, bobot terbuka, dan lokal"
+        },
+        {
+          "type": "p",
+          "text": "OpenRouter masih mencantumkan rute gratis Nemotron 3 Ultra, ERNIE 5.5 Flash Preview dan Nemotron 3.5 Super VL. Kuota berubah. API gratis bukan jaminan bobot terbuka atau izin komersial. Coba Qwen 3.5 4B, DeepSeek-R1 7B, Gemma 4 E4B atau gpt-oss-20b sesuai perangkat. FLUX.1 Schnell, Wan2.2 dan Whisper merupakan kandidat gambar, video dan transkripsi."
+        },
+        {
+          "type": "h2",
+          "text": "Cara memilih"
+        },
+        {
+          "type": "p",
+          "text": "Bandingkan tugas yang sama dan catat hasil layak pakai, waktu operator serta biaya. Jika satu percobaan berharga US$0,10 dan satu dari lima berhasil, biaya generasi yang diharapkan US$0,50 per hasil, tanpa tenaga kerja, dengan peluang tetap dan percobaan independen. Research Kit menyediakan katalog, perbandingan, pemilihan dan kalkulator; HTML dapat digunakan offline. Lab belum melakukan pengujian komparatif sendiri."
+        }
+      ],
+      "cover": "/assets/ai-index-002-en.svg",
+      "sources": [
+        {
+          "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Model Release Notes",
+          "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Gemini 4 Neon",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Microsoft — MAI Image 2.7",
+          "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Thinking Machines Lab — Inkling 2 Mini Model Card",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "AWS — Amazon Ergo-1.0 Model Card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Multimodal Embed / Clipstral",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenRouter — Free Models, December 2026",
+          "url": "https://openrouter.ai/collections/free-models",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Ollama — Model Library",
+          "url": "https://ollama.com/library",
+          "type": "LIVE CATALOGUE"
+        },
+        {
+          "title": "Black Forest Labs — FLUX.1 Schnell",
+          "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Wan-AI — Wan2.2 TI2V-5B",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "OpenAI — Whisper",
+          "url": "https://github.com/openai/whisper",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — Intelligence Index",
+          "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+          "type": "INDEPENDENT BENCHMARK"
+        },
+        {
+          "title": "Google — Gemini 4 Live and Live Translate, 2 Dec",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Google — Genie 4 in the API, 19 Nov",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — GLM-5.4 on Mistral Cloud, 2 Dec",
+          "url": "https://mistral.ai/news/glm-5-4/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — S3 Pro, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Fish Audio — Transcribe 2, 2 Dec",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Mistral — Voxtral Transcribe 3 technical report, 1 Dec",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Artificial Analysis — current Intelligence Index v5.0.2",
+          "url": "https://artificialanalysis.ai/",
+          "type": "INDEPENDENT BENCHMARK"
+        }
+      ],
+      "sourceNote": "03.12.2026 · Editorial selection / no original benchmarks."
     }
   }
 }

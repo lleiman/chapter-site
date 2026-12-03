@@ -51,3 +51,6 @@ PAPER v2 is mandatory for all editorial routes, including home, rubric, lists/ta
 
 ## LOCAL AI / planned research series (2026-12-03)
 Within AI Index / existing ai rubric, editorial story LOCAL AI. See `LOCAL_AI_ROADMAP.md` for the issue map, capability methodology, localization pilot and benchmark plan. Candidate first issue: `/articles/local-ai-pc-compatibility`, `/en/articles/local-ai-pc-compatibility`; candidate living tool `/research/local-ai`. No new locale routes asserted.
+
+## Multilingual AI research release candidate (2026-12-03)
+AI Index 002 and LOCAL AI 001 use shared article language routes RU, EN, ES, PT-BR, JA, HI and ID with reciprocal alternate links and sitemap entries. Extra locales use a dedicated editorial view; global site UI and AI Index Research Kit remain RU/EN. LOCAL AI tool supports seven languages. `/research/local-ai` online and `/files/local-ai-research-kit.html` offline. Both articles embed the corresponding tool. Existing article overrides preserved via additive AI Index supplement. Status pending production verification.

@@ -72,3 +72,6 @@ body[data-theme="paper"] .report-paper .report-nav a:hover,body[data-theme="pape
 body[data-theme="paper"] .report-paper .full .pill{background:transparent;color:var(--soft)}
 body[data-theme="paper"] .ll-form input,body[data-theme="paper"] .ll-form textarea{background:#faf8f2;color:var(--paper)}
 @media(max-width:700px){body[data-theme="paper"] .report-paper .report-index{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* Reusable research article tools and language navigation. */
+.research-languages{display:flex;flex-wrap:wrap;gap:8px 14px;margin:20px 0;padding:12px 0;border-block:1px solid #CAC6BD;font:13px Arial,sans-serif}.research-languages a[aria-current=page]{font-weight:bold;color:#181817;text-decoration:underline}.research-embed{margin:32px 0;padding:18px 0;border-block:1px solid #CAC6BD}.research-embed h2{margin:8px 0 12px}.research-embed-actions{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.research-embed iframe{display:block;width:100%;height:850px;border:1px solid #CAC6BD;background:#F2F0E9;margin-top:12px}.research-embed-note{font:14px/1.5 Arial,sans-serif;color:#6C655D}@media(max-width:600px){.research-embed iframe{height:780px}.research-embed-actions .button{width:100%}}

@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-03",
+  "ru": [
+    {
+      "type": "h2",
+      "text": "Обновление: 3 декабря 2026"
+    },
+    {
+      "type": "p",
+      "text": "2 декабря Google начала развёртывание Gemini 4 Live и Live Translate: первая модель ориентирована на голосовых агентов, вторая на синхронный перевод более чем 70 языков. В ноябрьскую хронологию также стоит включить появление Genie 4 в Gemini API 19 ноября: это модель интерактивных миров, а не обычный видеогенератор.",
+      "links": [
+        {
+          "label": "Gemini Live",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        },
+        {
+          "label": "Genie 4",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "2 декабря GLM-5.4 стала доступна в Mistral Cloud, а Fish Audio представила S3 Pro для синтеза речи и Transcribe 2 Pro / Stream 2 для распознавания речи. 1 декабря Mistral опубликовала технический разбор Voxtral Transcribe 3. Это новые кандидаты для рабочих тестов, а не доказательство превосходства на наших проектах.",
+      "links": [
+        {
+          "label": "GLM-5.4",
+          "url": "https://mistral.ai/news/glm-5-4/"
+        },
+        {
+          "label": "Fish Audio",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/"
+        },
+        {
+          "label": "Transcribe 2",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/"
+        },
+        {
+          "label": "Voxtral",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Artificial Analysis перешла к Intelligence Index v5.0.2. Числа 65 и 62 выше сохраняются как исторический срез 23 ноября по v5.0.1. Бесплатная коллекция OpenRouter на момент повторной проверки всё ещё включает Nemotron 3 Ultra, ERNIE 5.5 Flash Preview и Nemotron 3.5 Super VL. Доступ и квоты изменяются.",
+      "links": [
+        {
+          "label": "Текущая методика",
+          "url": "https://artificialanalysis.ai/"
+        },
+        {
+          "label": "Бесплатные маршруты",
+          "url": "https://openrouter.ai/collections/free-models/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Я вынес интерактивный каталог, подбор рабочего стека и калькулятор в единый Research Kit. Его можно использовать прямо здесь или открыть отдельно; скачиваемый HTML работает автономно. Следующий выпуск посвящён возможностям собственного компьютера.",
+      "links": [
+        {
+          "label": "LOCAL AI / первый выпуск",
+          "url": "/articles/local-ai-pc-compatibility"
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "type": "h2",
+      "text": "Update: 3 December 2026"
+    },
+    {
+      "type": "p",
+      "text": "On 2 December Google began rolling out Gemini 4 Live for voice agents and Live Translate for real-time translation across more than 70 languages. Genie 4 also became available through the Gemini API on 19 November: it models interactive worlds rather than ordinary video clips.",
+      "links": [
+        {
+          "label": "Gemini Live",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        },
+        {
+          "label": "Genie 4",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "On 2 December GLM-5.4 became available on Mistral Cloud. Fish Audio introduced S3 Pro for speech synthesis and Transcribe 2 Pro / Stream 2 for speech recognition. On 1 December Mistral published the technical report on Voxtral Transcribe 3. These are candidates for testing, not evidence of superiority on our own projects.",
+      "links": [
+        {
+          "label": "GLM-5.4",
+          "url": "https://mistral.ai/news/glm-5-4/"
+        },
+        {
+          "label": "Fish Audio",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/"
+        },
+        {
+          "label": "Transcribe 2",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/"
+        },
+        {
+          "label": "Voxtral",
+          "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Artificial Analysis now uses Intelligence Index v5.0.2. The scores of 65 and 62 above remain a historical snapshot from 23 November under v5.0.1. OpenRouter's free collection still lists Nemotron 3 Ultra, ERNIE 5.5 Flash Preview and Nemotron 3.5 Super VL at this check. Availability and quotas can change.",
+      "links": [
+        {
+          "label": "Current methodology",
+          "url": "https://artificialanalysis.ai/"
+        },
+        {
+          "label": "Free routes",
+          "url": "https://openrouter.ai/collections/free-models/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The interactive catalogue, stack builder and cost calculator now share a single Research Kit. Use it here or open it separately; the downloadable HTML works offline. The next issue explores your own computer's capabilities.",
+      "links": [
+        {
+          "label": "LOCAL AI / first issue",
+          "url": "/en/articles/local-ai-pc-compatibility"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google — Gemini 4 Live and Live Translate, 2 Dec",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Google — Genie 4 in the API, 19 Nov",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Mistral — GLM-5.4 on Mistral Cloud, 2 Dec",
+      "url": "https://mistral.ai/news/glm-5-4/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Fish Audio — S3 Pro, 2 Dec",
+      "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Fish Audio — Transcribe 2, 2 Dec",
+      "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Mistral — Voxtral Transcribe 3 technical report, 1 Dec",
+      "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Artificial Analysis — current Intelligence Index v5.0.2",
+      "url": "https://artificialanalysis.ai/",
+      "type": "INDEPENDENT BENCHMARK"
+    }
+  ]
+}
