@@ -45,3 +45,6 @@ PAPER v2 is mandatory for all editorial routes, including home, rubric, lists/ta
 
 ## AI Index December 2026 (release candidate)
 - Proposed new issue `/articles/ai-index-december-2026` and `/en/articles/ai-index-december-2026`, same AI Index product route; separate free API, open weights, local/self-host filters and curated catalogue. See `AI_INDEX_DECEMBER_2026.md` for source verification and release gate. This entry records candidate changes, not a verified production release.
+
+## Living Research / 2026-12-03
+- `/research/ai-index`: bilingual offline-capable Research Kit, built from the existing AI Index catalogue (not a second manually maintained inventory). `/files/ai-index-research-kit.html`: download of the same bundle, tracked by existing download endpoint. See `RESEARCH_KIT.md`. Release status requires live verification.

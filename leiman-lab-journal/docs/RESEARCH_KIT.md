@@ -1,0 +1,17 @@
+# LEIMAN LAB / Living Research — Research Kit v0.1
+2026-12-03. Approved direction: each research issue can develop into a versioned interactive tool. PDF remains the archival/print edition. First module: AI Index.
+
+## Architecture
+- Canonical catalogue: `public/assets/ai-index.js` (38 entries as of snapshot 2026-12-02). This module reuses the existing definitions and routes, not a copied model registry. English translations and supplementary scenarios are in `kits/research-kit/ai-index.config.json`. New catalogue IDs require translation and scenario review.
+- Template and runtime: `kits/research-kit/template.html`, `kits/research-kit/runtime.js`. Shared visual tokens PAPER v2; runtime exposes pure filter, calculator, memory screen and CSV helpers. The first module is a reference implementation; fully general cross-research component extraction remains future work.
+- `node scripts/build-research-kit.mjs` rebuilds the standalone HTML. `node scripts/build-research-kit.mjs --check` checks reproducibility and pure-function invariants. No CDN, external code, API keys, tracking pixels or remote API dependency in bundle. Local storage is best-effort; JSON/CSV export works independently. External source links require network. Offline copies are snapshots, not silently updated.
+- Same generated file served inline at /research/ai-index and attachment at /files/ai-index-research-kit.html. The online AI Index links to both. Do not change article content overrides on /data to force links; use the current editor/API with authorized access if necessary. Downloads counted by existing /files route.
+
+## Editorial and verification standard
+Each product has application version, data snapshot date and separate per-record evidence dates. Labels distinguish free API routes, paid access, open weights, local candidates, self-host, unknown. Do not invent pricing, scores, hardware support, license terms or benchmark results. Current access tags reflect the source catalogue; old unclassified cards remain unknown. Memory estimate = approximate 4 bits/parameter weights only, not real runtime usage. Cost estimates user inputs with constant independent success probability; no prediction of model quality. Task suggestions are editorial candidates. Extra tasks: transcription, media retrieval. Support RU/EN. CSV export escapes spreadsheet formulas; JSON contains user's notes, never automatically uploaded.
+
+## Release checklist
+Read AGENTS and current visual/editorial/distribution/deploy docs. Check live source and preserve /data. Validate build, runtime, keyboard/mobile, both languages, filters, comparison, stack, calculation and export. Verify deployed commit, online page and attachment. Record outstanding checks. Keep source documentation updated. For new research choose an appropriate tool, not decorative interaction: simulation/calculator, searchable dataset, reproducible protocol, or interactive map. Reuse common components when extracting next module. No forced rewrite of existing products.
+
+## 2026-12-03 implementation
+Source catalogue and active Railway inspected; article title differs from Git baseline, suggesting runtime override. Existing article records untouched. New links added to /ai-index. Local container DNS unavailable; source/runtime assembled with pure helper assertions in connector, full browser and npm suite not yet executed. No changes to existing article covers or PDF files. Deployment/live verification pending.

@@ -626,7 +626,7 @@ function translateArticleChrome(html) {
 function write(res, code, data, mime='text/html; charset=utf-8', more={}) {
   res.writeHead(code, {'Content-Type':mime,'X-Content-Type-Options':'nosniff',...more});res.end(data);
 }
-function mimeFor(file){return ({'.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.js':'text/javascript; charset=utf-8','.zip':'application/zip','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8'})[path.extname(file)]||'application/octet-stream';}
+function mimeFor(file){return ({'.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.js':'text/javascript; charset=utf-8','.zip':'application/zip','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8'})[path.extname(file)]||'application/octet-stream';}
 function xmlSafe(x){return escaped(x);}
 
 // ---------- On-site editor API ----------
@@ -1351,7 +1351,10 @@ const server = http.createServer((req,res)=>{
         {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Журнал',item:origin+'/'},{'@type':'ListItem',position:2,name:'Prediction OS',item:originUrl}]}
       ]}}));
   }
-   if(pathname==='/ai-index'||pathname==='/ai-index/'){
+   if(pathname==='/research/ai-index'||pathname==='/research/ai-index/'){
+    try{return write(res,200,readFileSync(path.join(PUBLIC,'files','ai-index-research-kit.html')),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
+  }
+  if(pathname==='/ai-index'||pathname==='/ai-index/'){
      const content=readFileSync(path.join(PUBLIC,'assets','ai-index.html'),'utf8');
      return write(res,200,page({content,title:'AI Index: какую нейросеть для чего использовать — Leiman Lab',description:'Независимый путеводитель по моделям ИИ: Каталог ИИ-моделей: 14 сценариев, бесплатные API, открытые веса, локальный запуск, сравнение и калькулятор затрат. Срез 2 декабря 2026.',canonical:origin+'/ai-index',cover:origin+socialCover(articleBySlug.get('ai-index-2026')),extraStylesheet:'/assets/ai-index.css',bodyData:' data-page="ai-index"',schema:{'@context':'https://schema.org','@type':'TechArticle',headline:'Какую нейросеть для чего использовать',datePublished:'2026-11-04',dateModified:'2026-12-02',author:{'@type':'Person',name:'Лев Лейман'},publisher:{'@type':'Organization',name:'Leiman Lab'},inLanguage:'ru'}}));
    }
