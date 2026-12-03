@@ -23,3 +23,6 @@ Before any read-for-change, edit, publish, deploy, analytics or design task, rea
 
 ## Living Research / Research Kit
 For each new research release, evaluate a reusable interactive HTML module and document the decision. Read `docs/RESEARCH_KIT.md` before building or editing such a module. Use a shared runtime and versioned data, keep offline export self-contained, preserve evidence dates and never imply original tests or compatibility without evidence. Rebuild and validate affected bundles when source data changes.
+
+## LOCAL AI series
+Before editing the LOCAL AI series, its tools, data or benchmarks, read `docs/LOCAL_AI_ROADMAP.md`. Maintain the issue map, source dates, capability evidence and protocol; use one living product and versioned snapshots. Treat target dates as plans, never as published status.

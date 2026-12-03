@@ -48,3 +48,6 @@ PAPER v2 is mandatory for all editorial routes, including home, rubric, lists/ta
 
 ## Living Research / 2026-12-03
 - `/research/ai-index`: bilingual offline-capable Research Kit, built from the existing AI Index catalogue (not a second manually maintained inventory). `/files/ai-index-research-kit.html`: download of the same bundle, tracked by existing download endpoint. See `RESEARCH_KIT.md`. Release status requires live verification.
+
+## LOCAL AI / planned research series (2026-12-03)
+Within AI Index / existing ai rubric, editorial story LOCAL AI. See `LOCAL_AI_ROADMAP.md` for the issue map, capability methodology, localization pilot and benchmark plan. Candidate first issue: `/articles/local-ai-pc-compatibility`, `/en/articles/local-ai-pc-compatibility`; candidate living tool `/research/local-ai`. No new locale routes asserted.
