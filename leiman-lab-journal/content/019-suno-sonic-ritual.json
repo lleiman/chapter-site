@@ -77,7 +77,11 @@
         "Вокал: регистр, дыхание, артикуляция, язык.",
         "Микрозвук: шорох, треск, гранулы, механические детали.",
         "Динамика: плотность, контраст, паузы и энергия."
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/sonic-dimensions-ru.svg",
+        "caption": "Карта творческих решений; выделен один возможный приоритет"
+      }
     },
     {
       "type": "p",
@@ -97,7 +101,12 @@
     },
     {
       "type": "p",
-      "text": "Представим низкочастотный дрон, который постепенно мутирует. Внутри него появляются колебания и новые гармоники. Над этой массой возникает женское сопрано; гитара звучит редко, отдельными перегруженными резонансами. Большая часть пространства остаётся свободной. Ниже реконструированный проектный промпт для демонстрации метода, а не дословная запись исторической генерации."
+      "text": "Представим низкочастотный дрон, который постепенно мутирует. Внутри него появляются колебания и новые гармоники. Над этой массой возникает женское сопрано; гитара звучит редко, отдельными перегруженными резонансами. Большая часть пространства остаётся свободной. Ниже реконструированный проектный промпт для демонстрации метода, а не дословная запись исторической генерации.",
+      "listening": {
+        "title": "Sci-fi chamber opera",
+        "text": "Обратите внимание на развитие дрона, сопрано и редкие гитарные резонансы.",
+        "status": "Аудиозапись пока не прикреплена. Промпт — проектный пример, не подтверждённый результат."
+      }
     },
     {
       "type": "prompt",
@@ -124,7 +133,11 @@
     },
     {
       "type": "p",
-      "text": "В моей работе есть три условных звуковых плана. Передний — дыхание, близкий голос, отдельные тактильные детали; средний — основные инструменты и пульсация; дальний — дроны, реверберация и отражения. Появление и исчезновение этих слоёв создаёт музыкальное движение."
+      "text": "В моей работе есть три условных звуковых плана. Передний — дыхание, близкий голос, отдельные тактильные детали; средний — основные инструменты и пульсация; дальний — дроны, реверберация и отражения. Появление и исчезновение этих слоёв создаёт музыкальное движение.",
+      "illustration": {
+        "src": "/assets/sonic-space-ru.svg",
+        "caption": "Условная схема глубины, не измерение панорамы"
+      }
     },
     {
       "type": "list",
@@ -148,7 +161,16 @@
     },
     {
       "type": "p",
-      "text": "Для авторского кинопроекта BADMAN я разрабатывал противопоставление двух музыкальных состояний персонажа: холодной академической структуры и тяжёлого гитарного давления. Это не просто смена жанра, а способ проявить внутренний конфликт героя через музыкальную форму. Для трейлера What Will You Become ниже представлена реконструкция партитуры с проектным хронометражем 95 секунд. Фактическое аудио к этому примеру пока не прикреплено."
+      "text": "Для авторского кинопроекта BADMAN я разрабатывал противопоставление двух музыкальных состояний персонажа: холодной академической структуры и тяжёлого гитарного давления. Это не просто смена жанра, а способ проявить внутренний конфликт героя через музыкальную форму. Для трейлера What Will You Become ниже представлена реконструкция партитуры с проектным хронометражем 95 секунд. Фактическое аудио к этому примеру пока не прикреплено.",
+      "illustration": {
+        "src": "/assets/sonic-film-ru.svg",
+        "caption": "Проектная кривая напряжения, не осциллограмма"
+      },
+      "listening": {
+        "title": "BADMAN / What Will You Become",
+        "text": "Обратите внимание на контраст камерного и гитарного звучания и место для речи.",
+        "status": "Аудиозапись пока не прикреплена. Промпт — проектный пример, не подтверждённый результат."
+      }
     },
     {
       "type": "prompt",
@@ -175,7 +197,12 @@
     },
     {
       "type": "p",
-      "text": "Для альбома я сначала проектирую музыкальную библию: центральный образ, повторяемый мотив, вокальная манера, инструменты, гармония, акустика, динамика и запреты. Неизменные элементы создают единство, переменные позволяют каждому треку иметь самостоятельную драматургию."
+      "text": "Для альбома я сначала проектирую музыкальную библию: центральный образ, повторяемый мотив, вокальная манера, инструменты, гармония, акустика, динамика и запреты. Неизменные элементы создают единство, переменные позволяют каждому треку иметь самостоятельную драматургию.",
+      "listening": {
+        "title": "Fracture",
+        "text": "Обратите внимание на повторяемый мотив и его фрагментацию.",
+        "status": "Аудиозапись пока не прикреплена. Промпт — проектный пример, не подтверждённый результат."
+      }
     },
     {
       "type": "list",
@@ -187,7 +214,11 @@
         "V. Dissolution — распад и разрежение.",
         "VI. Transformation — новая гармония.",
         "VII. Return — исходный мотив в изменённом виде."
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/sonic-album-ru.svg",
+        "caption": "Семь проектных частей; Fracture — четвёртая"
+      }
     },
     {
       "type": "p",
@@ -218,7 +249,12 @@
     },
     {
       "type": "p",
-      "text": "В проекте RadiOM я исследую музыку в контексте суточного цикла. Радиостанция построена вокруг 24 состояний, для которых определяются музыкальные задачи. На публичной странице можно выбрать час или исследовать свою музыку в анализаторе; сайт различает доступные студийные записи и генеративные эскизы. Это художественная система, не медицинский протокол. Я не использую её как доказательство влияния отдельных частот на здоровье."
+      "text": "В проекте RadiOM я исследую музыку в контексте суточного цикла. Радиостанция построена вокруг 24 состояний, для которых определяются музыкальные задачи. На публичной странице можно выбрать час или исследовать свою музыку в анализаторе; сайт различает доступные студийные записи и генеративные эскизы. Это художественная система, не медицинский протокол. Я не использую её как доказательство влияния отдельных частот на здоровье.",
+      "listening": {
+        "title": "RadiOM / Die Blüten",
+        "text": "Оригинальная студийная запись проекта; отдельный пример звуковой идентичности, не результат промптов выше.",
+        "src": "https://radiom-radio-production.up.railway.app/audio/die-blueten.mp3"
+      }
     },
     {
       "type": "p",
@@ -236,7 +272,18 @@
     },
     {
       "type": "p",
-      "text": "Выберите музыкальный язык, ядро, инструменты, вокал, гармонию, ритм и драматургию. Конструктор соберёт отдельные Lyrics / Text, Style of Music и Exclude Styles. Пресеты демонстрируют кино и концептуальный альбом; параметры формы описывают намерение, а не измеренную осциллограмму. Онлайн-инструмент и офлайн HTML не требуют ключей API и не отправляют введённые данные."
+      "text": "SONIC RITUAL переводит музыкальный замысел в три текстовых блока. Инструкция ниже объясняет каждое поле и дальнейшую работу в Suno.",
+      "illustration": {
+        "src": "/assets/sonic-workflow-ru.svg",
+        "caption": "Конструктор формирует текст, звук создаётся в Suno"
+      },
+      "guide": [
+        "1. Выберите назначение. Оно меняет чек-лист проверки. Пресеты «Пример: кино» и «Пример: альбом» заполняют связанные поля; сброс возвращает оперу.",
+        "2. Музыкальный язык определяет жанр и характер. Ядро — один главный звук. Инструменты — поддерживающие слои; вокал — регистр, язык и манера. Гармония описывает лад и напряжение, ритм — пульс. BPM приблизительный; 0 = свободный темп. Английские поля не переводятся автоматически.",
+        "3. Глубина 0–35 означает близкий сухой звук, 36–65 — контролируемую комнатную акустику, 66–100 — широкое пространство. Это словарь промпта, не настройка ревербератора. Драматургия задаёт последовательность секций; контекст добавляет сцену или мотив альбома. Разделите оригинальный текст песни пустыми строками. Нежелательные стили перечислите отдельно.",
+        "4. В Suno откройте Create → Custom. Вставьте Lyrics / Text в Lyrics, Style of Music в Styles, исключения в Exclude Styles, если доступно. Для инструментала включите Instrumental, если это подходит задаче; указания Lyrics могут тогда не использоваться. Копируйте поля отдельно; общий TXT — архив.",
+        "5. Сгенерируйте несколько версий и сравните при одинаковой воспринимаемой громкости. Измените один параметр, например глубину 80 → 20. Для кино финальные таймкоды проверяйте в редакторе. Конструктор не генерирует звук и не подключается к Suno."
+      ]
     },
     {
       "type": "sonic-kit",
@@ -315,7 +362,7 @@
       "type": "PROJECT"
     }
   ],
-  "sourceNote": "Официальная документация Suno и публичная страница RadiOM проверены 8 декабря 2026. Промпты — проектные примеры и реконструкции, не результаты контролируемого эксперимента. Исходные аудиозаписи оперы и BADMAN не приложены.",
+  "sourceNote": "Официальная документация Suno и публичная страница RadiOM проверены 8 декабря 2026. Промпты — проектные примеры и реконструкции, не результаты контролируемого эксперимента. Исходные аудиозаписи оперы и BADMAN не приложены. Добавлены концептуальные иллюстрации, инструкция и ссылка на оригинальную запись RadiOM.",
   "translations": {
     "en": {
       "translationPublished": "2026-12-08",
@@ -390,7 +437,11 @@
             "Voice: register, breath, articulation and language.",
             "Micro-sound: rustling, crackling, grains and mechanical details.",
             "Dynamics: density, contrast, rests and energy."
-          ]
+          ],
+          "illustration": {
+            "src": "/assets/sonic-dimensions-en.svg",
+            "caption": "Creative decisions; one possible priority is highlighted"
+          }
         },
         {
           "type": "p",
@@ -410,7 +461,12 @@
         },
         {
           "type": "p",
-          "text": "Imagine a low-frequency drone that slowly mutates, acquiring new harmonics and oscillations. A female soprano rises above it. Guitar appears only in isolated distorted resonances. Much of the space stays open. This is a constructed project prompt demonstrating the method, not a verbatim record of a past generation."
+          "text": "Imagine a low-frequency drone that slowly mutates, acquiring new harmonics and oscillations. A female soprano rises above it. Guitar appears only in isolated distorted resonances. Much of the space stays open. This is a constructed project prompt demonstrating the method, not a verbatim record of a past generation.",
+          "listening": {
+            "title": "Sci-fi chamber opera",
+            "text": "Listen for the evolving drone, soprano and sparse guitar resonances.",
+            "status": "Audio is not attached. This prompt is a project example, not verified output."
+          }
         },
         {
           "type": "prompt",
@@ -437,7 +493,11 @@
         },
         {
           "type": "p",
-          "text": "I use three conceptual sonic planes. Foreground: breathing, close vocals and tactile details. Middle ground: instruments and pulses. Background: drones, reverberation and reflections. Adding and removing these layers produces musical movement."
+          "text": "I use three conceptual sonic planes. Foreground: breathing, close vocals and tactile details. Middle ground: instruments and pulses. Background: drones, reverberation and reflections. Adding and removing these layers produces musical movement.",
+          "illustration": {
+            "src": "/assets/sonic-space-en.svg",
+            "caption": "Conceptual depth, not measured panning"
+          }
         },
         {
           "type": "list",
@@ -461,7 +521,16 @@
         },
         {
           "type": "p",
-          "text": "For my film project BADMAN I worked on two contrasting musical states: cold classical structure and heavy guitar pressure. The change in sound can express the character's internal conflict through musical form. Below is a reconstructed score for What Will You Become, with a 95-second target. The recording itself is not attached to this example."
+          "text": "For my film project BADMAN I worked on two contrasting musical states: cold classical structure and heavy guitar pressure. The change in sound can express the character's internal conflict through musical form. Below is a reconstructed score for What Will You Become, with a 95-second target. The recording itself is not attached to this example.",
+          "illustration": {
+            "src": "/assets/sonic-film-en.svg",
+            "caption": "Intended tension curve, not an audio waveform"
+          },
+          "listening": {
+            "title": "BADMAN / What Will You Become",
+            "text": "Listen for the chamber-to-guitar contrast and room for narration.",
+            "status": "Audio is not attached. This prompt is a project example, not verified output."
+          }
         },
         {
           "type": "prompt",
@@ -488,7 +557,12 @@
         },
         {
           "type": "p",
-          "text": "For an album I first design a music bible: central image, recurring motif, vocal character, instruments, harmony, acoustics, dynamics and exclusions. Fixed elements provide unity; variable elements give each track its own dramatic function."
+          "text": "For an album I first design a music bible: central image, recurring motif, vocal character, instruments, harmony, acoustics, dynamics and exclusions. Fixed elements provide unity; variable elements give each track its own dramatic function.",
+          "listening": {
+            "title": "Fracture",
+            "text": "Listen for the recurring motif and fragmentation.",
+            "status": "Audio is not attached. This prompt is a project example, not verified output."
+          }
         },
         {
           "type": "list",
@@ -500,7 +574,11 @@
             "V. Dissolution — breakdown and sparsity.",
             "VI. Transformation — new harmony.",
             "VII. Return — the original motif transformed."
-          ]
+          ],
+          "illustration": {
+            "src": "/assets/sonic-album-en.svg",
+            "caption": "Seven planned tracks; Fracture is track four"
+          }
         },
         {
           "type": "p",
@@ -531,7 +609,12 @@
         },
         {
           "type": "p",
-          "text": "In RadiOM I explore music in the context of a daily cycle. The station is organized around 24 states with musical goals. On the public page visitors can choose an hour or explore their own audio in the analyzer; the site distinguishes available studio recordings from generative sketches. It is an artistic system, not a medical protocol or evidence for health effects of particular frequencies."
+          "text": "In RadiOM I explore music in the context of a daily cycle. The station is organized around 24 states with musical goals. On the public page visitors can choose an hour or explore their own audio in the analyzer; the site distinguishes available studio recordings from generative sketches. It is an artistic system, not a medical protocol or evidence for health effects of particular frequencies.",
+          "listening": {
+            "title": "RadiOM / Die Blüten",
+            "text": "Original studio recording; a separate example of sonic identity, not an output of the prompts above.",
+            "src": "https://radiom-radio-production.up.railway.app/audio/die-blueten.mp3"
+          }
         },
         {
           "type": "p",
@@ -549,7 +632,18 @@
         },
         {
           "type": "p",
-          "text": "Choose the musical language, core, instruments, voice, harmony, rhythm and dramatic arc. The builder produces separate Lyrics / Text, Style of Music and Exclude Styles blocks. Presets demonstrate film and concept-album workflows; its chart depicts intent rather than a measured waveform. The online tool and offline HTML need no API keys and do not transmit inputs."
+          "text": "SONIC RITUAL translates musical intent into three text blocks. The following guide explains the inputs and next steps in Suno.",
+          "illustration": {
+            "src": "/assets/sonic-workflow-en.svg",
+            "caption": "Builder creates text; Suno generates sound"
+          },
+          "guide": [
+            "1. Select a purpose. It changes the review checklist. Film and album presets fill related fields; Reset restores the opera preset.",
+            "2. Musical language defines genre and character. The core is one central sound; instruments are supporting layers; voice specifies register, language and delivery. Harmony describes mode and tension, rhythm describes pulse. BPM is approximate; 0 means free tempo. English fields are not automatically translated.",
+            "3. Depth 0–35 means intimate dry sound, 36–65 controlled room ambience, 66–100 wide space. It changes prompt vocabulary, not a reverb setting. Dramaturgy selects section order; context adds a scene or album motif. Separate original lyrics with blank lines. List exclusions separately.",
+            "4. Open Suno Create → Custom. Paste Lyrics / Text into Lyrics, Style of Music into Styles, exclusions into Exclude Styles when available. Enable Instrumental if appropriate; Lyrics directions may then not be used. Copy fields individually; the full TXT is an archive.",
+            "5. Generate several variants, compare at matched perceived loudness and change one factor, for example depth 80 → 20. Check film timing in an editor. The builder neither generates audio nor connects to Suno."
+          ]
         },
         {
           "type": "sonic-kit",
@@ -628,7 +722,9 @@
           "type": "PROJECT"
         }
       ],
-      "sourceNote": "Suno documentation and the public RadiOM page were checked on 8 December 2026. Prompts are project examples and reconstructions, not controlled experimental results. Original opera and BADMAN audio recordings are not attached."
+      "sourceNote": "Suno documentation and the public RadiOM page were checked on 8 December 2026. Prompts are project examples and reconstructions, not controlled experimental results. Original opera and BADMAN audio recordings are not attached. Conceptual illustrations, tutorial and the original RadiOM recording route were added.",
+      "updated": "2026-12-08"
     }
-  }
+  },
+  "updated": "2026-12-08"
 }

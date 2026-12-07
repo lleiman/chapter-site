@@ -41,3 +41,6 @@ Active site confirmed https://leimanlab.com; Railway journal-web source lleiman/
 
 ## 2026-12-08 release package
 RU original PDF, Markdown and HTML transferred byte-identically (Git object SHA verified against local originals); EN PDF and Markdown translated and PDF layout inspected; EN HTML localized from the original builder. Bilingual article, new rubric, covers, sitemap entries and interactive iframe included. Real public RadiOM page checked; original BADMAN and opera recordings are not attached and prompts explicitly marked as reconstructions. Source links checked. Full npm test/check cannot be run in connector-only session; add release smoke assertions and verify deployment/URLs. No changes to persistent `/data` or existing article records. VC campaign remains planned until published.
+
+## 2026-12-08 GA-001 update
+Five bilingual conceptual figures, field-level instructions in article and both offline/online builder versions (v1.1), four listening annotations. RadiOM MP3 endpoint identified from deployed service source; browser playback not yet verified. BADMAN original 95-second recording known but bytes unavailable; opera and Fracture remain project prompts. No fabricated tracks. Preserve paragraph indices and /data. Full npm/browser checks outstanding.

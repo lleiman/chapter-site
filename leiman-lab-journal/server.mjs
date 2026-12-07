@@ -441,6 +441,16 @@ function resourceBlock(block, i) {
 }
 // data-edit keys: b.N — block text, b.N.M — list item, b.N.label / b.N.link.M — callout label / inline link label.
 function renderBlock(block, i) {
+  const base=renderBlockContent(block,i);
+  const f=block.illustration;
+  const img=f && /^\/assets\/sonic-[a-z]+-(ru|en)\.svg$/.test(f.src||'') ? '<figure style="margin:28px 0"><img src="'+escaped(f.src)+'" alt="'+escaped(f.caption||'')+'" width="960" height="600" loading="lazy" style="width:100%;height:auto;display:block"><figcaption class="micro muted">'+escaped(f.caption||'')+'</figcaption></figure>' : '';
+  const guide=Array.isArray(block.guide)?'<ol>'+block.guide.map(t=>'<li>'+escaped(t)+'</li>').join('')+'</ol>':'';
+  const l=block.listening;
+  const player=l && l.src==='https://radiom-radio-production.up.railway.app/audio/die-blueten.mp3' ? '<audio controls preload="none" style="width:100%" src="'+escaped(l.src)+'"></audio><p><a href="https://radiom-radio-production.up.railway.app/#broadcast" target="_blank" rel="noopener">RadiOM ↗</a></p>' : '';
+  const listen=l?'<aside class="callout"><div class="micro accent">LISTENING ROOM</div><h3>'+escaped(l.title||'')+'</h3><p>'+escaped(l.text||'')+'</p>'+player+(l.status?'<p class="micro muted">'+escaped(l.status)+'</p>':'')+'</aside>':'';
+  return base+img+guide+listen;
+}
+function renderBlockContent(block, i) {
   const t = `<span data-edit="b.${i}" data-multiline="${block.type==='p'?1:0}">${escaped(block.text)}</span>`;
   switch(block.type) {
     case 'lead': return `<p class="body-lead">${t}${inlineLinks(block, i)}</p>`;
