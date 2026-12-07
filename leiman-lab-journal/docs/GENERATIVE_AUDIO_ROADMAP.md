@@ -47,3 +47,6 @@ Five bilingual conceptual figures, field-level instructions in article and both 
 
 ## 2026-12-08 / author correction
 Only two compositions in GA-001: operetta and BADMAN. Removed the other listening examples and the fictional album track from the public article, builder presets and Markdown skill. Preserved original paragraph indices using non-rendering retired blocks; no changes to /data. PDF v1.0 remains an archival download pending regeneration. Local Downloads is unavailable in this chat environment; both source recordings still need ingestion and playback verification.
+
+## 2026-12-08 / original audio received
+Author uploaded Absence in the Void (260.040 s, MP3 stereo 48 kHz, 6,035,917 bytes) and BADMAN — What Will You Become (Narrated Cut 1_35) (95.184 s, MP3 stereo 48 kHz, 2,197,185 bytes). Source byte identity checked using Git blob hashes; Absence stored as three exact binary parts, joined at delivery; no transcoding. Same-origin HTML5 audio players and range-aware GET/HEAD routes for both locales. No other recordings published in GA-001. Prompts remain labeled reconstructions. Playback/browser and npm suite pending live verification; PDF still archival v1.0.

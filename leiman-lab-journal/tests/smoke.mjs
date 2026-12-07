@@ -874,5 +874,10 @@ finally {
 
 async function sonicRitualReleaseTest(){
  for(const prefix of ['','/en']){const route=prefix+'/articles/suno-sonic-ritual';const res=await get(route);assert.equal(res.status,200,route);const body=await res.text();const lang=prefix?'en':'ru';assert.ok(body.includes('/research/sonic-ritual?lang='+lang));assert.ok(body.includes('/files/sonic-ritual-ai-skill-'+lang+'.pdf'));assert.ok(body.includes('/files/sonic-ritual-skill-'+lang+'.md'));assert.ok((await html(prefix+'/rubrics/generative-audio')).includes(route));const tool=await get('/research/sonic-ritual?lang='+lang);assert.equal(tool.status,200);assert.ok((await tool.text()).includes('SONIC RITUAL'));const pdf=await get('/files/sonic-ritual-ai-skill-'+lang+'.pdf');assert.equal(pdf.status,200);assert.ok(pdf.headers.get('content-type').includes('application/pdf'));const bytes=Buffer.from(await pdf.arrayBuffer());assert.equal(bytes.subarray(0,4).toString(),'%PDF');const md=await get('/files/sonic-ritual-skill-'+lang+'.md');assert.equal(md.status,200);assert.ok((await md.text()).includes('name: sonic-ritual'));const filename=prefix?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';const offline=await get('/files/'+filename);assert.equal(offline.status,200);assert.equal(await offline.text(),await (await get('/research/sonic-ritual?lang='+lang)).text());}
+ for(const [file,size] of [['absence-in-the-void.mp3',6035917],['badman-what-will-you-become.mp3',2197185]]){
+   const route='/audio/sonic-ritual/'+file;
+   for(const prefix of ['','/en'])assert.ok((await html(prefix+'/articles/suno-sonic-ritual')).includes('src="'+route+'"'));
+   const audio=await get(route);assert.equal(audio.status,200);assert.equal(audio.headers.get('content-type'),'audio/mpeg');assert.equal(audio.headers.get('accept-ranges'),'bytes');assert.equal((await audio.arrayBuffer()).byteLength,size);
+ }
  console.log('✓ SONIC RITUAL RU/EN, rubric and downloads');
 }

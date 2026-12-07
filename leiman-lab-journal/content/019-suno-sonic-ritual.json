@@ -97,15 +97,15 @@
     },
     {
       "type": "h2",
-      "text": "04 / Оперетта: звуковой эксперимент"
+      "text": "04 / Absence in the Void: оперетта"
     },
     {
       "type": "p",
-      "text": "Представим низкочастотный дрон, который постепенно мутирует. Внутри него появляются колебания и новые гармоники. Над этой массой возникает женское сопрано; гитара звучит редко, отдельными перегруженными резонансами. Большая часть пространства остаётся свободной. Ниже реконструированный проектный промпт для демонстрации метода, а не дословная запись исторической генерации.",
+      "text": "В Absence in the Void я исследую низкочастотный дрон, изменяющиеся гармоники, женский голос и редкие гитарные резонансы. Ниже — оригинальная запись (4:20) и реконструкция проектного промпта. Это описание замысла, не транскрипция аудио и не точный журнал генерации.",
       "listening": {
-        "title": "Оперетта",
-        "text": "Обратите внимание на развитие дрона, сопрано и редкие гитарные резонансы.",
-        "status": "Исходная запись у автора; загрузка в журнал ещё не выполнена."
+        "title": "Absence in the Void",
+        "text": "4:20 · Оригинальная композиция. При прослушивании обратите внимание на изменения тембра, дистанцию голоса и плотность звука.",
+        "src": "/audio/sonic-ritual/absence-in-the-void.mp3"
       }
     },
     {
@@ -161,15 +161,15 @@
     },
     {
       "type": "p",
-      "text": "Для авторского кинопроекта BADMAN я разрабатывал противопоставление двух музыкальных состояний персонажа: холодной академической структуры и тяжёлого гитарного давления. Это не просто смена жанра, а способ проявить внутренний конфликт героя через музыкальную форму. Для трейлера What Will You Become ниже представлена реконструкция партитуры с проектным хронометражем 95 секунд. Фактическое аудио к этому примеру пока не прикреплено.",
+      "text": "Для авторского кинопроекта BADMAN я разрабатывал два музыкальных состояния персонажа: холодную академическую структуру и тяжёлое гитарное давление. Ниже — оригинальный Narrated Cut композиции What Will You Become (1:35) и реконструкция партитуры с проектным хронометражем 95 секунд. Таймкоды отражают замысел и не являются анализом записи.",
       "illustration": {
         "src": "/assets/sonic-film-ru.svg",
         "caption": "Проектная кривая напряжения, не осциллограмма"
       },
       "listening": {
-        "title": "BADMAN / What Will You Become",
-        "text": "Обратите внимание на контраст камерного и гитарного звучания и место для речи.",
-        "status": "Исходная запись у автора; загрузка в журнал ещё не выполнена."
+        "title": "BADMAN / What Will You Become — Narrated Cut",
+        "text": "1:35 · Оригинальный монтажный вариант с наррацией. При прослушивании обратите внимание на соотношение музыки и речи, драматические паузы и контрасты.",
+        "src": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
       }
     },
     {
@@ -326,7 +326,7 @@
       "type": "PRIMARY"
     }
   ],
-  "sourceNote": "Официальная документация Suno проверена 8 декабря 2026. Два авторских музыкальных примера; исходные записи пока не загружены, промпты реконструированы. Иллюстрации описывают замысел, а не измеренное аудио.",
+  "sourceNote": "Официальная документация Suno проверена 8 декабря 2026. Две оригинальные записи предоставлены автором; длительность проверена по MP3. Промпты реконструированы. Иллюстрации описывают замысел, а не измеренное аудио.",
   "translations": {
     "en": {
       "translationPublished": "2026-12-08",
@@ -421,15 +421,15 @@
         },
         {
           "type": "h2",
-          "text": "04 / Operetta: a sonic experiment"
+          "text": "04 / Absence in the Void: operetta"
         },
         {
           "type": "p",
-          "text": "Imagine a low-frequency drone that slowly mutates, acquiring new harmonics and oscillations. A female soprano rises above it. Guitar appears only in isolated distorted resonances. Much of the space stays open. This is a constructed project prompt demonstrating the method, not a verbatim record of a past generation.",
+          "text": "In Absence in the Void I explore an evolving low-frequency drone, changing harmonics, a female voice and sparse guitar resonances. Below is the original recording (4:20) and a reconstructed project prompt. This describes intent, not an audio transcription or exact generation log.",
           "listening": {
-            "title": "Operetta",
-            "text": "Listen for the evolving drone, soprano and sparse guitar resonances.",
-            "status": "The author's original recording has not yet been uploaded to the journal."
+            "title": "Absence in the Void",
+            "text": "4:20 · Original composition. Listen for changes in timbre, vocal distance and sonic density.",
+            "src": "/audio/sonic-ritual/absence-in-the-void.mp3"
           }
         },
         {
@@ -485,15 +485,15 @@
         },
         {
           "type": "p",
-          "text": "For my film project BADMAN I worked on two contrasting musical states: cold classical structure and heavy guitar pressure. The change in sound can express the character's internal conflict through musical form. Below is a reconstructed score for What Will You Become, with a 95-second target. The recording itself is not attached to this example.",
+          "text": "For my film project BADMAN I developed two musical states: cold classical structure and heavy guitar pressure. Below is the original Narrated Cut of What Will You Become (1:35) and a reconstructed score with a 95-second target. Timestamps express intent, not an analysis of the recording.",
           "illustration": {
             "src": "/assets/sonic-film-en.svg",
             "caption": "Intended tension curve, not an audio waveform"
           },
           "listening": {
-            "title": "BADMAN / What Will You Become",
-            "text": "Listen for the chamber-to-guitar contrast and room for narration.",
-            "status": "The author's original recording has not yet been uploaded to the journal."
+            "title": "BADMAN / What Will You Become — Narrated Cut",
+            "text": "1:35 · Original narrated edit. Listen for the relationship between score and speech, dramatic pauses and contrasts.",
+            "src": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
           }
         },
         {
@@ -650,7 +650,7 @@
           "type": "PRIMARY"
         }
       ],
-      "sourceNote": "Suno documentation checked on 8 December 2026. Two original music cases; source recordings are not yet uploaded and the prompts are reconstructions. Illustrations represent intent, not measured audio.",
+      "sourceNote": "Suno documentation checked on 8 December 2026. Both original recordings were supplied by the author; duration was verified from the MP3 files. Prompts are reconstructions. Illustrations represent intent rather than measured audio.",
       "updated": "2026-12-08",
       "readingMinutes": 9
     }

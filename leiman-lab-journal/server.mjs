@@ -446,7 +446,7 @@ function renderBlock(block, i) {
   const img=f && /^\/assets\/sonic-[a-z]+-(ru|en)\.svg$/.test(f.src||'') ? '<figure style="margin:28px 0"><img src="'+escaped(f.src)+'" alt="'+escaped(f.caption||'')+'" width="960" height="600" loading="lazy" style="width:100%;height:auto;display:block"><figcaption class="micro muted">'+escaped(f.caption||'')+'</figcaption></figure>' : '';
   const guide=Array.isArray(block.guide)?'<ol>'+block.guide.map(t=>'<li>'+escaped(t)+'</li>').join('')+'</ol>':'';
   const l=block.listening;
-  const player=l && l.src==='https://radiom-radio-production.up.railway.app/audio/die-blueten.mp3' ? '<audio controls preload="none" style="width:100%" src="'+escaped(l.src)+'"></audio><p><a href="https://radiom-radio-production.up.railway.app/#broadcast" target="_blank" rel="noopener">RadiOM ↗</a></p>' : '';
+  const player=l && /^\/audio\/sonic-ritual\/(absence-in-the-void|badman-what-will-you-become)\.mp3$/.test(l.src||'') ? '<audio controls preload="none" style="width:100%" aria-label="'+escaped(l.title||'Audio')+'" src="'+escaped(l.src)+'"></audio>' : '';
   const listen=l?'<aside class="callout"><div class="micro accent">LISTENING ROOM</div><h3>'+escaped(l.title||'')+'</h3><p>'+escaped(l.text||'')+'</p>'+player+(l.status?'<p class="micro muted">'+escaped(l.status)+'</p>':'')+'</aside>':'';
   return base+img+guide+listen;
 }
@@ -1125,6 +1125,27 @@ function startSeoMaintenance() {
 
 const server = http.createServer((req,res)=>{
   const apiPath = (req.url || '').split('?')[0];
+  // Author-supplied originals; split assets are concatenated without transcoding.
+  if(apiPath==='/audio/sonic-ritual/absence-in-the-void.mp3'||apiPath==='/audio/sonic-ritual/badman-what-will-you-become.mp3'){
+    if(req.method!=='GET'&&req.method!=='HEAD')return write(res,405,'Method not allowed','text/plain',{'Allow':'GET, HEAD'});
+    try{
+      const names=apiPath.endsWith('/absence-in-the-void.mp3')?['absence-part-0.bin','absence-part-1.bin','absence-part-2.bin']:['badman-what-will-you-become.mp3'];
+      const audio=Buffer.concat(names.map(n=>readFileSync(path.join(ROOT,'media','sonic-ritual',n))));
+      const size=audio.length;
+      const headers={'Content-Type':'audio/mpeg','X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes','Cache-Control':'public,max-age=86400'};
+      let start=0,end=size-1,status=200;
+      if(req.headers.range){
+        const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+        if(!m||(!m[1]&&!m[2])){res.writeHead(416,{...headers,'Content-Range':'bytes */'+size,'Content-Length':0});return res.end();}
+        if(m[1]){start=Number(m[1]);if(m[2])end=Math.min(Number(m[2]),end);}
+        else{const suffix=Number(m[2]);start=Math.max(0,size-suffix);}
+        if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>=size||end<start){res.writeHead(416,{...headers,'Content-Range':'bytes */'+size,'Content-Length':0});return res.end();}
+        status=206;headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+      }
+      res.writeHead(status,{...headers,'Content-Length':end-start+1});
+      return res.end(req.method==='HEAD'?undefined:audio.subarray(start,end+1));
+    }catch{return write(res,404,'Audio unavailable','text/plain');}
+  }
   if(apiPath==='/api/income/index' && req.method==='GET'){
     const query=new URL(req.url,'http://localhost');
     const input=Object.fromEntries(query.searchParams);
