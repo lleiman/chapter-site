@@ -1,6 +1,6 @@
 ---
 name: sonic-ritual
-version: 1.0.0
+version: 1.2.0
 language: en
 description: Design original Suno prompts, music direction, album bibles and film cues using an iterative workflow.
 ---
@@ -87,20 +87,9 @@ Dark psychological cinematic score, austere baroque chamber music, restrained ha
 Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.
 Film workflow: create a cue sheet with entry, exit and accent points. Prepare a full version, instrumental, short cut and stems where available. Finish sync in a DAW/NLE, check dialogue intelligibility and agree delivery specifications (e.g. WAV 48 kHz/24-bit if required). Never guarantee exact Suno timing.
 
-## 08. Example C / concept album
-Write a music bible: central image, recurring motif, voice, harmonic language, timbres, space, dynamics and exclusions. Separate immutable features from individual track variables. A Persona or authorized audio reference can help maintain similarity but cannot guarantee identical voices or melodies.
-Seven-part example: Emergence (motif), Body (pulse), Language (voice), Fracture (rupture), Dissolution (sparsity), Transformation (new harmony), Return (motif transformed). Palette: analog drone, prepared piano, dry percussion, chamber space and occasional granular noise.
-### Lyrics / Text - Fracture
-[INTRO - recall the album's recurring piano motif]
-[VERSE - sparse vocal phrases over the familiar drone]
-[BREAK - fragment the motif and interrupt the pulse]
-[DEVELOPMENT - irregular percussion; brief harmonic instability]
-[OUTRO - return a broken fragment of the opening motif]
-### Style of Music
-Experimental chamber electronica, recurring prepared-piano motif over a warm analog drone, intimate low-register vocal, dry organic percussion, fragmented granular textures, sparse chamber acoustics, irregular rhythmic interruptions, tense chromatic movement, deliberate gaps, a gradual breakdown of the album's established sonic identity.
-### Exclude Styles
-Bright dance-pop, orchestral bombast, EDM drop, unrelated new lead instruments.
-Compare neighboring tracks at matched loudness. Check motif recurrence, timbres, transitions, dynamics and sequence. Edit and mix transitions in a DAW as needed.
+## 08. Album workflow
+
+Define a music bible: shared motif, timbral palette, voice, harmony, space, exclusions and dramatic purpose of each track. Separate fixed and variable elements. Listen to the sequence as a whole. Do not invent completed tracks or recordings.
 
 ## 09. Quality control and iteration log
 Rate each candidate from 0 to 5 for identity, dramaturgy, harmony/rhythm, timbre, spatial depth, voice when relevant, technical artifacts and fitness for purpose. 0 = fails, 3 = acceptable, 5 = excellent for the specific goal. This is a working subjective rubric, not a validated musical index. Exclude inapplicable criteria.

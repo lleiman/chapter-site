@@ -1,6 +1,6 @@
 ---
 name: sonic-ritual
-version: 1.0.0
+version: 1.2.0
 description: Design Suno prompts, music direction, album bibles and film cues using a structured, iterative workflow. Use for original music, soundtrack or sound design briefs.
 ---
 # SONIC RITUAL
@@ -100,25 +100,9 @@ Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals
 
 Для кино: составь cue sheet с началом, концом и точками акцентов; экспортируй полную версию, инструментал, короткий cut и stems при наличии. Доведи монтаж в DAW/NLE, проверь разборчивость речи и согласуй формат поставки (например, WAV 48 kHz/24 bit, если нужен по ТЗ). Не обещай точный тайминг Suno.
 
-## 08. Пример C / концептуальный альбом
-Сначала собери музыкальную библию: центральный образ, повторяемый мотив, голос, гармонический язык, тембры, пространство, динамика, список исключений. Раздели неизменные признаки и параметры отдельных треков. Persona и разрешённый аудиореференс помогают сохранять сходство, но не гарантируют тождество голоса или мелодии.
+## 08. Работа с альбомом
 
-Пример альбома: 7 частей — Emergence (рождение мотива), Body (ритм), Language (голос), Fracture (разрыв), Dissolution (разрежение), Transformation (новая гармония), Return (изменённый исходный мотив). Общая палитра: аналоговый дрон, подготовленное пианино, сухая перкуссия, камерное пространство, редкие гранулярные шумы.
-
-### Lyrics / Text — Fracture
-[INTRO — recall the album's recurring piano motif]
-[VERSE — sparse vocal phrases over the familiar drone]
-[BREAK — fragment the motif and interrupt the pulse]
-[DEVELOPMENT — irregular percussion; brief harmonic instability]
-[OUTRO — return a broken fragment of the opening motif]
-
-### Style of Music
-Experimental chamber electronica, recurring prepared-piano motif over a warm analog drone, intimate low-register vocal, dry organic percussion, fragmented granular textures, sparse chamber acoustics, irregular rhythmic interruptions, tense chromatic movement, deliberate gaps, a gradual breakdown of the album's established sonic identity.
-
-### Exclude Styles
-Bright dance-pop, orchestral bombast, EDM drop, unrelated new lead instruments.
-
-Проверяй треки рядом друг с другом при равной громкости. Сопоставляй повторяемость мотивов, тембры, переходы, динамику и порядок треков. При необходимости склей и сведи переходы в DAW.
+Составь музыкальную библию: общий мотив, тембровая палитра, голос, гармония, пространство, ограничения и драматургическая функция каждого трека. Отделяй постоянные элементы от переменных. Проверяй последовательность на слух. Не придумывай готовые треки или записи.
 
 ## 09. Контроль качества и журнал итераций
 Оцени каждый вариант по шкале 0–5: идентичность, драматургия, гармония/ритм, тембр, пространство, вокал (если есть), технические артефакты, соответствие задаче. 0 — не выполняет, 3 — приемлемо, 5 — отлично по конкретной цели. Это рабочая экспертная оценка, не валидированный музыкальный индекс. Неприменимые критерии исключай.

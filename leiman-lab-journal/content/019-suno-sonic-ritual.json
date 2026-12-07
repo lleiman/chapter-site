@@ -6,11 +6,11 @@
   "story": "GENERATIVE AUDIO",
   "date": "2026-12-08",
   "dateLabel": "8 DEC 2026",
-  "readingMinutes": 12,
+  "readingMinutes": 9,
   "title": "SONIC RITUAL: как создавать музыку в Suno — от композиции до альбома и саундтрека",
   "headline": "SONIC RITUAL. Как создавать музыку в Suno",
   "cardTitle": "SONIC RITUAL",
-  "summary": "Авторский метод музыкальной режиссуры в Suno: три проектных промпта, кино, концептуальные альбомы, бесплатный PDF-скил для ИИ и интерактивный конструктор.",
+  "summary": "Авторский метод музыкальной режиссуры в Suno: два музыкальных кейса, оперетта и BADMAN, бесплатный AI-скил и интерактивный конструктор.",
   "deck": "Девять измерений музыкальной режиссуры. Промпты, альбомы, кино и звуковые миры — с AI Skill и интерактивным инструментом.",
   "description": "Как создавать музыку в Suno: авторские промпты, музыкальная драматургия, альбомы, саундтреки, бесплатный PDF-скил и конструктор SONIC RITUAL.",
   "seoTitle": "Как создавать музыку в Suno: промпты, альбомы и саундтреки",
@@ -29,13 +29,13 @@
     },
     {
       "type": "p",
-      "text": "В этом выпуске я собрал рабочую методологию, три проектных промпта и бесплатный инструмент. PDF можно загрузить в ChatGPT или другой ИИ с поддержкой документов, попросив его применять метод при разработке музыки. Примеры описывают художественный замысел; это не отчёт о проведённом сравнительном исследовании."
+      "text": "В этом выпуске я собрал рабочую методологию на двух музыкальных примерах: оперетта и саундтрек к BADMAN. PDF можно загрузить в ИИ с поддержкой документов и попросить применить метод к своему проекту. Приведённые промпты являются реконструкциями художественного замысла, а не точными журналами генерации."
     },
     {
       "type": "resource",
       "kit": "LEIMAN LAB / GA-001",
       "label": "SONIC RITUAL / AI SKILL — RU",
-      "text": "Инструкция для ИИ: девять измерений, алгоритм музыкальной режиссуры, формат двух промптов, три сценария и контроль качества. Загрузите PDF в ИИ и попросите применить его к вашему проекту.",
+      "text": "Инструкция для ИИ: девять измерений, алгоритм музыкальной режиссуры, формат двух промптов и контроль качества. Загрузите PDF в ИИ и попросите применить его к вашему проекту.",
       "file": "sonic-ritual-ai-skill-ru.pdf",
       "format": "PDF · 11 страниц",
       "note": "v1.0 / Русский"
@@ -47,7 +47,7 @@
       "text": "Версия для ИИ-агентов и систем, поддерживающих Markdown-инструкции. Можно использовать без PDF.",
       "file": "sonic-ritual-skill-ru.md",
       "format": "Markdown",
-      "note": "v1.0 / RU"
+      "note": "v1.2 / RU"
     },
     {
       "type": "h2",
@@ -97,15 +97,15 @@
     },
     {
       "type": "h2",
-      "text": "04 / Пример: научно-фантастическая камерная опера"
+      "text": "04 / Оперетта: звуковой эксперимент"
     },
     {
       "type": "p",
       "text": "Представим низкочастотный дрон, который постепенно мутирует. Внутри него появляются колебания и новые гармоники. Над этой массой возникает женское сопрано; гитара звучит редко, отдельными перегруженными резонансами. Большая часть пространства остаётся свободной. Ниже реконструированный проектный промпт для демонстрации метода, а не дословная запись исторической генерации.",
       "listening": {
-        "title": "Sci-fi chamber opera",
+        "title": "Оперетта",
         "text": "Обратите внимание на развитие дрона, сопрано и редкие гитарные резонансы.",
-        "status": "Аудиозапись пока не прикреплена. Промпт — проектный пример, не подтверждённый результат."
+        "status": "Исходная запись у автора; загрузка в журнал ещё не выполнена."
       }
     },
     {
@@ -169,7 +169,7 @@
       "listening": {
         "title": "BADMAN / What Will You Become",
         "text": "Обратите внимание на контраст камерного и гитарного звучания и место для речи.",
-        "status": "Аудиозапись пока не прикреплена. Промпт — проектный пример, не подтверждённый результат."
+        "status": "Исходная запись у автора; загрузка в журнал ещё не выполнена."
       }
     },
     {
@@ -197,78 +197,47 @@
     },
     {
       "type": "p",
-      "text": "Для альбома я сначала проектирую музыкальную библию: центральный образ, повторяемый мотив, вокальная манера, инструменты, гармония, акустика, динамика и запреты. Неизменные элементы создают единство, переменные позволяют каждому треку иметь самостоятельную драматургию.",
-      "listening": {
-        "title": "Fracture",
-        "text": "Обратите внимание на повторяемый мотив и его фрагментацию.",
-        "status": "Аудиозапись пока не прикреплена. Промпт — проектный пример, не подтверждённый результат."
-      }
+      "text": "Для альбома я сначала проектирую музыкальную библию: центральный образ, повторяемый мотив, вокальная манера, инструменты, гармония, акустика, динамика и запреты. Неизменные элементы создают единство, переменные позволяют каждому треку иметь самостоятельную драматургию."
     },
     {
-      "type": "list",
-      "items": [
-        "I. Emergence — появление звукового мира.",
-        "II. Body — физический ритм.",
-        "III. Language — появление вокала и артикуляции.",
-        "IV. Fracture — нарушение системы.",
-        "V. Dissolution — распад и разрежение.",
-        "VI. Transformation — новая гармония.",
-        "VII. Return — исходный мотив в изменённом виде."
-      ],
-      "illustration": {
-        "src": "/assets/sonic-album-ru.svg",
-        "caption": "Семь проектных частей; Fracture — четвёртая"
-      }
+      "type": "retired",
+      "text": ""
     },
     {
-      "type": "p",
-      "text": "Пример для четвёртой части: общий звук альбома — аналоговый дрон, подготовленное пианино, сухая перкуссия, камерное пространство и гранулярные шумы. Здесь узнаваемая тема должна постепенно нарушаться."
+      "type": "retired",
+      "text": ""
     },
     {
-      "type": "prompt",
-      "text": "[INTRO — recall the album's recurring piano motif]\n[VERSE — sparse vocal phrases over the familiar drone]\n[BREAK — fragment the motif and interrupt the pulse]\n[DEVELOPMENT — irregular percussion; brief harmonic instability]\n[OUTRO — return a broken fragment of the opening motif]",
-      "label": "LYRICS / TEXT — FRACTURE"
+      "type": "retired",
+      "text": ""
     },
     {
-      "type": "prompt",
-      "text": "Experimental chamber electronica, recurring prepared-piano motif over a warm analog drone, intimate low-register vocal, dry organic percussion, fragmented granular textures, sparse chamber acoustics, irregular rhythmic interruptions, tense chromatic movement, deliberate gaps, a gradual breakdown of the album's established sonic identity.",
-      "label": "STYLE OF MUSIC"
+      "type": "retired",
+      "text": ""
     },
     {
-      "type": "prompt",
-      "text": "Bright dance-pop, orchestral bombast, EDM drop, unrelated new lead instruments.",
-      "label": "EXCLUDE STYLES"
+      "type": "retired",
+      "text": ""
     },
     {
       "type": "p",
       "text": "Personas и разрешённые аудиореференсы позволяют искать преемственность звучания. Однако они не гарантируют одинаковый голос, мотив или аранжировку между треками. Проверяйте соседние композиции в контексте последовательности альбома. Personas по умолчанию могут быть публичными: проверяйте переключатель приватности."
     },
     {
-      "type": "h2",
-      "text": "08 / RadiOM: музыка как система"
+      "type": "retired",
+      "text": ""
     },
     {
-      "type": "p",
-      "text": "В проекте RadiOM я исследую музыку в контексте суточного цикла. Радиостанция построена вокруг 24 состояний, для которых определяются музыкальные задачи. На публичной странице можно выбрать час или исследовать свою музыку в анализаторе; сайт различает доступные студийные записи и генеративные эскизы. Это художественная система, не медицинский протокол. Я не использую её как доказательство влияния отдельных частот на здоровье.",
-      "listening": {
-        "title": "RadiOM / Die Blüten",
-        "text": "Оригинальная студийная запись проекта; отдельный пример звуковой идентичности, не результат промптов выше.",
-        "src": "https://radiom-radio-production.up.railway.app/audio/die-blueten.mp3"
-      }
+      "type": "retired",
+      "text": ""
     },
     {
-      "type": "p",
-      "text": "Открыть действующий проект и послушать доступные состояния.",
-      "links": [
-        {
-          "label": "RadiOM / Listening room",
-          "url": "https://radiom-radio-production.up.railway.app/#broadcast"
-        }
-      ]
+      "type": "retired",
+      "text": ""
     },
     {
       "type": "h2",
-      "text": "09 / Конструктор SONIC RITUAL"
+      "text": "08 / Конструктор SONIC RITUAL"
     },
     {
       "type": "p",
@@ -292,7 +261,7 @@
     },
     {
       "type": "h2",
-      "text": "10 / Итерации, проверка и постпроизводство"
+      "text": "09 / Итерации, проверка и постпроизводство"
     },
     {
       "type": "p",
@@ -319,7 +288,7 @@
     },
     {
       "type": "h2",
-      "text": "11 / Что дальше"
+      "text": "10 / Что дальше"
     },
     {
       "type": "p",
@@ -355,14 +324,9 @@
       "title": "Suno — Copyright and ownership",
       "url": "https://help.suno.com/en/articles/2746945",
       "type": "PRIMARY"
-    },
-    {
-      "title": "RadiOM — Sound follows time",
-      "url": "https://radiom-radio-production.up.railway.app/",
-      "type": "PROJECT"
     }
   ],
-  "sourceNote": "Официальная документация Suno и публичная страница RadiOM проверены 8 декабря 2026. Промпты — проектные примеры и реконструкции, не результаты контролируемого эксперимента. Исходные аудиозаписи оперы и BADMAN не приложены. Добавлены концептуальные иллюстрации, инструкция и ссылка на оригинальную запись RadiOM.",
+  "sourceNote": "Официальная документация Suno проверена 8 декабря 2026. Два авторских музыкальных примера; исходные записи пока не загружены, промпты реконструированы. Иллюстрации описывают замысел, а не измеренное аудио.",
   "translations": {
     "en": {
       "translationPublished": "2026-12-08",
@@ -370,7 +334,7 @@
       "headline": "SONIC RITUAL. The Architecture of AI Music Composition",
       "cardTitle": "SONIC RITUAL",
       "section": "GENERATIVE AUDIO / GA-001",
-      "summary": "An original music direction method for Suno: three project prompts, film scores, concept albums, a free AI skill and interactive composition builder.",
+      "summary": "An original music direction method for Suno: two musical cases, an operetta and BADMAN, a free AI skill and interactive builder.",
       "deck": "Nine dimensions of music direction, with project prompts, albums, film scores, an AI Skill and an interactive tool.",
       "description": "How to create music in Suno: music direction, prompts, concept albums, soundtracks, a free PDF AI skill and SONIC RITUAL composition builder.",
       "seoTitle": "How to create music in Suno: prompts, albums and film scores",
@@ -389,13 +353,13 @@
         },
         {
           "type": "p",
-          "text": "This issue brings together a working method, three project prompts and a free tool. Attach the PDF to ChatGPT or another document-capable AI and ask it to apply the method to your music brief. The examples describe creative intent; this is not a report of a completed comparative experiment."
+          "text": "This issue explores a working method through two musical cases: an operetta and the BADMAN score. Attach the PDF to a document-capable AI and ask it to apply the method to your project. The prompts reconstruct the creative intent rather than reproduce verified generation logs."
         },
         {
           "type": "resource",
           "kit": "LEIMAN LAB / GA-001",
           "label": "SONIC RITUAL / AI SKILL — EN",
-          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks, three examples and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
           "file": "sonic-ritual-ai-skill-en.pdf",
           "format": "PDF · 4 pages",
           "note": "v1.0 / English"
@@ -407,7 +371,7 @@
           "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
           "file": "sonic-ritual-skill-en.md",
           "format": "Markdown",
-          "note": "v1.0 / EN"
+          "note": "v1.2 / EN"
         },
         {
           "type": "h2",
@@ -457,15 +421,15 @@
         },
         {
           "type": "h2",
-          "text": "04 / Example: science-fiction chamber opera"
+          "text": "04 / Operetta: a sonic experiment"
         },
         {
           "type": "p",
           "text": "Imagine a low-frequency drone that slowly mutates, acquiring new harmonics and oscillations. A female soprano rises above it. Guitar appears only in isolated distorted resonances. Much of the space stays open. This is a constructed project prompt demonstrating the method, not a verbatim record of a past generation.",
           "listening": {
-            "title": "Sci-fi chamber opera",
+            "title": "Operetta",
             "text": "Listen for the evolving drone, soprano and sparse guitar resonances.",
-            "status": "Audio is not attached. This prompt is a project example, not verified output."
+            "status": "The author's original recording has not yet been uploaded to the journal."
           }
         },
         {
@@ -529,7 +493,7 @@
           "listening": {
             "title": "BADMAN / What Will You Become",
             "text": "Listen for the chamber-to-guitar contrast and room for narration.",
-            "status": "Audio is not attached. This prompt is a project example, not verified output."
+            "status": "The author's original recording has not yet been uploaded to the journal."
           }
         },
         {
@@ -557,78 +521,47 @@
         },
         {
           "type": "p",
-          "text": "For an album I first design a music bible: central image, recurring motif, vocal character, instruments, harmony, acoustics, dynamics and exclusions. Fixed elements provide unity; variable elements give each track its own dramatic function.",
-          "listening": {
-            "title": "Fracture",
-            "text": "Listen for the recurring motif and fragmentation.",
-            "status": "Audio is not attached. This prompt is a project example, not verified output."
-          }
+          "text": "For an album I first design a music bible: central image, recurring motif, vocal character, instruments, harmony, acoustics, dynamics and exclusions. Fixed elements provide unity; variable elements give each track its own dramatic function."
         },
         {
-          "type": "list",
-          "items": [
-            "I. Emergence — the sonic world takes shape.",
-            "II. Body — physical rhythm.",
-            "III. Language — voice and articulation.",
-            "IV. Fracture — disruption of the system.",
-            "V. Dissolution — breakdown and sparsity.",
-            "VI. Transformation — new harmony.",
-            "VII. Return — the original motif transformed."
-          ],
-          "illustration": {
-            "src": "/assets/sonic-album-en.svg",
-            "caption": "Seven planned tracks; Fracture is track four"
-          }
+          "type": "retired",
+          "text": ""
         },
         {
-          "type": "p",
-          "text": "For the fourth track, the album's shared palette is an analog drone, prepared piano, dry percussion, chamber space and granular noise. In this track the established theme begins to break apart."
+          "type": "retired",
+          "text": ""
         },
         {
-          "type": "prompt",
-          "text": "[INTRO — recall the album's recurring piano motif]\n[VERSE — sparse vocal phrases over the familiar drone]\n[BREAK — fragment the motif and interrupt the pulse]\n[DEVELOPMENT — irregular percussion; brief harmonic instability]\n[OUTRO — return a broken fragment of the opening motif]",
-          "label": "LYRICS / TEXT — FRACTURE"
+          "type": "retired",
+          "text": ""
         },
         {
-          "type": "prompt",
-          "text": "Experimental chamber electronica, recurring prepared-piano motif over a warm analog drone, intimate low-register vocal, dry organic percussion, fragmented granular textures, sparse chamber acoustics, irregular rhythmic interruptions, tense chromatic movement, deliberate gaps, a gradual breakdown of the album's established sonic identity.",
-          "label": "STYLE OF MUSIC"
+          "type": "retired",
+          "text": ""
         },
         {
-          "type": "prompt",
-          "text": "Bright dance-pop, orchestral bombast, EDM drop, unrelated new lead instruments.",
-          "label": "EXCLUDE STYLES"
+          "type": "retired",
+          "text": ""
         },
         {
           "type": "p",
           "text": "Personas and authorized audio references can help establish continuity. They do not guarantee the same voice, motif or arrangement across tracks. Compare neighboring pieces in album order. Personas may be public by default: check the privacy setting."
         },
         {
-          "type": "h2",
-          "text": "08 / RadiOM: music as a system"
+          "type": "retired",
+          "text": ""
         },
         {
-          "type": "p",
-          "text": "In RadiOM I explore music in the context of a daily cycle. The station is organized around 24 states with musical goals. On the public page visitors can choose an hour or explore their own audio in the analyzer; the site distinguishes available studio recordings from generative sketches. It is an artistic system, not a medical protocol or evidence for health effects of particular frequencies.",
-          "listening": {
-            "title": "RadiOM / Die Blüten",
-            "text": "Original studio recording; a separate example of sonic identity, not an output of the prompts above.",
-            "src": "https://radiom-radio-production.up.railway.app/audio/die-blueten.mp3"
-          }
+          "type": "retired",
+          "text": ""
         },
         {
-          "type": "p",
-          "text": "Open the live project and explore its available listening states.",
-          "links": [
-            {
-              "label": "RadiOM / Listening room",
-              "url": "https://radiom-radio-production.up.railway.app/#broadcast"
-            }
-          ]
+          "type": "retired",
+          "text": ""
         },
         {
           "type": "h2",
-          "text": "09 / The SONIC RITUAL builder"
+          "text": "08 / The SONIC RITUAL builder"
         },
         {
           "type": "p",
@@ -652,7 +585,7 @@
         },
         {
           "type": "h2",
-          "text": "10 / Iteration, verification and post-production"
+          "text": "09 / Iteration, verification and post-production"
         },
         {
           "type": "p",
@@ -679,7 +612,7 @@
         },
         {
           "type": "h2",
-          "text": "11 / What comes next"
+          "text": "10 / What comes next"
         },
         {
           "type": "p",
@@ -715,15 +648,11 @@
           "title": "Suno — Copyright and ownership",
           "url": "https://help.suno.com/en/articles/2746945",
           "type": "PRIMARY"
-        },
-        {
-          "title": "RadiOM — Sound follows time",
-          "url": "https://radiom-radio-production.up.railway.app/",
-          "type": "PROJECT"
         }
       ],
-      "sourceNote": "Suno documentation and the public RadiOM page were checked on 8 December 2026. Prompts are project examples and reconstructions, not controlled experimental results. Original opera and BADMAN audio recordings are not attached. Conceptual illustrations, tutorial and the original RadiOM recording route were added.",
-      "updated": "2026-12-08"
+      "sourceNote": "Suno documentation checked on 8 December 2026. Two original music cases; source recordings are not yet uploaded and the prompts are reconstructions. Illustrations represent intent, not measured audio.",
+      "updated": "2026-12-08",
+      "readingMinutes": 9
     }
   },
   "updated": "2026-12-08"
