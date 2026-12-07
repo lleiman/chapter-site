@@ -26,3 +26,6 @@ For each new research release, evaluate a reusable interactive HTML module and d
 
 ## LOCAL AI series
 Before editing the LOCAL AI series, its tools, data or benchmarks, read `docs/LOCAL_AI_ROADMAP.md`. Maintain the issue map, source dates, capability evidence and protocol; use one living product and versioned snapshots. Treat target dates as plans, never as published status.
+
+## GENERATIVE AUDIO series
+Before editing GENERATIVE AUDIO, read `docs/GENERATIVE_AUDIO_ROADMAP.md` and `docs/RESEARCH_KIT.md`. Maintain the RU/EN article, source evidence dates, downloadable skill versions, online/offline tool parity and clearly labelled audio examples. Do not label unverified prompt reconstructions as actual generation logs.

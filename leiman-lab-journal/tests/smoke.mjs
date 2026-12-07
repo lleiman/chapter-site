@@ -83,6 +83,7 @@ async function main() {
   await commonsTests();
   await aiIndexTests();
   await rubricTests();
+  await sonicRitualReleaseTest();
   await featureTests();
   await editorTests();
   console.log('\nALL TESTS PASSED');
@@ -133,7 +134,7 @@ async function allArticleTranslationsTest() {
 
 
 async function editorialPaperThemeTest() {
-  const routes = ['/', '/en/', '/about', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao'];
+  const routes = ['/', '/en/', '/about', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao', '/rubrics/generative-audio', '/en/rubrics/generative-audio'];
   for (const file of readdirSync('content').filter(f => /^\d{3}-.*\.json$/.test(f))) {
     const a=JSON.parse(readFileSync(path.join('content',file),'utf8'));
     if(a.draft) continue;
@@ -869,4 +870,9 @@ finally {
   const exited = new Promise(resolve => child.once('exit', resolve));
   child.kill('SIGTERM'); await exited;
   rmSync(dataDir, { recursive: true, force: true });
+}
+
+async function sonicRitualReleaseTest(){
+ for(const prefix of ['','/en']){const route=prefix+'/articles/suno-sonic-ritual';const res=await get(route);assert.equal(res.status,200,route);const body=await res.text();const lang=prefix?'en':'ru';assert.ok(body.includes('/research/sonic-ritual?lang='+lang));assert.ok(body.includes('/files/sonic-ritual-ai-skill-'+lang+'.pdf'));assert.ok(body.includes('/files/sonic-ritual-skill-'+lang+'.md'));assert.ok((await html(prefix+'/rubrics/generative-audio')).includes(route));const tool=await get('/research/sonic-ritual?lang='+lang);assert.equal(tool.status,200);assert.ok((await tool.text()).includes('SONIC RITUAL'));const pdf=await get('/files/sonic-ritual-ai-skill-'+lang+'.pdf');assert.equal(pdf.status,200);assert.ok(pdf.headers.get('content-type').includes('application/pdf'));const bytes=Buffer.from(await pdf.arrayBuffer());assert.equal(bytes.subarray(0,4).toString(),'%PDF');const md=await get('/files/sonic-ritual-skill-'+lang+'.md');assert.equal(md.status,200);assert.ok((await md.text()).includes('name: sonic-ritual'));const filename=prefix?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';const offline=await get('/files/'+filename);assert.equal(offline.status,200);assert.equal(await offline.text(),await (await get('/research/sonic-ritual?lang='+lang)).text());}
+ console.log('✓ SONIC RITUAL RU/EN, rubric and downloads');
 }

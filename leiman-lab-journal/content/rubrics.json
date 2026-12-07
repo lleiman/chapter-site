@@ -32,5 +32,12 @@
     "description": "Исследования человеческого мышления, восприятия и самостоятельности в условиях технологических изменений.",
     "titleEn": "FUTURE · Understanding the future",
     "descriptionEn": "Research on human cognition, perception and agency in a changing technological environment."
+  },
+  {
+    "slug": "generative-audio",
+    "title": "GENERATIVE AUDIO · Музыкальная режиссура",
+    "description": "Генеративная музыка, музыкальные системы, саундтреки, звук и авторские методы работы с ИИ.",
+    "titleEn": "GENERATIVE AUDIO · Music direction",
+    "descriptionEn": "Generative music, musical systems, film scores, sound design and original methods for working with AI."
   }
 ]

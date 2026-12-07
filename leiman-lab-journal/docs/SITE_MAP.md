@@ -54,3 +54,6 @@ Within AI Index / existing ai rubric, editorial story LOCAL AI. See `LOCAL_AI_RO
 
 ## Multilingual AI research release candidate (2026-12-03)
 AI Index 002 and LOCAL AI 001 use shared article language routes RU, EN, ES, PT-BR, JA, HI and ID with reciprocal alternate links and sitemap entries. Extra locales use a dedicated editorial view; global site UI and AI Index Research Kit remain RU/EN. LOCAL AI tool supports seven languages. `/research/local-ai` online and `/files/local-ai-research-kit.html` offline. Both articles embed the corresponding tool. Existing article overrides preserved via additive AI Index supplement. Status pending production verification.
+
+## GENERATIVE AUDIO / 2026-12-08
+- New bilingual rubric `/rubrics/generative-audio`, `/en/rubrics/generative-audio`; issue GA-001 `/articles/suno-sonic-ritual` and English counterpart. `/research/sonic-ritual?lang=ru|en` serves the same HTML as the corresponding `/files/` download. PDF and Markdown AI skills RU/EN are downloadable resources. See `GENERATIVE_AUDIO_ROADMAP.md`. Release candidate; verify production deployment, download integrity, and both languages before declaring live.

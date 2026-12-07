@@ -9,7 +9,7 @@ Owner: Leo Leiman. Метод SONIC RITUAL — авторская рабочая
 Порядок утвержден; даты каждого выпуска определяются после подготовки и проверки материалов. RU/EN, PAPER v2, уникальный slug, оригинальный звук при наличии, проверяемые источники и SEO. Дополнительные языки — после редакционной проверки. Сначала выпустить GA-001, затем GA-002/003, затем остальные.
 | ID | RU / EN | Предлагаемый slug | Поисковый интент и практический результат | Статус |
 |---|---|---|---|---|
-| GA-001 | SONIC RITUAL: как создавать музыку в Suno / The Architecture of AI Music Composition | suno-sonic-ritual | Промпты для Suno, музыкальная режиссура; PDF AI skill, SKILL.md, конструктор и три примера | текст и RU skill подготовлены в чате, не опубликовано |
+| GA-001 | SONIC RITUAL: как создавать музыку в Suno / The Architecture of AI Music Composition | suno-sonic-ritual | Промпты для Suno, музыкальная режиссура; PDF AI skill, SKILL.md, конструктор и три примера | release candidate 08.12.2026; RU/EN, PDF/Markdown and builder included; awaiting live verification |
 | GA-002 | Как создать концептуальный альбом в Suno / Building a Concept Album in Suno | suno-concept-album | Музыкальная библия, идентичность, треклист и альбомный шаблон | planned |
 | GA-003 | Как создавать саундтреки для кино с ИИ / AI Soundtracks for Film | ai-film-soundtracks | Cue sheet, точки акцентов, stems, диалоги, монтаж и кейс BADMAN при наличии разрешенных файлов | planned |
 | GA-004 | Психология музыкального восприятия / Psychology of Music Perception | music-perception-psychology | Научная литература, эмоциональное восприятие, воспроизводимый listening test | planned |
@@ -38,3 +38,6 @@ Read AGENTS.md, SITE_MAP, EDITORIAL_RULES, VISUAL_SYSTEM, DISTRIBUTION_RULES, DE
 
 ## 2026-12-08 handoff
 Active site confirmed https://leimanlab.com; Railway journal-web source lleiman/chapter-site branch leiman-lab-journal root /leiman-lab-journal, volume /data. Read AGENTS, site map, editorial/visual/distribution/deploy/research-kit rules, MAO roadmap, rubrics and initial server source. Main site lists 18 publications and no Generative Audio rubric at time of check. This is a documentation-only change: no runtime, public article, rubric, files or /data modified; local npm suite not run, live article and audio not verified. Next: stage article, skill assets and interactive kit in a testable checkout, validate and release together. Keep status honest.
+
+## 2026-12-08 release package
+RU original PDF, Markdown and HTML transferred byte-identically (Git object SHA verified against local originals); EN PDF and Markdown translated and PDF layout inspected; EN HTML localized from the original builder. Bilingual article, new rubric, covers, sitemap entries and interactive iframe included. Real public RadiOM page checked; original BADMAN and opera recordings are not attached and prompts explicitly marked as reconstructions. Source links checked. Full npm test/check cannot be run in connector-only session; add release smoke assertions and verify deployment/URLs. No changes to persistent `/data` or existing article records. VC campaign remains planned until published.

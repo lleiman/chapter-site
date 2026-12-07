@@ -311,7 +311,7 @@ function rubricNav(active) {
 }
 
 function rubricView(r, origin, lang = "ru") {
-  if (["mao","future"].includes(r.slug)) {
+  if (["mao","future","generative-audio"].includes(r.slug)) {
     const en = lang === "en", prefix = en ? "/en" : "", title = en ? r.titleEn : r.title, description = en ? r.descriptionEn : r.description;
     const list = published().filter(a => a.rubric === r.slug && (!en || hasEnglish(a))).map(a => localiseArticle(a,lang));
     const content = `<main><header class="container article-head rubric-head"><a class="back mono" href="${prefix}/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">RESEARCH PROGRAM / ${escaped(r.slug.toUpperCase())}</span><span class="micro muted">${en ? "PROTOCOL v0.1 · HYPOTHESIS" : "ПРОТОКОЛ v0.1 · ГИПОТЕЗА"}</span></div><h1>${escaped(title)}</h1><p class="article-deck">${escaped(description)}</p></header><section class="container journal-section rubric-section"><div class="section-rule"><h2>${en ? "RESEARCH NOTES" : "ИССЛЕДОВАНИЯ"} <span class="accent">/</span></h2><span class="micro muted">${list.length}</span></div><div class="featured-story">${list.map(a=>card(a,"featured",lang)).join("")}</div></section></main>`;
@@ -415,7 +415,7 @@ function englishHome(origin) {
     <p class="intro-lead">Independent research on artificial intelligence, technology, the economics of work, consciousness and creative practice.</p>
     <div class="intro-actions"><a class="button button-primary" href="#journal">EXPLORE RESEARCH ↘</a><span class="micro muted">OBSERVATIONS · EXPERIMENTS · EVIDENCE</span></div>
     </div><div class="intro-visual" aria-hidden="true"><div class="visual-index mono">FIG. 001 / LL MONOGRAM</div><div class="large-mark">${logo}</div><span class="visual-code mono">[ 01 / OPEN SYSTEM ]</span></div></section>
-    <section id="journal" class="container journal-section"><div class="section-rule"><h2>JOURNAL <span class="accent">/</span> <small>01</small></h2><span class="micro muted">${list.length} ENGLISH PUBLICATIONS</span></div><nav class="rubric-nav" aria-label="Research programs"><a href="/en/rubrics/future">FUTURE</a><a href="/en/rubrics/mao">MAO</a></nav><div class="featured-story">${list.map(a => card(a, 'featured', 'en')).join('')}</div></section>
+    <section id="journal" class="container journal-section"><div class="section-rule"><h2>JOURNAL <span class="accent">/</span> <small>01</small></h2><span class="micro muted">${list.length} ENGLISH PUBLICATIONS</span></div><nav class="rubric-nav" aria-label="Research programs"><a href="/en/rubrics/future">FUTURE</a><a href="/en/rubrics/mao">MAO</a><a href="/en/rubrics/generative-audio">GENERATIVE AUDIO</a></nav><div class="featured-story">${list.map(a => card(a, 'featured', 'en')).join('')}</div></section>
     <section class="container about-section"><div class="about-heading"><div class="eyebrow">02 / RESEARCH PRACTICE</div><h2>Questions.<br>Methods.<br><span class="accent">Results.</span></h2></div><div class="about-copy"><p>Leiman Lab is an independent research and creative technology journal.</p><p>Each research note separates sourced findings, interpretation and proposals. Full English editions appear here once editorially reviewed; the Russian archive remains available in the language selector.</p><div class="about-services"><span>AI RESEARCH</span><span>PRODUCTION</span><span>ECONOMICS</span><span>BEHAVIOUR</span></div><div class="about-links"><a class="button button-line" href="/en/opportunities">JOBS, GRANTS & CONTRACTS ↗</a><a class="button button-line" href="/about">ABOUT THE AUTHOR (RU) ↗</a></div></div></section></main>`;
   return page({content:body,title:'Leiman Lab — Independent Research Journal',description:'Independent research on AI, jobs and grants, technology, economics, psychology and creative practice.',canonical:origin+'/en/',cover:origin+socialCover(featured),bodyData:' data-page="home-en"',lang:'en',alternates:[{lang:'en',href:origin+'/en/'},{lang:'ru',href:origin+'/'}],schema:{'@context':'https://schema.org','@type':'WebSite',name:'Leiman Lab',url:origin+'/en/',inLanguage:'en-US'}});
 }
@@ -446,6 +446,13 @@ function renderBlock(block, i) {
     case 'lead': return `<p class="body-lead">${t}${inlineLinks(block, i)}</p>`;
     case 'p': return `<p>${t}${inlineLinks(block, i)}</p>`;
     case 'resource': return resourceBlock(block, i);
+    case 'prompt': return '<figure class="callout"><figcaption class="micro accent">'+escaped(block.label||'PROMPT')+'</figcaption><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,monospace;margin:12px 0 0">'+escaped(block.text)+'</pre></figure>';
+    case 'sonic-kit': {
+      const en=block.lang==='en', online='/research/sonic-ritual?lang='+(en?'en':'ru');
+      const file=en?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';
+      const title=en?'Composition Builder':'Конструктор композиции';
+      return '<section class="research-embed"><div class="micro accent">LEIMAN LAB / RESEARCH KIT / GA-001</div><h2>'+title+'</h2><p class="research-embed-note">'+(en?'The online and offline editions use the same browser-only tool. The diagram describes intended dramaturgy, not measured audio.':'Онлайн и офлайн работают на одной сборке. Данные остаются в браузере. Диаграмма описывает намерение, а не измеренное аудио.')+'</p><div class="research-embed-actions"><a class="button button-primary" target="_blank" rel="noopener" href="'+online+'">'+(en?'OPEN BUILDER':'ОТКРЫТЬ КОНСТРУКТОР')+' ↗</a><a class="button button-line" href="/files/'+file+'" download>'+(en?'DOWNLOAD HTML':'СКАЧАТЬ HTML')+' ↓</a></div><iframe src="'+online+'" title="'+title+'" loading="lazy" referrerpolicy="same-origin"></iframe></section>';
+    }
     case 'comparison': {
       const safeSource = /^\/articles\/[a-z0-9-]+$/.test(block.source || '') ? block.source : '';
       const link = safeSource ? `<a class="compare-link micro" href="${escaped(safeSource)}">ОТКРЫТЬ ПУБЛИКАЦИЮ ↗</a>` : '';
@@ -589,7 +596,7 @@ function articleView(a, origin, lang = 'ru') {
   <article itemscope itemtype="https://schema.org/Article">
     ${a.draft ? '<div class="draft-banner micro"><div class="container">ЧЕРНОВИК · ВИДЕН ТОЛЬКО ПО ПРЯМОЙ ССЫЛКЕ · ОПУБЛИКОВАТЬ: ⌘⇧E → «ОПУБЛИКОВАТЬ»</div></div>' : ''}
     <header class="container article-head"><a class="back mono" href="${english ? '/en/' : '/'}">← JOURNAL / LEIMAN LAB</a>
-      <div class="article-overline"><span class="pill micro">FIELD NOTE ${escaped(a.issue)}</span>${rubricBySlug.has(a.rubric) ? `<a class="micro rubric-link" href="${english && ['mao','future'].includes(a.rubric) ? '/en' : ''}\/rubrics/${escaped(a.rubric)}">${escaped(english ? ({ai:'AI & TECHNOLOGY',mind:'MIND & PSYCHOLOGY',business:'BUSINESS & PRODUCTION',art:'ART & EXPERIMENTS',mao:'MAO · BODY ARCHITECTURE',future:'FUTURE'}[a.rubric] || 'RESEARCH') : rubricBySlug.get(a.rubric).title.toUpperCase())}</a>` : ''}<span class="micro muted">${escaped(a.section)}</span></div>
+      <div class="article-overline"><span class="pill micro">FIELD NOTE ${escaped(a.issue)}</span>${rubricBySlug.has(a.rubric) ? `<a class="micro rubric-link" href="${english && ['mao','future','generative-audio'].includes(a.rubric) ? '/en' : ''}\/rubrics/${escaped(a.rubric)}">${escaped(english ? ({ai:'AI & TECHNOLOGY',mind:'MIND & PSYCHOLOGY',business:'BUSINESS & PRODUCTION',art:'ART & EXPERIMENTS',mao:'MAO · BODY ARCHITECTURE',future:'FUTURE','generative-audio':'GENERATIVE AUDIO'}[a.rubric] || 'RESEARCH') : rubricBySlug.get(a.rubric).title.toUpperCase())}</a>` : ''}<span class="micro muted">${escaped(a.section)}</span></div>
       <h1 itemprop="headline" data-edit="headline">${escaped(a.headline || a.title)}</h1>
       <p class="article-deck" itemprop="description" data-edit="deck">${escaped(a.deck || a.summary)}</p>
       <div class="article-byline micro"><span>ЛЕВ ЛЕЙМАН</span><span class="thin-sep"></span><time datetime="${escaped(a.date)}">${escaped(a.dateLabel)}</time>${a.updated ? `<span class="thin-sep"></span><a href="#changes">ОБНОВЛЕНО <time datetime="${escaped(a.updated)}">${escaped(dateLabel(a.updated))}</time></a>` : ''}<span class="thin-sep"></span><span>${escaped(a.readingMinutes)} МИН</span><span class="thin-sep"></span><span><b data-stat="views">${fmt(stats.views)}</b> <span data-plural="views">${plural(stats.views, ['ПРОСМОТР', 'ПРОСМОТРА', 'ПРОСМОТРОВ'])}</span></span><span class="thin-sep"></span><a href="#comments">♥ <b data-stat="likes">${fmt(stats.likes)}</b> · <b data-stat="comments">${fmt(stats.comments)}</b> КОММ.</a></div>
@@ -953,9 +960,10 @@ function sitemapEntries() {
     {path:'/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
     {path:'/en/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
     {path:'/commons',lastmod:'2026-11-18'},
-    ...['mao','future'].flatMap(slug=>{const items=pub.filter(a=>a.rubric===slug&&hasEnglish(a));return items.length?[{path:'/en/rubrics/'+slug,lastmod:items.map(a=>a.updated||a.date).sort().at(-1),alts:[{lang:'ru',path:'/rubrics/'+slug},{lang:'en',path:'/en/rubrics/'+slug}]}]:[];}),
+    ...['mao','future','generative-audio'].flatMap(slug=>{const items=pub.filter(a=>a.rubric===slug&&hasEnglish(a));return items.length?[{path:'/en/rubrics/'+slug,lastmod:items.map(a=>a.updated||a.date).sort().at(-1),alts:[{lang:'ru',path:'/rubrics/'+slug},{lang:'en',path:'/en/rubrics/'+slug}]}]:[];}),
     ...rubrics.map(r=>({path:'/rubrics/'+r.slug,items:pub.filter(a=>a.rubric===r.slug)}))
-      .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(['/rubrics/mao','/rubrics/future'].includes(r.path)&&r.items.some(hasEnglish)?{alts:[{lang:'ru',path:r.path},{lang:'en',path:'/en'+r.path}]}:{})})),
+      .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(['/rubrics/mao','/rubrics/future','/rubrics/generative-audio'].includes(r.path)&&r.items.some(hasEnglish)?{alts:[{lang:'ru',path:r.path},{lang:'en',path:'/en'+r.path}]}:{})})),
+    {path:'/research/sonic-ritual',lastmod:'2026-12-08'},
     ...pub.map(a=>({path:'/articles/'+a.slug,lastmod:a.updated||a.date,alts:hasEnglish(a)?articleAlternates(a):[]})),
     {path:'/en/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
     ...pub.filter(hasEnglish).map(a=>({path:'/en/articles/'+a.slug,lastmod:a.translations.en.updated||a.translations.en.translationPublished||a.updated||a.date,alts:articleAlternates(a)})),
@@ -1379,6 +1387,11 @@ const server = http.createServer((req,res)=>{
         {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Журнал',item:origin+'/'},{'@type':'ListItem',position:2,name:'Prediction OS',item:originUrl}]}
       ]}}));
   }
+   if(pathname==='/research/sonic-ritual'||pathname==='/research/sonic-ritual/'){
+    const en=url.searchParams.get('lang')==='en';
+    const file=en?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';
+    try{return write(res,200,readFileSync(path.join(PUBLIC,'files',file)),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
+  }
    if(pathname==='/research/local-ai'||pathname==='/research/local-ai/'){
     try{return write(res,200,readFileSync(path.join(PUBLIC,'files','local-ai-research-kit.html')),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
   }
@@ -1425,7 +1438,7 @@ const server = http.createServer((req,res)=>{
       return write(res,200,listPage({origin,path:canonical,lang,pill:lang==='en'?'TAG':'ТЕГ',title:`#${title}`,list,empty:''}));
     }
   }
-  const enResearchRubric=pathname.match(/^\/en\/rubrics\/(mao|future)\/?$/);
+  const enResearchRubric=pathname.match(/^\/en\/rubrics\/(mao|future|generative-audio)\/?$/);
   if(enResearchRubric)return write(res,200,rubricView(rubricBySlug.get(enResearchRubric[1]),origin,'en'));
   const rubricMatch=pathname.match(/^\/rubrics\/([a-z0-9-]+)\/?$/);
   if(rubricMatch && rubricBySlug.has(rubricMatch[1]))return write(res,200,rubricView(rubricBySlug.get(rubricMatch[1]),origin));

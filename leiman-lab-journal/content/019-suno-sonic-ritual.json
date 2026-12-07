@@ -1,0 +1,634 @@
+{
+  "slug": "suno-sonic-ritual",
+  "issue": "019",
+  "section": "GENERATIVE AUDIO / GA-001",
+  "rubric": "generative-audio",
+  "story": "GENERATIVE AUDIO",
+  "date": "2026-12-08",
+  "dateLabel": "8 DEC 2026",
+  "readingMinutes": 12,
+  "title": "SONIC RITUAL: как создавать музыку в Suno — от композиции до альбома и саундтрека",
+  "headline": "SONIC RITUAL. Как создавать музыку в Suno",
+  "cardTitle": "SONIC RITUAL",
+  "summary": "Авторский метод музыкальной режиссуры в Suno: три проектных промпта, кино, концептуальные альбомы, бесплатный PDF-скил для ИИ и интерактивный конструктор.",
+  "deck": "Девять измерений музыкальной режиссуры. Промпты, альбомы, кино и звуковые миры — с AI Skill и интерактивным инструментом.",
+  "description": "Как создавать музыку в Suno: авторские промпты, музыкальная драматургия, альбомы, саундтреки, бесплатный PDF-скил и конструктор SONIC RITUAL.",
+  "seoTitle": "Как создавать музыку в Suno: промпты, альбомы и саундтреки",
+  "cover": "/assets/sonic-ritual-ru.svg",
+  "tags": [
+    "Suno",
+    "генеративная музыка",
+    "саундтреки",
+    "музыкальные промпты",
+    "SONIC RITUAL"
+  ],
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "Я работаю с музыкой в разных ролях: исполнитель, продюсер, режиссёр. При создании музыки для кино мне важно заранее понимать, в какой момент появится напряжение, что будет происходить в звуковом пространстве и как композиция взаимодействует с изображением. В Suno тот же способ мышления можно применять к целому альбому. Этот подход я назвал SONIC RITUAL."
+    },
+    {
+      "type": "p",
+      "text": "В этом выпуске я собрал рабочую методологию, три проектных промпта и бесплатный инструмент. PDF можно загрузить в ChatGPT или другой ИИ с поддержкой документов, попросив его применять метод при разработке музыки. Примеры описывают художественный замысел; это не отчёт о проведённом сравнительном исследовании."
+    },
+    {
+      "type": "resource",
+      "kit": "LEIMAN LAB / GA-001",
+      "label": "SONIC RITUAL / AI SKILL — RU",
+      "text": "Инструкция для ИИ: девять измерений, алгоритм музыкальной режиссуры, формат двух промптов, три сценария и контроль качества. Загрузите PDF в ИИ и попросите применить его к вашему проекту.",
+      "file": "sonic-ritual-ai-skill-ru.pdf",
+      "format": "PDF · 11 страниц",
+      "note": "v1.0 / Русский"
+    },
+    {
+      "type": "resource",
+      "kit": "LEIMAN LAB / GA-001",
+      "label": "SKILL.md — текстовый скил",
+      "text": "Версия для ИИ-агентов и систем, поддерживающих Markdown-инструкции. Можно использовать без PDF.",
+      "file": "sonic-ritual-skill-ru.md",
+      "format": "Markdown",
+      "note": "v1.0 / RU"
+    },
+    {
+      "type": "h2",
+      "text": "01 / Музыкальная режиссура"
+    },
+    {
+      "type": "p",
+      "text": "Попробуйте описать музыку, не называя жанр. Где находится голос? Насколько далеко он от слушателя? Какие звуки окружают его? В какой момент пространство меняется? В кино для этого существуют крупность плана, движение камеры, свет и монтаж. В музыке соответствующими решениями становятся расположение голоса, плотность аранжировки, характер атаки и затухания, интервалы, паузы и переходы."
+    },
+    {
+      "type": "p",
+      "text": "Я стараюсь представить будущую композицию как последовательность слышимых событий. Общие слова dark, cinematic и atmospheric полезны для направления, но слабо определяют, что должно происходить с конкретным звуком. Если музыка строится вокруг дрона, то сначала нужно решить, как этот дрон появляется, меняется и исчезает."
+    },
+    {
+      "type": "h2",
+      "text": "02 / Девять измерений композиции"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Психология: исходное и конечное состояние слушателя.",
+        "Драматургия: последовательность событий, напряжение, развязка.",
+        "Гармония: лад, интервалы, диссонанс, мотив.",
+        "Ритм: темп, размер, пульс, синкопы.",
+        "Тембр: материал звука, атака, затухание.",
+        "Пространство: передний, средний и дальний планы.",
+        "Вокал: регистр, дыхание, артикуляция, язык.",
+        "Микрозвук: шорох, треск, гранулы, механические детали.",
+        "Динамика: плотность, контраст, паузы и энергия."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Я выбираю одно звуковое ядро и два-три основных приоритета. В одной композиции ядром может быть женский голос; в другой — низкочастотное колебание, которое постепенно меняет гармоники. Остальные элементы поддерживают это ядро. Перегруженный промпт с противоречивыми командами затрудняет последующую диагностику: становится сложно понять, что повлияло на результат."
+    },
+    {
+      "type": "h2",
+      "text": "03 / Два блока промпта"
+    },
+    {
+      "type": "p",
+      "text": "В режиме Custom я разделяю Style of Music и Lyrics / Text. Style of Music — один плотный англоязычный абзац, описывающий звуковую идентичность, инструменты, гармонию, пространство и динамику. Lyrics / Text — последовательность коротких режиссёрских указаний в квадратных скобках и, если нужна песня, сам оригинальный текст. Exclude Styles выношу отдельно. Это текстовая партитура намерения, а не точная нотная запись. Команды могут быть проигнорированы или даже пропеты."
+    },
+    {
+      "type": "h2",
+      "text": "04 / Пример: научно-фантастическая камерная опера"
+    },
+    {
+      "type": "p",
+      "text": "Представим низкочастотный дрон, который постепенно мутирует. Внутри него появляются колебания и новые гармоники. Над этой массой возникает женское сопрано; гитара звучит редко, отдельными перегруженными резонансами. Большая часть пространства остаётся свободной. Ниже реконструированный проектный промпт для демонстрации метода, а не дословная запись исторической генерации."
+    },
+    {
+      "type": "prompt",
+      "text": "[INTRO — almost inaudible evolving sub-bass drone; no beat]\n[EXPOSITION — isolated metallic particles at different distances]\n[VOICE — female soprano enters; elongated wordless vowels]\n[TRANSFORMATION — unstable harmonics and sparse irregular pulses]\n[INTRUSION — one distorted guitar swell dissolves into the drone]\n[SUSPENSION — remove pulses; isolate the voice]\n[FINAL — voice disappears; drone slowly decays]",
+      "label": "LYRICS / TEXT"
+    },
+    {
+      "type": "prompt",
+      "text": "Experimental sci-fi chamber opera, evolving analog sub-bass drone as the central musical organism, operatic female soprano with restrained vibrato and intimate breathing, sparse synthetic accompaniment, microtonal harmonic drift, granular particles, occasional distorted electric guitar resonance, distant metallic reflections, wide spatial depth, long negative spaces, restrained dynamics and gradual timbral mutation, unresolved harmonic tension.",
+      "label": "STYLE OF MUSIC"
+    },
+    {
+      "type": "prompt",
+      "text": "Orchestral strings, generic epic trailer percussion, conventional pop chorus, predictable chord loops.",
+      "label": "EXCLUDE STYLES"
+    },
+    {
+      "type": "p",
+      "text": "Сделайте несколько генераций. Затем оставьте структуру неизменной и замените дальние отражения на короткую сухую акустику. Сравните композиции при одинаковой воспринимаемой громкости: насколько изменилось ощущение расстояния, сохранился ли дрон и не исчезла ли музыкальная логика. Это гипотеза для эксперимента, а не измеренный результат."
+    },
+    {
+      "type": "h2",
+      "text": "05 / Пространственная архитектура"
+    },
+    {
+      "type": "p",
+      "text": "В моей работе есть три условных звуковых плана. Передний — дыхание, близкий голос, отдельные тактильные детали; средний — основные инструменты и пульсация; дальний — дроны, реверберация и отражения. Появление и исчезновение этих слоёв создаёт музыкальное движение."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Close-miked vocals — близкий голос.",
+        "Distant resonances — удалённые звуки.",
+        "Long decay — продолжительное затухание.",
+        "Granular particles — мелкие звуковые частицы.",
+        "Negative space — паузы и свободное пространство.",
+        "Dry percussion — сухие ударные.",
+        "Asymmetric pulse — неравномерная пульсация."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Эти слова задают направление. Точная панорама, уровень реверберации, фаза, конкретная частота и автоматизация громкости требуют работы с аудио в редакторе."
+    },
+    {
+      "type": "h2",
+      "text": "06 / Музыка для кино: BADMAN"
+    },
+    {
+      "type": "p",
+      "text": "Для авторского кинопроекта BADMAN я разрабатывал противопоставление двух музыкальных состояний персонажа: холодной академической структуры и тяжёлого гитарного давления. Это не просто смена жанра, а способ проявить внутренний конфликт героя через музыкальную форму. Для трейлера What Will You Become ниже представлена реконструкция партитуры с проектным хронометражем 95 секунд. Фактическое аудио к этому примеру пока не прикреплено."
+    },
+    {
+      "type": "prompt",
+      "text": "[00:00–00:15 — austere chamber music, emotionally detached]\n[00:15–00:35 — leave room for male spoken narration]\n[00:35–00:50 — subtle industrial texture beneath the acoustic instruments]\n[00:50–00:58 — dramatic suspension; thin the arrangement]\n[00:58–01:15 — sudden entry of heavy fuzz guitars and organic drums]\n[01:15–01:28 — sustained intensity; clear rhythmic accents]\n[01:28–01:35 — abrupt reduction; final resonance for title]",
+      "label": "LYRICS / TEXT"
+    },
+    {
+      "type": "prompt",
+      "text": "Dark psychological cinematic score, austere baroque chamber music, restrained harpsichord and cello counterpoint, gradual industrial contamination, abrupt transition into heavy stoner doom metal, thick fuzz guitars, deep bass pressure, slow organic drums, deliberate space for spoken male narration, dramatic contrast between controlled refinement and distortion, cinematic silence and restrained final resonance.",
+      "label": "STYLE OF MUSIC"
+    },
+    {
+      "type": "prompt",
+      "text": "Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.",
+      "label": "EXCLUDE STYLES"
+    },
+    {
+      "type": "p",
+      "text": "Таймкоды — пожелания к форме, не гарантии. Для кино составьте cue sheet: входы и выходы музыки, точки монтажных акцентов, интервалы речи. Подготовьте полную композицию, инструментальную версию, короткий cut и stems, если доступны. Финальную синхронизацию выполняйте в DAW или монтажной программе, проверяя разборчивость речи и формат поставки."
+    },
+    {
+      "type": "h2",
+      "text": "07 / Концептуальный альбом"
+    },
+    {
+      "type": "p",
+      "text": "Для альбома я сначала проектирую музыкальную библию: центральный образ, повторяемый мотив, вокальная манера, инструменты, гармония, акустика, динамика и запреты. Неизменные элементы создают единство, переменные позволяют каждому треку иметь самостоятельную драматургию."
+    },
+    {
+      "type": "list",
+      "items": [
+        "I. Emergence — появление звукового мира.",
+        "II. Body — физический ритм.",
+        "III. Language — появление вокала и артикуляции.",
+        "IV. Fracture — нарушение системы.",
+        "V. Dissolution — распад и разрежение.",
+        "VI. Transformation — новая гармония.",
+        "VII. Return — исходный мотив в изменённом виде."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Пример для четвёртой части: общий звук альбома — аналоговый дрон, подготовленное пианино, сухая перкуссия, камерное пространство и гранулярные шумы. Здесь узнаваемая тема должна постепенно нарушаться."
+    },
+    {
+      "type": "prompt",
+      "text": "[INTRO — recall the album's recurring piano motif]\n[VERSE — sparse vocal phrases over the familiar drone]\n[BREAK — fragment the motif and interrupt the pulse]\n[DEVELOPMENT — irregular percussion; brief harmonic instability]\n[OUTRO — return a broken fragment of the opening motif]",
+      "label": "LYRICS / TEXT — FRACTURE"
+    },
+    {
+      "type": "prompt",
+      "text": "Experimental chamber electronica, recurring prepared-piano motif over a warm analog drone, intimate low-register vocal, dry organic percussion, fragmented granular textures, sparse chamber acoustics, irregular rhythmic interruptions, tense chromatic movement, deliberate gaps, a gradual breakdown of the album's established sonic identity.",
+      "label": "STYLE OF MUSIC"
+    },
+    {
+      "type": "prompt",
+      "text": "Bright dance-pop, orchestral bombast, EDM drop, unrelated new lead instruments.",
+      "label": "EXCLUDE STYLES"
+    },
+    {
+      "type": "p",
+      "text": "Personas и разрешённые аудиореференсы позволяют искать преемственность звучания. Однако они не гарантируют одинаковый голос, мотив или аранжировку между треками. Проверяйте соседние композиции в контексте последовательности альбома. Personas по умолчанию могут быть публичными: проверяйте переключатель приватности."
+    },
+    {
+      "type": "h2",
+      "text": "08 / RadiOM: музыка как система"
+    },
+    {
+      "type": "p",
+      "text": "В проекте RadiOM я исследую музыку в контексте суточного цикла. Радиостанция построена вокруг 24 состояний, для которых определяются музыкальные задачи. На публичной странице можно выбрать час или исследовать свою музыку в анализаторе; сайт различает доступные студийные записи и генеративные эскизы. Это художественная система, не медицинский протокол. Я не использую её как доказательство влияния отдельных частот на здоровье."
+    },
+    {
+      "type": "p",
+      "text": "Открыть действующий проект и послушать доступные состояния.",
+      "links": [
+        {
+          "label": "RadiOM / Listening room",
+          "url": "https://radiom-radio-production.up.railway.app/#broadcast"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "09 / Конструктор SONIC RITUAL"
+    },
+    {
+      "type": "p",
+      "text": "Выберите музыкальный язык, ядро, инструменты, вокал, гармонию, ритм и драматургию. Конструктор соберёт отдельные Lyrics / Text, Style of Music и Exclude Styles. Пресеты демонстрируют кино и концептуальный альбом; параметры формы описывают намерение, а не измеренную осциллограмму. Онлайн-инструмент и офлайн HTML не требуют ключей API и не отправляют введённые данные."
+    },
+    {
+      "type": "sonic-kit",
+      "lang": "ru",
+      "text": "SONIC RITUAL Composition Builder"
+    },
+    {
+      "type": "h2",
+      "text": "10 / Итерации, проверка и постпроизводство"
+    },
+    {
+      "type": "p",
+      "text": "Для одной музыкальной задачи я сохраняю исходный промпт, генерирую варианты, выбираю наиболее интересное ядро и меняю один параметр. Suno документирует Weirdness, Style Influence и, при загрузке аудио, Audio Influence. Эти настройки управляют направлением и вариативностью, а не выставляют объективную оценку качества. При использовании более сложной гармонии, микротональности и полиритмов требуется фактическая проверка, например транскрипция или анализ аудио."
+    },
+    {
+      "type": "p",
+      "text": "Документация Suno Studio 2.0 описывает автоматизацию, эффекты, MIDI, синтезатор и работу с отдельными звуковыми материалами; на дату проверки Studio 2.0 указан для Premier и Platinum. В финальной обработке проверяйте конкретные доступные функции, качество разделения дорожек, шумы, баланс, пики, моносовместимость и формат доставки."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Идентичность: узнаваем ли звуковой язык?",
+        "Драматургия: развивается ли музыкальный материал?",
+        "Гармония и ритм: выполняют ли свою функцию?",
+        "Тембр и пространство: не мешают ли слои друг другу?",
+        "Вокал: дикция, манера, устойчивость и нежелательные артефакты.",
+        "Техническое качество и контекст: подходит ли запись для конкретного проекта?"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Для сравнения полезно выровнять громкость, записать условия и оценить варианты по заранее выбранным критериям. Сохраняйте даты, версии моделей, настройки, промпты и замечания. Не выставляйте оценку записи, которую вы не слышали. Для коммерческого выпуска проверяйте условия подписки при генерации и скачивании, разрешения на исходные материалы и правила дистрибьютора. Право коммерческого использования не означает автоматической авторско-правовой охраны."
+    },
+    {
+      "type": "h2",
+      "text": "11 / Что дальше"
+    },
+    {
+      "type": "p",
+      "text": "SONIC RITUAL — рабочая авторская методология, которую ещё предстоит проверять экспериментально. Следующие выпуски GENERATIVE AUDIO посвящены концептуальным альбомам, саундтрекам, психологии музыкального восприятия, музыкальной идентичности, сложной гармонии, саунд-дизайну, живому вокалу, сведению и экономике генеративной музыки. Для каждого направления я буду добавлять практические инструменты и открытые инструкции."
+    },
+    {
+      "type": "p",
+      "text": "Генеративная система сокращает путь от музыкальной идеи до варианта, который можно услышать и критически оценить. Сложность смещается в сторону отбора, развития музыкального языка и работы с контекстом. Именно эти решения определяют, насколько убедительным окажется произведение."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Suno — Creative Sliders",
+      "url": "https://help.suno.com/en/articles/6141377",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Suno — Personas",
+      "url": "https://help.suno.com/en/articles/3484161",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Suno — Studio 2.0",
+      "url": "https://help.suno.com/en/articles/13670529",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Suno — Commercial use with a paid subscription",
+      "url": "https://help.suno.com/en/articles/9601665",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "Suno — Copyright and ownership",
+      "url": "https://help.suno.com/en/articles/2746945",
+      "type": "PRIMARY"
+    },
+    {
+      "title": "RadiOM — Sound follows time",
+      "url": "https://radiom-radio-production.up.railway.app/",
+      "type": "PROJECT"
+    }
+  ],
+  "sourceNote": "Официальная документация Suno и публичная страница RadiOM проверены 8 декабря 2026. Промпты — проектные примеры и реконструкции, не результаты контролируемого эксперимента. Исходные аудиозаписи оперы и BADMAN не приложены.",
+  "translations": {
+    "en": {
+      "translationPublished": "2026-12-08",
+      "title": "SONIC RITUAL: How to create music in Suno, from a composition to an album and film score",
+      "headline": "SONIC RITUAL. The Architecture of AI Music Composition",
+      "cardTitle": "SONIC RITUAL",
+      "section": "GENERATIVE AUDIO / GA-001",
+      "summary": "An original music direction method for Suno: three project prompts, film scores, concept albums, a free AI skill and interactive composition builder.",
+      "deck": "Nine dimensions of music direction, with project prompts, albums, film scores, an AI Skill and an interactive tool.",
+      "description": "How to create music in Suno: music direction, prompts, concept albums, soundtracks, a free PDF AI skill and SONIC RITUAL composition builder.",
+      "seoTitle": "How to create music in Suno: prompts, albums and film scores",
+      "cover": "/assets/sonic-ritual-en.svg",
+      "tags": [
+        "Suno",
+        "generative music",
+        "film score",
+        "music prompts",
+        "SONIC RITUAL"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "I work with music in several roles: performer, producer and director. For a film score, I want to understand when tension emerges, what happens in the acoustic space and how the composition interacts with the image. In Suno, the same way of thinking can be applied to a whole album. I call this approach SONIC RITUAL."
+        },
+        {
+          "type": "p",
+          "text": "This issue brings together a working method, three project prompts and a free tool. Attach the PDF to ChatGPT or another document-capable AI and ask it to apply the method to your music brief. The examples describe creative intent; this is not a report of a completed comparative experiment."
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SONIC RITUAL / AI SKILL — EN",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks, three examples and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "file": "sonic-ritual-ai-skill-en.pdf",
+          "format": "PDF · 4 pages",
+          "note": "v1.0 / English"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SKILL.md — machine-readable edition",
+          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
+          "file": "sonic-ritual-skill-en.md",
+          "format": "Markdown",
+          "note": "v1.0 / EN"
+        },
+        {
+          "type": "h2",
+          "text": "01 / Music direction"
+        },
+        {
+          "type": "p",
+          "text": "Try describing a composition without naming a genre. Where is the voice? How far is it from the listener? What surrounds it? When does the space change? Film has shot scale, camera motion, lighting and editing. Music has corresponding decisions: vocal distance, arrangement density, attack and decay, intervals, rests and transitions."
+        },
+        {
+          "type": "p",
+          "text": "I try to imagine the piece as a sequence of audible events. Words like dark, cinematic and atmospheric help orient a generation, but they say little about how a particular sound should behave. If the composition revolves around a drone, decide how it emerges, changes and disappears."
+        },
+        {
+          "type": "h2",
+          "text": "02 / Nine dimensions of a composition"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Psychology: the listener's initial and final state.",
+            "Dramaturgy: events, tension and resolution.",
+            "Harmony: mode, intervals, dissonance and motif.",
+            "Rhythm: tempo, meter, pulse and syncopation.",
+            "Timbre: sound material, attack and decay.",
+            "Space: foreground, middle ground and background.",
+            "Voice: register, breath, articulation and language.",
+            "Micro-sound: rustling, crackling, grains and mechanical details.",
+            "Dynamics: density, contrast, rests and energy."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "I choose one sonic core and two or three priorities. The core might be a female voice in one piece, a low-frequency oscillation gradually changing its harmonics in another. Everything else supports it. An overloaded prompt with conflicting instructions makes the resulting variation harder to diagnose."
+        },
+        {
+          "type": "h2",
+          "text": "03 / Two prompt blocks"
+        },
+        {
+          "type": "p",
+          "text": "In Custom mode I separate Style of Music from Lyrics / Text. Style of Music is a dense English paragraph describing identity, instruments, harmony, space and dynamics. Lyrics / Text contains short directions in square brackets and original lyrics when a song needs them. Exclude Styles is separate. This is a textual score of intent, not exact notation: instructions can be ignored or even sung."
+        },
+        {
+          "type": "h2",
+          "text": "04 / Example: science-fiction chamber opera"
+        },
+        {
+          "type": "p",
+          "text": "Imagine a low-frequency drone that slowly mutates, acquiring new harmonics and oscillations. A female soprano rises above it. Guitar appears only in isolated distorted resonances. Much of the space stays open. This is a constructed project prompt demonstrating the method, not a verbatim record of a past generation."
+        },
+        {
+          "type": "prompt",
+          "text": "[INTRO — almost inaudible evolving sub-bass drone; no beat]\n[EXPOSITION — isolated metallic particles at different distances]\n[VOICE — female soprano enters; elongated wordless vowels]\n[TRANSFORMATION — unstable harmonics and sparse irregular pulses]\n[INTRUSION — one distorted guitar swell dissolves into the drone]\n[SUSPENSION — remove pulses; isolate the voice]\n[FINAL — voice disappears; drone slowly decays]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Experimental sci-fi chamber opera, evolving analog sub-bass drone as the central musical organism, operatic female soprano with restrained vibrato and intimate breathing, sparse synthetic accompaniment, microtonal harmonic drift, granular particles, occasional distorted electric guitar resonance, distant metallic reflections, wide spatial depth, long negative spaces, restrained dynamics and gradual timbral mutation, unresolved harmonic tension.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Orchestral strings, generic epic trailer percussion, conventional pop chorus, predictable chord loops.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "p",
+          "text": "Generate several versions. Then keep the structure fixed and replace distant reflections with short, dry acoustics. Compare at matched perceived loudness: does the sense of distance change, does the drone remain, and is the musical logic intact? This is a testable hypothesis rather than a measured result."
+        },
+        {
+          "type": "h2",
+          "text": "05 / Spatial architecture"
+        },
+        {
+          "type": "p",
+          "text": "I use three conceptual sonic planes. Foreground: breathing, close vocals and tactile details. Middle ground: instruments and pulses. Background: drones, reverberation and reflections. Adding and removing these layers produces musical movement."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Close-miked vocals — intimate vocal distance.",
+            "Distant resonances — far-away sonic objects.",
+            "Long decay — extended sound tails.",
+            "Granular particles — small sonic fragments.",
+            "Negative space — rests and acoustic openness.",
+            "Dry percussion — minimal reverberation.",
+            "Asymmetric pulse — irregular rhythmic grouping."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These terms establish a direction. Precise panning, reverberation level, phase, frequencies and volume automation require work on the audio in an editor."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Music for film: BADMAN"
+        },
+        {
+          "type": "p",
+          "text": "For my film project BADMAN I worked on two contrasting musical states: cold classical structure and heavy guitar pressure. The change in sound can express the character's internal conflict through musical form. Below is a reconstructed score for What Will You Become, with a 95-second target. The recording itself is not attached to this example."
+        },
+        {
+          "type": "prompt",
+          "text": "[00:00–00:15 — austere chamber music, emotionally detached]\n[00:15–00:35 — leave room for male spoken narration]\n[00:35–00:50 — subtle industrial texture beneath the acoustic instruments]\n[00:50–00:58 — dramatic suspension; thin the arrangement]\n[00:58–01:15 — sudden entry of heavy fuzz guitars and organic drums]\n[01:15–01:28 — sustained intensity; clear rhythmic accents]\n[01:28–01:35 — abrupt reduction; final resonance for title]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Dark psychological cinematic score, austere baroque chamber music, restrained harpsichord and cello counterpoint, gradual industrial contamination, abrupt transition into heavy stoner doom metal, thick fuzz guitars, deep bass pressure, slow organic drums, deliberate space for spoken male narration, dramatic contrast between controlled refinement and distortion, cinematic silence and restrained final resonance.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "p",
+          "text": "Timestamps are intended landmarks, not guarantees. For film, make a cue sheet with entries, exits, edit accents and dialogue intervals. Prepare a full version, instrumental, short cut and stems where available. Finish synchronization in a DAW or video editor, checking speech intelligibility and the delivery specification."
+        },
+        {
+          "type": "h2",
+          "text": "07 / A concept album"
+        },
+        {
+          "type": "p",
+          "text": "For an album I first design a music bible: central image, recurring motif, vocal character, instruments, harmony, acoustics, dynamics and exclusions. Fixed elements provide unity; variable elements give each track its own dramatic function."
+        },
+        {
+          "type": "list",
+          "items": [
+            "I. Emergence — the sonic world takes shape.",
+            "II. Body — physical rhythm.",
+            "III. Language — voice and articulation.",
+            "IV. Fracture — disruption of the system.",
+            "V. Dissolution — breakdown and sparsity.",
+            "VI. Transformation — new harmony.",
+            "VII. Return — the original motif transformed."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For the fourth track, the album's shared palette is an analog drone, prepared piano, dry percussion, chamber space and granular noise. In this track the established theme begins to break apart."
+        },
+        {
+          "type": "prompt",
+          "text": "[INTRO — recall the album's recurring piano motif]\n[VERSE — sparse vocal phrases over the familiar drone]\n[BREAK — fragment the motif and interrupt the pulse]\n[DEVELOPMENT — irregular percussion; brief harmonic instability]\n[OUTRO — return a broken fragment of the opening motif]",
+          "label": "LYRICS / TEXT — FRACTURE"
+        },
+        {
+          "type": "prompt",
+          "text": "Experimental chamber electronica, recurring prepared-piano motif over a warm analog drone, intimate low-register vocal, dry organic percussion, fragmented granular textures, sparse chamber acoustics, irregular rhythmic interruptions, tense chromatic movement, deliberate gaps, a gradual breakdown of the album's established sonic identity.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Bright dance-pop, orchestral bombast, EDM drop, unrelated new lead instruments.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "p",
+          "text": "Personas and authorized audio references can help establish continuity. They do not guarantee the same voice, motif or arrangement across tracks. Compare neighboring pieces in album order. Personas may be public by default: check the privacy setting."
+        },
+        {
+          "type": "h2",
+          "text": "08 / RadiOM: music as a system"
+        },
+        {
+          "type": "p",
+          "text": "In RadiOM I explore music in the context of a daily cycle. The station is organized around 24 states with musical goals. On the public page visitors can choose an hour or explore their own audio in the analyzer; the site distinguishes available studio recordings from generative sketches. It is an artistic system, not a medical protocol or evidence for health effects of particular frequencies."
+        },
+        {
+          "type": "p",
+          "text": "Open the live project and explore its available listening states.",
+          "links": [
+            {
+              "label": "RadiOM / Listening room",
+              "url": "https://radiom-radio-production.up.railway.app/#broadcast"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "09 / The SONIC RITUAL builder"
+        },
+        {
+          "type": "p",
+          "text": "Choose the musical language, core, instruments, voice, harmony, rhythm and dramatic arc. The builder produces separate Lyrics / Text, Style of Music and Exclude Styles blocks. Presets demonstrate film and concept-album workflows; its chart depicts intent rather than a measured waveform. The online tool and offline HTML need no API keys and do not transmit inputs."
+        },
+        {
+          "type": "sonic-kit",
+          "lang": "en",
+          "text": "SONIC RITUAL Composition Builder"
+        },
+        {
+          "type": "h2",
+          "text": "10 / Iteration, verification and post-production"
+        },
+        {
+          "type": "p",
+          "text": "For one musical goal I save the original prompt, generate alternatives, select the most interesting core and change one factor. Suno documents Weirdness, Style Influence and Audio Influence for audio uploads. They steer variation and style rather than objectively rating quality. More complex harmony, microtonality and polyrhythms require actual verification, such as transcription or audio analysis."
+        },
+        {
+          "type": "p",
+          "text": "Suno's Studio 2.0 documentation describes automation, effects, MIDI, a synthesizer and work with separate audio material; Premier and Platinum are listed as eligible at the time of verification. In post-production, check the features actually available, stem quality, noise, balance, peaks, mono compatibility and delivery format."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identity: does the sonic language remain recognizable?",
+            "Dramaturgy: does the material develop?",
+            "Harmony and rhythm: do they serve the intended function?",
+            "Timbre and space: do layers interfere with one another?",
+            "Voice: diction, character, stability and unwanted artifacts.",
+            "Technical quality and context: does the recording work for this project?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For comparison, match loudness, record conditions and rate variants against predetermined criteria. Save dates, model versions, settings, prompts and listening notes. Never rate a recording you have not heard. Before commercial release, check subscription conditions at generation and download, rights to source material and distributor rules. Commercial permission does not automatically mean copyright protection."
+        },
+        {
+          "type": "h2",
+          "text": "11 / What comes next"
+        },
+        {
+          "type": "p",
+          "text": "SONIC RITUAL is an original working method that still needs experimental validation. Future GENERATIVE AUDIO issues cover concept albums, film scores, music perception, sonic identity, complex harmony, sound design, live vocals, mixing and the economics of generative music. Each direction will include practical tools and open instructions."
+        },
+        {
+          "type": "p",
+          "text": "A generative system shortens the path from a musical idea to a version you can listen to and evaluate critically. The difficulty shifts toward selection, development of a musical language and work with context. Those decisions determine how convincing the finished piece is."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Suno — Creative Sliders",
+          "url": "https://help.suno.com/en/articles/6141377",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Personas",
+          "url": "https://help.suno.com/en/articles/3484161",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Studio 2.0",
+          "url": "https://help.suno.com/en/articles/13670529",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Commercial use with a paid subscription",
+          "url": "https://help.suno.com/en/articles/9601665",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Copyright and ownership",
+          "url": "https://help.suno.com/en/articles/2746945",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "RadiOM — Sound follows time",
+          "url": "https://radiom-radio-production.up.railway.app/",
+          "type": "PROJECT"
+        }
+      ],
+      "sourceNote": "Suno documentation and the public RadiOM page were checked on 8 December 2026. Prompts are project examples and reconstructions, not controlled experimental results. Original opera and BADMAN audio recordings are not attached."
+    }
+  }
+}
