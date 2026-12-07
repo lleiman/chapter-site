@@ -32,22 +32,12 @@
       "text": "В этом выпуске я собрал рабочую методологию на двух музыкальных примерах: оперетта и саундтрек к BADMAN. PDF можно загрузить в ИИ с поддержкой документов и попросить применить метод к своему проекту. Приведённые промпты являются реконструкциями художественного замысла, а не точными журналами генерации."
     },
     {
-      "type": "resource",
-      "kit": "LEIMAN LAB / GA-001",
-      "label": "SONIC RITUAL / AI SKILL — RU",
-      "text": "Инструкция для ИИ: девять измерений, алгоритм музыкальной режиссуры, формат двух промптов и контроль качества. Загрузите PDF в ИИ и попросите применить его к вашему проекту.",
-      "file": "sonic-ritual-ai-skill-ru.pdf",
-      "format": "PDF · 11 страниц",
-      "note": "v1.0 / Русский"
+      "type": "retired",
+      "text": ""
     },
     {
-      "type": "resource",
-      "kit": "LEIMAN LAB / GA-001",
-      "label": "SKILL.md — текстовый скил",
-      "text": "Версия для ИИ-агентов и систем, поддерживающих Markdown-инструкции. Можно использовать без PDF.",
-      "file": "sonic-ritual-skill-ru.md",
-      "format": "Markdown",
-      "note": "v1.2 / RU"
+      "type": "retired",
+      "text": ""
     },
     {
       "type": "h2",
@@ -297,6 +287,28 @@
     {
       "type": "p",
       "text": "Генеративная система сокращает путь от музыкальной идеи до варианта, который можно услышать и критически оценить. Сложность смещается в сторону отбора, развития музыкального языка и работы с контекстом. Именно эти решения определяют, насколько убедительным окажется произведение."
+    },
+    {
+      "type": "h2",
+      "text": "Материалы для скачивания"
+    },
+    {
+      "type": "resource",
+      "kit": "LEIMAN LAB / GA-001",
+      "label": "SONIC RITUAL / AI SKILL — RU",
+      "text": "Инструкция для ИИ: девять измерений, алгоритм музыкальной режиссуры, формат двух промптов и контроль качества. Загрузите PDF в ИИ и попросите применить его к вашему проекту.",
+      "file": "sonic-ritual-ai-skill-ru.pdf",
+      "format": "PDF · 11 страниц",
+      "note": "v1.0 / Русский"
+    },
+    {
+      "type": "resource",
+      "kit": "LEIMAN LAB / GA-001",
+      "label": "SKILL.md — текстовый скил",
+      "text": "Версия для ИИ-агентов и систем, поддерживающих Markdown-инструкции. Можно использовать без PDF.",
+      "file": "sonic-ritual-skill-ru.md",
+      "format": "Markdown",
+      "note": "v1.2 / RU"
     }
   ],
   "sources": [
@@ -356,22 +368,12 @@
           "text": "This issue explores a working method through two musical cases: an operetta and the BADMAN score. Attach the PDF to a document-capable AI and ask it to apply the method to your project. The prompts reconstruct the creative intent rather than reproduce verified generation logs."
         },
         {
-          "type": "resource",
-          "kit": "LEIMAN LAB / GA-001",
-          "label": "SONIC RITUAL / AI SKILL — EN",
-          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
-          "file": "sonic-ritual-ai-skill-en.pdf",
-          "format": "PDF · 4 pages",
-          "note": "v1.0 / English"
+          "type": "retired",
+          "text": ""
         },
         {
-          "type": "resource",
-          "kit": "LEIMAN LAB / GA-001",
-          "label": "SKILL.md — machine-readable edition",
-          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
-          "file": "sonic-ritual-skill-en.md",
-          "format": "Markdown",
-          "note": "v1.2 / EN"
+          "type": "retired",
+          "text": ""
         },
         {
           "type": "h2",
@@ -621,6 +623,28 @@
         {
           "type": "p",
           "text": "A generative system shortens the path from a musical idea to a version you can listen to and evaluate critically. The difficulty shifts toward selection, development of a musical language and work with context. Those decisions determine how convincing the finished piece is."
+        },
+        {
+          "type": "h2",
+          "text": "Download the AI skills"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SONIC RITUAL / AI SKILL — EN",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "file": "sonic-ritual-ai-skill-en.pdf",
+          "format": "PDF · 4 pages",
+          "note": "v1.0 / English"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SKILL.md — machine-readable edition",
+          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
+          "file": "sonic-ritual-skill-en.md",
+          "format": "Markdown",
+          "note": "v1.2 / EN"
         }
       ],
       "sources": [
@@ -653,6 +677,1091 @@
       "sourceNote": "Suno documentation checked on 8 December 2026. Both original recordings were supplied by the author; duration was verified from the MP3 files. Prompts are reconstructions. Illustrations represent intent rather than measured audio.",
       "updated": "2026-12-08",
       "readingMinutes": 9
+    },
+    "es": {
+      "translationPublished": "2026-12-08",
+      "updated": "2026-12-08",
+      "title": "SONIC RITUAL: cómo crear música en Suno, de la composición a la banda sonora",
+      "headline": "SONIC RITUAL: cómo crear música en Suno, de la composición a la banda sonora",
+      "cardTitle": "SONIC RITUAL",
+      "summary": "Un método de dirección musical con nueve dimensiones, dos grabaciones originales, prompts, un constructor y recursos gratuitos para IA.",
+      "deck": "Un método de dirección musical con nueve dimensiones, dos grabaciones originales, prompts, un constructor y recursos gratuitos para IA.",
+      "description": "Un método de dirección musical con nueve dimensiones, dos grabaciones originales, prompts, un constructor y recursos gratuitos para IA.",
+      "seoTitle": "SONIC RITUAL: cómo crear música en Suno, de la composición a la banda sonora",
+      "cover": "/assets/sonic-ritual-en.svg",
+      "section": "GENERATIVE AUDIO / GA-001",
+      "readingMinutes": 6,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Trabajo con música como intérprete, productor y director. Al componer para cine necesito imaginar cuándo surge la tensión, cómo cambia el espacio sonoro y cómo se relaciona la música con la imagen. A este método de trabajo lo llamo SONIC RITUAL. Esta edición sintetiza el método; los prompts, las grabaciones y las herramientas se conservan."
+        },
+        {
+          "type": "h2",
+          "text": "01 / Dirección musical"
+        },
+        {
+          "type": "p",
+          "text": "Imagina la composición como una sucesión de acontecimientos audibles. Decide la distancia de la voz, la densidad de los instrumentos, los ataques, los silencios y las transiciones. Los géneros orientan, pero no describen por sí solos cómo evoluciona un sonido."
+        },
+        {
+          "type": "h2",
+          "text": "02 / Nueve dimensiones"
+        },
+        {
+          "type": "p",
+          "text": "Elige un núcleo sonoro y dos o tres prioridades. Las demás decisiones deben sostener ese núcleo; demasiadas instrucciones contradictorias dificultan evaluar el resultado."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Psicología: estado inicial y final del oyente.",
+            "Dramaturgia: tensión y resolución.",
+            "Armonía: modos, intervalos, motivo.",
+            "Ritmo: pulso, tempo, síncopa.",
+            "Timbre: material, ataque y caída.",
+            "Espacio: primer plano, medio y fondo.",
+            "Voz: registro, respiración, lengua.",
+            "Microsonido: partículas, roces, crujidos.",
+            "Dinámica: densidad, contraste y silencios."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "03 / Dos bloques de prompt"
+        },
+        {
+          "type": "p",
+          "text": "En Custom separa Lyrics / Text (instrucciones breves entre corchetes y letra original, si procede) de Style of Music (un párrafo denso en inglés sobre timbre, armonía, instrumentos, espacio y dinámica). Exclude Styles es independiente. Es una partitura de intención: la IA puede ignorar o cantar las instrucciones."
+        },
+        {
+          "type": "h2",
+          "text": "04 / Absence in the Void: opereta"
+        },
+        {
+          "type": "p",
+          "text": "Absence in the Void explora un dron grave, armónicos cambiantes, voz femenina y resonancias de guitarra. La grabación original dura 4:20. Los prompts de ambos casos son reconstrucciones del concepto, no registros exactos ni transcripciones.",
+          "listening": {
+            "title": "Absence in the Void",
+            "text": "4:20 · Grabación original. Escucha el timbre, la distancia vocal y la densidad.",
+            "src": "/audio/sonic-ritual/absence-in-the-void.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[INTRO — almost inaudible evolving sub-bass drone; no beat]\n[EXPOSITION — isolated metallic particles at different distances]\n[VOICE — female soprano enters; elongated wordless vowels]\n[TRANSFORMATION — unstable harmonics and sparse irregular pulses]\n[INTRUSION — one distorted guitar swell dissolves into the drone]\n[SUSPENSION — remove pulses; isolate the voice]\n[FINAL — voice disappears; drone slowly decays]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Experimental sci-fi chamber opera, evolving analog sub-bass drone as the central musical organism, operatic female soprano with restrained vibrato and intimate breathing, sparse synthetic accompaniment, microtonal harmonic drift, granular particles, occasional distorted electric guitar resonance, distant metallic reflections, wide spatial depth, long negative spaces, restrained dynamics and gradual timbral mutation, unresolved harmonic tension.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Orchestral strings, generic epic trailer percussion, conventional pop chorus, predictable chord loops.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "05 / Arquitectura espacial"
+        },
+        {
+          "type": "p",
+          "text": "Primer plano: voz cercana, respiración y pequeños detalles. Plano medio: instrumentos y pulso. Fondo: drones, reverberación y reflejos. Prueba varias generaciones cambiando solo la profundidad espacial y compara a igual sonoridad percibida. La panorámica y los niveles precisos requieren edición de audio."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Música para cine: BADMAN"
+        },
+        {
+          "type": "p",
+          "text": "Para BADMAN desarrollé un contraste entre música de cámara austera y presión de guitarras pesadas. El corte narrado original dura 1:35. Los tiempos del prompt expresan la intención y no describen con precisión la grabación. Para cine utiliza una cue sheet, reserva espacio para el diálogo y ajusta sincronía, cortes y stems en un DAW o editor.",
+          "listening": {
+            "title": "BADMAN / What Will You Become — Narrated Cut",
+            "text": "1:35 · Corte narrado original. Escucha la relación entre música, voz y pausas.",
+            "src": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[00:00–00:15 — austere chamber music, emotionally detached]\n[00:15–00:35 — leave room for male spoken narration]\n[00:35–00:50 — subtle industrial texture beneath the acoustic instruments]\n[00:50–00:58 — dramatic suspension; thin the arrangement]\n[00:58–01:15 — sudden entry of heavy fuzz guitars and organic drums]\n[01:15–01:28 — sustained intensity; clear rhythmic accents]\n[01:28–01:35 — abrupt reduction; final resonance for title]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Dark psychological cinematic score, austere baroque chamber music, restrained harpsichord and cello counterpoint, gradual industrial contamination, abrupt transition into heavy stoner doom metal, thick fuzz guitars, deep bass pressure, slow organic drums, deliberate space for spoken male narration, dramatic contrast between controlled refinement and distortion, cinematic silence and restrained final resonance.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "07 / Álbum conceptual"
+        },
+        {
+          "type": "p",
+          "text": "Antes de producir un álbum, define una biblia musical: imagen central, motivo recurrente, tratamiento vocal, instrumentos, armonía, acústica y restricciones. Personas y referencias autorizadas pueden ayudar a mantener continuidad, sin garantizar resultados idénticos. Comprueba la privacidad de las Personas."
+        },
+        {
+          "type": "h2",
+          "text": "08 / Constructor SONIC RITUAL"
+        },
+        {
+          "type": "p",
+          "text": "El constructor transforma la intención en Lyrics / Text, Style of Music y Exclude Styles. Selecciona el propósito, el núcleo, los instrumentos, la voz, la armonía, el pulso, la profundidad y el arco; copia cada campo en Suno Custom. Los valores son vocabulario para el prompt, no controles del audio. La herramienta y los archivos descargables están disponibles en inglés y ruso; no generan sonido."
+        },
+        {
+          "type": "sonic-kit",
+          "lang": "en",
+          "text": "SONIC RITUAL Composition Builder"
+        },
+        {
+          "type": "h2",
+          "text": "09 / Iteración y posproducción"
+        },
+        {
+          "type": "p",
+          "text": "Guarda fecha, modelo, ajustes y prompts; genera variantes y cambia un parámetro cada vez. Evalúa identidad, dramaturgia, armonía, ritmo, timbre, voz y calidad técnica a igual sonoridad. Weirdness, Style Influence y Audio Influence orientan la generación, no miden calidad. Comprueba armonía compleja y sincronía en audio real; revisa niveles, artefactos y mono. Consulta los términos del plan y los derechos antes de publicar: permiso comercial no equivale a protección de autor."
+        },
+        {
+          "type": "h2",
+          "text": "10 / Próximos pasos"
+        },
+        {
+          "type": "p",
+          "text": "SONIC RITUAL es un método de trabajo personal, todavía sin validación experimental. Los próximos números de GENERATIVE AUDIO estudiarán álbumes, bandas sonoras, percepción musical, identidad sonora, armonía, diseño sonoro, voz y economía de la música generativa."
+        },
+        {
+          "type": "h2",
+          "text": "Descargar las instrucciones para IA"
+        },
+        {
+          "type": "p",
+          "text": "Edición en inglés: PDF y Markdown. La edición original en ruso también está disponible."
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SONIC RITUAL / AI SKILL — EN",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "file": "sonic-ritual-ai-skill-en.pdf",
+          "format": "PDF · 4 pages",
+          "note": "v1.0 / English"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SKILL.md — machine-readable edition",
+          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
+          "file": "sonic-ritual-skill-en.md",
+          "format": "Markdown",
+          "note": "v1.2 / EN"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Suno — Creative Sliders",
+          "url": "https://help.suno.com/en/articles/6141377",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Personas",
+          "url": "https://help.suno.com/en/articles/3484161",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Studio 2.0",
+          "url": "https://help.suno.com/en/articles/13670529",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Commercial use with a paid subscription",
+          "url": "https://help.suno.com/en/articles/9601665",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Copyright and ownership",
+          "url": "https://help.suno.com/en/articles/2746945",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "Documentación oficial de Suno consultada el 8 de diciembre de 2026. Grabaciones del autor; duración comprobada en MP3. Prompts reconstruidos; ilustraciones conceptuales.",
+      "tags": [
+        "Suno",
+        "SONIC RITUAL"
+      ]
+    },
+    "pt-br": {
+      "translationPublished": "2026-12-08",
+      "updated": "2026-12-08",
+      "title": "SONIC RITUAL: como criar música no Suno, da composição à trilha sonora",
+      "headline": "SONIC RITUAL: como criar música no Suno, da composição à trilha sonora",
+      "cardTitle": "SONIC RITUAL",
+      "summary": "Método de direção musical em nove dimensões, duas gravações originais, prompts, ferramenta interativa e instruções gratuitas para IA.",
+      "deck": "Método de direção musical em nove dimensões, duas gravações originais, prompts, ferramenta interativa e instruções gratuitas para IA.",
+      "description": "Método de direção musical em nove dimensões, duas gravações originais, prompts, ferramenta interativa e instruções gratuitas para IA.",
+      "seoTitle": "SONIC RITUAL: como criar música no Suno, da composição à trilha sonora",
+      "cover": "/assets/sonic-ritual-en.svg",
+      "section": "GENERATIVE AUDIO / GA-001",
+      "readingMinutes": 6,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Trabalho com música como intérprete, produtor e diretor. Para compor para o cinema, preciso imaginar quando nasce a tensão, como o espaço sonoro muda e como a música dialoga com a imagem. Chamo essa metodologia de SONIC RITUAL. Esta edição sintetiza o método e mantém os prompts, as gravações e as ferramentas."
+        },
+        {
+          "type": "h2",
+          "text": "01 / Direção musical"
+        },
+        {
+          "type": "p",
+          "text": "Pense na composição como uma sequência de acontecimentos audíveis. Defina a distância da voz, a densidade do arranjo, ataques, silêncios e transições. Gêneros ajudam a orientar, mas não especificam como um som deve evoluir."
+        },
+        {
+          "type": "h2",
+          "text": "02 / Nove dimensões"
+        },
+        {
+          "type": "p",
+          "text": "Escolha um núcleo sonoro e duas ou três prioridades. Os demais elementos sustentam esse núcleo. Instruções demais, especialmente contraditórias, dificultam a avaliação."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Psicologia: estado inicial e final do ouvinte.",
+            "Dramaturgia: tensão e resolução.",
+            "Harmonia: modos, intervalos e motivo.",
+            "Ritmo: pulso, andamento, síncope.",
+            "Timbre: material, ataque, decaimento.",
+            "Espaço: primeiro plano, meio, fundo.",
+            "Voz: registro, respiração, idioma.",
+            "Microssom: partículas, atritos e ruídos.",
+            "Dinâmica: densidade, contrastes e pausas."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "03 / Dois blocos de prompt"
+        },
+        {
+          "type": "p",
+          "text": "No modo Custom, separe Lyrics / Text (instruções curtas entre colchetes e letra original, quando houver) de Style of Music (um parágrafo em inglês sobre timbre, harmonia, instrumentos, espaço e dinâmica). Use Exclude Styles separadamente. É uma partitura de intenção: comandos podem ser ignorados ou cantados."
+        },
+        {
+          "type": "h2",
+          "text": "04 / Absence in the Void: opereta"
+        },
+        {
+          "type": "p",
+          "text": "Absence in the Void explora um drone grave, harmônicos em transformação, voz feminina e ressonâncias de guitarra. A gravação original tem 4:20. Os prompts dos dois casos são reconstruções conceituais, não registros exatos de geração ou transcrições.",
+          "listening": {
+            "title": "Absence in the Void",
+            "text": "4:20 · Gravação original. Observe o timbre, a distância da voz e a densidade.",
+            "src": "/audio/sonic-ritual/absence-in-the-void.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[INTRO — almost inaudible evolving sub-bass drone; no beat]\n[EXPOSITION — isolated metallic particles at different distances]\n[VOICE — female soprano enters; elongated wordless vowels]\n[TRANSFORMATION — unstable harmonics and sparse irregular pulses]\n[INTRUSION — one distorted guitar swell dissolves into the drone]\n[SUSPENSION — remove pulses; isolate the voice]\n[FINAL — voice disappears; drone slowly decays]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Experimental sci-fi chamber opera, evolving analog sub-bass drone as the central musical organism, operatic female soprano with restrained vibrato and intimate breathing, sparse synthetic accompaniment, microtonal harmonic drift, granular particles, occasional distorted electric guitar resonance, distant metallic reflections, wide spatial depth, long negative spaces, restrained dynamics and gradual timbral mutation, unresolved harmonic tension.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Orchestral strings, generic epic trailer percussion, conventional pop chorus, predictable chord loops.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "05 / Arquitetura espacial"
+        },
+        {
+          "type": "p",
+          "text": "Primeiro plano: voz próxima, respiração e detalhes. Plano intermediário: instrumentos e pulsação. Fundo: drones, reverberações e reflexos. Compare gerações mudando apenas a profundidade espacial e mantendo a sonoridade percebida equivalente. Panorâmica e níveis exatos exigem edição."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Música para cinema: BADMAN"
+        },
+        {
+          "type": "p",
+          "text": "Para BADMAN desenvolvi um contraste entre música de câmara austera e pressão de guitarras pesadas. O corte narrado original dura 1:35. Os tempos do prompt representam o projeto, não uma análise da gravação. Use uma cue sheet, reserve espaço para diálogos e ajuste sincronização, cortes e stems em um DAW ou editor.",
+          "listening": {
+            "title": "BADMAN / What Will You Become — Narrated Cut",
+            "text": "1:35 · Corte narrado original. Observe música, fala e pausas.",
+            "src": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[00:00–00:15 — austere chamber music, emotionally detached]\n[00:15–00:35 — leave room for male spoken narration]\n[00:35–00:50 — subtle industrial texture beneath the acoustic instruments]\n[00:50–00:58 — dramatic suspension; thin the arrangement]\n[00:58–01:15 — sudden entry of heavy fuzz guitars and organic drums]\n[01:15–01:28 — sustained intensity; clear rhythmic accents]\n[01:28–01:35 — abrupt reduction; final resonance for title]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Dark psychological cinematic score, austere baroque chamber music, restrained harpsichord and cello counterpoint, gradual industrial contamination, abrupt transition into heavy stoner doom metal, thick fuzz guitars, deep bass pressure, slow organic drums, deliberate space for spoken male narration, dramatic contrast between controlled refinement and distortion, cinematic silence and restrained final resonance.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "07 / Álbum conceitual"
+        },
+        {
+          "type": "p",
+          "text": "Antes de criar um álbum, defina uma bíblia musical: imagem central, motivo recorrente, voz, instrumentos, harmonia, acústica e restrições. Personas e referências autorizadas podem ajudar na continuidade, sem garantir identidade perfeita. Verifique a privacidade das Personas."
+        },
+        {
+          "type": "h2",
+          "text": "08 / Construtor SONIC RITUAL"
+        },
+        {
+          "type": "p",
+          "text": "O construtor transforma a intenção em Lyrics / Text, Style of Music e Exclude Styles. Defina objetivo, núcleo, instrumentos, voz, harmonia, pulso, profundidade e arco; copie os campos separadamente no Suno Custom. Os valores são vocabulário de prompt, não parâmetros de áudio. Ferramenta e downloads disponíveis em inglês e russo; não geram som."
+        },
+        {
+          "type": "sonic-kit",
+          "lang": "en",
+          "text": "SONIC RITUAL Composition Builder"
+        },
+        {
+          "type": "h2",
+          "text": "09 / Iteração e pós-produção"
+        },
+        {
+          "type": "p",
+          "text": "Registre data, modelo, configurações e prompts. Gere alternativas e altere um parâmetro por vez. Avalie identidade, dramaturgia, harmonia, ritmo, timbre, voz e qualidade técnica com sonoridade equivalente. Weirdness, Style Influence e Audio Influence orientam a geração, não medem qualidade. Verifique sincronização, harmonia complexa, artefatos e mono no áudio. Consulte condições do plano e direitos: permissão comercial não garante proteção autoral."
+        },
+        {
+          "type": "h2",
+          "text": "10 / Próximos passos"
+        },
+        {
+          "type": "p",
+          "text": "SONIC RITUAL é uma metodologia pessoal de trabalho, ainda sem validação experimental. Os próximos números abordarão álbuns, trilhas, percepção musical, identidade sonora, harmonia, sound design, voz e economia da música generativa."
+        },
+        {
+          "type": "h2",
+          "text": "Baixar as instruções para IA"
+        },
+        {
+          "type": "p",
+          "text": "Edição em inglês: PDF e Markdown. Também há uma edição original em russo."
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SONIC RITUAL / AI SKILL — EN",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "file": "sonic-ritual-ai-skill-en.pdf",
+          "format": "PDF · 4 pages",
+          "note": "v1.0 / English"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SKILL.md — machine-readable edition",
+          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
+          "file": "sonic-ritual-skill-en.md",
+          "format": "Markdown",
+          "note": "v1.2 / EN"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Suno — Creative Sliders",
+          "url": "https://help.suno.com/en/articles/6141377",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Personas",
+          "url": "https://help.suno.com/en/articles/3484161",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Studio 2.0",
+          "url": "https://help.suno.com/en/articles/13670529",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Commercial use with a paid subscription",
+          "url": "https://help.suno.com/en/articles/9601665",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Copyright and ownership",
+          "url": "https://help.suno.com/en/articles/2746945",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "Documentação oficial do Suno consultada em 8 de dezembro de 2026. Gravações do autor; duração verificada no MP3. Prompts reconstruídos e ilustrações conceituais.",
+      "tags": [
+        "Suno",
+        "SONIC RITUAL"
+      ]
+    },
+    "ja": {
+      "translationPublished": "2026-12-08",
+      "updated": "2026-12-08",
+      "title": "SONIC RITUAL：Sunoで音楽を作る方法、作曲から映画音楽まで",
+      "headline": "SONIC RITUAL：Sunoで音楽を作る方法、作曲から映画音楽まで",
+      "cardTitle": "SONIC RITUAL",
+      "summary": "9つの音楽演出の視点、2つのオリジナル音源、プロンプト、作曲支援ツール、無料のAI向けスキル。",
+      "deck": "9つの音楽演出の視点、2つのオリジナル音源、プロンプト、作曲支援ツール、無料のAI向けスキル。",
+      "description": "9つの音楽演出の視点、2つのオリジナル音源、プロンプト、作曲支援ツール、無料のAI向けスキル。",
+      "seoTitle": "SONIC RITUAL：Sunoで音楽を作る方法、作曲から映画音楽まで",
+      "cover": "/assets/sonic-ritual-en.svg",
+      "section": "GENERATIVE AUDIO / GA-001",
+      "readingMinutes": 6,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "私は演奏者、プロデューサー、監督として音楽に関わっている。映画音楽では、緊張が生まれる瞬間、音の空間の変化、映像との関係をあらかじめ考える。この制作方法をSONIC RITUALと名付けた。本稿は方法の要約版であり、プロンプト、音源、ツールも利用できる。"
+        },
+        {
+          "type": "h2",
+          "text": "01 / 音楽演出"
+        },
+        {
+          "type": "p",
+          "text": "曲を聴覚的な出来事の連続として考える。声の距離、編曲の密度、音の立ち上がり、沈黙、場面転換を決める。ジャンル名だけでは、個々の音がどのように変化するかは指定できない。"
+        },
+        {
+          "type": "h2",
+          "text": "02 / 作曲の9つの視点"
+        },
+        {
+          "type": "p",
+          "text": "曲の核になる音を一つ、優先事項を二、三個選ぶ。他の要素はその核を支える。矛盾する指示を詰め込むほど、結果の原因を判断しにくくなる。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "心理：聴き手の初期状態と最終状態。",
+            "ドラマ：緊張と解決。",
+            "和声：音階、音程、モチーフ。",
+            "リズム：テンポ、拍動、シンコペーション。",
+            "音色：素材、アタック、減衰。",
+            "空間：前景、中景、背景。",
+            "声：音域、息、言語。",
+            "微細音：粒子、摩擦、雑音。",
+            "ダイナミクス：密度、対比、休止。"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "03 / 2つのプロンプト欄"
+        },
+        {
+          "type": "p",
+          "text": "Customモードでは、Lyrics / Text（角括弧内の短い演出指示と必要に応じたオリジナル歌詞）とStyle of Music（音色、和声、楽器、空間、強弱を記した一つの英語段落）を分ける。Exclude Stylesも別にする。これは制作意図を記した譜面であり、指示が無視されたり歌われたりする場合がある。"
+        },
+        {
+          "type": "h2",
+          "text": "04 / Absence in the Void：オペレッタ"
+        },
+        {
+          "type": "p",
+          "text": "Absence in the Voidでは低音ドローン、変化する倍音、女性の声、ギターの残響を探求した。オリジナル音源は4分20秒。両作品のプロンプトは制作意図の再構成であり、実際の生成ログや採譜ではない。",
+          "listening": {
+            "title": "Absence in the Void",
+            "text": "4:20 · オリジナル音源。音色、声の距離、密度に注目。",
+            "src": "/audio/sonic-ritual/absence-in-the-void.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[INTRO — almost inaudible evolving sub-bass drone; no beat]\n[EXPOSITION — isolated metallic particles at different distances]\n[VOICE — female soprano enters; elongated wordless vowels]\n[TRANSFORMATION — unstable harmonics and sparse irregular pulses]\n[INTRUSION — one distorted guitar swell dissolves into the drone]\n[SUSPENSION — remove pulses; isolate the voice]\n[FINAL — voice disappears; drone slowly decays]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Experimental sci-fi chamber opera, evolving analog sub-bass drone as the central musical organism, operatic female soprano with restrained vibrato and intimate breathing, sparse synthetic accompaniment, microtonal harmonic drift, granular particles, occasional distorted electric guitar resonance, distant metallic reflections, wide spatial depth, long negative spaces, restrained dynamics and gradual timbral mutation, unresolved harmonic tension.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Orchestral strings, generic epic trailer percussion, conventional pop chorus, predictable chord loops.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "05 / 音の空間設計"
+        },
+        {
+          "type": "p",
+          "text": "前景は近い声や息遣い、細部。中景は楽器や拍動。背景はドローンや残響。空間の奥行きだけを変えて複数回生成し、知覚上の音量をそろえて比較する。正確な定位やレベル調整には音声編集が必要だ。"
+        },
+        {
+          "type": "h2",
+          "text": "06 / 映画音楽：BADMAN"
+        },
+        {
+          "type": "p",
+          "text": "BADMANでは厳格な室内楽と重いギターの対比を設計した。ナレーション入りのオリジナル版は1分35秒。プロンプトの時間は設計意図であり、音源分析ではない。映画ではキューシートで台詞の余白や編集点を決め、DAWや映像編集ソフトで最終調整を行う。",
+          "listening": {
+            "title": "BADMAN / What Will You Become — Narrated Cut",
+            "text": "1:35 · ナレーション入りオリジナル版。音楽、語り、休止の関係に注目。",
+            "src": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[00:00–00:15 — austere chamber music, emotionally detached]\n[00:15–00:35 — leave room for male spoken narration]\n[00:35–00:50 — subtle industrial texture beneath the acoustic instruments]\n[00:50–00:58 — dramatic suspension; thin the arrangement]\n[00:58–01:15 — sudden entry of heavy fuzz guitars and organic drums]\n[01:15–01:28 — sustained intensity; clear rhythmic accents]\n[01:28–01:35 — abrupt reduction; final resonance for title]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Dark psychological cinematic score, austere baroque chamber music, restrained harpsichord and cello counterpoint, gradual industrial contamination, abrupt transition into heavy stoner doom metal, thick fuzz guitars, deep bass pressure, slow organic drums, deliberate space for spoken male narration, dramatic contrast between controlled refinement and distortion, cinematic silence and restrained final resonance.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "07 / コンセプトアルバム"
+        },
+        {
+          "type": "p",
+          "text": "アルバムの制作前に、中心イメージ、反復するモチーフ、歌唱法、楽器、和声、音響、制約をまとめた音楽バイブルを作る。Personasや使用許可のある参照音源は連続性に役立つが、同じ音を保証しない。公開・非公開の設定を確認する。"
+        },
+        {
+          "type": "h2",
+          "text": "08 / SONIC RITUAL 作曲支援ツール"
+        },
+        {
+          "type": "p",
+          "text": "ツールは制作意図をLyrics / Text、Style of Music、Exclude Stylesに変換する。目的、音の核、楽器、声、和声、拍動、奥行き、展開を入力し、Suno Customへ個別にコピーする。数値はプロンプトの語彙であって音響制御ではない。ツールとダウンロード資料は英語・ロシア語版で提供し、音そのものは生成しない。"
+        },
+        {
+          "type": "sonic-kit",
+          "lang": "en",
+          "text": "SONIC RITUAL Composition Builder"
+        },
+        {
+          "type": "h2",
+          "text": "09 / 反復とポストプロダクション"
+        },
+        {
+          "type": "p",
+          "text": "日付、モデル、設定、プロンプトを保存し、複数案から一度に一つの要素を変更する。音量をそろえ、音の個性、展開、和声、リズム、声、技術品質を評価する。Weirdness、Style Influence、Audio Influenceは生成の方向を調整するもので品質の指標ではない。複雑な和声や同期は実音源で検証し、ノイズやモノ互換性も確認する。商用利用の許可と著作権保護は別なので利用条件を確認する。"
+        },
+        {
+          "type": "h2",
+          "text": "10 / 今後の研究"
+        },
+        {
+          "type": "p",
+          "text": "SONIC RITUALは実験的な検証をまだ経ていない個人の制作方法である。今後はアルバム、映画音楽、音楽知覚、音の個性、複雑な和声、サウンドデザイン、歌唱、生成音楽の経済を扱う。"
+        },
+        {
+          "type": "h2",
+          "text": "AI向けスキルのダウンロード"
+        },
+        {
+          "type": "p",
+          "text": "英語版PDF・Markdown。ロシア語の原版も利用可能。"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SONIC RITUAL / AI SKILL — EN",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "file": "sonic-ritual-ai-skill-en.pdf",
+          "format": "PDF · 4 pages",
+          "note": "v1.0 / English"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SKILL.md — machine-readable edition",
+          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
+          "file": "sonic-ritual-skill-en.md",
+          "format": "Markdown",
+          "note": "v1.2 / EN"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Suno — Creative Sliders",
+          "url": "https://help.suno.com/en/articles/6141377",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Personas",
+          "url": "https://help.suno.com/en/articles/3484161",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Studio 2.0",
+          "url": "https://help.suno.com/en/articles/13670529",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Commercial use with a paid subscription",
+          "url": "https://help.suno.com/en/articles/9601665",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Copyright and ownership",
+          "url": "https://help.suno.com/en/articles/2746945",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "Suno公式資料を2026年12月8日に確認。著者提供の音源の長さをMP3で確認。プロンプトは再構成、図は概念図。",
+      "tags": [
+        "Suno",
+        "SONIC RITUAL"
+      ]
+    },
+    "hi": {
+      "translationPublished": "2026-12-08",
+      "updated": "2026-12-08",
+      "title": "SONIC RITUAL: Suno में संगीत कैसे बनाएँ, रचना से फिल्म स्कोर तक",
+      "headline": "SONIC RITUAL: Suno में संगीत कैसे बनाएँ, रचना से फिल्म स्कोर तक",
+      "cardTitle": "SONIC RITUAL",
+      "summary": "संगीत निर्देशन के नौ आयाम, दो मूल रिकॉर्डिंग, प्रॉम्प्ट, इंटरैक्टिव टूल और मुफ़्त AI निर्देश।",
+      "deck": "संगीत निर्देशन के नौ आयाम, दो मूल रिकॉर्डिंग, प्रॉम्प्ट, इंटरैक्टिव टूल और मुफ़्त AI निर्देश।",
+      "description": "संगीत निर्देशन के नौ आयाम, दो मूल रिकॉर्डिंग, प्रॉम्प्ट, इंटरैक्टिव टूल और मुफ़्त AI निर्देश।",
+      "seoTitle": "SONIC RITUAL: Suno में संगीत कैसे बनाएँ, रचना से फिल्म स्कोर तक",
+      "cover": "/assets/sonic-ritual-en.svg",
+      "section": "GENERATIVE AUDIO / GA-001",
+      "readingMinutes": 6,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "मैं संगीत में कलाकार, निर्माता और निर्देशक की भूमिकाओं में काम करता हूँ। फिल्म के लिए संगीत बनाते समय मैं सोचता हूँ कि तनाव कब आएगा, ध्वनि का स्थान कैसे बदलेगा और संगीत दृश्य के साथ कैसे काम करेगा। इस कार्यपद्धति का नाम SONIC RITUAL है। यह उसका संक्षिप्त संस्करण है; मूल रिकॉर्डिंग, प्रॉम्प्ट और टूल भी उपलब्ध हैं।"
+        },
+        {
+          "type": "h2",
+          "text": "01 / संगीत निर्देशन"
+        },
+        {
+          "type": "p",
+          "text": "रचना को सुनाई देने वाली घटनाओं के क्रम की तरह सोचें। आवाज़ की दूरी, वाद्यों का घनत्व, ध्वनि की शुरुआत, विराम और बदलाव तय करें। शैली का नाम दिशा देता है, लेकिन ध्वनि का विकास तय नहीं करता।"
+        },
+        {
+          "type": "h2",
+          "text": "02 / रचना के नौ आयाम"
+        },
+        {
+          "type": "p",
+          "text": "एक केंद्रीय ध्वनि और दो या तीन प्राथमिकताएँ चुनें। बाकी तत्व उस केंद्र का समर्थन करें। बहुत से विरोधाभासी निर्देश परिणाम का मूल्यांकन कठिन बनाते हैं।"
+        },
+        {
+          "type": "list",
+          "items": [
+            "मनोविज्ञान: श्रोता की आरंभिक और अंतिम अवस्था।",
+            "नाटकीय विकास: तनाव और समाधान।",
+            "हार्मनी: स्केल, अंतराल और मोटिफ।",
+            "रिदम: टेम्पो, पल्स और सिंकोपेशन।",
+            "टिंबर: सामग्री, अटैक और डिके।",
+            "स्थान: अग्र, मध्य और पृष्ठभूमि।",
+            "स्वर: रजिस्टर, साँस और भाषा।",
+            "सूक्ष्म ध्वनि: कण, घर्षण, शोर।",
+            "डायनेमिक्स: घनत्व, विरोध और विराम।"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "03 / प्रॉम्प्ट के दो हिस्से"
+        },
+        {
+          "type": "p",
+          "text": "Custom मोड में Lyrics / Text (वर्ग कोष्ठकों में छोटे निर्देशन और ज़रूरत होने पर मौलिक बोल) को Style of Music (टिंबर, हार्मनी, वाद्य, स्थान और डायनेमिक्स पर एक अंग्रेज़ी अनुच्छेद) से अलग रखें। Exclude Styles भी अलग है। यह रचनात्मक इरादे की रूपरेखा है; निर्देश अनदेखे हो सकते हैं या गाए जा सकते हैं।"
+        },
+        {
+          "type": "h2",
+          "text": "04 / Absence in the Void: ऑपेरेटा"
+        },
+        {
+          "type": "p",
+          "text": "Absence in the Void में गहरा ड्रोन, बदलते हार्मोनिक्स, स्त्री स्वर और गिटार की गूँज का प्रयोग है। मूल रिकॉर्डिंग 4:20 की है। दोनों उदाहरणों के प्रॉम्प्ट रचनात्मक इरादे का पुनर्निर्माण हैं, असली जनरेशन लॉग या ट्रांसक्रिप्शन नहीं।",
+          "listening": {
+            "title": "Absence in the Void",
+            "text": "4:20 · मूल रिकॉर्डिंग। टिंबर, स्वर की दूरी और घनत्व सुनें।",
+            "src": "/audio/sonic-ritual/absence-in-the-void.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[INTRO — almost inaudible evolving sub-bass drone; no beat]\n[EXPOSITION — isolated metallic particles at different distances]\n[VOICE — female soprano enters; elongated wordless vowels]\n[TRANSFORMATION — unstable harmonics and sparse irregular pulses]\n[INTRUSION — one distorted guitar swell dissolves into the drone]\n[SUSPENSION — remove pulses; isolate the voice]\n[FINAL — voice disappears; drone slowly decays]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Experimental sci-fi chamber opera, evolving analog sub-bass drone as the central musical organism, operatic female soprano with restrained vibrato and intimate breathing, sparse synthetic accompaniment, microtonal harmonic drift, granular particles, occasional distorted electric guitar resonance, distant metallic reflections, wide spatial depth, long negative spaces, restrained dynamics and gradual timbral mutation, unresolved harmonic tension.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Orchestral strings, generic epic trailer percussion, conventional pop chorus, predictable chord loops.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "05 / ध्वनि का स्थान"
+        },
+        {
+          "type": "p",
+          "text": "अग्रभूमि में पास की आवाज़ और साँस; मध्य में वाद्य और पल्स; पृष्ठभूमि में ड्रोन और गूँज। केवल स्थान की गहराई बदलकर कई संस्करण बनाएँ और समान अनुभूत लाउडनेस पर तुलना करें। सटीक पैनिंग और स्तर के लिए ऑडियो एडिटर चाहिए।"
+        },
+        {
+          "type": "h2",
+          "text": "06 / फिल्म संगीत: BADMAN"
+        },
+        {
+          "type": "p",
+          "text": "BADMAN के लिए कठोर चैंबर संगीत और भारी गिटार का विरोधाभास तैयार किया। मूल नैरेशन वाला कट 1:35 का है। प्रॉम्प्ट के टाइमकोड इरादा बताते हैं, ऑडियो विश्लेषण नहीं। फिल्म के लिए cue sheet बनाएँ, संवाद की जगह रखें, और DAW या एडिटर में सिंक्रोनाइज़ेशन, कट और stems जाँचें।",
+          "listening": {
+            "title": "BADMAN / What Will You Become — Narrated Cut",
+            "text": "1:35 · मूल नैरेशन कट। संगीत, संवाद और विराम पर ध्यान दें।",
+            "src": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[00:00–00:15 — austere chamber music, emotionally detached]\n[00:15–00:35 — leave room for male spoken narration]\n[00:35–00:50 — subtle industrial texture beneath the acoustic instruments]\n[00:50–00:58 — dramatic suspension; thin the arrangement]\n[00:58–01:15 — sudden entry of heavy fuzz guitars and organic drums]\n[01:15–01:28 — sustained intensity; clear rhythmic accents]\n[01:28–01:35 — abrupt reduction; final resonance for title]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Dark psychological cinematic score, austere baroque chamber music, restrained harpsichord and cello counterpoint, gradual industrial contamination, abrupt transition into heavy stoner doom metal, thick fuzz guitars, deep bass pressure, slow organic drums, deliberate space for spoken male narration, dramatic contrast between controlled refinement and distortion, cinematic silence and restrained final resonance.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "07 / कॉन्सेप्ट एल्बम"
+        },
+        {
+          "type": "p",
+          "text": "एल्बम से पहले एक संगीत बाइबल बनाएँ: मुख्य छवि, लौटने वाला मोटिफ, स्वर, वाद्य, हार्मनी, ध्वनिकी और सीमाएँ। Personas और अधिकृत ऑडियो रेफरेंस निरंतरता में मदद कर सकते हैं, समान परिणाम की गारंटी नहीं। प्राइवेसी सेटिंग जाँचें।"
+        },
+        {
+          "type": "h2",
+          "text": "08 / SONIC RITUAL कंस्ट्रक्टर"
+        },
+        {
+          "type": "p",
+          "text": "कंस्ट्रक्टर इरादे को Lyrics / Text, Style of Music और Exclude Styles में बदलता है। उद्देश्य, केंद्रीय ध्वनि, वाद्य, स्वर, हार्मनी, पल्स, गहराई और विकास चुनें; Suno Custom में अलग-अलग कॉपी करें। ये प्रॉम्प्ट के शब्द हैं, ऑडियो नियंत्रण नहीं। टूल और डाउनलोड अंग्रेज़ी व रूसी में हैं और ध्वनि उत्पन्न नहीं करते।"
+        },
+        {
+          "type": "sonic-kit",
+          "lang": "en",
+          "text": "SONIC RITUAL Composition Builder"
+        },
+        {
+          "type": "h2",
+          "text": "09 / इटरेशन और पोस्ट-प्रोडक्शन"
+        },
+        {
+          "type": "p",
+          "text": "तारीख, मॉडल, सेटिंग और प्रॉम्प्ट सहेजें। कई विकल्प बनाएँ, एक बार में एक पैरामीटर बदलें। समान लाउडनेस पर पहचान, विकास, हार्मनी, रिदम, स्वर और गुणवत्ता जाँचें। Weirdness, Style Influence और Audio Influence दिशा देते हैं, गुणवत्ता नहीं मापते। वास्तविक ऑडियो में सिंक, जटिल हार्मनी, आर्टिफैक्ट और मोनो जाँचें। व्यावसायिक उपयोग की अनुमति कॉपीराइट सुरक्षा की गारंटी नहीं है; शर्तें जाँचें।"
+        },
+        {
+          "type": "h2",
+          "text": "10 / आगे का शोध"
+        },
+        {
+          "type": "p",
+          "text": "SONIC RITUAL व्यक्तिगत कार्यपद्धति है, जिसका अभी प्रयोगात्मक सत्यापन नहीं हुआ है। अगले अंक एल्बम, फिल्म स्कोर, संगीत की अनुभूति, ध्वनि पहचान, जटिल हार्मनी, साउंड डिजाइन, स्वर और अर्थशास्त्र पर होंगे।"
+        },
+        {
+          "type": "h2",
+          "text": "AI निर्देश डाउनलोड करें"
+        },
+        {
+          "type": "p",
+          "text": "अंग्रेज़ी PDF और Markdown; मूल रूसी संस्करण भी उपलब्ध है।"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SONIC RITUAL / AI SKILL — EN",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "file": "sonic-ritual-ai-skill-en.pdf",
+          "format": "PDF · 4 pages",
+          "note": "v1.0 / English"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SKILL.md — machine-readable edition",
+          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
+          "file": "sonic-ritual-skill-en.md",
+          "format": "Markdown",
+          "note": "v1.2 / EN"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Suno — Creative Sliders",
+          "url": "https://help.suno.com/en/articles/6141377",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Personas",
+          "url": "https://help.suno.com/en/articles/3484161",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Studio 2.0",
+          "url": "https://help.suno.com/en/articles/13670529",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Commercial use with a paid subscription",
+          "url": "https://help.suno.com/en/articles/9601665",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Copyright and ownership",
+          "url": "https://help.suno.com/en/articles/2746945",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "Suno के आधिकारिक दस्तावेज़ 8 दिसंबर 2026 को जाँचे गए। लेखक की रिकॉर्डिंग की अवधि MP3 से जाँची गई। प्रॉम्प्ट पुनर्निर्मित हैं; चित्र अवधारणात्मक हैं।",
+      "tags": [
+        "Suno",
+        "SONIC RITUAL"
+      ]
+    },
+    "id": {
+      "translationPublished": "2026-12-08",
+      "updated": "2026-12-08",
+      "title": "SONIC RITUAL: cara membuat musik di Suno, dari komposisi hingga musik film",
+      "headline": "SONIC RITUAL: cara membuat musik di Suno, dari komposisi hingga musik film",
+      "cardTitle": "SONIC RITUAL",
+      "summary": "Metode pengarahan musik dengan sembilan dimensi, dua rekaman asli, prompt, alat interaktif, dan panduan AI gratis.",
+      "deck": "Metode pengarahan musik dengan sembilan dimensi, dua rekaman asli, prompt, alat interaktif, dan panduan AI gratis.",
+      "description": "Metode pengarahan musik dengan sembilan dimensi, dua rekaman asli, prompt, alat interaktif, dan panduan AI gratis.",
+      "seoTitle": "SONIC RITUAL: cara membuat musik di Suno, dari komposisi hingga musik film",
+      "cover": "/assets/sonic-ritual-en.svg",
+      "section": "GENERATIVE AUDIO / GA-001",
+      "readingMinutes": 6,
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Saya bekerja dengan musik sebagai penampil, produser, dan sutradara. Untuk musik film, saya perlu membayangkan kapan ketegangan muncul, bagaimana ruang bunyi berubah, dan bagaimana musik berinteraksi dengan gambar. Metode kerja ini saya sebut SONIC RITUAL. Edisi ini merangkum metode serta menyertakan prompt, rekaman, dan alatnya."
+        },
+        {
+          "type": "h2",
+          "text": "01 / Pengarahan musik"
+        },
+        {
+          "type": "p",
+          "text": "Bayangkan komposisi sebagai rangkaian peristiwa yang dapat didengar. Tentukan jarak vokal, kepadatan aransemen, serangan bunyi, jeda dan transisi. Nama genre memberi arah tetapi tidak menentukan bagaimana bunyi berkembang."
+        },
+        {
+          "type": "h2",
+          "text": "02 / Sembilan dimensi komposisi"
+        },
+        {
+          "type": "p",
+          "text": "Pilih satu inti bunyi dan dua atau tiga prioritas. Elemen lain menopang inti tersebut. Instruksi yang terlalu banyak dan bertentangan membuat hasil sulit dievaluasi."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Psikologi: keadaan awal dan akhir pendengar.",
+            "Dramaturgi: ketegangan dan resolusi.",
+            "Harmoni: modus, interval dan motif.",
+            "Ritme: tempo, pulsa, sinkopasi.",
+            "Timbre: bahan, serangan, peluruhan.",
+            "Ruang: depan, tengah, belakang.",
+            "Vokal: register, napas, bahasa.",
+            "Mikrosuara: partikel, gesekan, derau.",
+            "Dinamika: kepadatan, kontras, jeda."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "03 / Dua bagian prompt"
+        },
+        {
+          "type": "p",
+          "text": "Dalam mode Custom, pisahkan Lyrics / Text (arahan singkat dalam kurung siku dan lirik orisinal jika diperlukan) dari Style of Music (satu paragraf bahasa Inggris tentang timbre, harmoni, instrumen, ruang dan dinamika). Pisahkan Exclude Styles. Ini partitur niat kreatif, bukan notasi presisi; perintah dapat diabaikan atau dinyanyikan."
+        },
+        {
+          "type": "h2",
+          "text": "04 / Absence in the Void: operet"
+        },
+        {
+          "type": "p",
+          "text": "Absence in the Void mengeksplorasi drone frekuensi rendah, harmonik yang berubah, vokal perempuan dan resonansi gitar. Rekaman asli berdurasi 4:20. Prompt kedua karya merupakan rekonstruksi konsep, bukan catatan generasi yang tepat atau transkripsi.",
+          "listening": {
+            "title": "Absence in the Void",
+            "text": "4:20 · Rekaman asli. Perhatikan timbre, jarak vokal dan kepadatan.",
+            "src": "/audio/sonic-ritual/absence-in-the-void.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[INTRO — almost inaudible evolving sub-bass drone; no beat]\n[EXPOSITION — isolated metallic particles at different distances]\n[VOICE — female soprano enters; elongated wordless vowels]\n[TRANSFORMATION — unstable harmonics and sparse irregular pulses]\n[INTRUSION — one distorted guitar swell dissolves into the drone]\n[SUSPENSION — remove pulses; isolate the voice]\n[FINAL — voice disappears; drone slowly decays]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Experimental sci-fi chamber opera, evolving analog sub-bass drone as the central musical organism, operatic female soprano with restrained vibrato and intimate breathing, sparse synthetic accompaniment, microtonal harmonic drift, granular particles, occasional distorted electric guitar resonance, distant metallic reflections, wide spatial depth, long negative spaces, restrained dynamics and gradual timbral mutation, unresolved harmonic tension.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Orchestral strings, generic epic trailer percussion, conventional pop chorus, predictable chord loops.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "05 / Arsitektur ruang bunyi"
+        },
+        {
+          "type": "p",
+          "text": "Latar depan: vokal dekat, napas dan detail kecil. Tengah: instrumen dan denyut. Belakang: drone, reverberasi dan pantulan. Ubah hanya kedalaman ruang dalam beberapa generasi lalu bandingkan pada tingkat kenyaringan perseptual yang sama. Posisi stereo dan level presisi membutuhkan editor audio."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Musik film: BADMAN"
+        },
+        {
+          "type": "p",
+          "text": "Untuk BADMAN saya merancang kontras antara musik kamar yang kaku dan tekanan gitar berat. Potongan narasi asli berdurasi 1:35. Kode waktu dalam prompt adalah rencana, bukan analisis rekaman. Untuk film gunakan cue sheet, sisakan ruang bagi dialog, lalu sinkronkan, potong dan periksa stems di DAW atau editor.",
+          "listening": {
+            "title": "BADMAN / What Will You Become — Narrated Cut",
+            "text": "1:35 · Potongan narasi asli. Perhatikan hubungan musik, suara, dan jeda.",
+            "src": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
+          }
+        },
+        {
+          "type": "prompt",
+          "text": "[00:00–00:15 — austere chamber music, emotionally detached]\n[00:15–00:35 — leave room for male spoken narration]\n[00:35–00:50 — subtle industrial texture beneath the acoustic instruments]\n[00:50–00:58 — dramatic suspension; thin the arrangement]\n[00:58–01:15 — sudden entry of heavy fuzz guitars and organic drums]\n[01:15–01:28 — sustained intensity; clear rhythmic accents]\n[01:28–01:35 — abrupt reduction; final resonance for title]",
+          "label": "LYRICS / TEXT"
+        },
+        {
+          "type": "prompt",
+          "text": "Dark psychological cinematic score, austere baroque chamber music, restrained harpsichord and cello counterpoint, gradual industrial contamination, abrupt transition into heavy stoner doom metal, thick fuzz guitars, deep bass pressure, slow organic drums, deliberate space for spoken male narration, dramatic contrast between controlled refinement and distortion, cinematic silence and restrained final resonance.",
+          "label": "STYLE OF MUSIC"
+        },
+        {
+          "type": "prompt",
+          "text": "Heroic fanfare, uplifting orchestral climax, generic trailer risers, busy vocals during dialogue.",
+          "label": "EXCLUDE STYLES"
+        },
+        {
+          "type": "h2",
+          "text": "07 / Album konseptual"
+        },
+        {
+          "type": "p",
+          "text": "Sebelum membuat album, susun pedoman musik: citra utama, motif berulang, vokal, instrumen, harmoni, akustik, dan batasan. Personas dan referensi berizin dapat mendukung kesinambungan, tetapi tidak menjamin hasil identik. Periksa pengaturan privasi Personas."
+        },
+        {
+          "type": "h2",
+          "text": "08 / Konstruktor SONIC RITUAL"
+        },
+        {
+          "type": "p",
+          "text": "Konstruktor mengubah ide menjadi Lyrics / Text, Style of Music dan Exclude Styles. Pilih tujuan, inti bunyi, instrumen, vokal, harmoni, pulsa, kedalaman dan alur; salin setiap bagian ke Suno Custom. Angkanya adalah kosakata prompt, bukan kontrol audio. Alat dan materi unduhan tersedia dalam bahasa Inggris dan Rusia; tidak menghasilkan bunyi."
+        },
+        {
+          "type": "sonic-kit",
+          "lang": "en",
+          "text": "SONIC RITUAL Composition Builder"
+        },
+        {
+          "type": "h2",
+          "text": "09 / Iterasi dan pascaproduksi"
+        },
+        {
+          "type": "p",
+          "text": "Simpan tanggal, model, pengaturan dan prompt. Buat beberapa alternatif dan ubah satu parameter setiap kali. Pada kenyaringan setara, nilai identitas, alur, harmoni, ritme, vokal dan kualitas teknis. Weirdness, Style Influence dan Audio Influence memberi arah, bukan ukuran kualitas. Periksa harmoni kompleks, sinkronisasi, artefak dan mono pada audio nyata. Tinjau persyaratan paket dan hak penggunaan: izin komersial bukan jaminan perlindungan hak cipta."
+        },
+        {
+          "type": "h2",
+          "text": "10 / Riset berikutnya"
+        },
+        {
+          "type": "p",
+          "text": "SONIC RITUAL adalah metode kerja pribadi yang belum tervalidasi secara eksperimental. Edisi berikutnya akan membahas album, musik film, persepsi musik, identitas bunyi, harmoni kompleks, desain suara, vokal dan ekonomi musik generatif."
+        },
+        {
+          "type": "h2",
+          "text": "Unduh panduan untuk AI"
+        },
+        {
+          "type": "p",
+          "text": "PDF dan Markdown bahasa Inggris; edisi asli bahasa Rusia juga tersedia."
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SONIC RITUAL / AI SKILL — EN",
+          "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
+          "file": "sonic-ritual-ai-skill-en.pdf",
+          "format": "PDF · 4 pages",
+          "note": "v1.0 / English"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB / GA-001",
+          "label": "SKILL.md — machine-readable edition",
+          "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
+          "file": "sonic-ritual-skill-en.md",
+          "format": "Markdown",
+          "note": "v1.2 / EN"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Suno — Creative Sliders",
+          "url": "https://help.suno.com/en/articles/6141377",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Personas",
+          "url": "https://help.suno.com/en/articles/3484161",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Studio 2.0",
+          "url": "https://help.suno.com/en/articles/13670529",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Commercial use with a paid subscription",
+          "url": "https://help.suno.com/en/articles/9601665",
+          "type": "PRIMARY"
+        },
+        {
+          "title": "Suno — Copyright and ownership",
+          "url": "https://help.suno.com/en/articles/2746945",
+          "type": "PRIMARY"
+        }
+      ],
+      "sourceNote": "Dokumentasi resmi Suno diperiksa 8 Desember 2026. Rekaman dari penulis; durasi diperiksa pada MP3. Prompt direkonstruksi, ilustrasi konseptual.",
+      "tags": [
+        "Suno",
+        "SONIC RITUAL"
+      ]
     }
   },
   "updated": "2026-12-08"
