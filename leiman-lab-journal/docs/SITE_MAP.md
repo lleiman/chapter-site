@@ -58,3 +58,6 @@ AI Index 002 and LOCAL AI 001 use shared article language routes RU, EN, ES, PT-
 
 ## GENERATIVE AUDIO / 2026-12-08
 - New bilingual rubric `/rubrics/generative-audio`, `/en/rubrics/generative-audio`; issue GA-001 `/articles/suno-sonic-ritual` and English counterpart. `/research/sonic-ritual?lang=ru|en` serves the same HTML as the corresponding `/files/` download. PDF and Markdown AI skills RU/EN are downloadable resources. See `GENERATIVE_AUDIO_ROADMAP.md`. Release candidate; verify production deployment, download integrity, and both languages before declaring live.
+
+## International Intelligence / Distribution Atlas (09 Dec, draft)
+Existing `/seo-radar` and `/en/seo-radar` host the candidate platform directory and protected international measurements. Pilot five slugs × seven languages; complete new Human Voice and SEO Distribution editions staged. Shared locale routing, canonical/hreflang, PAPER and distribution attribution. No new production service or public administrative endpoint. Detailed protocol in `INTERNATIONAL_INTELLIGENCE.md`; not a live-release assertion.
