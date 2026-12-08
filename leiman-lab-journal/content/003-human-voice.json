@@ -623,6 +623,676 @@
       ],
       "sourceNote": "English excerpts are translations of Russian editing examples. The downloadable skill is currently in Russian. Findings from particular studies should not be used to claim that all AI-written passages can be detected reliably.",
       "translationPublished": "2026-11-18"
+    },
+    "es": {
+      "title": "Cómo escribir con IA sin perder tu voz: método de edición para ChatGPT y Claude",
+      "headline": "Cómo escribir con IA sin perder tu voz: método de edición para ChatGPT y Claude",
+      "seoTitle": "Cómo escribir con IA sin perder tu voz: método de edición para ChatGPT y Claude",
+      "cardTitle": "Cómo escribir con IA sin perder tu voz: método de edición para ChatGPT y Claude",
+      "summary": "Estudios sobre el estilo de los modelos, la confianza del lector y un método de edición con una herramienta descargable.",
+      "description": "Estudios sobre el estilo de los modelos, la confianza del lector y un método de edición con una herramienta descargable.",
+      "deck": "Estudios sobre el estilo de los modelos, la confianza del lector y un método de edición con una herramienta descargable.",
+      "section": "INVESTIGACIÓN / ESCRITURA E IA",
+      "readingMinutes": 5,
+      "tags": [
+        "AI writing",
+        "Editorial practice",
+        "Human voice",
+        "LLM language",
+        "Journalism",
+        "Reader trust"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Escribo artículos con IA a partir de notas de voz, ideas y preguntas. El modelo organiza el borrador y ayuda a buscar estudios; después compruebo las fuentes y edito. A menudo aparecen las mismas transiciones, contrastes retóricos y conclusiones intercambiables. Así surgió No AI Tone, una herramienta de edición para Claude y ChatGPT que propone cambios mínimos y conserva los hechos y la voz del autor."
+        },
+        {
+          "type": "h2",
+          "text": "Qué sabemos sobre el estilo de la IA"
+        },
+        {
+          "type": "p",
+          "text": "Kobak y sus colegas analizaron más de 15 millones de resúmenes biomédicos de 2010 a 2024. Estimaron que los modelos habían intervenido en al menos el 13,5 % de los textos de ese corpus en 2024. Reinhart y sus colegas (PNAS, 2025) observaron, en ciertos modelos y textos ingleses, entre 1,5 y 2 veces más nominalizaciones y entre 2 y 5 veces más construcciones participiales. No son reglas universales ni permiten extrapolar directamente estos datos a otras lenguas."
+        },
+        {
+          "type": "h2",
+          "text": "Percepción y confianza"
+        },
+        {
+          "type": "p",
+          "text": "Russell, Karpinska e Iyyer (2025) estudiaron a cinco usuarios frecuentes de ChatGPT que evaluaron 300 artículos ingleses. Al combinar sus decisiones hubo un solo error; no demuestra que el público general tenga esa precisión. Altay y Gilardi (2024) realizaron dos experimentos con 4.976 participantes de Estados Unidos y Reino Unido: etiquetar titulares como generados por IA redujo la exactitud percibida y la disposición a compartir, incluso si eran humanos. No estudiaron los patrones estilísticos de un artículo largo."
+        },
+        {
+          "type": "h2",
+          "text": "Cómo reviso mis textos"
+        },
+        {
+          "type": "p",
+          "text": "En Black October y Warhound identifiqué 36 pasajes para reconsiderar y seleccioné seis comparaciones. En el primero sustituí preguntas abstractas por ejemplos concretos de acceso a código y secretos; cambié una introducción genérica por hechos fechados; separé los incidentes vinculados a IA de los que no lo estaban. En Warhound distinguí las muestras celulares ya recogidas según la empresa de futuras intervenciones genéticas; formulé la necesidad de comparaciones controladas; convertí una inquietud sobre bienestar en una pregunta verificable sobre lesiones, salud y longevidad. Los seis ejemplos completos están en la edición original. Los clichés ya existían antes de la IA.",
+          "links": [
+            {
+              "label": "Black October",
+              "url": "/en/articles/black-october"
+            },
+            {
+              "label": "Warhound",
+              "url": "/en/articles/warhound"
+            },
+            {
+              "label": "Original / English",
+              "url": "/en/articles/human-voice"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Método y evaluación"
+        },
+        {
+          "type": "p",
+          "text": "La herramienta identifica problemas concretos, explica por qué importan y muestra antes y después de las correcciones sustanciales. No inventa experiencias, citas, estadísticas ni detalles; comprueba nombres, fechas, enlaces y fuentes. Las notas de voz y ejemplos del autor sirven de anclaje. La versión 1.1 incluye doce técnicas y dos modos: edición y preparación desde notas. Para medir su utilidad habría que comparar borradores, tiempo de edición, errores factuales y evaluaciones ciegas de lectores. No existe todavía una evaluación independiente."
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB KIT 001",
+          "label": "Descargar No AI Tone v1.1 (ZIP en ruso)",
+          "text": "El archivo contiene doce técnicas, comprobación de fuentes y protocolo comparativo. La documentación está en ruso.",
+          "file": "leiman-lab-kit-001-human-voice.zip",
+          "format": "ZIP · RU",
+          "note": "El archivo contiene doce técnicas, comprobación de fuentes y protocolo comparativo. La documentación está en ruso."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kobak et al. — Delving into LLM-assisted writing in biomedical publications through excess vocabulary (Science Advances, 2025)",
+          "url": "https://arxiv.org/abs/2406.07016",
+          "type": "CORPUS STUDY"
+        },
+        {
+          "title": "Reinhart et al. — Do LLMs write like humans? Variation in grammatical and rhetorical styles (PNAS, 2025)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122",
+          "type": "LANGUAGE RESEARCH"
+        },
+        {
+          "title": "Russell, Karpinska, Iyyer — People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text (ACL, 2025)",
+          "url": "https://arxiv.org/abs/2501.15654",
+          "type": "PERCEPTION STUDY"
+        },
+        {
+          "title": "Altay, Gilardi — People are skeptical of headlines labeled as AI-generated (PNAS Nexus, 2024)",
+          "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Wikipedia — Signs of AI writing",
+          "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "type": "EDITORIAL REFERENCE"
+        },
+        {
+          "title": "Dmitry Kryukov — Three-Dimensional Ascent, Sekret Firmy (2013)",
+          "url": "https://www.kommersant.ru/doc/2209651",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Sultan Suleymanov — Skynet Searches for a Cat, Meduza (2016)",
+          "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Nora Gal — The Living and the Dead Word",
+          "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Ilya Birman — Present in Simple Words",
+          "url": "https://ilyabirman.ru/meanwhile/all/prezentuyte-prostymi-slovami/",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Maxim Ilyakhov — Signs of AI Writing, Gorbunov Bureau (2026)",
+          "url": "https://bureau.ru/soviet/20260816/",
+          "type": "EDITORIAL PRACTICE"
+        }
+      ],
+      "sourceNote": "Nota: adaptación editorial resumida; los seis ejemplos completos se conservan en la edición original. Los resultados de estudios ingleses no demuestran que toda escritura de IA sea detectable.",
+      "updated": "2026-12-09"
+    },
+    "pt-br": {
+      "title": "Como escrever com IA sem perder sua voz: edição para ChatGPT e Claude",
+      "headline": "Como escrever com IA sem perder sua voz: edição para ChatGPT e Claude",
+      "seoTitle": "Como escrever com IA sem perder sua voz: edição para ChatGPT e Claude",
+      "cardTitle": "Como escrever com IA sem perder sua voz: edição para ChatGPT e Claude",
+      "summary": "Pesquisas sobre linguagem de modelos, confiança dos leitores e um método editorial com ferramenta para download.",
+      "description": "Pesquisas sobre linguagem de modelos, confiança dos leitores e um método editorial com ferramenta para download.",
+      "deck": "Pesquisas sobre linguagem de modelos, confiança dos leitores e um método editorial com ferramenta para download.",
+      "section": "PESQUISA / ESCRITA E IA",
+      "readingMinutes": 5,
+      "tags": [
+        "AI writing",
+        "Editorial practice",
+        "Human voice",
+        "LLM language",
+        "Journalism",
+        "Reader trust"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Escrevo artigos com IA a partir de notas de voz, ideias e perguntas. O modelo ajuda a montar o rascunho e encontrar estudos; depois verifico as fontes e edito. As mesmas transições, contrastes retóricos e conclusões genéricas reaparecem. Disso nasceu No AI Tone, uma ferramenta de edição para Claude e ChatGPT que identifica problemas e propõe mudanças mínimas, preservando fatos e a voz do autor."
+        },
+        {
+          "type": "h2",
+          "text": "O que sabemos sobre a escrita de IA"
+        },
+        {
+          "type": "p",
+          "text": "Kobak e colegas analisaram mais de 15 milhões de resumos biomédicos de 2010 a 2024. Estimaram participação de modelos em pelo menos 13,5% dos textos desse corpus em 2024. Reinhart e colegas (PNAS, 2025) encontraram em determinados modelos e textos em inglês cerca de 1,5 a 2 vezes mais nominalizações e 2 a 5 vezes mais construções participiais. Os resultados não são universais nem diretamente transferíveis para outros idiomas."
+        },
+        {
+          "type": "h2",
+          "text": "Percepção e confiança"
+        },
+        {
+          "type": "p",
+          "text": "Russell, Karpinska e Iyyer (2025) estudaram cinco usuários frequentes de ChatGPT que avaliaram 300 artigos em inglês. A combinação das decisões produziu apenas um erro; não prova a mesma precisão no público geral. Altay e Gilardi (2024) conduziram dois experimentos com 4.976 participantes nos EUA e Reino Unido: rotular manchetes como geradas por IA reduziu a percepção de precisão e a vontade de compartilhar, mesmo quando escritas por humanos. Não testaram marcas estilísticas em artigos longos."
+        },
+        {
+          "type": "h2",
+          "text": "Como reviso meus artigos"
+        },
+        {
+          "type": "p",
+          "text": "Em Black October e Warhound identifiquei 36 trechos para reconsiderar e selecionei seis exemplos. No primeiro artigo, troquei uma pergunta abstrata por acesso concreto a código e segredos; substituí uma introdução genérica por fatos datados; separei incidentes ligados à IA dos demais. Em Warhound distingui amostras celulares já coletadas segundo a empresa de futuras intervenções genéticas; formulei a necessidade de comparações controladas; transformei uma preocupação com bem-estar em questões verificáveis sobre lesões, saúde e longevidade. Os seis exemplos completos estão no original. Clichês existiam antes da IA.",
+          "links": [
+            {
+              "label": "Black October",
+              "url": "/en/articles/black-october"
+            },
+            {
+              "label": "Warhound",
+              "url": "/en/articles/warhound"
+            },
+            {
+              "label": "Original / English",
+              "url": "/en/articles/human-voice"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Método e avaliação"
+        },
+        {
+          "type": "p",
+          "text": "A ferramenta identifica problemas, explica suas consequências e mostra o antes e depois das mudanças substanciais. Não inventa experiências, citações ou números; verifica nomes, datas, links e fontes. Notas de voz e exemplos de escrita ajudam a preservar a autoria. A versão 1.1 contém doze técnicas e dois modos: editar rascunhos ou preparar textos a partir de notas. Para testar sua utilidade, seria preciso comparar versões, tempo de edição, erros factuais e avaliações cegas de leitores. Ainda não há avaliação independente."
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB KIT 001",
+          "label": "Baixar No AI Tone v1.1 (ZIP em russo)",
+          "text": "Doze técnicas, verificação de fontes e protocolo de comparação. A documentação está em russo.",
+          "file": "leiman-lab-kit-001-human-voice.zip",
+          "format": "ZIP · RU",
+          "note": "Doze técnicas, verificação de fontes e protocolo de comparação. A documentação está em russo."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kobak et al. — Delving into LLM-assisted writing in biomedical publications through excess vocabulary (Science Advances, 2025)",
+          "url": "https://arxiv.org/abs/2406.07016",
+          "type": "CORPUS STUDY"
+        },
+        {
+          "title": "Reinhart et al. — Do LLMs write like humans? Variation in grammatical and rhetorical styles (PNAS, 2025)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122",
+          "type": "LANGUAGE RESEARCH"
+        },
+        {
+          "title": "Russell, Karpinska, Iyyer — People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text (ACL, 2025)",
+          "url": "https://arxiv.org/abs/2501.15654",
+          "type": "PERCEPTION STUDY"
+        },
+        {
+          "title": "Altay, Gilardi — People are skeptical of headlines labeled as AI-generated (PNAS Nexus, 2024)",
+          "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Wikipedia — Signs of AI writing",
+          "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "type": "EDITORIAL REFERENCE"
+        },
+        {
+          "title": "Dmitry Kryukov — Three-Dimensional Ascent, Sekret Firmy (2013)",
+          "url": "https://www.kommersant.ru/doc/2209651",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Sultan Suleymanov — Skynet Searches for a Cat, Meduza (2016)",
+          "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Nora Gal — The Living and the Dead Word",
+          "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Ilya Birman — Present in Simple Words",
+          "url": "https://ilyabirman.ru/meanwhile/all/prezentuyte-prostymi-slovami/",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Maxim Ilyakhov — Signs of AI Writing, Gorbunov Bureau (2026)",
+          "url": "https://bureau.ru/soviet/20260816/",
+          "type": "EDITORIAL PRACTICE"
+        }
+      ],
+      "sourceNote": "Nota: adaptação editorial resumida; os seis exemplos completos estão na edição original. Estudos em inglês não demonstram que toda escrita de IA possa ser detectada.",
+      "updated": "2026-12-09"
+    },
+    "ja": {
+      "title": "AIで文章を書いても自分の文体を失わない方法：ChatGPTとClaudeの編集スキル",
+      "headline": "AIで文章を書いても自分の文体を失わない方法：ChatGPTとClaudeの編集スキル",
+      "seoTitle": "AIで文章を書いても自分の文体を失わない方法：ChatGPTとClaudeの編集スキル",
+      "cardTitle": "AIで文章を書いても自分の文体を失わない方法：ChatGPTとClaudeの編集スキル",
+      "summary": "AIの文章の特徴、読者の信頼、編集方法を研究し、ダウンロードできるスキルを紹介する。",
+      "description": "AIの文章の特徴、読者の信頼、編集方法を研究し、ダウンロードできるスキルを紹介する。",
+      "deck": "AIの文章の特徴、読者の信頼、編集方法を研究し、ダウンロードできるスキルを紹介する。",
+      "section": "研究 / 文章とAI",
+      "readingMinutes": 5,
+      "tags": [
+        "AI writing",
+        "Editorial practice",
+        "Human voice",
+        "LLM language",
+        "Journalism",
+        "Reader trust"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "私は音声メモで考えや疑問を残し、AIに下書きの構成や研究資料の探索を手伝ってもらう。その後、自分で出典と事実を確認して編集する。同じ接続表現、対比、ありきたりな結論が繰り返されることがある。そこでClaudeとChatGPT向けの編集スキルNo AI Toneを作った。問題を特定し、事実と著者の表現を保つ最小限の修正を提案する。"
+        },
+        {
+          "type": "h2",
+          "text": "AIの文章について分かっていること"
+        },
+        {
+          "type": "p",
+          "text": "Kobakらは2010～2024年に公表された生物医学の抄録1500万件超を分析し、2024年の当該コーパスでは少なくとも13.5%の文章に言語モデルが関与したと推定した。Reinhartら（PNAS、2025）は特定のモデルと英語資料で、名詞化が約1.5～2倍、分詞構文が2～5倍使われることを観察した。特定の条件での結果であり、日本語などにそのまま適用できない。"
+        },
+        {
+          "type": "h2",
+          "text": "読者の認識と信頼"
+        },
+        {
+          "type": "p",
+          "text": "Russell、Karpinska、Iyyer（2025）の研究では、ChatGPTで頻繁に文章を書く5人が英語の記事300本を評価し、判断を集約すると誤りは1件だった。一般の読者にも同じ能力があるとはいえない。AltayとGilardi（2024）は米英の4976人を対象とする2つの実験で、AI生成という見出しの表示が、実際には人間が書いた場合でも正確さの評価と共有意欲を下げることを示した。長文の文体そのものを検証した研究ではない。"
+        },
+        {
+          "type": "h2",
+          "text": "自分の記事をどう編集したか"
+        },
+        {
+          "type": "p",
+          "text": "Black OctoberとWarhoundの編集履歴から36箇所を抽出し、6件を比較例に選んだ。前者では抽象的な問いをコードや秘密情報へのアクセスの具体例に置き換え、一般的な導入を日付のある事実に変え、AI関連と無関係の事件を区別した。後者では企業が採取したと述べる細胞試料と将来の遺伝子介入を区別し、対照比較の必要性を明示し、動物福祉の懸念を負傷、健康、寿命という検証可能な指標に置き換えた。6件の詳細は原文にある。常套句は生成AI以前から存在する。",
+          "links": [
+            {
+              "label": "Black October",
+              "url": "/en/articles/black-october"
+            },
+            {
+              "label": "Warhound",
+              "url": "/en/articles/warhound"
+            },
+            {
+              "label": "Original / English",
+              "url": "/en/articles/human-voice"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "編集方法と評価"
+        },
+        {
+          "type": "p",
+          "text": "問題を特定して理由を説明し、重要な変更は修正前後を比較する。体験、引用、統計を捏造せず、氏名、日付、リンク、出典を確認する。音声メモや著者自身の文章を基準にできる。v1.1には12の編集技法と、既存原稿の編集・メモからの執筆という2つのモードがある。有用性を測るには、原稿、編集時間、事実誤認、読者による盲検評価を比較する必要がある。独立した評価はまだない。"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB KIT 001",
+          "label": "No AI Tone v1.1をダウンロード（ロシア語ZIP）",
+          "text": "12の編集技法、出典確認、比較手順を収録。説明書はロシア語。",
+          "file": "leiman-lab-kit-001-human-voice.zip",
+          "format": "ZIP · RU",
+          "note": "12の編集技法、出典確認、比較手順を収録。説明書はロシア語。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kobak et al. — Delving into LLM-assisted writing in biomedical publications through excess vocabulary (Science Advances, 2025)",
+          "url": "https://arxiv.org/abs/2406.07016",
+          "type": "CORPUS STUDY"
+        },
+        {
+          "title": "Reinhart et al. — Do LLMs write like humans? Variation in grammatical and rhetorical styles (PNAS, 2025)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122",
+          "type": "LANGUAGE RESEARCH"
+        },
+        {
+          "title": "Russell, Karpinska, Iyyer — People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text (ACL, 2025)",
+          "url": "https://arxiv.org/abs/2501.15654",
+          "type": "PERCEPTION STUDY"
+        },
+        {
+          "title": "Altay, Gilardi — People are skeptical of headlines labeled as AI-generated (PNAS Nexus, 2024)",
+          "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Wikipedia — Signs of AI writing",
+          "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "type": "EDITORIAL REFERENCE"
+        },
+        {
+          "title": "Dmitry Kryukov — Three-Dimensional Ascent, Sekret Firmy (2013)",
+          "url": "https://www.kommersant.ru/doc/2209651",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Sultan Suleymanov — Skynet Searches for a Cat, Meduza (2016)",
+          "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Nora Gal — The Living and the Dead Word",
+          "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Ilya Birman — Present in Simple Words",
+          "url": "https://ilyabirman.ru/meanwhile/all/prezentuyte-prostymi-slovami/",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Maxim Ilyakhov — Signs of AI Writing, Gorbunov Bureau (2026)",
+          "url": "https://bureau.ru/soviet/20260816/",
+          "type": "EDITORIAL PRACTICE"
+        }
+      ],
+      "sourceNote": "注：原文を短く再構成した編集版。6件の比較例の詳細は原文に掲載。英語の研究からすべてのAI文章を検出できるとはいえない。",
+      "updated": "2026-12-09"
+    },
+    "hi": {
+      "title": "AI से लिखते समय अपनी लेखन शैली कैसे बनाए रखें: ChatGPT और Claude के लिए संपादन",
+      "headline": "AI से लिखते समय अपनी लेखन शैली कैसे बनाए रखें: ChatGPT और Claude के लिए संपादन",
+      "seoTitle": "AI से लिखते समय अपनी लेखन शैली कैसे बनाए रखें: ChatGPT और Claude के लिए संपादन",
+      "cardTitle": "AI से लिखते समय अपनी लेखन शैली कैसे बनाए रखें: ChatGPT और Claude के लिए संपादन",
+      "summary": "AI की भाषा, पाठकों के भरोसे और डाउनलोड करने योग्य संपादन विधि पर शोध।",
+      "description": "AI की भाषा, पाठकों के भरोसे और डाउनलोड करने योग्य संपादन विधि पर शोध।",
+      "deck": "AI की भाषा, पाठकों के भरोसे और डाउनलोड करने योग्य संपादन विधि पर शोध।",
+      "section": "शोध / लेखन और AI",
+      "readingMinutes": 5,
+      "tags": [
+        "AI writing",
+        "Editorial practice",
+        "Human voice",
+        "LLM language",
+        "Journalism",
+        "Reader trust"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "मैं AI की मदद से लेख लिखता हूँ। अक्सर विचार और प्रश्न वॉइस नोट में बोलता हूँ। मॉडल मसौदा बनाने और शोध खोजने में मदद करता है; फिर मैं स्रोतों और तथ्यों की जाँच करके संपादन करता हूँ। बार-बार वही जोड़ने वाले वाक्य, अलंकारिक विरोध और सामान्य निष्कर्ष दिखते हैं। इसी समस्या से Claude और ChatGPT के लिए No AI Tone संपादन स्किल बनी। यह समस्याएँ पहचानकर ऐसे छोटे बदलाव सुझाती है जो तथ्य और लेखक की शैली बचाएँ।"
+        },
+        {
+          "type": "h2",
+          "text": "AI की भाषा पर उपलब्ध शोध"
+        },
+        {
+          "type": "p",
+          "text": "Kobak और सहकर्मियों ने 2010 से 2024 तक के 1.5 करोड़ से अधिक जैव-चिकित्सा शोध सारांशों का विश्लेषण किया। उनके अनुमान के अनुसार 2024 में उस संग्रह के कम से कम 13.5% लेखों में भाषा मॉडल की भूमिका थी। Reinhart और सहकर्मियों (PNAS, 2025) ने कुछ मॉडलों और अंग्रेज़ी सामग्री में लगभग 1.5–2 गुना अधिक संज्ञाकरण और 2–5 गुना अधिक कृदंत संरचनाएँ देखीं। ये विशिष्ट नमूने के निष्कर्ष हैं, हिंदी सहित अन्य भाषाओं पर सीधे लागू नहीं होते।"
+        },
+        {
+          "type": "h2",
+          "text": "पाठक की पहचान और भरोसा"
+        },
+        {
+          "type": "p",
+          "text": "Russell, Karpinska और Iyyer (2025) के अध्ययन में ChatGPT से नियमित लिखने वाले पाँच लोगों ने अंग्रेज़ी के 300 लेखों का मूल्यांकन किया। संयुक्त निर्णय में केवल एक गलती हुई; इससे आम पाठकों की समान क्षमता सिद्ध नहीं होती। Altay और Gilardi (2024) के अमेरिका और ब्रिटेन में 4,976 प्रतिभागियों वाले दो प्रयोगों में AI-निर्मित लेबल से समाचार शीर्षकों की कथित सटीकता और साझा करने की इच्छा घटी, भले शीर्षक इंसान ने लिखे हों। उन्होंने लंबे लेखों की शैली का परीक्षण नहीं किया।"
+        },
+        {
+          "type": "h2",
+          "text": "अपने लेखों का संपादन"
+        },
+        {
+          "type": "p",
+          "text": "Black October और Warhound की संपादन प्रक्रिया में मैंने 36 हिस्से पुनर्विचार के लिए पहचाने और छह उदाहरण चुने। पहले लेख में अमूर्त सवाल की जगह कोड और गोपनीय जानकारी तक पहुँच के ठोस उदाहरण, सामान्य शुरुआत की जगह तारीख वाले तथ्य और AI से जुड़े व असंबंधित मामलों का अलग वर्गीकरण आया। दूसरे में कंपनी के अनुसार इकट्ठे किए गए कोशिका नमूनों और प्रस्तावित आनुवंशिक बदलावों को अलग किया, नियंत्रित तुलना की जरूरत बताई और पशु कल्याण को चोट, स्वास्थ्य और जीवनकाल के मापने योग्य प्रश्नों में बदला। छह पूरे उदाहरण मूल लेख में हैं। घिसे-पिटे वाक्य AI से पहले भी थे।",
+          "links": [
+            {
+              "label": "Black October",
+              "url": "/en/articles/black-october"
+            },
+            {
+              "label": "Warhound",
+              "url": "/en/articles/warhound"
+            },
+            {
+              "label": "Original / English",
+              "url": "/en/articles/human-voice"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "विधि और मूल्यांकन"
+        },
+        {
+          "type": "p",
+          "text": "स्किल समस्या और उसका कारण बताती है, बड़े बदलावों के पहले और बाद के रूप दिखाती है। अनुभव, उद्धरण या आँकड़े नहीं गढ़ती; नाम, तारीख, लिंक और स्रोत जाँचे जाते हैं। वॉइस नोट और लेखक के अपने उदाहरण मदद करते हैं। संस्करण 1.1 में बारह तकनीकें और दो मोड हैं: मौजूदा मसौदे का संपादन और नोट्स से लेख तैयार करना। उपयोगिता परखने के लिए समय, तथ्यगत गलतियाँ, अलग-अलग मसौदे और पाठकों का ब्लाइंड मूल्यांकन तुलना करें। स्वतंत्र मूल्यांकन अभी नहीं हुआ है।"
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB KIT 001",
+          "label": "No AI Tone v1.1 डाउनलोड करें (रूसी ZIP)",
+          "text": "बारह संपादन तकनीकें, स्रोत जाँच और तुलना प्रोटोकॉल। दस्तावेज़ रूसी में हैं।",
+          "file": "leiman-lab-kit-001-human-voice.zip",
+          "format": "ZIP · RU",
+          "note": "बारह संपादन तकनीकें, स्रोत जाँच और तुलना प्रोटोकॉल। दस्तावेज़ रूसी में हैं।"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kobak et al. — Delving into LLM-assisted writing in biomedical publications through excess vocabulary (Science Advances, 2025)",
+          "url": "https://arxiv.org/abs/2406.07016",
+          "type": "CORPUS STUDY"
+        },
+        {
+          "title": "Reinhart et al. — Do LLMs write like humans? Variation in grammatical and rhetorical styles (PNAS, 2025)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122",
+          "type": "LANGUAGE RESEARCH"
+        },
+        {
+          "title": "Russell, Karpinska, Iyyer — People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text (ACL, 2025)",
+          "url": "https://arxiv.org/abs/2501.15654",
+          "type": "PERCEPTION STUDY"
+        },
+        {
+          "title": "Altay, Gilardi — People are skeptical of headlines labeled as AI-generated (PNAS Nexus, 2024)",
+          "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Wikipedia — Signs of AI writing",
+          "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "type": "EDITORIAL REFERENCE"
+        },
+        {
+          "title": "Dmitry Kryukov — Three-Dimensional Ascent, Sekret Firmy (2013)",
+          "url": "https://www.kommersant.ru/doc/2209651",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Sultan Suleymanov — Skynet Searches for a Cat, Meduza (2016)",
+          "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Nora Gal — The Living and the Dead Word",
+          "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Ilya Birman — Present in Simple Words",
+          "url": "https://ilyabirman.ru/meanwhile/all/prezentuyte-prostymi-slovami/",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Maxim Ilyakhov — Signs of AI Writing, Gorbunov Bureau (2026)",
+          "url": "https://bureau.ru/soviet/20260816/",
+          "type": "EDITORIAL PRACTICE"
+        }
+      ],
+      "sourceNote": "नोट: मूल लेख का संक्षिप्त संपादकीय रूपांतरण। छह पूरे उदाहरण मूल संस्करण में हैं। अंग्रेज़ी पर हुए अध्ययनों से हर AI लेख की पहचान सिद्ध नहीं होती।",
+      "updated": "2026-12-09"
+    },
+    "id": {
+      "title": "Cara menulis dengan AI tanpa kehilangan gaya sendiri: penyuntingan ChatGPT dan Claude",
+      "headline": "Cara menulis dengan AI tanpa kehilangan gaya sendiri: penyuntingan ChatGPT dan Claude",
+      "seoTitle": "Cara menulis dengan AI tanpa kehilangan gaya sendiri: penyuntingan ChatGPT dan Claude",
+      "cardTitle": "Cara menulis dengan AI tanpa kehilangan gaya sendiri: penyuntingan ChatGPT dan Claude",
+      "summary": "Riset pola bahasa AI, kepercayaan pembaca, dan metode penyuntingan dengan alat yang bisa diunduh.",
+      "description": "Riset pola bahasa AI, kepercayaan pembaca, dan metode penyuntingan dengan alat yang bisa diunduh.",
+      "deck": "Riset pola bahasa AI, kepercayaan pembaca, dan metode penyuntingan dengan alat yang bisa diunduh.",
+      "section": "RISET / PENULISAN DAN AI",
+      "readingMinutes": 5,
+      "tags": [
+        "AI writing",
+        "Editorial practice",
+        "Human voice",
+        "LLM language",
+        "Journalism",
+        "Reader trust"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Saya menulis artikel dengan bantuan AI, sering bermula dari catatan suara berisi gagasan dan pertanyaan. Model membantu menyusun draf dan mencari penelitian; kemudian saya memeriksa sumber dan menyunting. Transisi, kontras retoris, dan kesimpulan umum yang sama sering muncul. Dari masalah itu lahir No AI Tone, skill penyuntingan untuk Claude dan ChatGPT yang mengenali masalah konkret dan menyarankan perubahan minimal tanpa menghilangkan fakta dan gaya penulis."
+        },
+        {
+          "type": "h2",
+          "text": "Apa yang diketahui tentang bahasa AI"
+        },
+        {
+          "type": "p",
+          "text": "Kobak dan kolega menganalisis lebih dari 15 juta abstrak biomedis dari 2010 hingga 2024. Mereka memperkirakan model bahasa terlibat dalam setidaknya 13,5% teks korpus itu pada 2024. Reinhart dan kolega (PNAS, 2025) menemukan pada model dan materi bahasa Inggris tertentu sekitar 1,5–2 kali lebih banyak nominalisasi dan 2–5 kali lebih banyak konstruksi partisipial. Temuan ini bukan aturan universal dan tidak langsung berlaku pada bahasa Indonesia."
+        },
+        {
+          "type": "h2",
+          "text": "Persepsi dan kepercayaan pembaca"
+        },
+        {
+          "type": "p",
+          "text": "Russell, Karpinska dan Iyyer (2025) meneliti lima pengguna ChatGPT yang sering menulis, yang menilai 300 artikel berbahasa Inggris. Keputusan gabungan menghasilkan satu kesalahan; ini bukan bukti kemampuan serupa pada pembaca umum. Altay dan Gilardi (2024) melakukan dua eksperimen dengan 4.976 peserta di AS dan Inggris. Label judul berita buatan AI menurunkan persepsi akurasi dan keinginan berbagi, bahkan bila manusia menulis judulnya. Mereka tidak menguji pola gaya dalam artikel panjang."
+        },
+        {
+          "type": "h2",
+          "text": "Cara saya menyunting artikel sendiri"
+        },
+        {
+          "type": "p",
+          "text": "Pada Black October dan Warhound saya menemukan 36 bagian untuk ditinjau dan memilih enam perbandingan. Pada artikel pertama, pertanyaan abstrak diganti contoh akses ke kode dan rahasia; pembukaan umum diganti fakta bertanggal; insiden terkait AI dipisahkan dari insiden lainnya. Pada Warhound, sampel sel yang menurut perusahaan sudah dikumpulkan dibedakan dari intervensi genetik yang direncanakan; kebutuhan perbandingan terkontrol diperjelas; kekhawatiran kesejahteraan hewan diubah menjadi pertanyaan terukur tentang cedera, kesehatan dan usia hidup. Enam contoh lengkap ada di artikel asli. Klise sudah ada sebelum AI generatif.",
+          "links": [
+            {
+              "label": "Black October",
+              "url": "/en/articles/black-october"
+            },
+            {
+              "label": "Warhound",
+              "url": "/en/articles/warhound"
+            },
+            {
+              "label": "Original / English",
+              "url": "/en/articles/human-voice"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Metode dan evaluasi"
+        },
+        {
+          "type": "p",
+          "text": "Skill menunjukkan masalah dan alasannya serta contoh sebelum dan sesudah untuk perubahan substansial. Jangan mengarang pengalaman, kutipan atau angka; periksa nama, tanggal, tautan dan sumber. Catatan suara dan contoh tulisan penulis menjadi acuan. Versi 1.1 berisi dua belas teknik dan dua mode: menyunting draf atau menyiapkan artikel dari catatan. Untuk menguji manfaat, bandingkan draf, waktu penyuntingan, kesalahan faktual dan penilaian pembaca tanpa mengetahui metode pembuatannya. Evaluasi independen belum dilakukan."
+        },
+        {
+          "type": "resource",
+          "kit": "LEIMAN LAB KIT 001",
+          "label": "Unduh No AI Tone v1.1 (ZIP bahasa Rusia)",
+          "text": "Dua belas teknik penyuntingan, pemeriksaan sumber dan protokol perbandingan. Dokumentasi berbahasa Rusia.",
+          "file": "leiman-lab-kit-001-human-voice.zip",
+          "format": "ZIP · RU",
+          "note": "Dua belas teknik penyuntingan, pemeriksaan sumber dan protokol perbandingan. Dokumentasi berbahasa Rusia."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kobak et al. — Delving into LLM-assisted writing in biomedical publications through excess vocabulary (Science Advances, 2025)",
+          "url": "https://arxiv.org/abs/2406.07016",
+          "type": "CORPUS STUDY"
+        },
+        {
+          "title": "Reinhart et al. — Do LLMs write like humans? Variation in grammatical and rhetorical styles (PNAS, 2025)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122",
+          "type": "LANGUAGE RESEARCH"
+        },
+        {
+          "title": "Russell, Karpinska, Iyyer — People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text (ACL, 2025)",
+          "url": "https://arxiv.org/abs/2501.15654",
+          "type": "PERCEPTION STUDY"
+        },
+        {
+          "title": "Altay, Gilardi — People are skeptical of headlines labeled as AI-generated (PNAS Nexus, 2024)",
+          "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946",
+          "type": "EXPERIMENT"
+        },
+        {
+          "title": "Wikipedia — Signs of AI writing",
+          "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+          "type": "EDITORIAL REFERENCE"
+        },
+        {
+          "title": "Dmitry Kryukov — Three-Dimensional Ascent, Sekret Firmy (2013)",
+          "url": "https://www.kommersant.ru/doc/2209651",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Sultan Suleymanov — Skynet Searches for a Cat, Meduza (2016)",
+          "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku",
+          "type": "HISTORICAL JOURNALISM"
+        },
+        {
+          "title": "Nora Gal — The Living and the Dead Word",
+          "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Ilya Birman — Present in Simple Words",
+          "url": "https://ilyabirman.ru/meanwhile/all/prezentuyte-prostymi-slovami/",
+          "type": "EDITORIAL PRACTICE"
+        },
+        {
+          "title": "Maxim Ilyakhov — Signs of AI Writing, Gorbunov Bureau (2026)",
+          "url": "https://bureau.ru/soviet/20260816/",
+          "type": "EDITORIAL PRACTICE"
+        }
+      ],
+      "sourceNote": "Catatan: adaptasi editorial ringkas. Enam contoh lengkap tersedia dalam edisi asli. Studi bahasa Inggris tidak membuktikan semua teks AI bisa dideteksi.",
+      "updated": "2026-12-09"
     }
   }
 }
