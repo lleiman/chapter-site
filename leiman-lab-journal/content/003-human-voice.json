@@ -633,7 +633,7 @@
       "description": "Estudios sobre el estilo de los modelos, la confianza del lector y un método de edición con una herramienta descargable.",
       "deck": "Estudios sobre el estilo de los modelos, la confianza del lector y un método de edición con una herramienta descargable.",
       "section": "INVESTIGACIÓN / ESCRITURA E IA",
-      "readingMinutes": 5,
+      "readingMinutes": 14,
       "tags": [
         "AI writing",
         "Editorial practice",
@@ -645,31 +645,131 @@
       "paragraphs": [
         {
           "type": "lead",
-          "text": "Escribo artículos con IA a partir de notas de voz, ideas y preguntas. El modelo organiza el borrador y ayuda a buscar estudios; después compruebo las fuentes y edito. A menudo aparecen las mismas transiciones, contrastes retóricos y conclusiones intercambiables. Así surgió No AI Tone, una herramienta de edición para Claude y ChatGPT que propone cambios mínimos y conserva los hechos y la voz del autor."
-        },
-        {
-          "type": "h2",
-          "text": "Qué sabemos sobre el estilo de la IA"
+          "text": "Escribo artículos con IA. A menudo empiezo con notas de voz, dictando una idea, preguntas y observaciones. El modelo me ayuda a organizar un borrador, localizar investigaciones y comprobar posibles explicaciones. A veces produce casi toda la primera versión. Después abro las fuentes, verifico las afirmaciones y edito el artículo."
         },
         {
           "type": "p",
-          "text": "Kobak y sus colegas analizaron más de 15 millones de resúmenes biomédicos de 2010 a 2024. Estimaron que los modelos habían intervenido en al menos el 13,5 % de los textos de ese corpus en 2024. Reinhart y sus colegas (PNAS, 2025) observaron, en ciertos modelos y textos ingleses, entre 1,5 y 2 veces más nominalizaciones y entre 2 y 5 veces más construcciones participiales. No son reglas universales ni permiten extrapolar directamente estos datos a otras lenguas."
-        },
-        {
-          "type": "h2",
-          "text": "Percepción y confianza"
+          "text": "En esta fase aparece un patrón desagradable. El texto sigue conteniendo mis ideas, referencias a investigaciones y, a veces, un razonamiento bastante complejo, pero la prosa se ha vuelto sospechosamente uniforme. Se repiten las mismas transiciones, contrastes retóricos y conclusiones intercambiables. Releo un párrafo y me doy cuenta de que tendré que escribirlo de nuevo."
         },
         {
           "type": "p",
-          "text": "Russell, Karpinska e Iyyer (2025) estudiaron a cinco usuarios frecuentes de ChatGPT que evaluaron 300 artículos ingleses. Al combinar sus decisiones hubo un solo error; no demuestra que el público general tenga esa precisión. Altay y Gilardi (2024) realizaron dos experimentos con 4.976 participantes de Estados Unidos y Reino Unido: etiquetar titulares como generados por IA redujo la exactitud percibida y la disposición a compartir, incluso si eran humanos. No estudiaron los patrones estilísticos de un artículo largo."
-        },
-        {
-          "type": "h2",
-          "text": "Cómo reviso mis textos"
+          "text": "De ese problema surgió la primera versión de una herramienta de edición para Claude y ChatGPT llamada No AI Tone. Analiza un borrador terminado, identifica deficiencias concretas y propone cambios mínimos destinados a conservar los hechos y las formulaciones del autor. El archivo está disponible para que los lectores lo prueben con sus propios textos.",
+          "links": [
+            {
+              "label": "Descargar No AI Tone v1.1 (ZIP en ruso)",
+              "url": "/files/leiman-lab-kit-001-human-voice.zip"
+            }
+          ]
         },
         {
           "type": "p",
-          "text": "En Black October y Warhound identifiqué 36 pasajes para reconsiderar y seleccioné seis comparaciones. En el primero sustituí preguntas abstractas por ejemplos concretos de acceso a código y secretos; cambié una introducción genérica por hechos fechados; separé los incidentes vinculados a IA de los que no lo estaban. En Warhound distinguí las muestras celulares ya recogidas según la empresa de futuras intervenciones genéticas; formulé la necesidad de comparaciones controladas; convertí una inquietud sobre bienestar en una pregunta verificable sobre lesiones, salud y longevidad. Los seis ejemplos completos están en la edición original. Los clichés ya existían antes de la IA.",
+          "text": "Extraje las reglas de fuentes concretas: el análisis de Dmitry Kobak y sus colegas sobre el lenguaje de 15 millones de resúmenes biomédicos (Science Advances, 2025); la comparación gramatical entre personas y modelos de Reinhart y sus colegas (PNAS, 2025); el experimento de Russell, Karpinska e Iyyer sobre el reconocimiento de textos escritos por IA (ACL, 2025); y el estudio de Altay y Gilardi sobre la confianza en titulares etiquetados como generados por IA (PNAS Nexus, 2024). Para la edición también utilicé el libro en ruso de Nora Gal, La palabra viva y la palabra muerta. Probé las primeras técnicas en Black October y Warhound. La herramienta en sí aún no ha sido evaluada de forma independiente.",
+          "links": [
+            {
+              "label": "Kobak et al. (2025)",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/40601754/"
+            },
+            {
+              "label": "Reinhart et al. (2025)",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            },
+            {
+              "label": "Russell et al. (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            },
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            },
+            {
+              "label": "Nora Gal",
+              "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "De dónde viene la reconocible voz de la IA"
+        },
+        {
+          "type": "p",
+          "text": "La prosa generada por IA presenta patrones medibles. Dmitry Kobak y sus coautores analizaron más de 15 millones de resúmenes biomédicos publicados entre 2010 y 2024. Tras la difusión de ChatGPT, algunas palabras empezaron a aparecer con mucha más frecuencia en los resúmenes en inglés. Los investigadores estimaron que los modelos lingüísticos participaron en la preparación de al menos el 13,5 % de los textos de ese corpus en 2024.",
+          "links": [
+            {
+              "label": "Kobak et al., original study",
+              "url": "https://arxiv.org/abs/2406.07016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Un estudio de PNAS de 2025 comparó los hábitos gramaticales de las personas y los modelos lingüísticos. En los materiales en inglés estudiados, algunos modelos empleaban nominalizaciones aproximadamente entre 1,5 y 2 veces más y construcciones participiales entre 2 y 5 veces más. Estas cifras describen modelos concretos y un conjunto de datos determinado. No pueden trasladarse directamente a la escritura en ruso.",
+          "links": [
+            {
+              "label": "Reinhart et al., PNAS",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los editores también reconocen patrones sin contarlos: adjetivos grandilocuentes, inicios idénticos, expertos sin nombre y tríadas retóricas. Wikipedia mantiene una lista de estos rasgos. Es una referencia útil para editar, pero no permite determinar de manera fiable quién o qué escribió un pasaje concreto.",
+          "links": [
+            {
+              "label": "Wikipedia: Signs of AI writing",
+              "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Para distinguir los problemas realmente nuevos de los antiguos, comparé estas observaciones con textos periodísticos publicados entre 2013 y 2016. El reportaje de Dmitry Kryukov sobre escáneres 3D comienza con una escena de un videojuego antes de abordar la tecnología. El artículo de Sultan Suleymanov de 2016 sobre IA desarrolla su argumento mediante sistemas concretos y sus consecuencias. Los dos autores tienen ritmos distintos y ninguno necesita terminar cada párrafo con una enseñanza general. Sin embargo, las expresiones torpes y los clichés editoriales existían mucho antes de la IA generativa.",
+          "links": [
+            {
+              "label": "Dmitry Kryukov (2013)",
+              "url": "https://www.kommersant.ru/doc/2209651"
+            },
+            {
+              "label": "Sultan Suleymanov (2016)",
+              "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Lo que realmente perciben los lectores"
+        },
+        {
+          "type": "p",
+          "text": "En un estudio de Jenna Russell, Marzena Karpinska y Mohit Iyyer, cinco participantes que utilizaban ChatGPT con frecuencia para escribir evaluaron 300 artículos en inglés. Al combinar sus decisiones se obtuvo un solo error. Es un resultado de un grupo pequeño y experimentado, no una prueba de que el público general pueda detectar los textos de IA con la misma precisión.",
+          "links": [
+            {
+              "label": "Russell, Karpinska and Iyyer (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hay evidencia más directa sobre la confianza. Sacha Altay y Fabrizio Gilardi realizaron dos experimentos con 4.976 participantes de Estados Unidos y Reino Unido. Etiquetar un titular como generado por IA reducía la exactitud percibida y la disposición a compartirlo, incluso cuando lo había escrito una persona. En el segundo experimento, el efecto dependía de cómo se explicaba a los participantes el uso del modelo: la ayuda con la redacción se percibía de manera diferente a la producción totalmente automatizada.",
+          "links": [
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los experimentos trataban de las etiquetas asociadas a titulares. No comprobaron si los patrones reconocibles de la prosa dentro de un artículo largo provocan la misma reacción. Esta distinción importa: los lectores podrían detectar expresiones recurrentes e inferir la autoría, pero todavía hay que estudiar la intensidad de esa reacción."
+        },
+        {
+          "type": "h2",
+          "text": "Una prueba con mis propios artículos"
+        },
+        {
+          "type": "p",
+          "text": "Volví al historial de edición de Black October y Warhound. En ambos artículos identifiqué 36 pasajes que merecían reconsiderarse: lenguaje técnico denso, preguntas genéricas y expresiones que exageraban su propia importancia. Los cambios afectaban tanto a la redacción como a la argumentación. A veces bastaba una palabra; otras veces era necesario reconstruir el pasaje.",
           "links": [
             {
               "label": "Black October",
@@ -678,26 +778,106 @@
             {
               "label": "Warhound",
               "url": "/en/articles/warhound"
-            },
-            {
-              "label": "Original / English",
-              "url": "/en/articles/human-voice"
             }
           ]
         },
         {
+          "type": "p",
+          "text": "Para este ensayo seleccioné seis cambios de los dos artículos. Van desde eliminar una cláusula final redundante hasta reescribir un inicio y precisar un argumento basado en pruebas. Cada comparación muestra a la izquierda una formulación anterior y a la derecha la versión publicada. Los ejemplos de esta edición son traducciones de los originales en ruso."
+        },
+        {
+          "type": "h3",
+          "text": "Black October: acceso, agentes y evidencia"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "La pregunta principal es cuánta autoridad hemos delegado ya en la IA y si hemos aprendido a limitarla.",
+          "after": "Damos a estos sistemas código fuente, entornos de producción y secretos, y después esperamos que baste con un prompt que les diga que se comporten de forma responsable.",
+          "note": "La pregunta abstracta se sustituyó por una posición concreta del autor y por recursos específicos en riesgo. Se eliminó el final redundante sobre el control adecuado de accesos porque el ejemplo ya dejaba claro el problema.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "Últimamente pienso cada vez más en lo inteligente que se ha vuelto la inteligencia artificial. En particular, en cuánto acceso le hemos dado a sistemas del mundo real.",
+          "after": "En pocos días de octubre de 2026 aparecieron noticias sobre dos vulnerabilidades graves de PHP, ataques que involucraban agentes de IA, una versión maliciosa de LiteLLM y secretos expuestos en Railway. Los cuatro casos se refieren al acceso a código o infraestructura. Sin embargo, el papel de la IA es distinto en cada uno.",
+          "note": "El comienzo deja de describir el proceso mental del escritor. Presenta hechos concretos y distingue de inmediato los incidentes relacionados con IA de aquellos que no lo estaban.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "Confluyeron tres historias diferentes. La IA ayuda a descubrir vulnerabilidades más rápido. Los atacantes automatizan intrusiones mediante agentes. Las plataformas y las cadenas de suministro siguen siendo vulnerables con o sin IA.",
+          "after": "Los investigadores utilizaron IA para ayudar a encontrar los fallos de PHP. En las campañas documentadas por CrowdStrike, los modelos seleccionaban acciones y ejecutaban comandos para los atacantes. LiteLLM sufrió un compromiso de la cadena de suministro de software; Railway, un acceso no autorizado a secretos. Los dos últimos incidentes no se han atribuido a agentes autónomos.",
+          "note": "Cuatro incidentes concretos sustituyeron un esquema abstracto de tres partes. La edición exigió reclasificar los hechos; de otro modo, el titular sobre agentes implicaba una relación no respaldada por la evidencia.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "h3",
+          "text": "Warhound: afirmaciones, pruebas y bienestar animal"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhound quiere crear un biobanco de líneas celulares de perros de trabajo de élite para clonarlos más adelante. Tiene previsto editar primero genes relacionados con la salud: enfermedades hereditarias, articulaciones y músculos.",
+          "after": "Según Ben Lamm, el equipo ya ha recogido muestras celulares de perros de trabajo militares para una clonación prevista. Las primeras intervenciones genéticas se dirigirían al riesgo de enfermedades hereditarias.",
+          "note": "La edición separa las muestras que, según lo declarado, ya se habían recogido de los procedimientos únicamente propuestos para el futuro. También atribuye la afirmación y evita presentar una intención como un resultado obtenido.",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhound combina genética, entrenamiento y equipamiento en un solo perro. Me pregunto si alguien podrá determinar qué parte funcionó.",
+          "after": "Comprobar los efectos de las intervenciones genéticas requeriría comparaciones controladas: animales entrenados con programas comparables y un seguimiento de sus resultados de salud. Warhound no ha publicado esa evidencia.",
+          "note": "La pregunta retórica se convierte en un requisito verificable que especifica la comparación, las variables pertinentes y la evidencia que falta. Es una edición sustantiva, no un cambio cosmético.",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Me preocupa aún más lo que les ocurra a los propios perros. Los informes de misiones cumplidas nos dirán poco. Quiero ver cómo viven desde el nacimiento hasta la jubilación.",
+          "after": "La empresa promete cuidados durante toda la vida de los animales, incluso después del servicio. Evaluar esa promesa requerirá datos futuros sobre lesiones, salud y longevidad. Esos datos aún no existen.",
+          "note": "La reacción personal se reformula como una pregunta sobre evidencia: qué promete la empresa y qué información permitiría evaluar sus afirmaciones sobre bienestar animal.",
+          "source": "/en/articles/warhound"
+        },
+        {
           "type": "h2",
-          "text": "Método y evaluación"
+          "text": "Qué contiene la primera versión de la herramienta"
         },
         {
           "type": "p",
-          "text": "La herramienta identifica problemas concretos, explica por qué importan y muestra antes y después de las correcciones sustanciales. No inventa experiencias, citas, estadísticas ni detalles; comprueba nombres, fechas, enlaces y fuentes. Las notas de voz y ejemplos del autor sirven de anclaje. La versión 1.1 incluye doce técnicas y dos modos: edición y preparación desde notas. Para medir su utilidad habría que comparar borradores, tiempo de edición, errores factuales y evaluaciones ciegas de lectores. No existe todavía una evaluación independiente."
+          "text": "Empecé por una intervención mínima. La herramienta debe identificar un problema concreto y explicar por qué falla. Si basta eliminar una palabra, no hay razón para reescribir un párrafo entero. Toda modificación sustancial debe mostrar una comparación del antes y el después."
+        },
+        {
+          "type": "p",
+          "text": "El segundo principio es la fiabilidad factual. El modelo no debe inventar experiencias personales, estadísticas, citas ni detalles solo para sonar convincente. Si el borrador original carece de evidencia de primera mano, debe señalarlo y pedir aclaraciones. Los nombres, fechas, enlaces y citas textuales han de verificarse por separado. Si una fuente es incorrecta, el editor debe mostrar ese problema al autor en lugar de corregirlo en silencio."
+        },
+        {
+          "type": "p",
+          "text": "Una lista de palabras prohibidas no puede recrear la voz de un escritor. Una persona utiliza frases largas; otra escribe observaciones breves. En la versión 1.1 añadí la posibilidad de trabajar a partir de notas de voz y ejemplos de la escritura del autor, para que el modelo pudiera anclar sus revisiones en material original."
+        },
+        {
+          "type": "h2",
+          "text": "Cómo comprobar si la herramienta realmente ayuda"
+        },
+        {
+          "type": "p",
+          "text": "La versión 1.1 tiene dos modos: editar un texto existente y preparar un artículo a partir de las notas o el dictado del autor. Ninguno ha sido comparado de forma independiente con la edición convencional. Un experimento razonable pediría al modelo que trabajara con el mismo tema en varios formatos y conservaría cada borrador."
+        },
+        {
+          "type": "p",
+          "text": "Después mediríamos el tiempo de edición y los errores factuales. Podríamos mostrar los resultados a los lectores sin explicarles cómo se produjeron y pedirles que evaluaran la claridad, la capacidad de persuadir y si la prosa parece proceder de un autor identificable. Hasta que se realice esa prueba no hay fundamento para afirmar que la herramienta reduce el trabajo de edición o mejora la confianza del lector."
+        },
+        {
+          "type": "p",
+          "text": "El archivo de la versión 1.1 contiene doce técnicas de edición, instrucciones para trabajar a partir del dictado, verificación de fuentes y un protocolo para comparar resultados. Tras las pruebas, podrían revisarse las reglas según cuáles ahorren realmente tiempo y mejoren la escritura."
         },
         {
           "type": "resource",
           "kit": "LEIMAN LAB KIT 001",
           "label": "Descargar No AI Tone v1.1 (ZIP en ruso)",
-          "text": "El archivo contiene doce técnicas, comprobación de fuentes y protocolo comparativo. La documentación está en ruso.",
+          "text": "Una herramienta editorial en ruso para revisar borradores y elaborar artículos a partir de notas originales: doce técnicas de edición, comprobación de fuentes y un protocolo de comparación. La evaluación independiente sigue pendiente.",
           "file": "leiman-lab-kit-001-human-voice.zip",
           "format": "ZIP · RU",
           "note": "El archivo contiene doce técnicas, comprobación de fuentes y protocolo comparativo. La documentación está en ruso."
@@ -755,7 +935,7 @@
           "type": "EDITORIAL PRACTICE"
         }
       ],
-      "sourceNote": "Nota: adaptación editorial resumida; los seis ejemplos completos se conservan en la edición original. Los resultados de estudios ingleses no demuestran que toda escritura de IA sea detectable.",
+      "sourceNote": "Los ejemplos son traducciones de los originales rusos. El archivo descargable sigue estando en ruso. Los resultados de estudios concretos no demuestran que todos los textos escritos por IA sean detectables de forma fiable. Traducción asistida por IA; revisión por un editor nativo pendiente.",
       "updated": "2026-12-09"
     },
     "pt-br": {
@@ -767,7 +947,7 @@
       "description": "Pesquisas sobre linguagem de modelos, confiança dos leitores e um método editorial com ferramenta para download.",
       "deck": "Pesquisas sobre linguagem de modelos, confiança dos leitores e um método editorial com ferramenta para download.",
       "section": "PESQUISA / ESCRITA E IA",
-      "readingMinutes": 5,
+      "readingMinutes": 14,
       "tags": [
         "AI writing",
         "Editorial practice",
@@ -779,31 +959,131 @@
       "paragraphs": [
         {
           "type": "lead",
-          "text": "Escrevo artigos com IA a partir de notas de voz, ideias e perguntas. O modelo ajuda a montar o rascunho e encontrar estudos; depois verifico as fontes e edito. As mesmas transições, contrastes retóricos e conclusões genéricas reaparecem. Disso nasceu No AI Tone, uma ferramenta de edição para Claude e ChatGPT que identifica problemas e propõe mudanças mínimas, preservando fatos e a voz do autor."
-        },
-        {
-          "type": "h2",
-          "text": "O que sabemos sobre a escrita de IA"
+          "text": "Escrevo artigos com IA. Muitas vezes começo com notas de voz, ditando uma ideia, perguntas e observações. O modelo ajuda a organizar um rascunho, localizar pesquisas e testar possíveis explicações. Às vezes produz quase toda a primeira versão. Depois abro as fontes, verifico as afirmações e edito o texto."
         },
         {
           "type": "p",
-          "text": "Kobak e colegas analisaram mais de 15 milhões de resumos biomédicos de 2010 a 2024. Estimaram participação de modelos em pelo menos 13,5% dos textos desse corpus em 2024. Reinhart e colegas (PNAS, 2025) encontraram em determinados modelos e textos em inglês cerca de 1,5 a 2 vezes mais nominalizações e 2 a 5 vezes mais construções participiais. Os resultados não são universais nem diretamente transferíveis para outros idiomas."
-        },
-        {
-          "type": "h2",
-          "text": "Percepção e confiança"
+          "text": "Nessa etapa surge um padrão desagradável. O texto ainda contém minhas ideias, referências a pesquisas e, às vezes, um argumento bastante complexo, mas a prosa ficou suspeitosamente uniforme. As mesmas transições, contrastes retóricos e conclusões intercambiáveis continuam aparecendo. Releio um parágrafo e percebo que terei de escrevê-lo novamente."
         },
         {
           "type": "p",
-          "text": "Russell, Karpinska e Iyyer (2025) estudaram cinco usuários frequentes de ChatGPT que avaliaram 300 artigos em inglês. A combinação das decisões produziu apenas um erro; não prova a mesma precisão no público geral. Altay e Gilardi (2024) conduziram dois experimentos com 4.976 participantes nos EUA e Reino Unido: rotular manchetes como geradas por IA reduziu a percepção de precisão e a vontade de compartilhar, mesmo quando escritas por humanos. Não testaram marcas estilísticas em artigos longos."
-        },
-        {
-          "type": "h2",
-          "text": "Como reviso meus artigos"
+          "text": "Esse problema deu origem à primeira versão de uma ferramenta de edição para Claude e ChatGPT chamada No AI Tone. Ela analisa um rascunho concluído, identifica problemas específicos e sugere revisões mínimas destinadas a preservar os fatos e as formulações do autor. O arquivo está disponível para que os leitores o testem em seus próprios textos.",
+          "links": [
+            {
+              "label": "Baixar No AI Tone v1.1 (ZIP em russo)",
+              "url": "/files/leiman-lab-kit-001-human-voice.zip"
+            }
+          ]
         },
         {
           "type": "p",
-          "text": "Em Black October e Warhound identifiquei 36 trechos para reconsiderar e selecionei seis exemplos. No primeiro artigo, troquei uma pergunta abstrata por acesso concreto a código e segredos; substituí uma introdução genérica por fatos datados; separei incidentes ligados à IA dos demais. Em Warhound distingui amostras celulares já coletadas segundo a empresa de futuras intervenções genéticas; formulei a necessidade de comparações controladas; transformei uma preocupação com bem-estar em questões verificáveis sobre lesões, saúde e longevidade. Os seis exemplos completos estão no original. Clichês existiam antes da IA.",
+          "text": "Extraí as regras de fontes específicas: a análise de Dmitry Kobak e colegas sobre a linguagem de 15 milhões de resumos biomédicos (Science Advances, 2025); a comparação gramatical entre pessoas e modelos feita por Reinhart e colegas (PNAS, 2025); o experimento de Russell, Karpinska e Iyyer sobre o reconhecimento de textos escritos por IA (ACL, 2025); e o estudo de Altay e Gilardi sobre a confiança em manchetes identificadas como geradas por IA (PNAS Nexus, 2024). Para a edição, também utilizei o livro em russo de Nora Gal, A Palavra Viva e a Palavra Morta. As primeiras técnicas foram testadas em Black October e Warhound. A ferramenta em si ainda não passou por avaliação independente.",
+          "links": [
+            {
+              "label": "Kobak et al. (2025)",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/40601754/"
+            },
+            {
+              "label": "Reinhart et al. (2025)",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            },
+            {
+              "label": "Russell et al. (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            },
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            },
+            {
+              "label": "Nora Gal",
+              "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "De onde vem a voz reconhecível da IA"
+        },
+        {
+          "type": "p",
+          "text": "A prosa gerada por IA apresenta padrões mensuráveis. Dmitry Kobak e seus coautores analisaram mais de 15 milhões de resumos biomédicos publicados entre 2010 e 2024. Depois que o ChatGPT se popularizou, algumas palavras passaram a aparecer com frequência muito maior nos resumos em inglês. Os pesquisadores estimaram que modelos de linguagem participaram da preparação de pelo menos 13,5% dos textos desse corpus em 2024.",
+          "links": [
+            {
+              "label": "Kobak et al., original study",
+              "url": "https://arxiv.org/abs/2406.07016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Um estudo de 2025 publicado na PNAS comparou hábitos gramaticais de pessoas e modelos de linguagem. Nos materiais em inglês analisados, alguns modelos empregavam nominalizações cerca de 1,5 a 2 vezes mais e construções participiais de 2 a 5 vezes mais. Esses números descrevem modelos específicos e um conjunto de dados específico. Não podem ser transferidos diretamente para textos em russo.",
+          "links": [
+            {
+              "label": "Reinhart et al., PNAS",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Editores também reconhecem padrões sem contá-los: adjetivos grandiosos, aberturas idênticas, especialistas não identificados e estruturas retóricas de três elementos. A Wikipédia mantém uma lista desses traços. É uma referência útil para edição, mas não permite determinar com segurança quem ou o que escreveu uma passagem específica.",
+          "links": [
+            {
+              "label": "Wikipedia: Signs of AI writing",
+              "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Para distinguir problemas realmente novos dos antigos, comparei essas observações com textos jornalísticos publicados entre 2013 e 2016. A reportagem de Dmitry Kryukov sobre scanners 3D começa com uma cena de um jogo antes de abordar a tecnologia. O artigo de Sultan Suleymanov de 2016 sobre IA desenvolve o argumento por meio de sistemas concretos e suas consequências. Os autores têm ritmos distintos, e nenhum precisa terminar cada parágrafo com uma lição geral. No entanto, frases desajeitadas e clichês editoriais existiam muito antes da IA generativa.",
+          "links": [
+            {
+              "label": "Dmitry Kryukov (2013)",
+              "url": "https://www.kommersant.ru/doc/2209651"
+            },
+            {
+              "label": "Sultan Suleymanov (2016)",
+              "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "O que os leitores realmente percebem"
+        },
+        {
+          "type": "p",
+          "text": "Em um estudo de Jenna Russell, Marzena Karpinska e Mohit Iyyer, cinco participantes que usavam ChatGPT com frequência para escrever avaliaram 300 artigos em inglês. A agregação de suas decisões resultou em apenas um erro. É um resultado de um grupo pequeno e experiente, não uma evidência de que o público geral possa detectar textos de IA com a mesma precisão.",
+          "links": [
+            {
+              "label": "Russell, Karpinska and Iyyer (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Há evidências mais diretas sobre confiança. Sacha Altay e Fabrizio Gilardi realizaram dois experimentos com 4.976 participantes nos Estados Unidos e no Reino Unido. Identificar uma manchete como gerada por IA reduziu a exatidão percebida e a disposição de compartilhá-la, mesmo quando um humano havia escrito a manchete. No segundo experimento, o efeito dependia de como o uso do modelo era explicado: ajuda na redação foi percebida de modo diferente de uma produção totalmente automatizada.",
+          "links": [
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Os experimentos tratavam de rótulos associados a manchetes. Não testaram se padrões reconhecíveis de prosa dentro de um artigo longo provocam a mesma reação. Essa distinção importa: leitores podem detectar expressões recorrentes e inferir autoria, mas a intensidade dessa reação ainda precisa ser estudada."
+        },
+        {
+          "type": "h2",
+          "text": "Um teste com meus próprios artigos"
+        },
+        {
+          "type": "p",
+          "text": "Voltei ao histórico de edição de Black October e Warhound. Nos dois textos, identifiquei 36 trechos que mereciam ser reconsiderados: linguagem técnica pesada, perguntas genéricas e frases que exageravam a própria importância. As mudanças envolviam tanto a escrita quanto a argumentação. Às vezes uma palavra bastava; em outros casos, era preciso reconstruir a passagem.",
           "links": [
             {
               "label": "Black October",
@@ -812,26 +1092,106 @@
             {
               "label": "Warhound",
               "url": "/en/articles/warhound"
-            },
-            {
-              "label": "Original / English",
-              "url": "/en/articles/human-voice"
             }
           ]
         },
         {
+          "type": "p",
+          "text": "Para este ensaio, selecionei seis edições dos dois artigos. Elas vão da retirada de uma oração final redundante à reescrita de uma abertura e ao refinamento de um argumento baseado em evidências. Cada comparação mostra à esquerda uma formulação anterior e à direita a versão publicada. Os exemplos desta edição são traduções dos originais em russo."
+        },
+        {
+          "type": "h3",
+          "text": "Black October: acesso, agentes e evidências"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "A questão principal é quanta autoridade já delegamos à IA e se aprendemos a limitar essa autoridade.",
+          "after": "Damos a esses sistemas código-fonte, ambientes de produção e segredos, e então esperamos que um prompt dizendo para agirem com responsabilidade seja suficiente.",
+          "note": "Uma pergunta abstrata foi substituída pela posição concreta do autor e pelos recursos específicos em risco. A conclusão redundante sobre controles adequados de acesso foi retirada porque o exemplo já deixava o problema claro.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "Ultimamente tenho pensado cada vez mais em como a inteligência artificial se tornou inteligente. Em especial, em quanto acesso concedemos a ela a sistemas do mundo real.",
+          "after": "Em poucos dias de outubro de 2026, surgiram relatos sobre duas vulnerabilidades graves no PHP, ataques envolvendo agentes de IA, uma versão maliciosa do LiteLLM e segredos expostos na Railway. Os quatro casos dizem respeito ao acesso a código ou infraestrutura. O papel da IA, porém, é diferente em cada um.",
+          "note": "A abertura deixou de descrever o processo mental do escritor. Ela apresenta acontecimentos concretos e distingue imediatamente incidentes envolvendo IA dos demais.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "Três histórias diferentes convergiram. A IA está ajudando a descobrir vulnerabilidades mais rapidamente. Atacantes automatizam invasões com agentes. Plataformas e cadeias de suprimentos continuam vulneráveis com ou sem IA.",
+          "after": "Pesquisadores utilizaram IA para ajudar a identificar as falhas do PHP. Nas campanhas documentadas pela CrowdStrike, os modelos selecionavam ações e executavam comandos para os atacantes. O LiteLLM sofreu um comprometimento da cadeia de suprimentos de software; a Railway, um acesso não autorizado a segredos. Os dois últimos incidentes não foram atribuídos a agentes autônomos.",
+          "note": "Quatro incidentes concretos substituíram um esquema abstrato de três partes. A edição exigiu reclassificar os fatos; caso contrário, a manchete sobre agentes implicaria uma relação não sustentada pelas evidências.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "h3",
+          "text": "Warhound: alegações, testes e bem-estar animal"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "A Warhound quer criar um biobanco de linhagens celulares de cães de trabalho de elite para cloná-los mais tarde. Pretende editar primeiro genes relacionados à saúde: doenças hereditárias, articulações e músculos.",
+          "after": "Segundo Ben Lamm, a equipe já coletou amostras celulares de cães de trabalho militares para clonagem planejada. As primeiras intervenções genéticas teriam como alvo o risco de doenças hereditárias.",
+          "note": "A edição separa as amostras que, segundo o relato, já foram coletadas dos procedimentos apenas propostos para o futuro. Também atribui a afirmação e evita apresentar uma intenção como resultado alcançado.",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "A Warhound combina genética, treinamento e equipamentos em um único cão. Pergunto-me se alguém conseguirá identificar qual parte funcionou.",
+          "after": "Testar os efeitos das intervenções genéticas exigiria comparações controladas: animais treinados em programas comparáveis e acompanhados quanto a desfechos de saúde. A Warhound não publicou essas evidências.",
+          "note": "A pergunta retórica se transforma em um requisito verificável que especifica a comparação, as variáveis relevantes e as evidências ausentes. Trata-se de edição substantiva, não cosmética.",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Preocupo-me ainda mais com o que acontecerá aos próprios cães. Relatórios de missões concluídas dirão pouco. Quero saber como vivem do nascimento à aposentadoria.",
+          "after": "A empresa promete cuidados durante toda a vida dos animais, inclusive após o serviço. Avaliar essa promessa exigirá dados futuros sobre lesões, saúde e longevidade. Esses dados ainda não existem.",
+          "note": "A reação pessoal é reformulada como uma questão de evidência: o que a empresa promete e quais informações permitiriam avaliar suas alegações de bem-estar animal.",
+          "source": "/en/articles/warhound"
+        },
+        {
           "type": "h2",
-          "text": "Método e avaliação"
+          "text": "O que contém a primeira versão da ferramenta"
         },
         {
           "type": "p",
-          "text": "A ferramenta identifica problemas, explica suas consequências e mostra o antes e depois das mudanças substanciais. Não inventa experiências, citações ou números; verifica nomes, datas, links e fontes. Notas de voz e exemplos de escrita ajudam a preservar a autoria. A versão 1.1 contém doze técnicas e dois modos: editar rascunhos ou preparar textos a partir de notas. Para testar sua utilidade, seria preciso comparar versões, tempo de edição, erros factuais e avaliações cegas de leitores. Ainda não há avaliação independente."
+          "text": "Comecei pela intervenção mínima. A ferramenta deve identificar um problema específico e explicar por que ele prejudica o texto. Se retirar uma palavra basta, não há motivo para reescrever um parágrafo inteiro. Toda edição substancial deve mostrar uma comparação entre antes e depois."
+        },
+        {
+          "type": "p",
+          "text": "O segundo princípio é a confiabilidade factual. O modelo não deve inventar experiências pessoais, estatísticas, citações ou detalhes apenas para soar convincente. Se o rascunho original carece de evidências de primeira mão, deve sinalizar a lacuna e pedir esclarecimentos. Nomes, datas, links e citações diretas precisam ser verificados separadamente. Se uma fonte estiver errada, o editor deve mostrar o problema ao autor, em vez de corrigi-lo silenciosamente."
+        },
+        {
+          "type": "p",
+          "text": "Uma lista de palavras proibidas não consegue recriar a voz de um escritor. Uma pessoa usa frases longas; outra escreve observações curtas. Na versão 1.1, acrescentei a possibilidade de trabalhar com notas de voz e exemplos da escrita do autor, para que o modelo ancorasse as revisões no material original."
+        },
+        {
+          "type": "h2",
+          "text": "Como testar se a ferramenta realmente ajuda"
+        },
+        {
+          "type": "p",
+          "text": "A versão 1.1 tem dois modos: editar um texto existente e preparar um artigo a partir de notas ou ditado do autor. Nenhum foi comparado de forma independente à edição convencional. Um experimento sensato pediria ao modelo que trabalhasse com o mesmo tema em vários formatos e preservaria cada rascunho."
+        },
+        {
+          "type": "p",
+          "text": "Depois mediríamos o tempo de edição e os erros factuais. Os leitores poderiam receber os resultados sem saber como foram produzidos e avaliar clareza, capacidade de persuasão e se a prosa parece vir de um autor identificável. Até que esse teste exista, não há base para afirmar que a ferramenta reduz o trabalho de edição ou aumenta a confiança do leitor."
+        },
+        {
+          "type": "p",
+          "text": "O arquivo da versão 1.1 contém doze técnicas de edição, instruções para trabalhar a partir de ditado, verificação de fontes e um protocolo para comparar resultados. Após os testes, as regras poderiam ser revisadas de acordo com aquelas que realmente economizam tempo e melhoram a escrita."
         },
         {
           "type": "resource",
           "kit": "LEIMAN LAB KIT 001",
           "label": "Baixar No AI Tone v1.1 (ZIP em russo)",
-          "text": "Doze técnicas, verificação de fontes e protocolo de comparação. A documentação está em russo.",
+          "text": "Ferramenta editorial em russo para revisar rascunhos e elaborar artigos a partir de notas originais: doze técnicas de edição, verificação de fontes e um protocolo de comparação. A avaliação independente ainda está pendente.",
           "file": "leiman-lab-kit-001-human-voice.zip",
           "format": "ZIP · RU",
           "note": "Doze técnicas, verificação de fontes e protocolo de comparação. A documentação está em russo."
@@ -889,7 +1249,7 @@
           "type": "EDITORIAL PRACTICE"
         }
       ],
-      "sourceNote": "Nota: adaptação editorial resumida; os seis exemplos completos estão na edição original. Estudos em inglês não demonstram que toda escrita de IA possa ser detectada.",
+      "sourceNote": "Os exemplos são traduções dos originais em russo. O arquivo para download continua em russo. Resultados de estudos específicos não demonstram que todos os textos escritos por IA possam ser detectados com segurança. Tradução assistida por IA; revisão por editor nativo pendente.",
       "updated": "2026-12-09"
     },
     "ja": {
