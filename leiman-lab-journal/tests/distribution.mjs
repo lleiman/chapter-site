@@ -66,6 +66,30 @@ const post=(page,headers={})=>fetch(origin+'/api/public/site-view',{
 const snapshot=async()=> (await (await fetch(origin+'/api/public/analytics')).json()).site;
 try{
   await start();
+  const {pilotSlugs}=await import('../international-intelligence.mjs');
+  const langs=['ru','en','es','pt-br','ja','hi','id'];
+  const routes=pilotSlugs.flatMap(slug=>langs.map(lang=>(lang==='ru'?'':'/'+lang)+'/articles/'+slug));
+  const sitemap=await (await fetch(origin+'/sitemap.xml')).text();
+  for(const route of routes){
+    const response=await fetch(origin+route);
+    assert.equal(response.status,200,route);
+    const html=await response.text();
+    assert.ok(html.includes('data-theme="paper"'),route+' PAPER');
+    assert.ok(html.includes('rel="canonical"')&&html.includes('property="og:title"'),route+' metadata');
+    assert.ok(sitemap.includes(route+'</loc>'),route+' sitemap');
+    const slug=route.split('/').at(-1);
+    for(const lang of langs){const alt=(lang==='ru'?'':'/'+lang)+'/articles/'+slug;assert.ok(html.includes(alt+'"'),route+' alternate '+lang)}
+    if(/^\/(es|pt-br|ja|hi|id)\//.test(route)&&slug==='human-voice'){
+      assert.equal((html.match(/class="edit-comparison"/g)||[]).length,6,route+' full comparisons');
+      assert.ok(html.includes('/files/leiman-lab-kit-001-human-voice.zip'));
+    }
+    if(['human-voice','seo-distribution-system'].includes(slug))assert.ok(!html.includes('<iframe src="/research/ai-index'),route+' no unrelated embed');
+  }
+  for(const route of ['/seo-radar','/en/seo-radar']){
+    const html=await (await fetch(origin+route)).text();
+    assert.ok(html.includes('DISTRIBUTION ATLAS')&&html.includes('sr-international-pages')&&html.includes('seo-placement'),route+' new modules');
+  }
+  assert.equal((await fetch(origin+'/api/admin/seo-radar/international')).status,401);
   assert.equal((await post('/')).status,200);
   assert.equal((await post('/')).status,200);
   assert.equal((await post('/opportunities',{'User-Agent':'Googlebot'})).status,200);
@@ -155,3 +179,40 @@ try{
   assert.equal(research.persistGrowth(null,{entries:[],queries:[],candidates:[]},events),null);
 }finally{rmSync(scratch,{recursive:true,force:true});}
 console.log('campaigns, search periods, confirmation deduplication, AI evidence and weekly growth report passed');
+
+// International experiment: full block parity, attribution and independent country/locale dimensions.
+{
+ const {atlas,internationalSummary}=await import('../international-intelligence.mjs');
+ for(const [file,count] of [['003-human-voice.json',33],['901-seo-distribution-system.json',18]]){
+   const a=JSON.parse(readFileSync(new URL('../content/'+file,import.meta.url),'utf8')),en=a.translations.en;
+   for(const lang of ['es','pt-br','ja','hi','id']){
+     const ed=a.translations[lang];assert.equal(ed.paragraphs.length,count);
+     assert.deepEqual(ed.paragraphs.map(b=>b.type),en.paragraphs.map(b=>b.type));
+     assert.deepEqual(ed.sources.map(s=>s.url),en.sources.map(s=>s.url));
+     for(const b of ed.paragraphs.filter(b=>b.type==='comparison'))assert.ok(b.before&&b.after&&b.note);
+   }
+ }
+ assert.equal(atlas.platforms.length,new Set(atlas.platforms.map(p=>p.id)).size);
+ for(const p of atlas.platforms){
+   assert.equal(sourceName(p.id),p.id);
+   const link=new URL(distributionLink('/ja/articles/human-voice',p.id,'human-voice','test-post-01'));
+   assert.equal(link.searchParams.get('utm_source'),p.id);assert.equal(link.searchParams.get('utm_content'),'test-post-01');
+   assert.equal(p.publicationStatus,'not-published');
+ }
+ assert.equal(referrerSource('www.tabnews.com.br'),'tabnews');
+ assert.equal(referrerSource('not-tabnews.com.br'),'other');
+ const url='https://leimanlab.com/ja/articles/human-voice',es='https://leimanlab.com/es/articles/human-voice';
+ const raw={window:{startDate:'2026-12-01',endDate:'2026-12-30'},dailyPageCountry:{rows:[
+   {keys:['2026-12-02',url,'bra'],clicks:1,impressions:10,position:2},
+   {keys:['2026-12-03',url,'bra'],clicks:2,impressions:30,position:6},
+   {keys:['2026-12-03',es,'jpn'],clicks:0,impressions:5,position:10},
+   {keys:['2026-12-03','https://leimanlab.com/about','jpn'],clicks:50,impressions:100,position:1}
+ ],limitReached:false},countryQuery:{rows:[],limitReached:false}};
+ const data=internationalSummary(raw,[{url,index:{status:{verdict:'PASS'}}},{url:es}],{between:()=>({startedAt:'2026-12-25T00:00:00Z',rows:[{page:'/ja/articles/human-voice',events:{article_view:4}}]})},Date.parse('2027-01-01T01:00:00Z'));
+ const ja=data.languages.find(x=>x.lang==='ja');assert.equal(ja.gsc.impressions,40);assert.equal(ja.gsc.position,5);assert.equal(ja.gsc.ctr,3/40);assert.equal(ja.site.article_view,4);assert.equal(ja.pass,1);
+ assert.equal(data.countries.find(x=>x.country==='bra').lang,'ja','country and page language must be independent');
+ assert.equal(data.languages.find(x=>x.lang==='hi').gsc,null);assert.equal(data.siteWindow.complete,false);
+ assert.equal(data.pages.find(x=>x.url===url).gsc.impressions,40);
+ assert.equal(internationalSummary(null,[],null).window,null);
+}
+console.log('international translations, channel attribution, country/locale separation passed');
