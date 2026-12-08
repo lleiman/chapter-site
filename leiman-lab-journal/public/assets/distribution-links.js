@@ -1,6 +1,7 @@
 export const distributionMedia = Object.freeze({
   vc:'referral',telegram:'messenger',instagram:'social',linkedin:'social',reddit:'social',
   substack:'email',newsletter:'email',medium:'referral',researchgate:'referral',external:'referral',
+  "hacker-news":'referral',"product-hunt":'referral',"dev":'referral',"indie-hackers":'referral',"gumroad":'referral',"note":'referral',"zenn":'referral',"qiita":'referral',"tabnews":'referral',"imasters":'referral',"hotmart":'referral',"forobeta":'referral',"platzi":'referral',"analytics-vidhya":'referral',"geeksforgeeks":'referral',"yourstory":'referral',"kompasiana":'referral',"idn-times":'referral',"karyakarsa":'referral',
 });
 export const distributionOrigin = 'https://leimanlab.com';
 export const placementKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
