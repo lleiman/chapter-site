@@ -77,9 +77,20 @@ try{
   assert.equal((await post('/',{'Content-Type':'text/plain'})).status,415);
   assert.equal((await snapshot()).views,1);
   assert.equal((await snapshot()).sources.vc,1);
+  const confirm=async(password)=>{
+    const response=await fetch(origin+'/api/admin/seo-radar/confirmation',{
+      method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Admin-Password':password},
+      body:JSON.stringify({event:'subscription_confirmed',provider:'fixture',reference:'receipt-01',verified:true}),
+    });
+    return [response.status,await response.json()];
+  };
+  assert.equal((await confirm('wrong'))[0],401);
+  assert.deepEqual(await confirm('distribution-test'),[201,{ok:true,created:true}]);
+  assert.deepEqual(await confirm('distribution-test'),[200,{ok:true,created:false}]);
   await stop();
   await start();
   assert.equal((await snapshot()).views,1,'stored site visit survives a server restart');
+  assert.deepEqual(await confirm('distribution-test'),[200,{ok:true,created:false}]);
 }finally{
   if(child)await stop();
   rmSync(temp,{recursive:true,force:true});
@@ -122,8 +133,9 @@ try{
   assert.equal(windows[0].channels[0].goals,2);
   assert.equal(distributionWindows([post],events,now)[0].posts.length,0);
   const comparisons=searchComparisons({coverage:{startDate:'2026-06-11',endDate:'2026-12-07'},
-    rows:[{date:'2026-12-07',clicks:3,impressions:100,ctr:0.03,position:9},{date:'2026-12-06',clicks:1,impressions:10,ctr:0.1,position:2}]});
+    rows:[{date:'2026-11-24',clicks:1,impressions:10,ctr:0.1,position:2},{date:'2026-12-07',clicks:3,impressions:100,ctr:0.03,position:9},{date:'2026-12-06',clicks:1,impressions:10,ctr:0.1,position:2}]});
   assert.deepEqual(comparisons.map(x=>x.days),[7,30,90]);assert.equal(comparisons[0].current.clicks,4);
+  assert.equal(comparisons[2].previous.impressions,null);
   assert.equal(comparisons[0].current.ctr,4/110);assert.equal(comparisons[0].current.position,920/110);
   const query={query:'example intent',impressions:100,clicks:1,ctr:.01,position:6};
   const signals=editorialSignals({queries:[query],entries:[{url:live+page,current:query,cluster:'AI Index',queries:[query]}]});

@@ -146,7 +146,8 @@ function loadArticles() {
   for (const [slug, base] of gitArticles) {
     const edited = readJson(overrideFile(slug));
     const merged = edited ? { ...base, ...edited, translations: { ...(base.translations || {}), ...(edited.translations || {}) }, slug } : base;
-    const a=applyResearchUpdate(merged);
+    const updated=applyResearchUpdate(merged);
+    const a=Array.isArray(updated.sources)?updated:{...updated,sources:[]};
     articles.push(a); articleBySlug.set(slug, a);
   }
   articles.sort((a, b) => b.date.localeCompare(a.date));

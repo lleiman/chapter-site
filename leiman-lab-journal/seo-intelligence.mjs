@@ -36,12 +36,15 @@ export function buildIntelligence(snapshot, inventory, inspection, attribution) 
 const dayMs = 86_400_000;
 export function searchComparisons(history) {
   if (!history?.coverage?.endDate || !history?.coverage?.startDate) return [];
+  const dates=history.rows.filter(validMetric).map(r=>r.date).sort();
+  // Coverage of the API request alone does not establish that data existed before the first observed date.
+  const firstObserved=dates[0];
   const end = Date.parse(history.coverage.endDate+'T00:00:00Z');
   const date = offset => new Date(end-offset*dayMs).toISOString().slice(0,10);
   const period = (days,offset) => {
     const startDate=date(offset+days-1), endDate=date(offset);
     const rows=history.rows.filter(r=>r.date>=startDate&&r.date<=endDate&&validMetric(r));
-    const complete=startDate>=history.coverage.startDate;
+    const complete=Boolean(firstObserved&&startDate>=history.coverage.startDate&&startDate>=firstObserved);
     const clicks=rows.reduce((n,r)=>n+r.clicks,0), impressions=rows.reduce((n,r)=>n+r.impressions,0);
     const observedDays=rows.length;
     const position=impressions?rows.reduce((n,r)=>n+r.position*r.impressions,0)/impressions:null;

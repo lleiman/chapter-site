@@ -50,6 +50,10 @@ async function main() {
     assert.equal(legacy.headers.get('content-type'), 'image/png');
     console.log('✓ legacy', `/og/${slug}.png`);
   }
+  const archive=await get('/articles/null-protocol-zero-record');
+  assert.equal(archive.status,200,'the archived edition without sources must render');
+  assert.match(await archive.text(),/0 LINKS/);
+  assert.equal((await get('/health')).status,200,'rendering the archived edition must not stop the server');
   const p404 = await get('/articles/no-such-article');
   assert.equal(p404.status, 404);
   console.log('✓ 404 handling');
