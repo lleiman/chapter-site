@@ -31,6 +31,7 @@ import { indexNowKey, indexNowKeyPath, submitIndexNow } from './indexnow.mjs';
 import { buildIntelligence, searchComparisons } from './seo-intelligence.mjs';
 import { createSeoResearch, diagnose } from './seo-research.mjs';
 import { runTechnicalAudit } from './seo-technical.mjs';
+import { atlasHtml, internationalSummary } from './international-intelligence.mjs';
 import {localeNames,localeUI,localeOG,localeKeys,localeTag,articlePath,hasLocale,articleAlternates,isResearchArticle,applyResearchUpdate} from './research-locales.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -102,6 +103,7 @@ const SITE_FILE = path.join(DATA_DIR, 'site.json');
 const SEARCH_HISTORY_FILE = path.join(DATA_DIR, 'seo-search-history.json');
 const INDEXNOW_FILE = path.join(DATA_DIR, 'seo-indexnow.json');
 const INTELLIGENCE_FILE = path.join(DATA_DIR,'seo-intelligence.json');
+const INTERNATIONAL_FILE = path.join(DATA_DIR,'seo-international.json');
 const INSPECTION_FILE = path.join(DATA_DIR,'seo-inspection-map.json');
 const SEO_JOURNAL_FILE = path.join(DATA_DIR,'seo-activity.json');
 const seoResearch = createSeoResearch(DATA_DIR,{origin:PUBLIC_ORIGIN});
@@ -856,7 +858,11 @@ async function adminApi(req, res, pathname) {
   if (pathname === '/api/admin/seo-radar/research' && req.method === 'GET') {
     const intelligence=buildIntelligence(readJson(INTELLIGENCE_FILE),seoInventory(),readJson(INSPECTION_FILE),seoAttribution());
     const campaigns=published().flatMap(a=>(engagement.stats(a.slug).utm||[]).map(r=>({slug:a.slug,tag:r.tag,views:r.views,reads:r.reads})));
-    return sendJson(res,200,{...seoResearch.getWorkspace(intelligence,campaigns,readJson(SEARCH_HISTORY_FILE),engagement.conversions),technical:readJson(SEO_TECH_FILE)});
+    return sendJson(res,200,{...seoResearch.getWorkspace(intelligence,campaigns,readJson(SEARCH_HISTORY_FILE),engagement.conversions),technical:readJson(SEO_TECH_FILE),international:internationalSummary(readJson(INTERNATIONAL_FILE),intelligence.entries,engagement.conversions)});
+  }
+  if (pathname === '/api/admin/seo-radar/international' && req.method === 'GET') {
+    const snapshot=readJson(INTERNATIONAL_FILE);
+    return sendJson(res,snapshot?200:404,snapshot||{error:'International snapshot pending'});
   }
   if (pathname === '/api/admin/seo-radar/research' && req.method === 'POST') {
     if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
@@ -1069,6 +1075,19 @@ function seoAttribution() {
   }
   return [...groups.values()].sort((a,b)=>b.views-a.views);
 }
+async function collectInternational(){
+  const day=new Date(Date.now()-3600000).toISOString().slice(0,10);
+  if(readJson(INTERNATIONAL_FILE)?.collectionDay===day)return;
+  const data=await searchConsole.international();
+  const snapshot={...data,collectionDay:day};
+  const dir=path.join(DATA_DIR,'seo-international');
+  mkdirSync(dir,{recursive:true});
+  writeJson(path.join(dir,day+'.json'),snapshot);
+  writeJson(INTERNATIONAL_FILE,snapshot);
+  const files=readdirSync(dir).filter(n=>/^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort();
+  for(const name of files.slice(0,Math.max(0,files.length-400)))unlinkSync(path.join(dir,name));
+  console.log('[SEO Radar] International snapshot saved ('+data.dailyPageCountry.rows.length+' date/page/country rows, '+(data.countryQuery?.rows.length??'unavailable')+' country/query rows)');
+}
 async function collectIntelligence() {
   const day=new Date(Date.now()-3600000).toISOString().slice(0,10);
   const prev=readJson(INTELLIGENCE_FILE);
@@ -1202,7 +1221,7 @@ function startSeoMaintenance() {
     running = true;
     try {
       const tasks = [['IndexNow', notifyIndexNow()],['Technical audit',collectTechnicalAudit()]];
-      if (SEARCH_CONSOLE_CREDENTIALS) tasks.push(['Search history', collectSearchHistory()],['Search intelligence', collectIntelligence()],['Index map',collectInspectionMap()]);
+      if (SEARCH_CONSOLE_CREDENTIALS) tasks.push(['Search history', collectSearchHistory()],['Search intelligence', collectIntelligence()],['International intelligence',collectInternational()],['Index map',collectInspectionMap()]);
       await Promise.all(tasks.map(([name, task]) => task.catch(error => {
         const reason = error.code || (name === 'IndexNow' && /^IndexNow HTTP \d+$/.test(error.message) ? error.message : 'request failed');
         console.warn(`[SEO Radar] ${name}: ${reason}`);
@@ -1464,7 +1483,7 @@ const server = http.createServer((req,res)=>{
   }
   if(/^\/(?:en\/)?seo-radar\/?$/.test(pathname)){
     const lang=pathname.startsWith('/en/')?'en':'ru',en=lang==='en',prefix=en?'/en':'';
-    const template=readFileSync(path.join(PUBLIC,'assets','seo-radar-'+lang+'.html'),'utf8').replace('<!--SEO_ACTIVITY_ROWS-->',seoActivityHtml(lang));
+    const template=readFileSync(path.join(PUBLIC,'assets','seo-radar-'+lang+'.html'),'utf8').replace('<!--SEO_ACTIVITY_ROWS-->',seoActivityHtml(lang)).replace('<!--DISTRIBUTION_ATLAS-->',atlasHtml(lang));
     return write(res,200,page({lang,alternates:[{lang:'ru',href:origin+'/seo-radar'},{lang:'en',href:origin+'/en/seo-radar'}],content:template,title:en?'SEO & Distribution Radar — Leiman Lab':'SEO Radar: индексация, видимость и дистрибуция — Leiman Lab',description:en?'Open SEO research dashboard: technical checks, distribution metrics, search visibility and documented experiments.':'Открытый радар SEO: технический аудит, дистрибуция, поисковая видимость и измеримые эксперименты.',canonical:origin+prefix+'/seo-radar',cover:origin+socialCover(articleBySlug.get('seo-distribution-system')),extraStylesheet:'/assets/seo-radar.css',bodyData:' data-page="seo-radar"'}),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
   if(pathname==='/analytics'||pathname==='/analytics/')return write(res,200,analyticsView(origin),'text/html; charset=utf-8',{'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
