@@ -29,3 +29,6 @@ Before editing the LOCAL AI series, its tools, data or benchmarks, read `docs/LO
 
 ## GENERATIVE AUDIO series
 Before editing GENERATIVE AUDIO, read `docs/GENERATIVE_AUDIO_ROADMAP.md` and `docs/RESEARCH_KIT.md`. Maintain the RU/EN article, source evidence dates, downloadable skill versions, online/offline tool parity and clearly labelled audio examples. Do not label unverified prompt reconstructions as actual generation logs.
+
+## International publishing and distribution
+Read `docs/INTERNATIONAL_INTELLIGENCE.md` and `docs/DISTRIBUTION_RULES.md` before multilingual or external distribution work. Journal locale editions must be complete translations of the approved source, retaining all authored sections, examples, numbers, limitations, citations and resources. Abridged adaptations are for external platforms only and must not be passed off as full site editions. Clearly label machine-assisted translations and the actual language of downloadable assets. Verify platform policy, authoring rules, seller eligibility and actual publication before tracking results; never automate prohibited posting. Use the shared Distribution Atlas and UTM generator, not a second service. Keep country and URL locale independent.
