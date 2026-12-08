@@ -19,6 +19,7 @@ export function createSiteAnalytics(dataDir){
   d.views++;d.sources[source]=(d.sources[source]||0)+1;d.pages[page]=(d.pages[page]||0)+1;
   const days=Object.keys(state.days).sort();while(days.length>400)delete state.days[days.shift()];
   timer??=setTimeout(()=>{try{flush()}catch(e){console.error('site analytics save failed',e.message)}},1000);
+  return true;
  }
  return {record, snapshot(){
   const days=Object.entries(state.days).sort(([a],[b])=>a.localeCompare(b)).map(([date,d])=>({date,...d}));

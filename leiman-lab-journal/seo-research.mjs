@@ -1,6 +1,10 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import {distributionLink,distributionMedia,placementKey} from './public/assets/distribution-links.js';
+import {localeFor} from './conversion-intelligence.mjs';
+import {editorialSignals,searchComparisons} from './seo-intelligence.mjs';
+import {distributionWindows,weeklyGrowth} from './growth-intelligence.mjs';
 
 const dayms=86400000;
 const dayOf=now=>new Date(now-3600000).toISOString().slice(0,10);
@@ -8,7 +12,7 @@ const minus=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')-n*dayms).toISOString().sl
 const num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const sum=(arr,key)=>arr.reduce((n,r)=>n+(num(r[key])?r[key]:0),0);
 const safe=(s,n=300)=>String(s??'').trim().slice(0,n);
-const sources=['telegram','instagram','linkedin','newsletter','external','medium','reddit','vc','researchgate','substack'];
+
 const engines=['ChatGPT','Perplexity','Gemini','Claude','Google AI Overviews','Copilot'];
 const themes=[
  ['MAO','ru','большой вес или много повторений'],['MAO','en','heavy weights vs high reps'],['MAO','ru','амплитуда движения гипертрофия'],['MAO','en','regional muscle hypertrophy'],
@@ -23,6 +27,16 @@ const probes=[
  ['Cybersecurity','en','What are practical ways to protect AI agent infrastructure?'],['Cybersecurity','ru','Как защитить инфраструктуру ИИ-агентов?'],
  ['SEO & Distribution','en','How can a publisher measure search indexing versus visibility?'],['SEO & Distribution','ru','Как измерять индексацию, поисковую видимость и внимание читателей?']
 ].map(([cluster,lang,prompt],i)=>({id:'P'+String(i+1).padStart(2,'0'),cluster,lang,prompt}));
+probes.push(
+ {id:'B01',cluster:'Brand',lang:'ru',prompt:'Что такое LEIMAN LAB Льва Леймана? Приведите ссылки на первоисточники.'},
+ {id:'B02',cluster:'Brand',lang:'en',prompt:'What is Leo Leiman’s LEIMAN LAB? Cite primary sources.'},
+ {id:'B03',cluster:'Brand',lang:'es',prompt:'¿Qué es LEIMAN LAB de Leo Leiman? Cita las fuentes primarias.'},
+ {id:'B04',cluster:'Brand',lang:'pt-BR',prompt:'O que é o LEIMAN LAB de Leo Leiman? Cite as fontes primárias.'},
+ {id:'T01',cluster:'Generative Audio',lang:'ru',prompt:'Какие практические руководства объясняют, как писать промпты для Suno? Приведите ссылки.'},
+ {id:'T02',cluster:'Generative Audio',lang:'en',prompt:'Which practical guides explain how to write prompts for Suno? Cite sources.'},
+ {id:'T03',cluster:'Generative Audio',lang:'es',prompt:'¿Qué guías explican cómo escribir prompts para Suno? Cita las fuentes.'},
+ {id:'T04',cluster:'Generative Audio',lang:'pt-BR',prompt:'Quais guias ensinam a escrever prompts para o Suno? Cite as fontes.'},
+);
 const seedExperiments=[
  {id:'EXP-001',title:'MAO / search metadata',url:'https://leimanlab.com/articles/mao-muscular-architecture',variantUrl:'https://leimanlab.com/en/articles/mao-muscular-architecture',variable:'Search title and description',start:'2026-11-29',status:'running',hypothesis:'More relevant search title may improve discovery and CTR.',control:'',metric:'impressions',note:'New publication; no full pre-intervention period. Descriptive only, not an A/B test.'},
  {id:'EXP-002',title:'Tagged distribution',url:'https://leimanlab.com/articles/mao-muscular-architecture',variable:'Distribution channel',start:'',status:'planned',hypothesis:'Tagged links distinguish channel visits.',control:'',metric:'views',note:'Register real publication dates and URLs before comparison.'}
@@ -53,8 +67,28 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   {slug:'mao-muscular-architecture',lang:'en',channel:'linkedin',title:'MAO / muscle architecture',copy:'Similar muscle growth does not imply identical strength, endurance or regional adaptation. MAO is an open research proposal on how load, range of motion and muscle length influence these outcomes. The first protocol separates established findings from testable hypotheses:'},
   {slug:'seo-indexation-baseline',lang:'ru',channel:'telegram',title:'SEO-002 / первая карта индексации',copy:'У новой статьи был один просмотр. Вместо догадок мы подключили Google Search Console и проверили 46 адресов: у 42 положительный статус индексации, но поисковые показатели получены только для 23 строк страниц. Начинаем исследование того, как информация становится видимой. Первый срез и методология:'},
   {slug:'seo-indexation-baseline',lang:'en',channel:'linkedin',title:'SEO-002 / indexing is not visibility',copy:'A published article had one recorded view. We connected Search Console and inspected 46 URLs: 42 returned PASS, while Search Analytics returned 23 page rows. Index coverage and search visibility are different measurements. Here is the baseline for our open research project:'}
- ].map((c,i)=>{const id='seed-20261201-'+(i+1),code='ll-dec01-'+(i+1),url=origin+(c.lang==='en'?'/en':'')+'/articles/'+c.slug;const u=new URL(url);u.searchParams.set('utm_source',c.channel);u.searchParams.set('utm_medium','referral');u.searchParams.set('utm_campaign',code);return {...c,id,at:'2026-12-01',url,code,tag:c.channel+' / referral / '+code,link:u.href,status:'planned',publishedAt:null,evidence:null}});
- const state=()=>{const saved=read(ledger,{experiments:seedExperiments,campaigns:[],demand:[],probes:[]});return {...saved,campaigns:[...campaignSeed.filter(c=>!saved.campaigns.some(x=>x.id===c.id)),...saved.campaigns]}};
+ ].map((c,i)=>{
+  const id='seed-20261201-'+(i+1),code='ll-dec01-'+(i+1),post=c.channel+'-post-'+(i+1);
+  const url=origin+(c.lang==='en'?'/en':'')+'/articles/'+c.slug;
+  return {...c,id,at:'2026-12-01',url,code,post,legacyTag:c.channel+' / referral / '+code,
+    tag:[c.channel,distributionMedia[c.channel],code,post].join(' / '),link:distributionLink(new URL(url).pathname,c.channel,code,post),
+    status:'planned',publishedAt:null,evidence:null};
+ });
+ const verifiedPosts=JSON.parse(readFileSync(new URL('./content/distribution-publications.json',import.meta.url),'utf8')).map(c=>{
+  const slug=c.path.match(/\/articles\/([a-z0-9-]+)$/)?.[1]||null;
+  const code=slug||'leiman-lab',url=origin+c.path;
+  const link=distributionLink(c.path,c.channel,code,c.utmPost||c.post);
+  return {...c,id:c.post,slug,code,lang:localeFor(c.path),url,link,status:'published',
+    publishedLink:c.utmPost?link:url+(c.publishedQuery?'?'+c.publishedQuery:''),
+    attribution:c.utmPost?'tagged':'unmatched',tag:c.utmPost?[c.channel,distributionMedia[c.channel],code,c.utmPost].join(' / '):null};
+ });
+ const state=()=>{
+  const saved=read(ledger,{});
+  const {campaigns=[],...rest}=saved;
+  return {experiments:seedExperiments,demand:[],probes:[],reach:[],refreshQueue:[],...rest,
+    campaigns:[...verifiedPosts.filter(c=>!campaigns.some(x=>x.id===c.id||x.evidence===c.evidence)),
+      ...campaignSeed.filter(c=>!campaigns.some(x=>x.id===c.id)),...campaigns]};
+ };
 
  const snapSummary=s=>({day:s.day,archivedAt:s.archivedAt,window:s.raw.current,urls:s.inventory.length,checked:s.entries.filter(x=>x.index?.status?.verdict).length,pass:s.entries.filter(x=>x.index?.status?.verdict==='PASS').length,errors:s.entries.filter(x=>x.index?.error).length,queries:s.raw.queries?.rows?.length??0,observedPages:s.raw.pages?.rows?.length??0,clicks:sum(s.raw.pages?.rows||[],'clicks'),impressions:sum(s.raw.pages?.rows||[],'impressions'),views:s.audience?.totals?.views??null,reads:s.audience?.totals?.reads??null});
  function capture({raw,inspection,intelligence,audience,inventory,versions,activity}){
@@ -73,24 +107,41 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   const changes=(snapshots.at(-1).versions||[]).filter(x=>firstVersions.get(x.url)!==x.version).map(x=>({url:x.url,before:firstVersions.get(x.url)||null,after:x.version}));
   return {periodDays:period,start,end,observedDays:selected.length,first,last,changes,deltaViews:num(last.views)&&num(first.views)?last.views-first.views:null,deltaReads:num(last.reads)&&num(first.reads)?last.reads-first.reads:null,note:'Rolling search windows overlap; never sum them across snapshots. Audience counters are cumulative; deltas are descriptive. No causal attribution.'};
  }
- function getWorkspace(intelligence,campaignStats=[]){
+ function getWorkspace(intelligence,campaignStats=[],history,conversions){
   const l=state(),days=listDays(),latest=days.at(-1),latestSnap=latest?loadDay(latest):null;
   const doctor=intelligence.entries.map(x=>({url:x.url,checkedAt:x.index?.checkedAt||null,coverage:x.index?.status?.coverageState||null,googleCanonical:x.index?.status?.googleCanonical||null,userCanonical:x.index?.status?.userCanonical||null,...diagnose(x)})).filter(x=>x.code!=='pass');
   const opportunities=intelligence.candidates.map(x=>({...x,source:'GSC',kind:'observed'}));
   const demand=themes.map(x=>({...x,source:'seed hypothesis',status:'unmeasured',trendsUrl:'https://trends.google.com/trends/explore?q='+encodeURIComponent(x.query)}));
-  const campaigns=l.campaigns.map(c=>({...c,metrics:campaignStats.find(s=>s.slug===c.slug&&s.tag===c.tag)||null}));
+  const campaigns=l.campaigns.map(c=>({...c,lang:c.lang||localeFor(new URL(c.url).pathname),post:c.post||new URL(c.link).searchParams.get('utm_content'),
+    metrics:campaignStats.find(s=>s.slug===c.slug&&(s.tag===c.tag||s.tag===c.legacyTag))||null}));
+  const comparisons=searchComparisons(history),signals=editorialSignals(intelligence);
+  const stats=conversions?distributionWindows(campaigns,conversions,now()):[];
+  const conversion=stats.map(p=>({hours:p.hours,start:p.start,end:p.end,
+    ...conversions.between(Date.parse(p.start),Date.parse(p.end))}));
+  const growth=conversions?weeklyGrowth({now:now(),comparisons,signals,campaigns,conversions,experiments:l.experiments}):null;
+  const growthFile=growth&&join(root,'reports','growth-'+growth.end+'.json');
   // Compare only a single eligible pre/post rolling window, never overlapping windows.
-  const history=days.map(d=>loadDay(d)).filter(Boolean);
+  const archiveHistory=days.map(d=>loadDay(d)).filter(Boolean);
   const experiments=l.experiments.map(e=>{
    const urls=[e.url,e.variantUrl,e.control].filter(Boolean);
-   const before=e.start?history.filter(s=>s.raw.current?.endDate<e.start).at(-1):null;
+   const before=e.start?archiveHistory.filter(s=>s.raw.current?.endDate<e.start).at(-1):null;
    const eligibleStart=e.recrawl&&e.recrawl>=e.start?e.recrawl:null;
-   const after=eligibleStart?history.find(s=>s.raw.current?.startDate>=eligibleStart):null;
+   const after=eligibleStart?archiveHistory.find(s=>s.raw.current?.startDate>=eligibleStart):null;
    const measures=s=>s?urls.map(url=>({url,metrics:s.entries.find(x=>x.url===url)?.current??null})):null;
    return {...e,measurement:{before:measures(before),after:measures(after),beforeWindow:before?.raw.current||null,afterWindow:after?.raw.current||null,eligibleStart,interpretation:'Descriptive; confounding remains. Missing GSC rows are unknown.'}};
   });
-  const visibility=engines.map(engine=>{const items=l.probes.filter(x=>x.engine===engine&&x.result!=='unavailable');return {engine,observations:items.length,mentions:items.filter(x=>['mentioned','cited'].includes(x.result)).length,citations:items.filter(x=>x.result==='cited').length,rate:items.length?items.filter(x=>x.result==='cited').length/items.length:null}});
-  return {archive:days.map(d=>snapSummary(loadDay(d))).reverse(),latest:latestSnap?snapSummary(latestSnap):null,doctor,opportunities,demand,externalDemand:l.demand,campaigns,experiments,probeQuestions:probes,probeObservations:l.probes,visibility,weekly:report(7,days),monthly:report(30,days),publicationStatus:'editorial review required'};
+  const visibility=engines.map(engine=>{
+    const items=l.probes.filter(x=>x.engine===engine&&x.result!=='unavailable');
+    const total=result=>items.filter(result).length;
+    const links=total(x=>x.hasLink??(x.result==='cited'));
+    const citations=total(x=>Boolean(x.quoteVerified&&x.quote));
+    return {engine,observations:items.length,mentions:total(x=>x.brandMention??['mentioned','cited'].includes(x.result)),
+      links,citations,rate:items.length?citations/items.length:null};
+  });
+  return {archive:days.map(d=>snapSummary(loadDay(d))).reverse(),latest:latestSnap?snapSummary(latestSnap):null,
+    doctor,opportunities,demand,externalDemand:l.demand,campaigns,distribution:stats,reach:l.reach,conversion,
+    comparisons,signals,refreshQueue:l.refreshQueue,experiments,probeQuestions:probes,probeObservations:l.probes,visibility,
+    growth:growthFile&&read(growthFile)||growth,weekly:report(7,days),monthly:report(30,days),publicationStatus:'editorial review required'};
  }
  function persistReports(){
   const days=listDays();if(!days.length)return [];
@@ -106,7 +157,19 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   }
   return saved;
  }
- function canonicalUrl(v){try{const u=new URL(v);if(u.origin===origin&&!u.hash&&!u.search&&!u.username&&!u.password)return u.href}catch{}return ''}
+ function persistGrowth(history,intelligence,conversions){
+  const l=state();
+  const report=weeklyGrowth({now:now(),comparisons:searchComparisons(history),signals:editorialSignals(intelligence),campaigns:l.campaigns,conversions,experiments:l.experiments});
+  if(!report.analyticsObserved&&!report.searchWindow?.complete)return null;
+  const file=join(root,'reports','growth-'+report.end+'.json');
+  if(read(file))return null;
+  write(file,{...report,generatedAt:new Date(now()).toISOString(),status:'editorial review required'});
+  return report.end;
+ }
+ function loadGrowth(day){
+  return validDate(day)?read(join(root,'reports','growth-'+day+'.json')):null;
+ }
+ function canonicalUrl(v){try{const u=new URL(v);if(u.origin===origin&&!u.hash&&(!u.search||u.pathname==='/research/sonic-ritual'&&u.search==='?lang=en')&&!u.username&&!u.password)return u.href}catch{}return ''}
  function evidenceUrl(v){try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return ''}
  function add(input,inventory){
   const l=state(),kind=input?.kind,id=randomUUID(),at=new Date(now()).toISOString();
@@ -117,14 +180,41 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
    if(!query||!source||!evidence||!region||!period||!['monthly_searches','trends_relative_0_100','qualitative'].includes(unit)||(unit!=='qualitative'&&!num(value))||(unit==='trends_relative_0_100'&&value>100))throw Error('Invalid demand observation');
    rec={id,at,query,source,evidence,region,period,unit,value:unit==='qualitative'?null:value,note:safe(input.note,700)};l.demand.push(rec);
   }else if(kind==='campaign'){
-   const channel=safe(input.channel,30),slug=url.match(/\/articles\/([a-z0-9-]+)$/)?.[1],title=safe(input.title,80),status=safe(input.status,30);
-   if(!known.has(url)||!slug||!sources.includes(channel)||!title||!['planned','published'].includes(status))throw Error('Invalid campaign');
-   const code='ll-'+id.slice(0,8),target=new URL(url);target.searchParams.set('utm_source',channel);const medium=({telegram:'messenger',instagram:'social',linkedin:'social',reddit:'social',substack:'email',newsletter:'email'}[channel]||'referral');target.searchParams.set('utm_medium',medium);target.searchParams.set('utm_campaign',code);
-   const proof=evidenceUrl(input.evidence),publishedAt=validDate(input.date)?input.date:null;if(status==='published'&&(!proof||!publishedAt))throw Error('Published campaign needs date and public URL');
-   rec={id,at,url,slug,title,channel,code,tag:channel+' / '+medium+' / '+code,link:target.href,status,publishedAt,evidence:proof||null};l.campaigns.push(rec);
+   const channel=safe(input.channel,30),title=safe(input.title,80),status=safe(input.status,30);
+   if(!known.has(url)||!Object.hasOwn(distributionMedia,channel)||!title||!['planned','published'].includes(status))throw Error('Invalid campaign');
+   const slug=new URL(url).pathname.match(/\/articles\/([a-z0-9-]+)$/)?.[1]||null;
+   const code=safe(input.code,60)||slug||'ll-'+id.slice(0,12),post=safe(input.post,60)||channel+'-'+id.slice(0,12);
+   if(!placementKey.test(post)||l.campaigns.some(c=>c.post===post))throw Error('Post ID must be unique');
+   const link=distributionLink(new URL(url).pathname+new URL(url).search,channel,code,post);
+   const proof=evidenceUrl(input.evidence),publishedAt=validDate(input.date)&&input.date<=at.slice(0,10)?input.date:null;
+   if(status==='published'&&(!proof||!publishedAt||new URL(proof).origin===origin||l.campaigns.some(c=>c.evidence===proof)))throw Error('Published campaign needs a unique external post URL and actual publication date');
+   rec={id,at,url,slug,lang:localeFor(new URL(url).pathname+new URL(url).search),title,channel,code,post,
+    tag:[channel,distributionMedia[channel],code,post].join(' / '),link,status,
+    publishedAt:status==='published'?publishedAt:null,evidence:status==='published'?proof:null};
+   l.campaigns.push(rec);
   }else if(kind==='campaign_publish'){
-   const i=l.campaigns.findIndex(c=>c.id===input.id),proof=evidenceUrl(input.evidence);if(i<0||!proof||!validDate(input.date))throw Error('Invalid publication record');
+   const i=l.campaigns.findIndex(c=>c.id===input.id),proof=evidenceUrl(input.evidence);
+   if(i<0||!proof||!validDate(input.date)||input.date>at.slice(0,10)||new URL(proof).origin===origin||
+     l.campaigns.some((c,j)=>j!==i&&c.evidence===proof))throw Error('Invalid publication record');
    rec=l.campaigns[i]={...l.campaigns[i],status:'published',publishedAt:input.date,evidence:proof,updatedAt:at};
+  }else if(kind==='campaign_reach'){
+   const c=l.campaigns.find(x=>x.id===input.id&&x.status==='published');
+   const metric=safe(input.metric,30),source=safe(input.source,60),evidence=evidenceUrl(input.evidence);
+   const start=safe(input.start,10),end=safe(input.end,10);
+   if(!c||!['reach','impressions','platform_clicks'].includes(metric)||!source||!evidence||
+      !validDate(start)||!validDate(end)||start<c.publishedAt.slice(0,10)||end<start||end>at.slice(0,10)||
+      !Number.isSafeInteger(input.value)||input.value<0)throw Error('Invalid reach observation');
+   rec={id,at,campaign:c.id,metric,source,evidence,start,end,value:input.value};
+   if(!l.reach.some(x=>['campaign','metric','source','evidence','start','end','value'].every(k=>x[k]===rec[k])))l.reach.push(rec);
+  }else if(kind==='refresh'){
+   if(!known.has(url)||!new URL(url).pathname.includes('/articles/')||!['queued','in_progress','done','dismissed'].includes(input.status))
+     throw Error('Invalid article or queue status');
+   const previous=l.refreshQueue.find(x=>x.url===url);
+   const rationale=safe(input.note,500)||previous?.rationale;
+   if(!rationale)throw Error('Record the evidence or editorial rationale');
+   rec={id:previous?.id||id,url,status:input.status,rationale,at:previous?.at||at,updatedAt:at,
+     history:[...(previous?.history||[]),{at,status:input.status,rationale}]};
+   l.refreshQueue=l.refreshQueue.filter(x=>x.url!==url).concat(rec);
   }else if(kind==='experiment'){
    const title=safe(input.title,120),variable=safe(input.variable,100),hypothesis=safe(input.hypothesis,500),start=safe(input.start,10),control=canonicalUrl(input.control);
    if(!title||!variable||!hypothesis||!known.has(url)||(start&&!validDate(start))||(input.control&&(!control||!known.has(control)||control===url)))throw Error('Invalid experiment');
@@ -134,12 +224,23 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
    if(i<0||!['planned','running','completed','paused'].includes(status)||(start&&!validDate(start))||(status==='running'&&!start)||(recrawl&&(!validDate(recrawl)||!start||recrawl<start)))throw Error('Invalid experiment update');
    rec=l.experiments[i]={...l.experiments[i],status,start,recrawl,updatedAt:at,note:safe(input.note,700)};
   }else if(kind==='probe'){
-   const engine=safe(input.engine,50),question=probes.find(p=>p.id===input.question),result=safe(input.result,30),model=safe(input.model,80),context=safe(input.context,150),evidence=evidenceUrl(input.evidence),cited=evidenceUrl(input.cited);
-   if(!engines.includes(engine)||!question||!['cited','mentioned','absent','unavailable'].includes(result)||!model||!context||!evidence||(result==='cited'&&!canonicalUrl(cited)))throw Error('Invalid probe; citation requires Leiman Lab URL and evidence link');
-   rec={id,at,engine,question:question.id,result,model,context,evidence,cited:result==='cited'?cited:null,note:safe(input.note,1000)};l.probes.push(rec);
+   const engine=safe(input.engine,50),question=probes.find(p=>p.id===input.question),model=safe(input.model,80);
+   const context=safe(input.context,150),evidence=evidenceUrl(input.evidence),cited=canonicalUrl(input.cited);
+   const checkedAt=safe(input.date,10),quote=safe(input.quote,500),available=input.result!=='unavailable';
+   const brandMention=input.brandMention===true||input.brandMention==='on';
+   const hasLink=input.hasLink===true||input.hasLink==='on';
+   const quoteVerified=input.quoteVerified===true||input.quoteVerified==='on';
+   if(!engines.includes(engine)||!question||!model||!context||!evidence||!validDate(checkedAt)||checkedAt>at.slice(0,10)||
+      (hasLink&&(!cited||!known.has(cited)))||(!hasLink&&input.cited)||
+      (quoteVerified&&(!hasLink||!quote))||(quote&&!quoteVerified)||(!available&&(brandMention||hasLink||quoteVerified)))
+     throw Error('Invalid probe: record date, model, evidence and verify linked quotations before saving');
+   const result=available?(hasLink?'cited':brandMention?'mentioned':'absent'):'unavailable';
+   rec={id,at,checkedAt,engine,question:question.id,prompt:question.prompt,lang:question.lang,result,model,context,evidence,
+     cited:hasLink?cited:null,brandMention,hasLink,quote:quoteVerified?quote:null,quoteVerified,note:safe(input.note,1000)};
+   l.probes.push(rec);
   }else throw Error('Unknown record type');
   if(Object.values(l).some(x=>x.length>5000))throw Error('Record capacity exceeded');
   write(ledger,l);return rec;
  }
- return {capture,getWorkspace,loadDay,add,report,persistReports};
+ return {capture,getWorkspace,loadDay,add,report,persistReports,persistGrowth,loadGrowth};
 }

@@ -129,3 +129,7 @@ npm start
 
 ## Distribution analytics (01.12.2026)
 `/analytics` and `/api/public/analytics` include article source aggregates and separate daily site counters (`/data/site-analytics.json`). No raw visitor identities or referrer URLs in public output. Legacy engagement stays intact. Coverage is sitemap pages using JavaScript; dedup resets on service restart. UTC days. Source metadata may be missing. `npm start` runs documentation preflight; it does not prove agents read the docs. External platform metrics require further integration.
+
+## Growth Intelligence v2 · 2026-12-08
+
+Операции и методология [описаны в docs/GROWTH_INTELLIGENCE.md](docs/GROWTH_INTELLIGENCE.md). Закрытый Research Workspace в `/seo-radar` и `/en/seo-radar` объединяет Search Console, дистрибуцию, измеряемые конверсии, проверяемые наблюдения AI Visibility и еженедельный отчёт. Регрессионные проверки запускаются через `npm run test:distribution`.

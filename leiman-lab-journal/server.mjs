@@ -10,7 +10,8 @@ import sharp from 'sharp';
 import { readFileSync, readdirSync, statSync, writeFileSync, renameSync, mkdirSync, unlinkSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { createEngagement, EngagementError } from './engagement.mjs';
+import { createEngagement, EngagementError, BOT_UA } from './engagement.mjs';
+import {articleRoute,eventFacts,confirmationKinds} from './conversion-intelligence.mjs';
 import { createSiteAnalytics } from './site-analytics.mjs';
 import { articleAttribution, tagSource } from './traffic-sources.mjs';
 import { createCommons, CommonsError } from './commons.mjs';
@@ -25,7 +26,7 @@ import { createEconomicMemory } from './economic-memory.mjs';
 import { createBriefIntake } from './brief-intake.mjs';
 import { createSearchConsole, SearchConsoleError } from './search-console.mjs';
 import { indexNowKey, indexNowKeyPath, submitIndexNow } from './indexnow.mjs';
-import { buildIntelligence } from './seo-intelligence.mjs';
+import { buildIntelligence, searchComparisons } from './seo-intelligence.mjs';
 import { createSeoResearch, diagnose } from './seo-research.mjs';
 import { runTechnicalAudit } from './seo-technical.mjs';
 import {localeNames,localeUI,localeOG,localeKeys,localeTag,articlePath,hasLocale,articleAlternates,isResearchArticle,applyResearchUpdate} from './research-locales.mjs';
@@ -44,6 +45,7 @@ const HISTORY_LIMIT = 100;
 // The tag must remain available for Google's periodic ownership checks.
 const GOOGLE_SITE_VERIFICATION = String(process.env.GOOGLE_SITE_VERIFICATION || '').trim();
 const BING_SITE_VERIFICATION = '2583B040246A7CD442C0C46825A76EEA';
+const sonics = [{lang:'ru',path:'/research/sonic-ritual'},{lang:'en',path:'/research/sonic-ritual?lang=en'}];
 const PUBLIC_ORIGIN = (process.env.PUBLIC_URL || 'https://leimanlab.com').replace(/\/$/, '');
 const ogPngCache = new Map();
 const engagement = createEngagement(DATA_DIR);
@@ -458,7 +460,7 @@ function renderBlockContent(block, i) {
     case 'resource': return resourceBlock(block, i);
     case 'prompt': return '<figure class="callout"><figcaption class="micro accent">'+escaped(block.label||'PROMPT')+'</figcaption><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,monospace;margin:12px 0 0">'+escaped(block.text)+'</pre></figure>';
     case 'sonic-kit': {
-      const en=block.lang==='en', online='/research/sonic-ritual?lang='+(en?'en':'ru');
+      const en=block.lang==='en', online=en?'/research/sonic-ritual?lang=en':'/research/sonic-ritual';
       const file=en?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';
       const title=en?'Composition Builder':'Конструктор композиции';
       return '<section class="research-embed"><div class="micro accent">LEIMAN LAB / RESEARCH KIT / GA-001</div><h2>'+title+'</h2><p class="research-embed-note">'+(en?'The online and offline editions use the same browser-only tool. The diagram describes intended dramaturgy, not measured audio.':'Онлайн и офлайн работают на одной сборке. Данные остаются в браузере. Диаграмма описывает намерение, а не измеренное аудио.')+'</p><div class="research-embed-actions"><a class="button button-primary" target="_blank" rel="noopener" href="'+online+'">'+(en?'OPEN BUILDER':'ОТКРЫТЬ КОНСТРУКТОР')+' ↗</a><a class="button button-line" href="/files/'+file+'" download>'+(en?'DOWNLOAD HTML':'СКАЧАТЬ HTML')+' ↓</a></div><iframe src="'+online+'" title="'+title+'" loading="lazy" referrerpolicy="same-origin"></iframe></section>';
@@ -727,6 +729,34 @@ function passwordOk(req) {
   const expected = Buffer.from(ADMIN_PASSWORD);
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
+function sameSiteAnalytics(req) {
+  if (req.headers['sec-fetch-site'] === 'cross-site') return false;
+  const origin = req.headers.origin;
+  return !origin || origin === canonicalOrigin(req);
+}
+function excludedTraffic(req, body) {
+  const h = req.headers;
+  if (!h['user-agent'] || BOT_UA.test(h['user-agent']) || body?.editor === true ||
+      h['x-editor'] === '1' || passwordOk(req) || /(?:^|;\s*)ll-editor=1(?:;|$)/.test(h.cookie || '') ||
+      /prefetch|prerender/i.test([h.purpose,h['sec-purpose'],h['x-purpose']].join(' '))) return true;
+  try { return new URL(h.referer).searchParams.has('edit'); } catch { return false; }
+}
+function refererPage(req) {
+  try {
+    const url=new URL(req.headers.referer);
+    if(url.origin!==canonicalOrigin(req))return '';
+    return url.pathname.replace(/\/$/,'') || '/';
+  }catch{return '';}
+}
+function knownArticlePage(page,slug) {
+  if (typeof page!=='string') return false;
+  const match=articleRoute.exec(page);
+  const article=match&&articleBySlug.get(match[2]);
+  return article&&!article.draft&&(!slug||slug===match[2])&&hasLocale(article,match[1]||'ru');
+}
+function analyticsFacts(page,body) {
+  return eventFacts(page,articleAttribution(body?.utm,body?.referrerHost));
+}
 function readBody(req, limit = 512 * 1024) {
   return new Promise((resolve, reject) => {
     let size = 0; const chunks = [];
@@ -820,13 +850,30 @@ async function adminApi(req, res, pathname) {
   if (pathname === '/api/admin/seo-radar/research' && req.method === 'GET') {
     const intelligence=buildIntelligence(readJson(INTELLIGENCE_FILE),seoInventory(),readJson(INSPECTION_FILE),seoAttribution());
     const campaigns=published().flatMap(a=>(engagement.stats(a.slug).utm||[]).map(r=>({slug:a.slug,tag:r.tag,views:r.views,reads:r.reads})));
-    return sendJson(res,200,{...seoResearch.getWorkspace(intelligence,campaigns),technical:readJson(SEO_TECH_FILE)});
+    return sendJson(res,200,{...seoResearch.getWorkspace(intelligence,campaigns,readJson(SEARCH_HISTORY_FILE),engagement.conversions),technical:readJson(SEO_TECH_FILE)});
   }
   if (pathname === '/api/admin/seo-radar/research' && req.method === 'POST') {
     if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
-    if(req.headers['sec-fetch-site']==='cross-site'||(req.headers.origin&&req.headers.origin!==PUBLIC_ORIGIN))return sendJson(res,403,{error:'Cross-site write blocked'});
+    if(!sameSiteAnalytics(req))return sendJson(res,403,{error:'Cross-site write blocked'});
     const input=await readBody(req,12000);
     try{return sendJson(res,200,{record:seoResearch.add(input,seoInventory())})}catch(e){return sendJson(res,400,{error:e.message})}
+  }
+  if (pathname==='/api/admin/seo-radar/confirmation' && req.method==='POST'){
+    if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
+    if(!sameSiteAnalytics(req))return sendJson(res,403,{error:'Cross-site write blocked'});
+    const input=await readBody(req,4096);
+    const reference=typeof input?.reference==='string'?input.reference.trim():'';
+    const provider=typeof input?.provider==='string'?input.provider.trim():'';
+    if(!confirmationKinds.includes(input?.event)||input?.verified!==true||!/^[a-zA-Z0-9_-]{1,48}$/.test(provider)||
+      !/^[a-zA-Z0-9_-]{6,120}$/.test(reference)||(input.page&&!sitemapEntries().some(e=>e.path===input.page)))
+      return sendJson(res,400,{error:'Verified provider reference and valid attribution required'});
+    const created=engagement.conversions.confirm(input.event,provider.toLowerCase(),reference,analyticsFacts(input.page||'',input));
+    return sendJson(res,created?201:200,{ok:true,created});
+  }
+  const growthMatch=pathname.match(/^\/api\/admin\/seo-radar\/growth\/(\d{4}-\d{2}-\d{2})$/);
+  if(growthMatch&&req.method==='GET'){
+    const result=seoResearch.loadGrowth(growthMatch[1]);
+    return sendJson(res,result?200:404,result||{error:'Report not found'});
   }
   const archiveMatch=pathname.match(/^\/api\/admin\/seo-radar\/archive\/(\d{4}-\d{2}-\d{2})$/);
   if(archiveMatch&&req.method==='GET'){
@@ -840,11 +887,18 @@ async function adminApi(req, res, pathname) {
     return sendJson(res, 200, await searchConsole.performance());
   }
   if (pathname === '/api/admin/seo-radar/history' && req.method === 'GET') {
-    return sendJson(res, 200, readJson(SEARCH_HISTORY_FILE) ?? { collectedAt: null, rows: [] });
+    const history=readJson(SEARCH_HISTORY_FILE) ?? { collectedAt: null, rows: [] };
+    return sendJson(res,200,{...history,windows:searchComparisons(history)});
   }
   if (pathname === '/api/admin/seo-radar/inspection' && req.method === 'POST') {
     const input = await readBody(req, 4096);
-    return sendJson(res, 200, await searchConsole.inspect(input?.url, input?.language));
+    const result=await searchConsole.inspect(input?.url,input?.language);
+    if(seoInventory().some(x=>x.url===result.url)){
+      const at=new Date().toISOString();
+      writeJson(path.join(DATA_DIR,'seo-research','inspections',at.replace(/[:.]/g,'-')+'.json'),{at,...result});
+      recordSeoActivity('inspection','Manual URL inspection: '+result.url);
+    }
+    return sendJson(res,200,result);
   }
   if (pathname === '/api/admin/login' && req.method === 'POST') return sendJson(res, 200, { ok: true });
   if (pathname === '/api/admin/opportunities/submissions' && req.method === 'GET') return sendJson(res, 200, { retentionDays: 30, submissions: intake.list() });
@@ -872,6 +926,9 @@ async function adminApi(req, res, pathname) {
     }
     const changes=await readBody(req,6000);
     const result=briefs.update(briefUpdate[1],changes);
+    if(result.status===200 && result.body.status==='paid' && Number(changes.amountReceived)>0){
+      engagement.conversions.confirm('purchase_confirmed','brief',briefUpdate[1]);
+    }
     return sendJson(res,result.status,result.body);
   }
 
@@ -935,9 +992,17 @@ async function publicApi(req, res, pathname) {
   // JSON-only writes: a cross-site form cannot send application/json without a CORS preflight, which this server never allows.
   if (req.method !== 'GET' && !String(req.headers['content-type'] || '').startsWith('application/json')) return sendJson(res, 415, { error: 'Нужен JSON' });
   const body = req.method === 'GET' ? {} : await readBody(req, 16 * 1024);
+  if (!body) return sendJson(res, 400, { error: 'Invalid request' });
   const who = String(body.visitor || visitor || '').slice(0, 64);
-  if (req.method === 'POST' && kind === 'views') return sendJson(res, 200, engagement.view(slug, client, ua, articleAttribution(body.utm,body.referrerHost)));
-  if (req.method === 'POST' && kind === 'reads') return sendJson(res, 200, engagement.markRead(slug, client, ua, articleAttribution(body.utm,body.referrerHost)));
+  if (req.method === 'POST' && ['views','reads'].includes(kind)) {
+    if (!sameSiteAnalytics(req)) return sendJson(res,403,{error:'Cross-site event blocked'});
+    const page=body.page||refererPage(req)||'/articles/'+slug;
+    if (!knownArticlePage(page,slug) || excludedTraffic(req,body)) {
+      return sendJson(res,200,kind==='views'?engagement.counts(slug):{reads:engagement.stats(slug).reads});
+    }
+    const utm=articleAttribution(body.utm,body.referrerHost);
+    return sendJson(res,200,kind==='views'?engagement.view(slug,client,ua,utm,page):engagement.markRead(slug,client,ua,utm,page));
+  }
   if (req.method === 'POST' && kind === 'likes') return sendJson(res, 200, engagement.toggleLike(slug, who, client));
   if (req.method === 'POST' && kind === 'comments' && !id) {
     const comment = engagement.addComment(slug, body, client, articleBySlug.get(slug).paragraphs.length);
@@ -973,7 +1038,7 @@ function sitemapEntries() {
     ...['mao','future','generative-audio'].flatMap(slug=>{const items=pub.filter(a=>a.rubric===slug&&hasEnglish(a));return items.length?[{path:'/en/rubrics/'+slug,lastmod:items.map(a=>a.updated||a.date).sort().at(-1),alts:[{lang:'ru',path:'/rubrics/'+slug},{lang:'en',path:'/en/rubrics/'+slug}]}]:[];}),
     ...rubrics.map(r=>({path:'/rubrics/'+r.slug,items:pub.filter(a=>a.rubric===r.slug)}))
       .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(['/rubrics/mao','/rubrics/future','/rubrics/generative-audio'].includes(r.path)&&r.items.some(hasEnglish)?{alts:[{lang:'ru',path:r.path},{lang:'en',path:'/en'+r.path}]}:{})})),
-    {path:'/research/sonic-ritual',lastmod:'2026-12-08'},
+    ...sonics.map(({path})=>({path,lastmod:'2026-12-08',alts:sonics})),
     ...pub.map(a=>({path:'/articles/'+a.slug,lastmod:a.updated||a.date,alts:hasEnglish(a)?articleAlternates(a):[]})),
     {path:'/en/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
     ...pub.filter(hasEnglish).map(a=>({path:'/en/articles/'+a.slug,lastmod:a.translations.en.updated||a.translations.en.translationPublished||a.updated||a.date,alts:articleAlternates(a)})),
@@ -986,7 +1051,7 @@ function seoInventory() {
   return [...new Set(sitemapEntries().map(e=>e.path))].map(p=>{
     const match=p.match(/^\/(?:(en|es|pt-br|ja|hi|id)\/)?articles\/([^/]+)$/),a=match&&articleBySlug.get(match[2]);
     const slug=a?.slug||'',cluster=slug==='mao-muscular-architecture'?'MAO':clusters[slug]||(a?.rubric==='mao'?'MAO':a?.rubric|| (p.includes('seo-radar')?'SEO & Distribution':p.includes('predictions')?'Prediction OS':p.includes('income-desk')||p.includes('opportunities')?'Income Intelligence':p.includes('ai-index')?'AI Index':p.includes('ai-film-awards')?'AI Film Awards':p.includes('/rubrics/mao')?'MAO':'Site'));
-    return {url:PUBLIC_ORIGIN+p,lang:match?.[1]||(p.startsWith('/en/')?'en':'ru'),cluster,title:a?(match?.[1]?a.translations?.[match[1]]?.title||a.title:a.title):p};
+    return {url:PUBLIC_ORIGIN+p,lang:match?.[1]||(p.startsWith('/en/')||p==='/research/sonic-ritual?lang=en'?'en':'ru'),cluster,title:a?(match?.[1]?a.translations?.[match[1]]?.title||a.title:a.title):p};
   });
 }
 function seoAttribution() {
@@ -1010,10 +1075,11 @@ async function collectIntelligence() {
 async function collectInspectionMap() {
   const day=new Date(Date.now()-3600000).toISOString().slice(0,10);
   const prev=readJson(INSPECTION_FILE)||{}, inventory=seoInventory();
+  const policy=2;
   const urls=Object.fromEntries(inventory.filter(x=>prev.urls?.[x.url]).map(x=>[x.url,prev.urls[x.url]]));
   // Bound automated inspection work below the documented property quota. Errors
   // are explicit and retried on the next collection day, not in a tight loop.
-  const pending=inventory.filter(x=>urls[x.url]?.attemptDay!==day).slice(0,100);
+  const pending=inventory.filter(x=>urls[x.url]?.attemptDay!==day||urls[x.url]?.policy!==policy).slice(0,100);
   if(!pending.length)return;
   for(let i=0;i<pending.length;i+=4){
     await Promise.all(pending.slice(i,i+4).map(async x=>{
@@ -1021,36 +1087,50 @@ async function collectInspectionMap() {
       try{
         const result=await searchConsole.inspect(x.url,'en');
         const d=result.status;
-        urls[x.url]={checkedAt,attemptDay:day,status:d?{verdict:d.verdict,coverageState:d.coverageState,lastCrawlTime:d.lastCrawlTime,googleCanonical:d.googleCanonical,userCanonical:d.userCanonical,robotsTxtState:d.robotsTxtState,indexingState:d.indexingState,pageFetchState:d.pageFetchState}:null};
-      }catch(error){urls[x.url]={checkedAt,attemptDay:day,error:error.code||'inspection_failed',previous:urls[x.url]?.status?{checkedAt:urls[x.url].checkedAt,status:urls[x.url].status}:null}}
+        urls[x.url]={checkedAt,attemptDay:day,policy,status:d?{verdict:d.verdict,coverageState:d.coverageState,lastCrawlTime:d.lastCrawlTime,googleCanonical:d.googleCanonical,userCanonical:d.userCanonical,robotsTxtState:d.robotsTxtState,indexingState:d.indexingState,pageFetchState:d.pageFetchState}:null};
+      }catch(error){urls[x.url]={checkedAt,attemptDay:day,policy,error:error.code||'inspection_failed',previous:urls[x.url]?.status?{checkedAt:urls[x.url].checkedAt,status:urls[x.url].status}:urls[x.url]?.previous??null}}
     }));
     writeJson(INSPECTION_FILE,{updatedAt:new Date().toISOString(),urls});
   }
   const inspected=Object.values(urls).filter(x=>x.attemptDay===day);
   recordSeoActivity('inspection',inspected.length+'/'+inventory.length+' checked; '+inspected.filter(x=>x.status?.verdict==='PASS').length+' PASS; '+inspected.filter(x=>x.error).length+' API errors');
+  const countsByLanguage={};
+  for(const item of inventory){
+    const checked=urls[item.url];
+    const bucket=countsByLanguage[item.lang]||={total:0,checked:0,pass:0};
+    bucket.total++;
+    if(checked?.status?.verdict)bucket.checked++;
+    if(checked?.status?.verdict==='PASS')bucket.pass++;
+  }
+  console.log('[SEO Radar] Index languages '+JSON.stringify(countsByLanguage));
   console.log('[SEO Radar] Index map saved ('+inspected.length+'/'+inventory.length+' checked, '+inspected.filter(x=>x.status?.verdict==='PASS').length+' PASS, '+inspected.filter(x=>x.error).length+' errors)');
 }
 async function collectSearchHistory() {
   const previous = readJson(SEARCH_HISTORY_FILE);
   // The collection day turns over at 01:00 UTC (09:00 in Makassar).
   const collectionDay = new Date(Date.now() - 3_600_000).toISOString().slice(0, 10);
-  if (previous?.collectionDay === collectionDay) return;
-  const recent = await searchConsole.dailyTotals(previous ? 14 : 90);
+  if (previous?.collectionDay === collectionDay && previous.coverage) return;
+  const recent = await searchConsole.dailyTotals(180);
   const byDate = new Map((previous?.rows ?? []).map(row => [row.date, row]));
-  for (const row of recent) byDate.set(row.date, row);
+  for (const date of byDate.keys()) if(date>=recent.coverage.startDate&&date<=recent.coverage.endDate)byDate.delete(date);
+  for (const row of recent.rows) byDate.set(row.date, row);
   const rows = [...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
-  writeJson(SEARCH_HISTORY_FILE, { collectionDay, collectedAt: new Date().toISOString(), rows });
-  recordSeoActivity('history',rows.length+' stored dates; '+recent.length+' returned by Google');
-  console.log(`[SEO Radar] Search history saved (${rows.length} dates, ${recent.length} returned by Google)`);
+  writeJson(SEARCH_HISTORY_FILE, { collectionDay, collectedAt: new Date().toISOString(), coverage:recent.coverage, rows });
+  recordSeoActivity('history',rows.length+' stored dates; '+recent.rows.length+' returned by Google');
+  console.log(`[SEO Radar] Search history saved (${rows.length} dates, ${recent.rows.length} returned by Google)`);
 }
 
 async function notifyIndexNow() {
   const saved = readJson(INDEXNOW_FILE);
   const pub = published();
   const articlesByPath = new Map(pub.flatMap(article => {
-    const version = versionOf(article);
-    return [[`/articles/${article.slug}`, version], [`/en/articles/${article.slug}`, version]];
+    return localeKeys.filter(lang=>hasLocale(article,lang))
+      .map(lang=>[articlePath(article.slug,lang),versionOf(article)]);
   }));
+  for(const {path:route,lang} of sonics){
+    const name=lang==='en'?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';
+    articlesByPath.set(route,createHash('sha256').update(readFileSync(path.join(FILES,name))).digest('hex').slice(0,12));
+  }
   const current = Object.fromEntries(sitemapEntries().map(entry => [entry.path, articlesByPath.get(entry.path) ?? entry.lastmod ?? 'listed']));
   const restoredTags = ['Agentic AI', 'AI creativity'];
   const initialChanges = new Set(['/seo-radar', '/en/seo-radar']);
@@ -1080,7 +1160,7 @@ function logIndexDoctor(){
   const pending=seoInventory().map(x=>({...x,index:inspection.urls?.[x.url]})).filter(x=>x.index?.status?.verdict&&x.index.status.verdict!=='PASS');
   // Owner-only Railway runtime diagnostics; only sitemap paths and Google index status.
   console.log('[SEO Radar] Index Doctor: '+pending.length+' non-PASS inspected URLs');
-  for(const x of pending)console.log('[SEO Radar] Index Doctor '+JSON.stringify({path:new URL(x.url).pathname,verdict:x.index.status.verdict,coverage:x.index.status.coverageState,diagnosis:diagnose(x).code,canonicalMatches:x.index.status.googleCanonical?x.index.status.googleCanonical===x.url:null}));
+  for(const x of pending)console.log('[SEO Radar] Index Doctor '+JSON.stringify({path:new URL(x.url).pathname,verdict:x.index.status.verdict,coverage:x.index.status.coverageState,lastCrawl:x.index.status.lastCrawlTime||null,diagnosis:diagnose(x).code,canonicalMatches:x.index.status.googleCanonical?x.index.status.googleCanonical===x.url:null}));
   lastDoctorStamp=inspection.updatedAt;
 }
 async function collectTechnicalAudit(){
@@ -1089,6 +1169,7 @@ async function collectTechnicalAudit(){
   const prior=readJson(SEO_TECH_FILE);
   if(prior?.day===day&&prior.fingerprint===fingerprint)return;
   const result=await runTechnicalAudit(inventory,{origin:PUBLIC_ORIGIN});
+  writeJson(path.join(DATA_DIR,'seo-research','technical',result.checkedAt.replace(/[:.]/g,'-')+'.json'),result);
   writeJson(SEO_TECH_FILE,{...result,day,fingerprint});
   recordSeoActivity('technical',result.counts.ok+'/'+result.counts.total+' HTTP 200; '+result.counts.flagged+' flagged');
   console.log('[SEO Radar] Technical audit saved ('+result.counts.ok+'/'+result.counts.total+' HTTP 200; '+result.counts.flagged+' flagged)');
@@ -1096,7 +1177,10 @@ async function collectTechnicalAudit(){
 }
 function archiveSeoResearch(){
   const raw=readJson(INTELLIGENCE_FILE),inspection=readJson(INSPECTION_FILE),inventory=seoInventory(),attribution=seoAttribution();
-  const versions=published().flatMap(a=>[{url:PUBLIC_ORIGIN+'/articles/'+a.slug,version:versionOf(a),title:a.seoTitle||a.title},...(hasEnglish(a)?[{url:PUBLIC_ORIGIN+'/en/articles/'+a.slug,version:versionOf(localiseArticle(a,'en')),title:localiseArticle(a,'en').seoTitle||localiseArticle(a,'en').title}]:[])]);
+  const versions=published().flatMap(a=>localeKeys.filter(lang=>hasLocale(a,lang)).map(lang=>{
+    const edition=lang==='ru'?a:{...a,...a.translations[lang]};
+    return {url:PUBLIC_ORIGIN+articlePath(a.slug,lang),version:versionOf(edition),title:edition.seoTitle||edition.title};
+  }));
   const saved=seoResearch.capture({raw,inspection,intelligence:buildIntelligence(raw,inventory,inspection,attribution),audience:publicAnalyticsSnapshot(),inventory,versions,activity:seoActivity()});
   if(saved){recordSeoActivity('archive','Daily research snapshot '+saved.day+'; '+saved.checked+'/'+saved.urls+' inspected; '+saved.queries+' queries');console.log('[SEO Radar] Research archive saved ('+saved.day+', '+saved.urls+' URLs)')}
 }
@@ -1113,6 +1197,11 @@ function startSeoMaintenance() {
         console.warn(`[SEO Radar] ${name}: ${reason}`);
         recordSeoActivity('failure',name+': '+reason,'error');
       })));
+      try{
+        const intel=buildIntelligence(readJson(INTELLIGENCE_FILE),seoInventory(),readJson(INSPECTION_FILE),[]);
+        const week=seoResearch.persistGrowth(readJson(SEARCH_HISTORY_FILE),intel,engagement.conversions);
+        if(week)recordSeoActivity('report','Growth report for week ending '+week);
+      }catch{recordSeoActivity('failure','Growth report write failed','error');}
       if(SEARCH_CONSOLE_CREDENTIALS){try{archiveSeoResearch();logIndexDoctor();const reports=seoResearch.persistReports();if(reports.length){recordSeoActivity('report','Saved '+reports.join(', '));console.log('[SEO Radar] Research reports saved ('+reports.join(', ')+')')}}catch{recordSeoActivity('failure','Research archive or diagnostic write failed','error')}}
     } finally {
       running = false;
@@ -1214,7 +1303,16 @@ const server = http.createServer((req,res)=>{
         const out=incomeEngine.plan(body);return sendJson(res,out.status,out.body);
       }
       if(apiPath==='/api/income/briefs'&&req.method==='POST'){
-        const out=briefs.submit(body,clientKey(req));return sendJson(res,out.status,out.body);
+        const client=clientKey(req),out=briefs.submit(body,client);
+        if(out.status===201&&!excludedTraffic(req)){
+          const page=refererPage(req);
+          const requested=body.attribution?.page;
+          const fromArticle=knownArticlePage(requested)&&engagement.conversions.recalled(client,requested);
+          const facts=fromArticle||engagement.conversions.recalled(client,page)||eventFacts(page==='/income-desk'||page==='/en/income-desk'?page:'');
+          try{engagement.conversions.confirm('commercial_inquiry','brief',out.body.id,facts);}
+          catch{console.warn('Brief accepted; analytics confirmation failed');}
+        }
+        return sendJson(res,out.status,out.body);
       }
       if(req.method==='DELETE'&&apiPath.startsWith('/api/income/briefs/')){
         const deleted=briefs.remove(apiPath.split('/').at(-1),String(body.deletionToken||''));
@@ -1270,6 +1368,24 @@ const server = http.createServer((req,res)=>{
       sendJson(res, err instanceof EditError ? err.code : 500, { error: err instanceof EditError ? err.message : 'Ошибка сервера' });
     });
   }
+  if (['/api/public/site-view','/api/public/telegram-click'].includes(apiPath) && req.method === 'POST') {
+    if (!sameSiteAnalytics(req)) return sendJson(res,403,{error:'Cross-site event blocked'});
+    if (!String(req.headers['content-type']||'').startsWith('application/json')) return sendJson(res,415,{error:'JSON required'});
+    return readBody(req,4096).then(body=>{
+      if (!body || !sitemapEntries().some(e=>e.path===body.page)) return sendJson(res,400,{error:'Unknown public page'});
+      if (!excludedTraffic(req,body)){
+        const client=clientKey(req),ua=req.headers['user-agent'];
+        if(apiPath.endsWith('/telegram-click')){
+          engagement.telegramClick(client,ua,body.page,articleAttribution(body.utm,body.referrerHost));
+        }else if(siteAnalytics.record(body.page,siteAnalytics.source(body.utm?.source ?? body.source,body.referrerHost),client,ua)&&!knownArticlePage(body.page)){
+          const facts=analyticsFacts(body.page,body);
+          engagement.conversions.remember(client,facts);
+          engagement.conversions.add('site_view',facts);
+        }
+      }
+      return sendJson(res,200,{ok:true});
+    }).catch(err=>sendJson(res,Number.isInteger(err.code)?err.code:400,{error:'Invalid analytics event'}));
+  }
   if (req.method!=='GET' && req.method!=='HEAD') return write(res,405,'Method Not Allowed','text/plain');
   const origin=canonicalOrigin(req);
   let url;try{url=new URL(req.url||'/',origin);}catch{return write(res,400,'Bad request','text/plain');}
@@ -1306,14 +1422,6 @@ const server = http.createServer((req,res)=>{
     return write(res,200,page({lang,alternates:[{lang:'ru',href:origin+'/seo-radar'},{lang:'en',href:origin+'/en/seo-radar'}],content:template,title:en?'SEO & Distribution Radar — Leiman Lab':'SEO Radar: индексация, видимость и дистрибуция — Leiman Lab',description:en?'Open SEO research dashboard: technical checks, distribution metrics, search visibility and documented experiments.':'Открытый радар SEO: технический аудит, дистрибуция, поисковая видимость и измеримые эксперименты.',canonical:origin+prefix+'/seo-radar',cover:origin+socialCover(articleBySlug.get('seo-distribution-system')),extraStylesheet:'/assets/seo-radar.css',bodyData:' data-page="seo-radar"'}),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
   if(pathname==='/analytics'||pathname==='/analytics/')return write(res,200,analyticsView(origin),'text/html; charset=utf-8',{'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
-  if(pathname==='/api/public/site-view'&&req.method==='POST'){
-    if(!String(req.headers['content-type']||'').startsWith('application/json'))return sendJson(res,415,{error:'JSON required'});
-    return readBody(req,4096).then(body=>{
-      if(!body||!sitemapEntries().some(e=>e.path===body.page))return sendJson(res,400,{error:'Unknown public page'});
-      siteAnalytics.record(body.page,siteAnalytics.source(body.source,body.referrerHost),clientKey(req),req.headers['user-agent']||'');
-      return sendJson(res,200,{ok:true});
-    }).catch(err=>sendJson(res,err.code||400,{error:'Invalid analytics event'}));
-  }
   if(pathname==='/api/public/analytics')return sendJson(res,200,publicAnalyticsSnapshot());
   if(pathname==='/')return write(res,200,home(origin));
   if(pathname==='/en')return write(res,308,'','text/plain; charset=utf-8',{Location:'/en/'});
@@ -1420,6 +1528,11 @@ const server = http.createServer((req,res)=>{
   }
    if(pathname==='/research/sonic-ritual'||pathname==='/research/sonic-ritual/'){
     const en=url.searchParams.get('lang')==='en';
+    if (pathname.endsWith('/') || url.searchParams.has('lang') && !en) {
+      url.searchParams.delete('lang');
+      if (en) url.searchParams.set('lang','en');
+      return write(res,308,'','text/plain; charset=utf-8',{Location:'/research/sonic-ritual'+url.search});
+    }
     const file=en?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';
     try{return write(res,200,readFileSync(path.join(PUBLIC,'files',file)),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
   }
@@ -1483,7 +1596,11 @@ const server = http.createServer((req,res)=>{
   if(fileMatch){
     try{
       const data=readFileSync(path.join(FILES,fileMatch[1]));
-      if(req.method==='GET')engagement.download(fileMatch[1],clientKey(req),req.headers['user-agent']||'');
+      if(req.method==='GET' && !excludedTraffic(req)){
+        const page=refererPage(req);
+        const article=knownArticlePage(page)||sitemapEntries().some(e=>e.path===page);
+        engagement.download(fileMatch[1],clientKey(req),req.headers['user-agent'],article?page:'');
+      }
       return write(res,200,data,mimeFor(fileMatch[1]),{'Content-Disposition':`attachment; filename="${fileMatch[1]}"`,'Content-Length':data.length,'Cache-Control':'no-store'});
     }catch{return write(res,404,'Not found','text/plain');}
   }
@@ -1496,7 +1613,12 @@ const server = http.createServer((req,res)=>{
   const missing=`<main class="container not-found"><div class="eyebrow">404 / NOT FOUND</div><h1>СТРАНИЦА НЕ НАЙДЕНА.</h1><p>Такого материала в журнале нет.</p><a class="button button-primary" href="/">ВЕРНУТЬСЯ В ЖУРНАЛ ↗</a></main>`;
   return write(res,404,page({content:missing,title:'404 — Leiman Lab',description:'Страница не найдена',canonical:origin+pathname,cover:origin+asset('/assets/black-october-1200x630.png'),noindex:true}));
 });
-for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { engagement.flush(); process.exit(0); });
+for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => {
+  for (const [name, store] of [['engagement',engagement],['site analytics',siteAnalytics]]) {
+    try { store.flush(); } catch { console.error('Could not flush '+name); process.exitCode=1; }
+  }
+  process.exit(process.exitCode || 0);
+});
 server.listen(PORT,'0.0.0.0',()=>{
   console.log(`LEIMAN LAB listening on :${PORT} (${articles.length} articles)`);
   if (process.env.RAILWAY_ENVIRONMENT_NAME === 'production' && PUBLIC_ORIGIN === 'https://leimanlab.com') startSeoMaintenance();

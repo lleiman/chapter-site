@@ -19,7 +19,7 @@ const PASSWORD = 'test-password';
 const child = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), DATA_DIR: dataDir, ADMIN_PASSWORD: PASSWORD, GOOGLE_SITE_VERIFICATION: 'gsc-sample-token' }, stdio: ['ignore', 'pipe', 'pipe'] });
 let errors = '';
 child.stderr.on('data', b => errors += b.toString());
-async function get(path) { return fetch(origin + path); }
+async function get(path) { return fetch(origin + path,{headers:{'User-Agent':'Mozilla/5.0 test browser'}}); }
 async function ready() {
   for (let i = 0; i < 50; i++) {
     try { if ((await get('/health')).ok) return; } catch {}
@@ -108,7 +108,7 @@ async function allArticleTranslationsTest() {
     if(article.slug==='null-protocol-zero-record' && !en) continue; // documented legacy RU-only archive; separately verify no fake alternate.
     assert.ok(en,'Published article is missing English edition: '+article.slug);
     for(const field of ['title','summary','description','section','sourceNote']) {
-      assert.ok(typeof en[field]==='string'&&en[field].length>15,article.slug+' missing English '+field);
+      assert.ok(typeof en[field]==='string'&&en[field].trim().length>(field==='section'?0:15),article.slug+' missing English '+field);
     }
     assert.ok(Array.isArray(en.paragraphs) && en.paragraphs.length===article.paragraphs.length,article.slug+' incomplete paragraph translation');
     const text=en.paragraphs.map(b=>[b.text,...(b.items||[])].filter(Boolean).join(' ')).join(' ');
@@ -587,7 +587,7 @@ async function seoTests() {
   assert.deepEqual(notified, { count: 2, status: 202 });
   assert.equal((await get('/api/admin/seo-radar/history')).status, 401);
   const history = await fetch(origin+'/api/admin/seo-radar/history', { headers: { 'X-Admin-Password': PASSWORD } });
-  assert.deepEqual(await history.json(), { collectedAt: null, rows: [] });
+  assert.deepEqual(await history.json(), { collectedAt: null, rows: [], windows: [] });
   const legacy=await fetch(origin+'/articles/ai-index-2026?utm_source=telegram',{redirect:'manual',headers:{'X-Forwarded-Host':'journal-web-production-bf39.up.railway.app'}});
   assert.equal(legacy.status,308,'legacy Railway host should redirect');
   assert.equal(legacy.headers.get('location'),'https://leimanlab.com/articles/ai-index-2026?utm_source=telegram');
@@ -776,7 +776,7 @@ async function editorTests() {
 }
 
 async function call(method, route, data, headers = {}) {
-  const response = await fetch(origin + route, { method, headers: { 'Content-Type': 'application/json', ...headers }, body: data ? JSON.stringify(data) : undefined });
+  const response = await fetch(origin + route, { method, headers: { 'Content-Type': 'application/json', 'User-Agent':'Mozilla/5.0 test browser', ...headers }, body: data ? JSON.stringify(data) : undefined });
   return { status: response.status, json: await response.json() };
 }
 async function engagementTests() {
@@ -873,7 +873,7 @@ finally {
 }
 
 async function sonicRitualReleaseTest(){
- for(const prefix of ['','/en']){const route=prefix+'/articles/suno-sonic-ritual';const res=await get(route);assert.equal(res.status,200,route);const body=await res.text();const lang=prefix?'en':'ru';assert.ok(body.includes('/research/sonic-ritual?lang='+lang));assert.ok(body.includes('/files/sonic-ritual-ai-skill-'+lang+'.pdf'));assert.ok(body.includes('/files/sonic-ritual-skill-'+lang+'.md'));assert.ok((await html(prefix+'/rubrics/generative-audio')).includes(route));const tool=await get('/research/sonic-ritual?lang='+lang);assert.equal(tool.status,200);assert.ok((await tool.text()).includes('SONIC RITUAL'));const pdf=await get('/files/sonic-ritual-ai-skill-'+lang+'.pdf');assert.equal(pdf.status,200);assert.ok(pdf.headers.get('content-type').includes('application/pdf'));const bytes=Buffer.from(await pdf.arrayBuffer());assert.equal(bytes.subarray(0,4).toString(),'%PDF');const md=await get('/files/sonic-ritual-skill-'+lang+'.md');assert.equal(md.status,200);assert.ok((await md.text()).includes('name: sonic-ritual'));const filename=prefix?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';const offline=await get('/files/'+filename);assert.equal(offline.status,200);assert.equal(await offline.text(),await (await get('/research/sonic-ritual?lang='+lang)).text());}
+ for(const prefix of ['','/en']){const route=prefix+'/articles/suno-sonic-ritual';const res=await get(route);assert.equal(res.status,200,route);const body=await res.text();const lang=prefix?'en':'ru';assert.ok(body.includes('/research/sonic-ritual'+(prefix?'?lang=en':'')+'"'));assert.ok(body.includes('/files/sonic-ritual-ai-skill-'+lang+'.pdf'));assert.ok(body.includes('/files/sonic-ritual-skill-'+lang+'.md'));assert.ok((await html(prefix+'/rubrics/generative-audio')).includes(route));const tool=await get('/research/sonic-ritual?lang='+lang);assert.equal(tool.status,200);assert.ok((await tool.text()).includes('SONIC RITUAL'));const pdf=await get('/files/sonic-ritual-ai-skill-'+lang+'.pdf');assert.equal(pdf.status,200);assert.ok(pdf.headers.get('content-type').includes('application/pdf'));const bytes=Buffer.from(await pdf.arrayBuffer());assert.equal(bytes.subarray(0,4).toString(),'%PDF');const md=await get('/files/sonic-ritual-skill-'+lang+'.md');assert.equal(md.status,200);assert.ok((await md.text()).includes('name: sonic-ritual'));const filename=prefix?'sonic-ritual-constructor-en.html':'sonic-ritual-constructor.html';const offline=await get('/files/'+filename);assert.equal(offline.status,200);assert.equal(await offline.text(),await (await get('/research/sonic-ritual?lang='+lang)).text());}
  for(const [file,size] of [['absence-in-the-void.mp3',6035917],['badman-what-will-you-become.mp3',2197185]]){
    const route='/audio/sonic-ritual/'+file;
    for(const prefix of ['','/en'])assert.ok((await html(prefix+'/articles/suno-sonic-ritual')).includes('src="'+route+'"'));

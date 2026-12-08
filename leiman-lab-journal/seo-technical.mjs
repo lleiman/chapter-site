@@ -12,7 +12,7 @@ export function parseAudit(html,url,headerRobots='',inventory=[]){
  const robots=[attr(meta('robots')||'','content'),attr(meta('googlebot')||'','content'),headerRobots].join(' ');
  const alternates=links.filter(x=>attr(x,'rel').toLowerCase()==='alternate'&&attr(x,'hreflang')).map(x=>({lang:attr(x,'hreflang'),href:attr(x,'href')}));
  const known=new Set(inventory),targets=new Set();
- for(const a of clean.match(/<a\b[^>]*>/gi)||[]){try{const u=new URL(attr(a,'href'),url);u.hash='';u.search='';if(u.href!==url&&known.has(u.href))targets.add(u.href)}catch{}}
+ for(const a of clean.match(/<a\b[^>]*>/gi)||[]){try{const href=attr(a,'href');if(!href)continue;const u=new URL(href,url);u.hash='';for(const k of [...u.searchParams.keys()])if(k.startsWith('utm_'))u.searchParams.delete(k);if(u.href!==url&&known.has(u.href))targets.add(u.href)}catch{}}
  const h1=(clean.match(/<h1(?:\s|>)/gi)||[]).length,issues=[];
  if(!title)issues.push('missing_title');if(!description)issues.push('missing_description');if(h1!==1)issues.push('h1_count');if(canonical!==url)issues.push('canonical_mismatch');if(/\b(noindex|none)\b/i.test(robots))issues.push('noindex');
  return {title,descriptionLength:description.length,canonical,h1,alternates,targets:[...targets],issues};

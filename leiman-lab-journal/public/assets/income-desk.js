@@ -148,6 +148,7 @@ if(desk){
   e.preventDefault();if(!brief.reportValidity())return;
   const payload=Object.fromEntries(new FormData(brief).entries());
   payload.consent=!!brief.elements.consent.checked;payload.locale=desk.dataset.lang;
+  if(window.llTraffic?.lastArticle)payload.attribution={page:window.llTraffic.lastArticle};
   const btn=brief.querySelector('button[type=submit]');btn.disabled=true;submitStatus.textContent='…';
   try{
    const res=await fetch('/api/income/briefs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});

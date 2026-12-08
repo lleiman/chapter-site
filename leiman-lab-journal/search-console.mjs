@@ -100,7 +100,7 @@ export function createSearchConsole(credentialsJson, { request = fetch, now = Da
       const result = await call(analyticsUrl, {
         startDate, endDate, dimensions: ['date'], type: 'web', dataState: 'final', aggregationType: 'byProperty', rowLimit: days,
       }, 'daily_totals_failed');
-      return (result.rows ?? []).map(({ keys, clicks, impressions, ctr, position }) => ({ date: keys[0], clicks, impressions, ctr, position }));
+      return {coverage:{startDate,endDate},rows:(result.rows ?? []).map(({ keys, clicks, impressions, ctr, position }) => ({ date: keys[0], clicks, impressions, ctr, position }))};
     },
     async inspect(value, language) {
       let url;

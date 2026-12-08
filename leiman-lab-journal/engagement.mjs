@@ -6,8 +6,9 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import {createConversionState,eventFacts} from './conversion-intelligence.mjs';
 
-export const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|skypeuri|curl|wget|python|node-fetch|go-http|java\/|headless/i;
+export const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|skypeuri|curl|wget|python|node-fetch|go-http|java\/|headless|\bnode\b|undici|technical-audit|uptimerobot|healthcheck|lighthouse|pingdom/i;
 const COMMENT_MAX = 2000, NAME_MAX = 60, QUOTE_MAX = 500, DELETED_KEEP = 500;
 const RATE = { windowMs: 10 * 60 * 1000, perWindow: 5, perDay: 30 };
 const UTM_FIELDS = ['source', 'medium', 'campaign', 'content'], UTM_KEYS_MAX = 200;
@@ -39,6 +40,7 @@ export function createEngagement(dataDir) {
   const save = () => { timer ??= setTimeout(flush, 1500); };
 
   const hash = (...parts) => createHash('sha256').update(state.salt + '|' + parts.join('|')).digest('hex').slice(0, 24);
+  const conversions=createConversionState(state,hash,save,flush);
   const entry = slug => {
     const e = (state.articles[slug] ||= { views: 0, likes: [], comments: [] });
     e.reads ||= 0; e.utm ||= {};
@@ -67,28 +69,38 @@ export function createEngagement(dataDir) {
   const publicComment = (c, owner) => ({ id: c.id, at: c.at, name: c.name, text: c.text, anchor: c.anchor, parent: c.parent, mine: c.owner === owner });
 
   return {
-    flush,
+    flush, conversions,
     counts(slug) {
       const e = state.articles[slug];
       return { views: e?.views || 0, likes: e?.likes.length || 0, comments: e?.comments.length || 0 };
     },
-    view(slug, client, ua, utm) {
+    view(slug, client, ua, utm, page='/articles/'+slug) {
       if (!BOT_UA.test(ua || '') && firstToday('view', slug, client, ua)) {
         const e = entry(slug); e.views++; utmRow(e, utm).views++; save();
+        const facts=eventFacts(page,utm);
+        conversions.remember(client,facts);
+        conversions.add('article_view',facts);
       }
       return this.counts(slug);
     },
     /** «Дочитал»: the page script reports 30 s of visible text or a scroll past 75 % of it. */
-    markRead(slug, client, ua, utm) {
+    markRead(slug, client, ua, utm, page='/articles/'+slug) {
       if (!BOT_UA.test(ua || '') && firstToday('read', slug, client, ua)) {
         const e = entry(slug); e.reads++; utmRow(e, utm).reads++; save();
+        conversions.add('engaged_read',conversions.recalled(client,page)||eventFacts(page,utm));
       }
       return { reads: state.articles[slug]?.reads || 0 };
     },
     /** Downloads of article materials (/files/<name>): one per person per file per day, bots excluded. */
-    download(file, client, ua) {
+    download(file, client, ua, page) {
       state.downloads ||= {};
-      if (!BOT_UA.test(ua || '') && firstToday('download', file, client, ua)) { state.downloads[file] = (state.downloads[file] || 0) + 1; save(); }
+      if (!BOT_UA.test(ua || '') && firstToday('download', file, client, ua)) {
+        state.downloads[file] = (state.downloads[file] || 0) + 1; save();
+        conversions.add('resource_download',conversions.recalled(client,page)||eventFacts(page));
+      }
+    },
+    telegramClick(client,ua,page,utm) {
+      if (firstToday('telegram',page,client,ua)) conversions.add('telegram_click',conversions.recalled(client,page)||eventFacts(page,utm));
     },
     downloads(file) { return state.downloads?.[file] || 0; },
     stats(slug) {

@@ -1,3 +1,4 @@
+import {distributionLink,placementKey} from './distribution-links.js';
 /**
  * LEIMAN LAB — on-site text editor.
  * Loaded on ⌘⇧E / Ctrl+Shift+E or ?edit. Edits [data-edit] text in place and saves it
@@ -189,7 +190,12 @@ function buildAnnounce() {
   const text = box.querySelector('[data-ann=text]'), post = box.querySelector('[data-ann=post]'), count = box.querySelector('.ll-ann-count'), bubble = box.querySelector('.ll-ann-bubble');
   text.value = saved.text ?? `**${a.title}**\n\n${a.summary}`;
   post.value = saved.post ?? '';
-  const link = () => `${location.origin}/articles/${slug}?utm_source=telegram&utm_medium=messenger&utm_campaign=${slug}&utm_content=${encodeURIComponent(post.value.trim() || 'post')}`;
+  const defaultPost = 'tg-'+crypto.randomUUID().slice(0,12);
+  post.value ||= defaultPost;
+  const postId = () => post.value.trim().toLowerCase();
+  const link = () => distributionLink('/articles/'+slug,'telegram',slug,postId());
+  post.maxLength=60;
+  const copyButtons=box.querySelectorAll('[data-ann^="copy-"]');
   function render() {
     try { localStorage.setItem(key, JSON.stringify({ text: text.value, post: post.value })); } catch {}
     const plain = text.value.replace(/\*\*/g, '');
@@ -200,9 +206,13 @@ function buildAnnounce() {
       const node = i === 0 ? cell('strong', line) : document.createTextNode(line);
       bubble.append(node); if (i < all.length - 1) bubble.append('\n');
     });
-    const url = link();
-    const linkEl = cell('a', url); linkEl.href = url; linkEl.target = '_blank';
-    bubble.append('\n\n', linkEl);
+    const valid = placementKey.test(postId());
+    post.setCustomValidity(valid?'':'Используйте латинские буквы, цифры и дефисы.');
+    for (const button of copyButtons) button.disabled=!valid;
+    if(valid){
+      const url=link(), linkEl=cell('a',url);linkEl.href=url;linkEl.target='_blank';
+      bubble.append('\n\n',linkEl);
+    }
     const cardEl = cell('div', '', 'll-ann-card');
     const img = document.createElement('img'); img.src = og('image'); img.alt = '';
     cardEl.append(cell('b', 'LEIMAN LAB'), cell('strong', og('title')), cell('span', og('description')), img);
@@ -248,12 +258,12 @@ async function loadStats() {
     }
     if (!s.utm.length) { const tr = document.createElement('tr'); const td = cell('td', 'Пока нет данных по меткам. Учёт меток начался 24.10.2026, более ранние просмотры в таблицу не попали.'); td.colSpan = 4; tr.append(td); table.append(tr); }
     box.append(table);
-    const link = `${location.origin}/articles/${slug}?utm_source=telegram&utm_medium=messenger&utm_campaign=${slug}&utm_content=post`;
+    const link = distributionLink('/articles/'+slug,'telegram',slug,'tg-'+crypto.randomUUID().slice(0,12));
     const linkRow = document.createElement('div'); linkRow.className = 'll-utm-link';
     const copy = cell('button', 'КОПИРОВАТЬ', 'button button-line'); copy.type = 'button';
     copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); copy.textContent = 'СКОПИРОВАНО ✓'; } catch { copy.textContent = 'НЕ ВЫШЛО'; } });
     linkRow.append(cell('span', 'ССЫЛКА ДЛЯ АНОНСА В TELEGRAM:', 'micro muted'), cell('code', link), copy);
-    box.append(linkRow, cell('p', 'Просмотр — один на человека на статью в сутки, без ботов. «Дочитали» — 30 секунд текста на экране или прокрутка до 75% текста. Номер поста можно вписать вместо «post».', 'micro muted'));
+    box.append(linkRow, cell('p', 'Просмотр — один на человека на статью в сутки, без ботов. «Дочитали» — 30 секунд текста на экране или прокрутка до 75% текста. Для учёта публикации сохраните метку размещения в SEO Radar.', 'micro muted'));
   } catch (error) { box.textContent = `НЕ ЗАГРУЗИЛОСЬ: ${error.message}`; }
 }
 
@@ -326,6 +336,7 @@ async function enable() {
   }
   active = true;
   store.set('ll-admin-on', '1');
+  document.cookie = 'll-editor=1; Path=/; SameSite=Lax' + (location.protocol==='https:'?'; Secure':'');
   body.classList.add('ll-editing');
   setEditable(true);
   buildPanel();
@@ -341,6 +352,7 @@ function disable() {
   revert();
   active = false;
   store.set('ll-admin-on', null);
+  document.cookie = 'll-editor=; Path=/; Max-Age=0; SameSite=Lax' + (location.protocol==='https:'?'; Secure':'');
   body.classList.remove('ll-editing');
   setEditable(false);
   panel?.remove(); panel = null;
