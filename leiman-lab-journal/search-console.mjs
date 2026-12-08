@@ -84,6 +84,19 @@ export function createSearchConsole(credentialsJson, { request = fetch, now = Da
       ]);
       return {current,previous,limit,pages,oldPages,queries,pairs,collectedAt:new Date(now()).toISOString()};
     },
+    async international() {
+      const end=now()-3*dayMs;
+      const window={startDate:googleDate.format(end-29*dayMs),endDate:googleDate.format(end)};
+      const limit=25000;
+      const rows=async dimensions=>{
+        const result=await call(analyticsUrl,{...window,dimensions,type:'web',dataState:'final',rowLimit:limit},'international_failed');
+        return {rows:result.rows??[],limitReached:(result.rows??[]).length>=limit};
+      };
+      // Do not mix page/country and property-level country/query totals.
+      const [dailyPageCountry,countryQuery]=await Promise.allSettled([rows(['date','page','country']),rows(['country','query'])]);
+      if(dailyPageCountry.status!=='fulfilled')throw dailyPageCountry.reason;
+      return {window,collectedAt:new Date(now()).toISOString(),limit,dailyPageCountry:dailyPageCountry.value,countryQuery:countryQuery.status==='fulfilled'?countryQuery.value:null};
+    },
     async performance() {
       const end = now() - 3 * dayMs;
       const startDate = googleDate.format(end - 27 * dayMs);
