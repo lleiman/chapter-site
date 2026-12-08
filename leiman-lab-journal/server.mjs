@@ -1161,7 +1161,12 @@ function logIndexDoctor(){
   const pending=seoInventory().map(x=>({...x,index:inspection.urls?.[x.url]})).filter(x=>x.index?.status?.verdict&&x.index.status.verdict!=='PASS');
   // Owner-only Railway runtime diagnostics; only sitemap paths and Google index status.
   console.log('[SEO Radar] Index Doctor: '+pending.length+' non-PASS inspected URLs');
-  for(const x of pending)console.log('[SEO Radar] Index Doctor '+JSON.stringify({path:new URL(x.url).pathname,verdict:x.index.status.verdict,coverage:x.index.status.coverageState,lastCrawl:x.index.status.lastCrawlTime||null,diagnosis:diagnose(x).code,canonicalMatches:x.index.status.googleCanonical?x.index.status.googleCanonical===x.url:null}));
+  for(const x of pending){
+    const address=new URL(x.url);
+    console.log('[SEO Radar] Index Doctor '+JSON.stringify({path:address.pathname+address.search,verdict:x.index.status.verdict,
+      coverage:x.index.status.coverageState,lastCrawl:x.index.status.lastCrawlTime||null,diagnosis:diagnose(x).code,
+      canonicalMatches:x.index.status.googleCanonical?x.index.status.googleCanonical===x.url:null}));
+  }
   lastDoctorStamp=inspection.updatedAt;
 }
 async function collectTechnicalAudit(){
