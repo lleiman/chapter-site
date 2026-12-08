@@ -1,0 +1,72 @@
+export function liveLink(lang) {
+  const en = lang === 'en';
+  return `<a class="live-link" href="${en ? '/en/live' : '/live'}"><span>${en ? 'What I’m doing' : 'Что я делаю'}</span><span class="live-link-status" data-live-status>${en ? 'Broadcast' : 'Эфир'}</span></a>
+<script type="module" src="/assets/live-status.js"></script>`;
+}
+
+export function livePage(lang) {
+  const en = lang === 'en';
+  const title = en ? 'What I’m doing' : 'Что я делаю';
+  const description = en ? 'Live from Lev Leiman’s lab.' : 'Прямой эфир из лаборатории Льва Леймана.';
+  return { title, description, content: `<main class="container live-room" id="live-room">
+  <header class="live-heading">
+    <p class="live-status" id="live-status" role="status">${en ? 'Off air' : 'Вне эфира'}</p>
+    <h1>${title}</h1>
+    <p>${description}</p>
+  </header>
+  <div class="live-grid">
+    <section class="live-stage" aria-label="${en ? 'Broadcast player' : 'Плеер эфира'}">
+      <div class="live-video">
+        <video id="live-video" playsinline controls hidden aria-label="${en ? 'Live stream' : 'Прямой эфир'}"></video>
+        <audio id="live-audio" controls hidden aria-label="${en ? 'Live audio' : 'Звук эфира'}"></audio>
+        <div class="live-empty" id="live-empty">
+          <p id="live-wait">${en ? 'There’s no broadcast right now.' : 'Сейчас эфира нет.'}</p>
+          <button type="button" class="live-button live-primary" id="live-watch" hidden>${en ? 'Join broadcast' : 'Подключиться'}</button>
+        </div>
+      </div>
+      <p id="live-view-message" role="status" class="live-message" hidden></p>
+    </section>
+    <section class="live-notes" aria-labelledby="live-notes-title">
+      <h2 id="live-notes-title">${en ? 'Host’s comments' : 'Комментарии ведущего'}</h2>
+      <p id="live-no-notes">${en ? 'Comments will appear during the stream.' : 'Комментарии появятся во время эфира.'}</p>
+      <ol id="live-notes" aria-live="polite"></ol>
+      <form id="live-note-form" hidden>
+        <label for="live-note">${en ? 'Text comment' : 'Текстовый комментарий'}</label>
+        <textarea id="live-note" required maxlength="500" rows="3"></textarea>
+        <button type="submit" class="live-button live-primary">${en ? 'Send' : 'Отправить'}</button>
+        <p id="live-note-message" role="status" class="live-message" hidden></p>
+      </form>
+    </section>
+  </div>
+  <details class="live-host" id="live-host" hidden>
+    <summary>${en ? 'Host controls' : 'Управление эфиром'}</summary>
+    <form id="live-login">
+      <label for="live-password">${en ? 'Editor password' : 'Пароль редактора'}</label>
+      <div class="live-actions">
+        <input id="live-password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="live-button">${en ? 'Sign in' : 'Войти'}</button>
+      </div>
+    </form>
+    <div id="live-setup" hidden>
+      <fieldset id="live-source">
+        <legend>${en ? 'Broadcast source' : 'Источник эфира'}</legend>
+        <div class="live-sources">
+          <label><input type="radio" name="live-source" value="audio" checked> ${en ? 'Computer audio' : 'Звук компьютера'}</label>
+          <label><input type="radio" name="live-source" value="camera"> ${en ? 'Camera' : 'Камера'}</label>
+          <label><input type="radio" name="live-source" value="screen"> ${en ? 'Screen' : 'Экран'}</label>
+        </div>
+      </fieldset>
+      <p id="live-source-help" class="live-message"></p>
+      <label id="live-screen-sound-row" hidden><input type="checkbox" id="live-screen-sound"> ${en ? 'Share screen audio' : 'Передавать звук экрана'}</label>
+      <div class="live-actions">
+        <button id="live-start" type="button" class="live-button live-primary">${en ? 'Go live publicly' : 'Начать публичный эфир'}</button>
+        <button id="live-mic" type="button" class="live-button" hidden aria-pressed="false">${en ? 'Microphone' : 'Микрофон'}</button>
+        <button id="live-stop" type="button" class="live-button live-primary" hidden>${en ? 'End broadcast' : 'Завершить эфир'}</button>
+      </div>
+    </div>
+    <p id="live-host-message" class="live-message" role="status" hidden></p>
+  </details>
+  <noscript><p>${en ? 'Enable JavaScript to watch the broadcast.' : 'Чтобы смотреть эфир, включите JavaScript.'}</p></noscript>
+</main>
+<script type="module" src="/assets/live-room.js"></script>` };
+}

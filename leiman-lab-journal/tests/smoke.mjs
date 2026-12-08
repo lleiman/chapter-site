@@ -1,5 +1,6 @@
 /** Run: npm test. Zero dependencies. */
 import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { organismUiTest } from './organism-ui.mjs';
 import { testIncomeEngine } from './income-engine.mjs';
 import { testInternationalSources } from './international-sources.mjs';
@@ -83,6 +84,7 @@ async function main() {
   await incomeOpsRoutesTest();
   await allArticleTranslationsTest();
   await editorialPaperThemeTest();
+  await liveBroadcastTest();
   await passwordlessAnalyticsTests();
   await commonsTests();
   await aiIndexTests();
@@ -138,7 +140,7 @@ async function allArticleTranslationsTest() {
 
 
 async function editorialPaperThemeTest() {
-  const routes = ['/', '/en/', '/about', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao', '/rubrics/generative-audio', '/en/rubrics/generative-audio'];
+  const routes = ['/', '/en/', '/live', '/en/live', '/about', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao', '/rubrics/generative-audio', '/en/rubrics/generative-audio'];
   for (const file of readdirSync('content').filter(f => /^\d{3}-.*\.json$/.test(f))) {
     const a=JSON.parse(readFileSync(path.join('content',file),'utf8'));
     if(a.draft) continue;
@@ -155,6 +157,44 @@ async function editorialPaperThemeTest() {
   const stylesheet=await (await get('/assets/editorial-paper.css')).text();
   assert.ok(stylesheet.includes('body[data-theme="paper"]')&&!stylesheet.includes('data-slug='),'paper stylesheet must never depend on an article slug');
   console.log('✓ paper design across '+routes.length+' editorial routes');
+}
+
+async function liveBroadcastTest() {
+  const api = (action, body, headers = {}) => fetch(origin + '/api/live/' + action, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
+  });
+  const credentials = { 'X-Admin-Password': PASSWORD };
+  assert.match(await html('/'), /href="\/live"/);
+  assert.match(await html('/en/'), /href="\/en\/live"/);
+  const state = () => get('/api/live/state').then(res => res.json());
+  assert.deepEqual(await state(), { id: null });
+  assert.equal((await api('start', { mode: 'audio' })).status, 401);
+  assert.equal((await api('start', { mode: 'audio' }, { ...credentials, Origin: 'https://other.example' })).status, 403);
+  const start = await api('start', { mode: 'audio' }, credentials);
+  assert.equal(start.status, 200);
+  const { id: room, key } = await start.json();
+  const host = { 'X-Live-Host': key };
+  assert.equal((await api('start', { mode: 'screen' }, credentials)).status, 409);
+  assert.deepEqual(Object.keys(await state()).sort(), ['id', 'mode', 'notes', 'startedAt']);
+  const note = { room, text: '<b>Text only</b>' };
+  assert.equal((await api('note', note, credentials)).status, 401);
+  assert.equal((await api('note', note, host)).status, 200);
+  assert.equal((await state()).notes[0].text, note.text);
+  const viewer = randomUUID();
+  const ticket = { 'X-Live-Viewer': viewer };
+  assert.equal((await api('view', { room }, ticket)).status, 200);
+  const offer = { type: 'offer', sdp: 'v=0\r\n' };
+  assert.equal((await api('offer', { room, viewer, description: offer }, host)).status, 200);
+  assert.deepEqual(await (await api('view', { room }, ticket)).json(), { offer });
+  assert.equal((await (await api('view', { room }, { 'X-Live-Viewer': randomUUID() })).json()).offer, undefined);
+  const answer = { type: 'answer', sdp: 'v=0\r\n' };
+  assert.equal((await api('answer', { room, description: answer }, ticket)).status, 200);
+  assert.deepEqual((await (await api('host', { room }, host)).json()).viewers[0].answer, answer);
+  assert.equal((await api('stop', { room }, ticket)).status, 401);
+  assert.equal((await api('stop', { room }, host)).status, 200);
+  assert.deepEqual(await state(), { id: null });
+  assert.equal((await api('view', { room }, ticket)).status, 409);
+  console.log('✓ live broadcast authentication, isolated signaling, comments and termination');
 }
 
 async function incomeOpsRoutesTest(){

@@ -5,6 +5,8 @@
  * Editor changes live in DATA_DIR (Railway volume) and take precedence over Git.
  */
 import http from 'node:http';
+import { createLiveRoom } from './live.mjs';
+import { liveLink, livePage } from './live-page.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import sharp from 'sharp';
 import { readFileSync, readdirSync, statSync, writeFileSync, renameSync, mkdirSync, unlinkSync, existsSync } from 'node:fs';
@@ -49,6 +51,7 @@ const sonics = [{lang:'ru',path:'/research/sonic-ritual'},{lang:'en',path:'/rese
 const PUBLIC_ORIGIN = (process.env.PUBLIC_URL || 'https://leimanlab.com').replace(/\/$/, '');
 const ogPngCache = new Map();
 const engagement = createEngagement(DATA_DIR);
+const liveRoom = createLiveRoom();
 const siteAnalytics = createSiteAnalytics(DATA_DIR);
 const commons = createCommons(DATA_DIR);
 const intake = createOpportunityIntake(DATA_DIR);
@@ -247,7 +250,7 @@ if(on||/[?&]edit(=|&|$)/.test(location.search))load()})()</script>`;
 
 function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
   // All editorial pages use the paper design. Product interfaces retain their own theme.
-  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search)"/.test(bodyData);
+  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live)"/.test(bodyData);
   const structured = schema ? `<script type="application/ld+json">${jsonSafe(schema)}</script>` : '';
   return `<!doctype html>
 <html lang="${lang}"><head>
@@ -278,7 +281,7 @@ ${content}
 <div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">СТАТИСТИКА</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · <a href="https://t.me/leimanleo" rel="noopener">COMMERCIAL INQUIRIES ↗</a></div>
 </div></footer>
 ${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
-${lang === 'ru' ? editorLoader : ''}
+${lang === 'ru' && !bodyData.includes('data-page="live"') ? editorLoader : ''}
 </body></html>`;
 }
 
@@ -393,6 +396,7 @@ function home(origin) {
     <h1 id="hero-title" class="hero-title">LEIMAN<br><em>LAB<span class="dot">.</span></em></h1>
     <p class="intro-lead">${siteText('home.lead')}</p>
     <div class="intro-actions"><a class="button button-primary" href="#journal">СМОТРЕТЬ ПУБЛИКАЦИИ <span>↘</span></a><span class="micro muted">НАБЛЮДЕНИЯ · КЕЙСЫ · ЭКСПЕРИМЕНТЫ</span></div>
+    ${liveLink('ru')}
     </div>
     <div class="intro-visual" aria-hidden="true"><div class="visual-index mono">FIG. 001 / LL MONOGRAM</div><div class="large-mark">${logo}</div><span class="visual-code mono">[ 01 / OPEN SYSTEM ]</span></div>
   </section>
@@ -417,6 +421,7 @@ function englishHome(origin) {
     <h1 id="hero-title" class="hero-title">LEIMAN<br><em>LAB<span class="dot">.</span></em></h1>
     <p class="intro-lead">Independent research on artificial intelligence, technology, the economics of work, consciousness and creative practice.</p>
     <div class="intro-actions"><a class="button button-primary" href="#journal">EXPLORE RESEARCH ↘</a><span class="micro muted">OBSERVATIONS · EXPERIMENTS · EVIDENCE</span></div>
+    ${liveLink('en')}
     </div><div class="intro-visual" aria-hidden="true"><div class="visual-index mono">FIG. 001 / LL MONOGRAM</div><div class="large-mark">${logo}</div><span class="visual-code mono">[ 01 / OPEN SYSTEM ]</span></div></section>
     <section id="journal" class="container journal-section"><div class="section-rule"><h2>JOURNAL <span class="accent">/</span> <small>01</small></h2><span class="micro muted">${list.length} ENGLISH PUBLICATIONS</span></div><nav class="rubric-nav" aria-label="Research programs"><a href="/en/rubrics/future">FUTURE</a><a href="/en/rubrics/mao">MAO</a><a href="/en/rubrics/generative-audio">GENERATIVE AUDIO</a></nav><div class="featured-story">${list.map(a => card(a, 'featured', 'en')).join('')}</div></section>
     <section class="container about-section"><div class="about-heading"><div class="eyebrow">02 / RESEARCH PRACTICE</div><h2>Questions.<br>Methods.<br><span class="accent">Results.</span></h2></div><div class="about-copy"><p>Leiman Lab is an independent research and creative technology journal.</p><p>Each research note separates sourced findings, interpretation and proposals. Full English editions appear here once editorially reviewed; the Russian archive remains available in the language selector.</p><div class="about-services"><span>AI RESEARCH</span><span>PRODUCTION</span><span>ECONOMICS</span><span>BEHAVIOUR</span></div><div class="about-links"><a class="button button-line" href="/en/opportunities">JOBS, GRANTS & CONTRACTS ↗</a><a class="button button-line" href="/about">ABOUT THE AUTHOR (RU) ↗</a></div></div></section></main>`;
@@ -1367,6 +1372,30 @@ const server = http.createServer((req,res)=>{
       return sendJson(res,err.code && err.code<500?err.code:500,{error:err.code && err.code<500?err.message:'Ошибка Commons'});
     });
   }
+  const liveAction = /^\/api\/live\/(state|login|start|host|offer|view|answer|leave|note|stop)$/.exec(apiPath)?.[1];
+  if (liveAction) {
+    const readOnly = liveAction === 'state';
+    const method = readOnly ? 'GET' : 'POST';
+    if (req.method !== method) return sendJson(res,405,{error:'method'});
+    if (!sameSiteAnalytics(req)) return sendJson(res,403,{error:'origin'});
+    if (!readOnly && req.headers['content-type']?.split(';',1)[0] !== 'application/json') {
+      return sendJson(res,415,{error:'json'});
+    }
+    const input = readOnly ? Promise.resolve({}) : readBody(req,32 * 1024);
+    return input.then(body => {
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return sendJson(res,400,{error:'json'});
+      const result = liveRoom.handle(liveAction, body, {
+        owner: (liveAction === 'login' || liveAction === 'start') && passwordOk(req),
+        hostKey: req.headers['x-live-host'],
+        viewerKey: req.headers['x-live-viewer'],
+        client: createHash('sha256').update(clientKey(req)).digest('base64url'),
+      });
+      return sendJson(res,result.status,result.body);
+    }).catch(err => {
+      if (!(err instanceof EditError)) console.error('live:',err);
+      return sendJson(res,err instanceof EditError ? err.code : 500,{error:'request'});
+    });
+  }
   if (apiPath.startsWith('/api/admin/')) {
     return adminApi(req, res, apiPath).catch(err => {
       if (err instanceof SearchConsoleError) return sendJson(res, err.status, { error: err.code, upstreamStatus: err.upstreamStatus });
@@ -1417,6 +1446,17 @@ const server = http.createServer((req,res)=>{
   if(pathname==='/rss.xml'){
     const items=published().map(a=>`<item><title>${xmlSafe(a.title)}</title><link>${origin}/articles/${a.slug}</link><guid>${origin}/articles/${a.slug}</guid><pubDate>${new Date(a.date+'T12:00:00Z').toUTCString()}</pubDate><description>${xmlSafe(a.summary)}</description></item>`).join('');
     return write(res,200,`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Leiman Lab</title><link>${origin}/</link><description>Исследования, технологии и искусство</description><language>ru</language>${items}</channel></rss>`,'application/rss+xml; charset=utf-8',{'X-Robots-Tag':'noindex'});
+  }
+  if (/^\/(?:en\/)?live\/?$/.test(pathname)) {
+    const lang = pathname.startsWith('/en/') ? 'en' : 'ru';
+    const canonical = origin + (lang === 'en' ? '/en/live' : '/live');
+    const view = livePage(lang);
+    return write(res,200,page({
+      ...view, title: view.title + ' — Leiman Lab', lang, canonical,
+      alternates: [{ lang:'ru', href:origin+'/live' }, { lang:'en', href:origin+'/en/live' }],
+      cover: origin+socialCover(published()[0]||articles[0]), noindex:true,
+      bodyData: ' data-page="live"', extraStylesheet: '/assets/live-room.css',
+    }),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
   if(pathname==='/commons'||pathname==='/commons/'){
     const content=readFileSync(path.join(PUBLIC,'assets','commons.html'),'utf8');

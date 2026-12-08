@@ -14,7 +14,8 @@ Independent journal and research/product laboratory: primary-source explanations
 Routes observed in server.mjs/navigation. Dynamic products may depend on other services: inspect modules, sources, actual freshness and authentication. English support varies by product.
 | Route | Purpose / maintenance boundary |
 |---|---|
-| /, /en/ | Journal front pages, articles and navigation. |
+| /, /en/ | Journal front pages, articles, navigation and live-room status. |
+| /live, /en/live | Public live room for computer audio, camera or screen. Publishing and comments require the editor password. |
 | /articles/:slug, /en/articles/:slug | Article SSR, sources, revisions, comments, social metadata. |
 | /rubrics/:slug, /tags/:tag, /en/tags/:tag, /search | Discovery and classification; published-only lists. |
 | /ai-index | Model and use-case comparison; verify versions, prices, benchmarks, licenses. |
