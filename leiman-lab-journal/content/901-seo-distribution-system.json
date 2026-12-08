@@ -322,6 +322,561 @@
         "analytics"
       ],
       "updated": "2026-12-01"
+    },
+    "es": {
+      "title": "Por qué tu sitio web no recibe tráfico de Google: SEO e indexación",
+      "headline": "Por qué tu sitio web no recibe tráfico de Google: SEO e indexación",
+      "seoTitle": "Por qué tu sitio web no recibe tráfico de Google: SEO e indexación",
+      "cardTitle": "Por qué tu sitio web no recibe tráfico de Google: SEO e indexación",
+      "summary": "SEO, indexación y distribución: cómo medir el recorrido de un artículo hasta sus lectores.",
+      "description": "SEO, indexación y distribución: cómo medir el recorrido de un artículo hasta sus lectores.",
+      "deck": "SEO, indexación y distribución: cómo medir el recorrido de un artículo hasta sus lectores.",
+      "section": "INVESTIGACIÓN / DISTRIBUCIÓN",
+      "readingMinutes": 4,
+      "tags": [
+        "SEO",
+        "distribution",
+        "indexing",
+        "analytics"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "El 29 de noviembre de 2026 publiqué MAO, un proyecto sobre arquitectura muscular. El artículo registró una sola visita. Sus dos versiones eran accesibles y aparecían en el sitemap. En aquel momento la revista tenía 12 artículos, 42 URL en el sitemap, 302 visualizaciones acumuladas y 24 visitas etiquetadas como Telegram. No eran datos de Google ni usuarios únicos, y una publicación reciente no permite estimar la demanda a largo plazo."
+        },
+        {
+          "type": "h2",
+          "text": "Cinco niveles de visibilidad"
+        },
+        {
+          "type": "p",
+          "text": "Google distingue el descubrimiento, el rastreo, la indexación y la presentación de resultados. Un sitemap facilita el descubrimiento, pero no garantiza la indexación; estar indexado tampoco garantiza impresiones. Conviene medir por separado la elegibilidad técnica (HTTP, robots, canonical, title, description, H1 y hreflang), el estado de indexación, las impresiones y clics de búsqueda, la distribución mediante UTM y la interacción del lector."
+        },
+        {
+          "type": "h2",
+          "text": "Cómo funciona el radar"
+        },
+        {
+          "type": "p",
+          "text": "La primera versión inspeccionaba las respuestas HTML reales del sitemap, comprobaba las relaciones entre idiomas, mostraba las estadísticas agregadas y generaba enlaces UTM. Las alertas técnicas requieren revisión: no son puntuaciones de calidad de Google. Al principio solo permitía importar CSV de Search Console. Desde el 1 de diciembre de 2026 están conectadas Search Analytics y URL Inspection y se conserva un archivo diario. Los valores no disponibles siguen siendo desconocidos.",
+          "links": [
+            {
+              "label": "Abrir SEO & Distribution Radar",
+              "url": "/en/seo-radar"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Experimento MAO"
+        },
+        {
+          "type": "p",
+          "text": "La gente puede buscar hipertrofia regional, rango de movimiento o peso frente a repeticiones antes de conocer el nombre MAO. Son hipótesis, no volúmenes de búsqueda medidos. EXP-001 mantiene H1, URL y texto; cambia title y description en ambos idiomas. Tras confirmar el nuevo rastreo, compara ventanas equivalentes de 28 días. Al ser una página nueva, no es una prueba A/B causal. EXP-002 distingue Telegram, Instagram y publicaciones externas mediante UTM. Una visita sin etiqueta no equivale a tráfico orgánico."
+        },
+        {
+          "type": "h2",
+          "text": "Protocolo y criterio de éxito"
+        },
+        {
+          "type": "p",
+          "text": "Registrar URL, versión, hipótesis de búsqueda y problemas técnicos; comprobar la indexación y fecha de inspección tras el rastreo; exportar datos comparables cada semana; no cambiar simultáneamente las variables que se pretende aislar. Evaluar tras 28 días teniendo en cuenta la antigüedad de la página, el tamaño de muestra y la estacionalidad. El objetivo es aumentar la visibilidad pertinente y la atención real, no acumular visitas irrelevantes. Todavía no hay resultados causales del experimento.",
+          "links": [
+            {
+              "label": "Original / English",
+              "url": "/en/articles/seo-distribution-system"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Search Central — How Search works",
+          "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Build and submit a sitemap",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Ask Google to recrawl your website",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Get started with Search Console",
+          "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google — Search Console API reference",
+          "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — Public analytics",
+          "url": "/analytics",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — SEO & Distribution Radar",
+          "url": "/en/seo-radar",
+          "type": "SOURCE"
+        }
+      ],
+      "sourceNote": "Nota: adaptación editorial abreviada de la edición original. Las cifras del 29 de noviembre son históricas; no son tráfico orgánico actual.",
+      "updated": "2026-12-09"
+    },
+    "pt-br": {
+      "title": "Por que seu site não recebe tráfego do Google: SEO e indexação",
+      "headline": "Por que seu site não recebe tráfego do Google: SEO e indexação",
+      "seoTitle": "Por que seu site não recebe tráfego do Google: SEO e indexação",
+      "cardTitle": "Por que seu site não recebe tráfego do Google: SEO e indexação",
+      "summary": "SEO, indexação e distribuição: como medir o caminho de um artigo até os leitores.",
+      "description": "SEO, indexação e distribuição: como medir o caminho de um artigo até os leitores.",
+      "deck": "SEO, indexação e distribuição: como medir o caminho de um artigo até os leitores.",
+      "section": "PESQUISA / DISTRIBUIÇÃO",
+      "readingMinutes": 4,
+      "tags": [
+        "SEO",
+        "distribution",
+        "indexing",
+        "analytics"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Em 29 de novembro de 2026 publiquei MAO, um projeto de pesquisa sobre arquitetura muscular. O artigo registrou uma única visualização. As duas versões estavam acessíveis e no sitemap. Naquele momento a revista tinha 12 artigos, 42 URLs no sitemap, 302 visualizações acumuladas e 24 visitas marcadas como Telegram. Esses números não representam usuários únicos nem tráfego do Google; uma publicação nova não demonstra demanda de longo prazo."
+        },
+        {
+          "type": "h2",
+          "text": "Cinco níveis de visibilidade"
+        },
+        {
+          "type": "p",
+          "text": "O Google distingue descoberta, rastreamento, indexação e exibição dos resultados. O sitemap facilita a descoberta, mas não garante indexação; uma página indexada pode não receber impressões. É preciso separar elegibilidade técnica (HTTP, robots, canonical, title, description, H1 e hreflang), indexação, impressões e cliques na busca, distribuição por UTM e engajamento dos leitores."
+        },
+        {
+          "type": "h2",
+          "text": "Como funciona o radar"
+        },
+        {
+          "type": "p",
+          "text": "A primeira versão inspecionava o HTML real das páginas do sitemap e as relações entre idiomas, mostrava métricas agregadas e gerava links UTM. Alertas técnicos não são notas de qualidade do Google. Inicialmente os dados do Search Console eram importados por CSV. Em 1º de dezembro de 2026, Search Analytics e URL Inspection já estavam conectados, com arquivo diário. Dados ausentes continuam desconhecidos.",
+          "links": [
+            {
+              "label": "Abrir SEO & Distribution Radar",
+              "url": "/en/seo-radar"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "O experimento MAO"
+        },
+        {
+          "type": "p",
+          "text": "Antes de conhecer MAO, o público pode buscar hipertrofia regional, amplitude de movimento ou carga versus repetições. São hipóteses de intenção, não volumes medidos. EXP-001 mantém H1, URL e texto, alterando title e description nos dois idiomas. Após novo rastreamento confirmado, comparam-se períodos equivalentes de 28 dias; uma página nova não permite inferência causal por A/B. EXP-002 utiliza UTMs distintos para Telegram, Instagram e publicações externas. Visita sem identificação não significa busca orgânica."
+        },
+        {
+          "type": "h2",
+          "text": "Protocolo e resultado"
+        },
+        {
+          "type": "p",
+          "text": "Registrar URL, versão, hipótese e falhas técnicas; verificar indexação e data de inspeção; exportar dados comparáveis semanalmente; evitar alterar várias variáveis ao testar um fator. Após 28 dias, considerar sazonalidade, idade da página e amostra pequena. A meta é atenção relevante à pesquisa, não visitas sem relação com o conteúdo. Ainda não há efeito causal demonstrado.",
+          "links": [
+            {
+              "label": "Original / English",
+              "url": "/en/articles/seo-distribution-system"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Search Central — How Search works",
+          "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Build and submit a sitemap",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Ask Google to recrawl your website",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Get started with Search Console",
+          "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google — Search Console API reference",
+          "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — Public analytics",
+          "url": "/analytics",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — SEO & Distribution Radar",
+          "url": "/en/seo-radar",
+          "type": "SOURCE"
+        }
+      ],
+      "sourceNote": "Nota: adaptação editorial resumida da edição original. Os números de 29 de novembro são históricos, não tráfego orgânico atual.",
+      "updated": "2026-12-09"
+    },
+    "ja": {
+      "title": "サイトがGoogle検索で見つからない理由：SEOとインデックス登録",
+      "headline": "サイトがGoogle検索で見つからない理由：SEOとインデックス登録",
+      "seoTitle": "サイトがGoogle検索で見つからない理由：SEOとインデックス登録",
+      "cardTitle": "サイトがGoogle検索で見つからない理由：SEOとインデックス登録",
+      "summary": "記事が読者に届くまでを、検索・配信・読了のデータで測る研究。",
+      "description": "記事が読者に届くまでを、検索・配信・読了のデータで測る研究。",
+      "deck": "記事が読者に届くまでを、検索・配信・読了のデータで測る研究。",
+      "section": "研究 / 配信",
+      "readingMinutes": 4,
+      "tags": [
+        "SEO",
+        "distribution",
+        "indexing",
+        "analytics"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "2026年11月29日、筋肉の構造に関する研究MAOを公開した。新しい記事の閲覧は1件だった。ロシア語版と英語版は正常に表示され、サイトマップにも掲載されていた。当時の記録は記事12本、サイトマップのURL42件、累積閲覧302件、TelegramのUTM付き訪問24件。Google検索の数値でもユニークユーザー数でもない。新規記事の1件だけで長期需要は判断できない。"
+        },
+        {
+          "type": "h2",
+          "text": "可視性を5つの段階で考える"
+        },
+        {
+          "type": "p",
+          "text": "Googleは発見、クロール、インデックス登録、検索結果への表示を区別している。サイトマップは発見を助けるが、登録を保証しない。登録済みでも表示回数が発生しない場合がある。技術的要件（HTTP、robots、canonical、title、description、H1、hreflang）、登録状況、検索の表示・クリック、UTMによる配信、読者の反応を別々に測る必要がある。"
+        },
+        {
+          "type": "h2",
+          "text": "Radarの仕組み"
+        },
+        {
+          "type": "p",
+          "text": "初期版はサイトマップのURLから実際のHTMLを取得し、言語間の参照関係を確認した。技術的な警告は調査対象であり、Googleの品質スコアではない。集計値を表示し、UTMリンクを生成し、Search ConsoleのCSVを取り込める。2026年12月1日にはSearch AnalyticsとURL Inspectionが接続され、日次保存が始まった。取得できない数値は不明のまま扱う。",
+          "links": [
+            {
+              "label": "SEO & Distribution Radarを開く",
+              "url": "/en/seo-radar"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "MAOを使った実験"
+        },
+        {
+          "type": "p",
+          "text": "MAOという名称が知られる前に、読者は可動域、部位別の筋肥大、重量と反復回数などで検索するかもしれない。これは検索意図の仮説であり、実測の検索数ではない。EXP-001ではH1、URL、本文を維持してtitleとdescriptionだけを変更する。再クロールを確認した後、同等の28日間を比較する。新規ページなので因果的なA/Bテストではない。EXP-002ではTelegram、Instagram、外部記事のUTMを分ける。タグのない訪問を自然検索とみなさない。"
+        },
+        {
+          "type": "h2",
+          "text": "観測手順と成果の定義"
+        },
+        {
+          "type": "p",
+          "text": "URL、版、検索仮説、技術的問題を記録する。再クロール後に登録状況と確認日を記録し、週ごとに比較可能なデータを保存する。単一の変更を検証する際は他の要素を同時に変えない。28日後に季節性、公開からの期間、標本数を考慮して評価する。目標は研究に関心のある読者への到達であり、単なる閲覧数の増加ではない。因果的な効果はまだ確認していない。",
+          "links": [
+            {
+              "label": "Original / English",
+              "url": "/en/articles/seo-distribution-system"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Search Central — How Search works",
+          "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Build and submit a sitemap",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Ask Google to recrawl your website",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Get started with Search Console",
+          "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google — Search Console API reference",
+          "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — Public analytics",
+          "url": "/analytics",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — SEO & Distribution Radar",
+          "url": "/en/seo-radar",
+          "type": "SOURCE"
+        }
+      ],
+      "sourceNote": "注：原文を短く再構成した編集版。11月29日の数値は過去の記録で、現在の自然検索トラフィックではない。",
+      "updated": "2026-12-09"
+    },
+    "hi": {
+      "title": "वेबसाइट पर Google से ट्रैफ़िक क्यों नहीं आता: SEO और इंडेक्सिंग",
+      "headline": "वेबसाइट पर Google से ट्रैफ़िक क्यों नहीं आता: SEO और इंडेक्सिंग",
+      "seoTitle": "वेबसाइट पर Google से ट्रैफ़िक क्यों नहीं आता: SEO और इंडेक्सिंग",
+      "cardTitle": "वेबसाइट पर Google से ट्रैफ़िक क्यों नहीं आता: SEO और इंडेक्सिंग",
+      "summary": "लेख से पाठक तक की यात्रा को खोज, वितरण और सहभागिता के डेटा से मापना।",
+      "description": "लेख से पाठक तक की यात्रा को खोज, वितरण और सहभागिता के डेटा से मापना।",
+      "deck": "लेख से पाठक तक की यात्रा को खोज, वितरण और सहभागिता के डेटा से मापना।",
+      "section": "शोध / वितरण",
+      "readingMinutes": 4,
+      "tags": [
+        "SEO",
+        "distribution",
+        "indexing",
+        "analytics"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "29 नवंबर 2026 को मैंने मांसपेशियों की संरचना पर MAO शोध प्रकाशित किया। नए लेख का एक व्यू दर्ज हुआ। दोनों भाषा संस्करण उपलब्ध थे और साइटमैप में मौजूद थे। उस समय जर्नल में 12 लेख, साइटमैप में 42 URL, कुल 302 लेख व्यू और Telegram के UTM से 24 विज़िट दर्ज थीं। ये Google खोज के आँकड़े या अलग-अलग लोगों की संख्या नहीं थे। नए लेख का एक व्यू दीर्घकालीन मांग का प्रमाण नहीं है।"
+        },
+        {
+          "type": "h2",
+          "text": "दृश्यता के पाँच स्तर"
+        },
+        {
+          "type": "p",
+          "text": "Google खोज में पेज की खोज, क्रॉलिंग, इंडेक्सिंग और परिणाम दिखाना अलग चरण हैं। साइटमैप खोज में मदद करता है, इंडेक्सिंग की गारंटी नहीं देता। इंडेक्स किया गया पेज भी कोई इम्प्रेशन न पा सकता है। तकनीकी पात्रता (HTTP, robots, canonical, title, description, H1, hreflang), इंडेक्स की स्थिति, खोज इम्प्रेशन और क्लिक, UTM वितरण तथा पाठकों की सहभागिता अलग-अलग मापें।"
+        },
+        {
+          "type": "h2",
+          "text": "Radar कैसे काम करता है"
+        },
+        {
+          "type": "p",
+          "text": "पहले संस्करण में साइटमैप के पेजों का वास्तविक HTML और भाषाओं के बीच लिंक जाँचे गए। तकनीकी चेतावनी समीक्षा के लिए है, Google की गुणवत्ता रेटिंग नहीं। Radar जर्नल के कुल आँकड़े दिखाता है, UTM लिंक बनाता है और Search Console CSV स्वीकार करता है। 1 दिसंबर 2026 को Search Analytics और URL Inspection जुड़ चुके थे और दैनिक संग्रह शुरू हुआ। अनुपलब्ध आँकड़े अज्ञात माने जाते हैं।",
+          "links": [
+            {
+              "label": "SEO & Distribution Radar खोलें",
+              "url": "/en/seo-radar"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "MAO का पहला प्रयोग"
+        },
+        {
+          "type": "p",
+          "text": "MAO नाम प्रचलित होने से पहले लोग मांसपेशियों की क्षेत्रीय वृद्धि, गति की सीमा या वजन बनाम रेप्स खोज सकते हैं। ये खोज के उद्देश्य की परिकल्पनाएँ हैं, मापी गई खोज मात्रा नहीं। EXP-001 में H1, URL और मुख्य लेख को रखते हुए दोनों भाषाओं में title और description बदलते हैं। दोबारा क्रॉल की पुष्टि के बाद समान 28-दिन की अवधियों की तुलना होती है। नया पेज होने के कारण इसे कारणात्मक A/B परीक्षण नहीं कह सकते। EXP-002 में Telegram, Instagram और बाहरी लेखों के UTM अलग रखे जाते हैं। बिना टैग की विज़िट को ऑर्गेनिक खोज न मानें।"
+        },
+        {
+          "type": "h2",
+          "text": "निरीक्षण और सफलता"
+        },
+        {
+          "type": "p",
+          "text": "URL, संस्करण, खोज परिकल्पना और तकनीकी त्रुटियाँ दर्ज करें। पुनः क्रॉल के बाद इंडेक्स की स्थिति और निरीक्षण की तारीख लिखें। हर सप्ताह तुलनीय आँकड़े निर्यात करें और एक बदलाव का प्रभाव जाँचते समय अन्य बदलाव साथ न करें। 28 दिनों के बाद पेज की उम्र, नमूने और मौसमी बदलाव ध्यान में रखें। लक्ष्य प्रासंगिक पाठकों तक पहुँचना है। प्रयोग का कारणात्मक प्रभाव अभी सिद्ध नहीं हुआ।",
+          "links": [
+            {
+              "label": "Original / English",
+              "url": "/en/articles/seo-distribution-system"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Search Central — How Search works",
+          "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Build and submit a sitemap",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Ask Google to recrawl your website",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Get started with Search Console",
+          "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google — Search Console API reference",
+          "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — Public analytics",
+          "url": "/analytics",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — SEO & Distribution Radar",
+          "url": "/en/seo-radar",
+          "type": "SOURCE"
+        }
+      ],
+      "sourceNote": "नोट: मूल संस्करण का संक्षिप्त संपादकीय रूपांतरण। 29 नवंबर के आँकड़े ऐतिहासिक हैं, वर्तमान ऑर्गेनिक ट्रैफ़िक नहीं।",
+      "updated": "2026-12-09"
+    },
+    "id": {
+      "title": "Mengapa situs web tidak mendapat trafik Google: SEO dan pengindeksan",
+      "headline": "Mengapa situs web tidak mendapat trafik Google: SEO dan pengindeksan",
+      "seoTitle": "Mengapa situs web tidak mendapat trafik Google: SEO dan pengindeksan",
+      "cardTitle": "Mengapa situs web tidak mendapat trafik Google: SEO dan pengindeksan",
+      "summary": "Mengukur perjalanan artikel dari publikasi ke pembaca melalui pencarian dan distribusi.",
+      "description": "Mengukur perjalanan artikel dari publikasi ke pembaca melalui pencarian dan distribusi.",
+      "deck": "Mengukur perjalanan artikel dari publikasi ke pembaca melalui pencarian dan distribusi.",
+      "section": "RISET / DISTRIBUSI",
+      "readingMinutes": 4,
+      "tags": [
+        "SEO",
+        "distribution",
+        "indexing",
+        "analytics"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Pada 29 November 2026 saya menerbitkan MAO, riset arsitektur otot. Artikel baru itu mencatat satu tayangan. Kedua versi bahasa dapat dibuka dan tercantum di sitemap. Saat itu jurnal memiliki 12 artikel, 42 URL di sitemap, 302 tayangan artikel kumulatif dan 24 kunjungan bertanda Telegram. Angka tersebut bukan pengguna unik atau trafik Google. Satu tayangan artikel baru tidak menunjukkan permintaan jangka panjang."
+        },
+        {
+          "type": "h2",
+          "text": "Lima lapisan visibilitas"
+        },
+        {
+          "type": "p",
+          "text": "Google membedakan penemuan, perayapan, pengindeksan dan penayangan hasil. Sitemap membantu penemuan, tetapi tidak menjamin indeks; halaman yang terindeks pun bisa tanpa impresi. Pisahkan kelayakan teknis (HTTP, robots, canonical, title, description, H1, hreflang), status indeks, impresi dan klik pencarian, distribusi melalui UTM, serta keterlibatan pembaca."
+        },
+        {
+          "type": "h2",
+          "text": "Cara kerja Radar"
+        },
+        {
+          "type": "p",
+          "text": "Versi pertama memeriksa HTML nyata dari URL sitemap dan hubungan antarbahasa, menampilkan statistik agregat dan menghasilkan tautan UTM. Peringatan teknis bukan skor kualitas Google. Pada awalnya data Search Console diimpor melalui CSV. Sejak 1 Desember 2026 Search Analytics dan URL Inspection terhubung dan arsip harian dibuat. Data yang tidak tersedia tetap tidak diketahui.",
+          "links": [
+            {
+              "label": "Buka SEO & Distribution Radar",
+              "url": "/en/seo-radar"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Eksperimen MAO"
+        },
+        {
+          "type": "p",
+          "text": "Sebelum mengenal istilah MAO, orang mungkin mencari hipertrofi regional, rentang gerak atau beban versus repetisi. Ini hipotesis maksud pencarian, bukan volume terukur. EXP-001 mempertahankan H1, URL dan isi utama, lalu menyesuaikan title serta description dua bahasa. Sesudah perayapan ulang terkonfirmasi, bandingkan periode 28 hari yang setara. Halaman baru bukan eksperimen A/B kausal. EXP-002 memisahkan UTM Telegram, Instagram dan artikel eksternal. Kunjungan tanpa tag bukan berarti pencarian organik."
+        },
+        {
+          "type": "h2",
+          "text": "Protokol dan hasil"
+        },
+        {
+          "type": "p",
+          "text": "Catat URL, versi, hipotesis pencarian dan masalah teknis. Setelah perayapan, catat status indeks dan tanggal pemeriksaan. Ekspor data yang sebanding setiap minggu; jangan mengubah beberapa variabel sekaligus ketika menguji satu faktor. Setelah 28 hari pertimbangkan ukuran sampel, usia halaman dan musim. Tujuan riset adalah perhatian pembaca yang relevan, bukan sekadar jumlah tayangan. Efek kausal eksperimen belum terukur.",
+          "links": [
+            {
+              "label": "Original / English",
+              "url": "/en/articles/seo-distribution-system"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Search Central — How Search works",
+          "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Build and submit a sitemap",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Ask Google to recrawl your website",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google Search Central — Get started with Search Console",
+          "url": "https://developers.google.com/search/docs/monitor-debug/search-console-start",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Google — Search Console API reference",
+          "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — Public analytics",
+          "url": "/analytics",
+          "type": "SOURCE"
+        },
+        {
+          "title": "Leiman Lab — SEO & Distribution Radar",
+          "url": "/en/seo-radar",
+          "type": "SOURCE"
+        }
+      ],
+      "sourceNote": "Catatan: adaptasi editorial ringkas dari artikel asli. Data 29 November adalah catatan historis, bukan trafik organik saat ini.",
+      "updated": "2026-12-09"
     }
   },
   "updated": "2026-12-01"
