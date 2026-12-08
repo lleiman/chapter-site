@@ -1261,7 +1261,7 @@
       "description": "AIの文章の特徴、読者の信頼、編集方法を研究し、ダウンロードできるスキルを紹介する。",
       "deck": "AIの文章の特徴、読者の信頼、編集方法を研究し、ダウンロードできるスキルを紹介する。",
       "section": "研究 / 文章とAI",
-      "readingMinutes": 5,
+      "readingMinutes": 14,
       "tags": [
         "AI writing",
         "Editorial practice",
@@ -1273,31 +1273,131 @@
       "paragraphs": [
         {
           "type": "lead",
-          "text": "私は音声メモで考えや疑問を残し、AIに下書きの構成や研究資料の探索を手伝ってもらう。その後、自分で出典と事実を確認して編集する。同じ接続表現、対比、ありきたりな結論が繰り返されることがある。そこでClaudeとChatGPT向けの編集スキルNo AI Toneを作った。問題を特定し、事実と著者の表現を保つ最小限の修正を提案する。"
-        },
-        {
-          "type": "h2",
-          "text": "AIの文章について分かっていること"
+          "text": "私はAIを使って記事を書く。多くの場合、アイデアや疑問、観察を音声メモに吹き込むことから始める。モデルは草稿をまとめ、研究を探し、考えられる説明を検討するのを助けてくれる。初稿のほとんどを生成することもある。その後、出典を開いて主張を確認し、記事を編集する。"
         },
         {
           "type": "p",
-          "text": "Kobakらは2010～2024年に公表された生物医学の抄録1500万件超を分析し、2024年の当該コーパスでは少なくとも13.5%の文章に言語モデルが関与したと推定した。Reinhartら（PNAS、2025）は特定のモデルと英語資料で、名詞化が約1.5～2倍、分詞構文が2～5倍使われることを観察した。特定の条件での結果であり、日本語などにそのまま適用できない。"
-        },
-        {
-          "type": "h2",
-          "text": "読者の認識と信頼"
+          "text": "この段階で厄介なパターンが現れる。文章には私の考え、研究への参照、ときにはかなり複雑な論証が残っているのに、文体が不自然なほど滑らかになっている。同じ接続表現、修辞的な対比、どこにでも使える結論が繰り返される。段落を読み直し、もう一度書き直す必要があると気づく。"
         },
         {
           "type": "p",
-          "text": "Russell、Karpinska、Iyyer（2025）の研究では、ChatGPTで頻繁に文章を書く5人が英語の記事300本を評価し、判断を集約すると誤りは1件だった。一般の読者にも同じ能力があるとはいえない。AltayとGilardi（2024）は米英の4976人を対象とする2つの実験で、AI生成という見出しの表示が、実際には人間が書いた場合でも正確さの評価と共有意欲を下げることを示した。長文の文体そのものを検証した研究ではない。"
-        },
-        {
-          "type": "h2",
-          "text": "自分の記事をどう編集したか"
+          "text": "この問題から、ClaudeとChatGPT向けの編集スキル「No AI Tone」の初版が生まれた。完成した草稿を分析し、具体的な弱点を特定し、事実と著者自身の表現を維持するための最小限の修正を提案する。読者が自分の文章で試せるよう、アーカイブを公開している。",
+          "links": [
+            {
+              "label": "No AI Tone v1.1をダウンロード（ロシア語ZIP）",
+              "url": "/files/leiman-lab-kit-001-human-voice.zip"
+            }
+          ]
         },
         {
           "type": "p",
-          "text": "Black OctoberとWarhoundの編集履歴から36箇所を抽出し、6件を比較例に選んだ。前者では抽象的な問いをコードや秘密情報へのアクセスの具体例に置き換え、一般的な導入を日付のある事実に変え、AI関連と無関係の事件を区別した。後者では企業が採取したと述べる細胞試料と将来の遺伝子介入を区別し、対照比較の必要性を明示し、動物福祉の懸念を負傷、健康、寿命という検証可能な指標に置き換えた。6件の詳細は原文にある。常套句は生成AI以前から存在する。",
+          "text": "ルールは具体的な資料から作った。Dmitry Kobakらによる1500万件の生物医学論文抄録の言語分析（Science Advances、2025年）、Reinhartらによる人間とモデルの文法比較（PNAS、2025年）、Russell、Karpinska、IyyerによるAI生成文章の識別実験（ACL、2025年）、AltayとGilardiによるAI生成と表示された見出しへの信頼に関する研究（PNAS Nexus、2024年）である。編集にはNora Galのロシア語の著書『生きた言葉と死んだ言葉』も参考にした。初期の手法はBlack OctoberとWarhoundで試した。スキル自体はまだ独立した評価を受けていない。",
+          "links": [
+            {
+              "label": "Kobak et al. (2025)",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/40601754/"
+            },
+            {
+              "label": "Reinhart et al. (2025)",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            },
+            {
+              "label": "Russell et al. (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            },
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            },
+            {
+              "label": "Nora Gal",
+              "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "なぜAIらしい文体が生まれるのか"
+        },
+        {
+          "type": "p",
+          "text": "AIが生成する文章には測定可能なパターンがある。Dmitry Kobakらは2010年から2024年に発表された1500万件以上の生物医学論文抄録を分析した。ChatGPTが普及した後、英語の抄録で一部の単語の出現頻度が大きく増えた。研究者は2024年のそのコーパスの文章の少なくとも13.5％の作成に言語モデルが関与したと推定した。",
+          "links": [
+            {
+              "label": "Kobak et al., original study",
+              "url": "https://arxiv.org/abs/2406.07016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "2025年のPNAS掲載研究では、人間と言語モデルの文法的な傾向を比較した。分析対象の英語資料では、一部のモデルが名詞化を約1.5〜2倍、分詞構文を2〜5倍多く使っていた。これらの数字は特定のモデルとデータセットに関するものであり、そのままロシア語の文章に当てはめることはできない。",
+          "links": [
+            {
+              "label": "Reinhart et al., PNAS",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "編集者は数を数えなくてもパターンに気づく。大げさな形容詞、同じ書き出し、名前のない専門家、三つ組の修辞などだ。Wikipediaはこのような特徴の一覧を公開している。編集上の参考にはなるが、特定の文章を誰が、あるいは何が書いたかを確実に判定できるわけではない。",
+          "links": [
+            {
+              "label": "Wikipedia: Signs of AI writing",
+              "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "本当に新しい問題と以前からあった問題を区別するため、これらの観察を2013〜2016年の報道記事と比較した。Dmitry Kryukovの3Dスキャナーについての記事はゲームの場面から始まり、技術の話へと移る。Sultan Suleymanovの2016年のAI記事は具体的なシステムとその影響を通して議論を展開する。二人の文章のリズムは異なるが、どちらも各段落を一般論で締めくくる必要はない。不自然な表現や編集上の決まり文句は、生成AIよりもずっと前から存在していた。",
+          "links": [
+            {
+              "label": "Dmitry Kryukov (2013)",
+              "url": "https://www.kommersant.ru/doc/2209651"
+            },
+            {
+              "label": "Sultan Suleymanov (2016)",
+              "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "読者は実際に何に気づくのか"
+        },
+        {
+          "type": "p",
+          "text": "Jenna Russell、Marzena Karpinska、Mohit Iyyerの研究では、執筆にChatGPTを頻繁に使う5人の参加者が英語の記事300本を評価した。判断を集約すると誤りは1件だけだった。これは小規模で経験豊富な集団の結果であり、一般の読者が同じ精度でAI文章を識別できる証拠ではない。",
+          "links": [
+            {
+              "label": "Russell, Karpinska and Iyyer (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "信頼に関しては、より直接的な証拠がある。Sacha AltayとFabrizio Gilardiは米国と英国の4976人を対象に二つの実験を行った。ニュースの見出しをAI生成と表示すると、人間が書いた見出しであっても、正確だと感じる度合いや共有する意欲が低下した。二つ目の実験では、モデルをどのように利用したと説明するかによって効果が異なった。表現の補助は、完全自動生成とは異なる受け止め方をされた。",
+          "links": [
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "これらは見出しに付けられたラベルについての実験であり、長い記事の内部にある特徴的な文体が同じ反応を引き起こすかどうかは検証していない。この違いは重要だ。読者が繰り返される表現を見つけて著者を推測する可能性はあるが、そうした反応の強さは今後の研究課題である。"
+        },
+        {
+          "type": "h2",
+          "text": "自分の記事で試す"
+        },
+        {
+          "type": "p",
+          "text": "Black OctoberとWarhoundの編集履歴に戻った。二つの記事から、見直す価値のある箇所を36か所特定した。重い技術表現、一般的すぎる問い、重要性を誇張する表現などだ。修正は文章と論証の両方に及んだ。一語の変更で足りる場合もあれば、段落を組み直す必要がある場合もあった。",
           "links": [
             {
               "label": "Black October",
@@ -1306,26 +1406,106 @@
             {
               "label": "Warhound",
               "url": "/en/articles/warhound"
-            },
-            {
-              "label": "Original / English",
-              "url": "/en/articles/human-voice"
             }
           ]
         },
         {
+          "type": "p",
+          "text": "本稿では二つの記事から六つの修正例を選んだ。冗長な末尾の節を削除する例から、書き出しを改め、証拠に基づく議論を引き締める例まである。各比較の左側に以前の表現、右側に公開版を示す。本言語版の例はロシア語原文の翻訳である。"
+        },
+        {
+          "type": "h3",
+          "text": "Black October：アクセス、エージェント、証拠"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "主な問題は、私たちがAIにすでにどれだけの権限を委ね、その権限を制限することを学んだかどうかだ。",
+          "after": "私たちはこうしたシステムにソースコード、実運用環境、機密情報を与え、責任ある行動を求めるプロンプトだけで十分だと期待する。",
+          "note": "抽象的な問いを著者の具体的な立場と危険にさらされるリソースに置き換えた。適切なアクセス制御についての冗長な末尾は、例そのものが問題を明示しているため削除した。",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "最近、人工知能がどれほど賢くなったかについて考えることが増えた。とりわけ、現実世界のシステムへのアクセスをどれほど与えてきたかについてだ。",
+          "after": "2026年10月の数日間に、PHPの二つの深刻な脆弱性、AIエージェントが関与した攻撃、悪意あるLiteLLMのリリース、Railwayでの機密情報露出が報じられた。四件ともコードまたはインフラへのアクセスに関わる。ただしAIの役割はそれぞれ異なる。",
+          "note": "書き出しは筆者の思考過程を説明しなくなった。具体的な出来事を示し、AIが関与した事案とそうでない事案をすぐに区別している。",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "三つの異なる話が重なった。AIは脆弱性の発見を速めている。攻撃者はエージェントで侵入を自動化する。プラットフォームとサプライチェーンはAIの有無にかかわらず脆弱なままだ。",
+          "after": "研究者はPHPの脆弱性の発見にAIを利用した。CrowdStrikeが記録した攻撃活動では、モデルが攻撃者のために行動を選択し、コマンドを実行した。LiteLLMではソフトウェアのサプライチェーンが侵害され、Railwayでは機密情報への不正アクセスが起きた。後二者が自律エージェントに起因したとは確認されていない。",
+          "note": "抽象的な三分類を四つの具体的な事案に置き換えた。編集には事実の再分類が必要だった。そうしなければ、エージェントに関する見出しが証拠に裏付けられていない関連を暗示してしまう。",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "h3",
+          "text": "Warhound：主張、検証、動物福祉"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhoundは優秀な作業犬の細胞株のバイオバンクを構築し、後にクローンを作ろうとしている。まず遺伝性疾患、関節、筋肉など健康に関わる遺伝子を編集する意向だ。",
+          "after": "Ben Lammによれば、チームは計画中のクローン作製のため、すでに軍用作業犬の細胞サンプルを採取している。最初の遺伝子介入は遺伝性疾患のリスクを対象とする予定だ。",
+          "note": "報告によればすでに採取された細胞サンプルと、将来の計画にすぎない処置を分けた。また主張の出所を明示し、意図を達成済みの成果として提示することを避けた。",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhoundは一頭の犬に遺伝学、訓練、装備を組み合わせる。どの要素が効果をもたらしたのか、誰かに判断できるだろうか。",
+          "after": "遺伝子介入の効果を検証するには、同等のプログラムで訓練した動物を対象とし、健康上の結果を追跡する対照比較が必要になる。Warhoundはその証拠を公表していない。",
+          "note": "修辞的な問いを、比較方法、関連変数、欠けている証拠を示す検証可能な要件に変えた。これは表面的な修正ではなく、内容に関わる編集である。",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "犬たち自身がどうなるのかはさらに心配だ。任務を完了したという報告だけではほとんどわからない。誕生から引退までどのように暮らすのかを知りたい。",
+          "after": "企業は勤務終了後も含め、動物の生涯にわたるケアを約束している。その約束を評価するには、負傷、健康状態、寿命に関する将来のデータが必要だ。そうしたデータはまだない。",
+          "note": "個人的な反応を証拠に関する問いに置き換えた。企業が何を約束し、動物福祉に関する主張を評価するにはどのような情報が必要なのかを示している。",
+          "source": "/en/articles/warhound"
+        },
+        {
           "type": "h2",
-          "text": "編集方法と評価"
+          "text": "スキルの初版に含まれるもの"
         },
         {
           "type": "p",
-          "text": "問題を特定して理由を説明し、重要な変更は修正前後を比較する。体験、引用、統計を捏造せず、氏名、日付、リンク、出典を確認する。音声メモや著者自身の文章を基準にできる。v1.1には12の編集技法と、既存原稿の編集・メモからの執筆という2つのモードがある。有用性を測るには、原稿、編集時間、事実誤認、読者による盲検評価を比較する必要がある。独立した評価はまだない。"
+          "text": "まず最小限の介入から始めた。スキルは具体的な問題を特定し、なぜ文章の弱点なのかを説明する。一語を削除すれば十分なら、段落全体を書き直す理由はない。重要な編集では必ず修正前後を比較して示す。"
+        },
+        {
+          "type": "p",
+          "text": "第二の原則は事実の信頼性だ。説得力を出すためだけに個人的な経験、統計、引用、細部を捏造してはならない。草稿に一次的な根拠が不足している場合は、不足を指摘し、確認を求める。名前、日付、リンク、直接引用は別々に検証する。出典が誤っていれば、黙って修正せず著者に問題を示す。"
+        },
+        {
+          "type": "p",
+          "text": "禁止語の一覧だけでは作家の声を再現できない。長い文を書く人もいれば、短い観察を書く人もいる。バージョン1.1では音声メモや著者自身の文章例から作業する機能を加え、モデルがオリジナルの素材に基づいて修正できるようにした。"
+        },
+        {
+          "type": "h2",
+          "text": "スキルが本当に役立つかをどう検証するか"
+        },
+        {
+          "type": "p",
+          "text": "バージョン1.1には二つのモードがある。既存の文章を編集するモードと、著者のメモや口述から記事を準備するモードだ。どちらも通常の編集と独立に比較されたことはない。妥当な実験では同一のテーマを複数の形式でモデルに扱わせ、各草稿を保存する。"
+        },
+        {
+          "type": "p",
+          "text": "次に編集時間と事実誤認を測定する。読者には制作方法を明かさずに文章を見せ、明瞭さ、説得力、そして特定の著者の声として感じられるかを評価してもらうことが考えられる。こうした試験が行われるまでは、スキルが編集作業を減らしたり、読者の信頼を高めたりすると主張する根拠はない。"
+        },
+        {
+          "type": "p",
+          "text": "バージョン1.1のアーカイブには、十二の編集手法、口述から作業するための手順、出典確認、結果比較のプロトコルが含まれる。試験後に、実際に時間を節約し文章を改善したルールに基づいて改訂することができる。"
         },
         {
           "type": "resource",
           "kit": "LEIMAN LAB KIT 001",
           "label": "No AI Tone v1.1をダウンロード（ロシア語ZIP）",
-          "text": "12の編集技法、出典確認、比較手順を収録。説明書はロシア語。",
+          "text": "草稿の修正とオリジナルのメモから記事を作るためのロシア語編集スキル。十二の編集手法、出典確認、比較プロトコルを収録。独立評価はまだ行われていない。",
           "file": "leiman-lab-kit-001-human-voice.zip",
           "format": "ZIP · RU",
           "note": "12の編集技法、出典確認、比較手順を収録。説明書はロシア語。"
@@ -1383,7 +1563,7 @@
           "type": "EDITORIAL PRACTICE"
         }
       ],
-      "sourceNote": "注：原文を短く再構成した編集版。6件の比較例の詳細は原文に掲載。英語の研究からすべてのAI文章を検出できるとはいえない。",
+      "sourceNote": "例はロシア語原文の翻訳である。ダウンロードできるスキルの資料は現在もロシア語。特定の研究結果から、AIが書いたすべての文章を確実に識別できると結論づけることはできない。AI支援翻訳、ネイティブ編集者による確認前。",
       "updated": "2026-12-09"
     },
     "hi": {
@@ -1395,7 +1575,7 @@
       "description": "AI की भाषा, पाठकों के भरोसे और डाउनलोड करने योग्य संपादन विधि पर शोध।",
       "deck": "AI की भाषा, पाठकों के भरोसे और डाउनलोड करने योग्य संपादन विधि पर शोध।",
       "section": "शोध / लेखन और AI",
-      "readingMinutes": 5,
+      "readingMinutes": 14,
       "tags": [
         "AI writing",
         "Editorial practice",
@@ -1407,31 +1587,131 @@
       "paragraphs": [
         {
           "type": "lead",
-          "text": "मैं AI की मदद से लेख लिखता हूँ। अक्सर विचार और प्रश्न वॉइस नोट में बोलता हूँ। मॉडल मसौदा बनाने और शोध खोजने में मदद करता है; फिर मैं स्रोतों और तथ्यों की जाँच करके संपादन करता हूँ। बार-बार वही जोड़ने वाले वाक्य, अलंकारिक विरोध और सामान्य निष्कर्ष दिखते हैं। इसी समस्या से Claude और ChatGPT के लिए No AI Tone संपादन स्किल बनी। यह समस्याएँ पहचानकर ऐसे छोटे बदलाव सुझाती है जो तथ्य और लेखक की शैली बचाएँ।"
-        },
-        {
-          "type": "h2",
-          "text": "AI की भाषा पर उपलब्ध शोध"
+          "text": "मैं AI की मदद से लेख लिखता हूँ। अक्सर शुरुआत वॉइस नोट से करता हूँ, जिसमें अपने विचार, प्रश्न और अवलोकन बोलकर दर्ज करता हूँ। मॉडल ड्राफ्ट तैयार करने, शोध खोजने और संभावित व्याख्याओं को परखने में मदद करता है। कभी-कभी वह लगभग पूरा पहला ड्राफ्ट लिख देता है। उसके बाद मैं स्रोत खोलता हूँ, दावों की जाँच करता हूँ और लेख संपादित करता हूँ।"
         },
         {
           "type": "p",
-          "text": "Kobak और सहकर्मियों ने 2010 से 2024 तक के 1.5 करोड़ से अधिक जैव-चिकित्सा शोध सारांशों का विश्लेषण किया। उनके अनुमान के अनुसार 2024 में उस संग्रह के कम से कम 13.5% लेखों में भाषा मॉडल की भूमिका थी। Reinhart और सहकर्मियों (PNAS, 2025) ने कुछ मॉडलों और अंग्रेज़ी सामग्री में लगभग 1.5–2 गुना अधिक संज्ञाकरण और 2–5 गुना अधिक कृदंत संरचनाएँ देखीं। ये विशिष्ट नमूने के निष्कर्ष हैं, हिंदी सहित अन्य भाषाओं पर सीधे लागू नहीं होते।"
-        },
-        {
-          "type": "h2",
-          "text": "पाठक की पहचान और भरोसा"
+          "text": "इस चरण में एक अप्रिय पैटर्न दिखता है। पाठ में मेरे विचार, शोध के संदर्भ और कभी-कभी काफी जटिल तर्क मौजूद रहते हैं, लेकिन भाषा संदेहास्पद रूप से एक जैसी सहज हो जाती है। वही संक्रमण, अलंकारिक विरोध और एक-दूसरे की जगह रखे जा सकने वाले निष्कर्ष बार-बार लौटते हैं। अनुच्छेद दोबारा पढ़ने पर पता चलता है कि उसे फिर लिखना होगा।"
         },
         {
           "type": "p",
-          "text": "Russell, Karpinska और Iyyer (2025) के अध्ययन में ChatGPT से नियमित लिखने वाले पाँच लोगों ने अंग्रेज़ी के 300 लेखों का मूल्यांकन किया। संयुक्त निर्णय में केवल एक गलती हुई; इससे आम पाठकों की समान क्षमता सिद्ध नहीं होती। Altay और Gilardi (2024) के अमेरिका और ब्रिटेन में 4,976 प्रतिभागियों वाले दो प्रयोगों में AI-निर्मित लेबल से समाचार शीर्षकों की कथित सटीकता और साझा करने की इच्छा घटी, भले शीर्षक इंसान ने लिखे हों। उन्होंने लंबे लेखों की शैली का परीक्षण नहीं किया।"
-        },
-        {
-          "type": "h2",
-          "text": "अपने लेखों का संपादन"
+          "text": "इसी समस्या से Claude और ChatGPT के लिए No AI Tone नामक संपादन स्किल का पहला संस्करण बना। यह तैयार ड्राफ्ट का विश्लेषण करता है, ठोस कमियाँ बताता है और तथ्य तथा लेखक की अपनी अभिव्यक्ति बचाने के उद्देश्य से न्यूनतम संशोधन सुझाता है। पाठक अपने लेखन पर इसे परख सकें, इसलिए आर्काइव उपलब्ध है।",
+          "links": [
+            {
+              "label": "No AI Tone v1.1 डाउनलोड करें (रूसी ZIP)",
+              "url": "/files/leiman-lab-kit-001-human-voice.zip"
+            }
+          ]
         },
         {
           "type": "p",
-          "text": "Black October और Warhound की संपादन प्रक्रिया में मैंने 36 हिस्से पुनर्विचार के लिए पहचाने और छह उदाहरण चुने। पहले लेख में अमूर्त सवाल की जगह कोड और गोपनीय जानकारी तक पहुँच के ठोस उदाहरण, सामान्य शुरुआत की जगह तारीख वाले तथ्य और AI से जुड़े व असंबंधित मामलों का अलग वर्गीकरण आया। दूसरे में कंपनी के अनुसार इकट्ठे किए गए कोशिका नमूनों और प्रस्तावित आनुवंशिक बदलावों को अलग किया, नियंत्रित तुलना की जरूरत बताई और पशु कल्याण को चोट, स्वास्थ्य और जीवनकाल के मापने योग्य प्रश्नों में बदला। छह पूरे उदाहरण मूल लेख में हैं। घिसे-पिटे वाक्य AI से पहले भी थे।",
+          "text": "मैंने नियम विशिष्ट स्रोतों से निकाले: Dmitry Kobak और सहकर्मियों का 1.5 करोड़ बायोमेडिकल सारांशों की भाषा का विश्लेषण (Science Advances, 2025); Reinhart और सहकर्मियों की मानव तथा मॉडल व्याकरण की तुलना (PNAS, 2025); Russell, Karpinska और Iyyer का AI-लिखित पाठ पहचानने का प्रयोग (ACL, 2025); और Altay तथा Gilardi का AI-जनित के रूप में चिह्नित शीर्षकों पर विश्वास का अध्ययन (PNAS Nexus, 2024)। संपादन के लिए Nora Gal की रूसी पुस्तक The Living and the Dead Word भी इस्तेमाल की। शुरुआती तकनीकें Black October और Warhound पर परखी गईं। स्किल का स्वयं स्वतंत्र मूल्यांकन अभी नहीं हुआ है।",
+          "links": [
+            {
+              "label": "Kobak et al. (2025)",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/40601754/"
+            },
+            {
+              "label": "Reinhart et al. (2025)",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            },
+            {
+              "label": "Russell et al. (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            },
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            },
+            {
+              "label": "Nora Gal",
+              "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "पहचानी जाने वाली AI शैली कहाँ से आती है"
+        },
+        {
+          "type": "p",
+          "text": "AI-जनित गद्य में मापने योग्य पैटर्न हैं। Dmitry Kobak और सहलेखकों ने 2010 से 2024 के बीच प्रकाशित 1.5 करोड़ से अधिक बायोमेडिकल सारांशों का विश्लेषण किया। ChatGPT के व्यापक उपयोग के बाद अंग्रेज़ी सारांशों में कुछ शब्द बहुत अधिक बार आने लगे। शोधकर्ताओं ने अनुमान लगाया कि 2024 में उस कॉर्पस के कम से कम 13.5% पाठों को तैयार करने में भाषा मॉडल शामिल थे।",
+          "links": [
+            {
+              "label": "Kobak et al., original study",
+              "url": "https://arxiv.org/abs/2406.07016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "2025 के PNAS अध्ययन ने मनुष्यों और भाषा मॉडलों की व्याकरणिक आदतों की तुलना की। अध्ययन में शामिल अंग्रेज़ी सामग्री में कुछ मॉडल संज्ञाकरण लगभग 1.5 से 2 गुना और पार्टिसिपियल संरचनाएँ 2 से 5 गुना अधिक इस्तेमाल करते थे। ये आँकड़े विशिष्ट मॉडल और डेटासेट का वर्णन करते हैं। इन्हें सीधे रूसी लेखन पर लागू नहीं किया जा सकता।",
+          "links": [
+            {
+              "label": "Reinhart et al., PNAS",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "संपादक गिने बिना भी पैटर्न पहचान लेते हैं: अतिरंजित विशेषण, एक जैसे आरंभ, अनाम विशेषज्ञ और तीन भागों वाली अलंकारिक संरचनाएँ। Wikipedia ऐसे लक्षणों की सूची रखता है। यह संपादन का उपयोगी संदर्भ है, लेकिन किसी विशिष्ट अंश को किसने या किस चीज़ ने लिखा, इसका भरोसेमंद प्रमाण नहीं है।",
+          "links": [
+            {
+              "label": "Wikipedia: Signs of AI writing",
+              "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "वास्तव में नई समस्याओं को पुरानी समस्याओं से अलग करने के लिए मैंने इन अवलोकनों की तुलना 2013 से 2016 के पत्रकारिता लेखों से की। Dmitry Kryukov का 3D स्कैनर पर लेख तकनीक पर आने से पहले एक गेम के दृश्य से शुरू होता है। Sultan Suleymanov का 2016 का AI लेख ठोस प्रणालियों और उनके परिणामों से तर्क विकसित करता है। दोनों लेखकों की लय अलग है और दोनों को हर अनुच्छेद के अंत में सामान्य सीख देने की ज़रूरत नहीं पड़ती। फिर भी, असहज भाषा और संपादकीय घिसे-पिटे वाक्य जनरेटिव AI से बहुत पहले मौजूद थे।",
+          "links": [
+            {
+              "label": "Dmitry Kryukov (2013)",
+              "url": "https://www.kommersant.ru/doc/2209651"
+            },
+            {
+              "label": "Sultan Suleymanov (2016)",
+              "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "पाठक वास्तव में क्या पहचानते हैं"
+        },
+        {
+          "type": "p",
+          "text": "Jenna Russell, Marzena Karpinska और Mohit Iyyer के अध्ययन में पाँच प्रतिभागियों ने, जो लेखन के लिए अक्सर ChatGPT इस्तेमाल करते थे, अंग्रेज़ी के 300 लेखों का मूल्यांकन किया। उनके निर्णयों को मिलाने पर केवल एक गलती हुई। यह छोटे, अनुभवी समूह का परिणाम है; सामान्य पाठक भी उतनी सटीकता से AI लेखन पहचान सकते हैं, इसका प्रमाण नहीं।",
+          "links": [
+            {
+              "label": "Russell, Karpinska and Iyyer (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "विश्वास के बारे में अधिक प्रत्यक्ष साक्ष्य हैं। Sacha Altay और Fabrizio Gilardi ने अमेरिका और ब्रिटेन में 4,976 प्रतिभागियों के साथ दो प्रयोग किए। समाचार शीर्षक को AI-जनित बताने से उसकी कथित सटीकता और उसे साझा करने की इच्छा कम हुई, भले ही शीर्षक मनुष्य ने लिखा हो। दूसरे प्रयोग में प्रभाव इस पर निर्भर था कि प्रतिभागियों को मॉडल के उपयोग के बारे में कैसे बताया गया: अभिव्यक्ति में सहायता को पूरी तरह स्वचालित उत्पादन से अलग माना गया।",
+          "links": [
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ये प्रयोग शीर्षकों पर लगे लेबल के बारे में थे। उन्होंने यह नहीं परखा कि लंबे लेख में पहचाने जाने वाले शैलीगत पैटर्न भी वैसी ही प्रतिक्रिया उत्पन्न करते हैं या नहीं। अंतर महत्वपूर्ण है: पाठक दोहराए गए वाक्यांश देखकर लेखक के बारे में अनुमान लगा सकते हैं, पर ऐसी प्रतिक्रिया कितनी मजबूत होती है, इसका अध्ययन अभी बाकी है।"
+        },
+        {
+          "type": "h2",
+          "text": "अपने लेखों पर एक परीक्षण"
+        },
+        {
+          "type": "p",
+          "text": "मैं Black October और Warhound के संपादन इतिहास पर लौटा। दोनों लेखों में 36 ऐसे अंश मिले जिन पर पुनर्विचार करना चाहिए: बोझिल तकनीकी भाषा, सामान्य प्रश्न और अपनी अहमियत को बढ़ा-चढ़ाकर बताने वाले वाक्यांश। बदलाव लेखन और तर्क दोनों से जुड़े थे। कभी एक शब्द पर्याप्त था; कभी पूरे अंश को फिर बनाना पड़ा।",
           "links": [
             {
               "label": "Black October",
@@ -1440,26 +1720,106 @@
             {
               "label": "Warhound",
               "url": "/en/articles/warhound"
-            },
-            {
-              "label": "Original / English",
-              "url": "/en/articles/human-voice"
             }
           ]
         },
         {
+          "type": "p",
+          "text": "इस निबंध के लिए मैंने दोनों लेखों से छह संपादन चुने। इनमें अनावश्यक अंतिम उपवाक्य हटाने से लेकर आरंभ फिर लिखने और साक्ष्य-आधारित तर्क को अधिक सटीक करने तक के उदाहरण हैं। प्रत्येक तुलना में बाईं ओर पुराना रूप और दाईं ओर प्रकाशित संस्करण है। इस भाषा के उदाहरण रूसी मूल के अनुवाद हैं।"
+        },
+        {
+          "type": "h3",
+          "text": "Black October: पहुँच, एजेंट और साक्ष्य"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "मुख्य प्रश्न यह है कि हमने AI को पहले ही कितना अधिकार सौंप दिया है और क्या उस अधिकार को सीमित करना सीख लिया है।",
+          "after": "हम इन प्रणालियों को सोर्स कोड, प्रोडक्शन एनवायरनमेंट और गोपनीय जानकारी देते हैं, फिर उम्मीद करते हैं कि ज़िम्मेदारी से व्यवहार करने को कहने वाला एक प्रॉम्प्ट पर्याप्त होगा।",
+          "note": "अमूर्त प्रश्न को लेखक की ठोस स्थिति और जोखिम में पड़े विशिष्ट संसाधनों से बदल दिया गया। सही एक्सेस कंट्रोल के बारे में अनावश्यक अंतिम अंश हटा दिया गया क्योंकि उदाहरण ने ही समस्या स्पष्ट कर दी थी।",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "हाल में मैं इस बारे में अधिक सोच रहा हूँ कि कृत्रिम बुद्धिमत्ता कितनी बुद्धिमान हो गई है। खासकर इस बारे में कि हमने उसे वास्तविक दुनिया की प्रणालियों तक कितनी पहुँच दी है।",
+          "after": "अक्टूबर 2026 के कुछ दिनों में PHP की दो गंभीर कमजोरियों, AI एजेंटों से जुड़े हमलों, LiteLLM के दुर्भावनापूर्ण रिलीज़ और Railway में उजागर गोपनीय जानकारी की खबरें आईं। चारों घटनाएँ कोड या इन्फ्रास्ट्रक्चर तक पहुँच से संबंधित हैं। हालाँकि प्रत्येक में AI की भूमिका अलग है।",
+          "note": "आरंभ अब लेखक की विचार-प्रक्रिया का वर्णन नहीं करता। यह ठोस घटनाएँ पेश करता है और तुरंत AI से जुड़ी तथा उससे न जुड़ी घटनाओं में फर्क करता है।",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "तीन अलग कहानियाँ एक साथ आईं। AI कमजोरियाँ अधिक तेजी से खोजने में मदद कर रहा है। हमलावर एजेंटों के जरिए घुसपैठ स्वचालित कर रहे हैं। प्लेटफॉर्म और सप्लाई चेन AI हो या न हो, कमजोर बने हुए हैं।",
+          "after": "शोधकर्ताओं ने PHP की कमजोरियाँ खोजने में AI की मदद ली। CrowdStrike द्वारा दर्ज अभियानों में मॉडलों ने हमलावरों के लिए कार्रवाइयाँ चुनीं और कमांड चलाए। LiteLLM की सॉफ्टवेयर सप्लाई चेन से समझौता हुआ; Railway की गोपनीय जानकारी तक अनधिकृत पहुँच हुई। बाद की दोनों घटनाओं को स्वायत्त एजेंटों से नहीं जोड़ा गया है।",
+          "note": "चार ठोस घटनाओं ने तीन हिस्सों वाली अमूर्त योजना की जगह ली। संपादन के लिए तथ्यों का पुनर्वर्गीकरण आवश्यक था; अन्यथा एजेंटों के बारे में शीर्षक ऐसे संबंध का संकेत देता जिसका साक्ष्य नहीं था।",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "h3",
+          "text": "Warhound: दावे, परीक्षण और पशु कल्याण"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhound उत्कृष्ट कामकाजी कुत्तों की सेल लाइनों का बायोबैंक बनाकर बाद में उनका क्लोन तैयार करना चाहता है। पहले स्वास्थ्य से जुड़े जीन संपादित करने की योजना है: वंशानुगत रोग, जोड़ और मांसपेशियाँ।",
+          "after": "Ben Lamm के अनुसार टीम ने नियोजित क्लोनिंग के लिए सैन्य कामकाजी कुत्तों के सेल नमूने पहले ही एकत्र कर लिए हैं। शुरुआती आनुवंशिक हस्तक्षेपों का लक्ष्य वंशानुगत रोगों का जोखिम होगा।",
+          "note": "संपादन उन सेल नमूनों को, जो रिपोर्ट के अनुसार पहले से एकत्र किए गए हैं, भविष्य के लिए प्रस्तावित प्रक्रियाओं से अलग करता है। दावे का स्रोत भी बताता है और किसी इरादे को प्राप्त परिणाम के रूप में पेश करने से बचता है।",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhound एक कुत्ते में आनुवंशिकी, प्रशिक्षण और उपकरण जोड़ता है। मुझे आश्चर्य है कि क्या कोई पता लगा पाएगा कि कौन-सा हिस्सा काम आया।",
+          "after": "आनुवंशिक हस्तक्षेप का प्रभाव परखने के लिए नियंत्रित तुलनाएँ आवश्यक होंगी: समान कार्यक्रमों में प्रशिक्षित पशुओं के स्वास्थ्य परिणामों का अनुसरण करना होगा। Warhound ने ऐसा साक्ष्य प्रकाशित नहीं किया है।",
+          "note": "अलंकारिक प्रश्न को जाँचने योग्य आवश्यकता बनाया गया, जिसमें तुलना, संबंधित चर और अनुपलब्ध साक्ष्य स्पष्ट हैं। यह केवल भाषा की सजावट नहीं, विषयवस्तु का संपादन है।",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "मुझे और भी अधिक चिंता इस बात की है कि खुद कुत्तों के साथ क्या होगा। पूरे किए गए मिशनों की रिपोर्ट बहुत कम बताएगी। मैं देखना चाहता हूँ कि जन्म से सेवानिवृत्ति तक उनका जीवन कैसा है।",
+          "after": "कंपनी सेवा समाप्ति के बाद भी पशुओं की आजीवन देखभाल का वादा करती है। उस वादे का मूल्यांकन करने के लिए चोटों, स्वास्थ्य और जीवनकाल पर भविष्य का डेटा चाहिए। वह डेटा अभी मौजूद नहीं है।",
+          "note": "व्यक्तिगत प्रतिक्रिया को साक्ष्य से जुड़े प्रश्न के रूप में लिखा गया: कंपनी क्या वादा करती है और कौन-सी जानकारी उसके पशु-कल्याण संबंधी दावों को परखने देगी।",
+          "source": "/en/articles/warhound"
+        },
+        {
           "type": "h2",
-          "text": "विधि और मूल्यांकन"
+          "text": "स्किल के पहले संस्करण में क्या है"
         },
         {
           "type": "p",
-          "text": "स्किल समस्या और उसका कारण बताती है, बड़े बदलावों के पहले और बाद के रूप दिखाती है। अनुभव, उद्धरण या आँकड़े नहीं गढ़ती; नाम, तारीख, लिंक और स्रोत जाँचे जाते हैं। वॉइस नोट और लेखक के अपने उदाहरण मदद करते हैं। संस्करण 1.1 में बारह तकनीकें और दो मोड हैं: मौजूदा मसौदे का संपादन और नोट्स से लेख तैयार करना। उपयोगिता परखने के लिए समय, तथ्यगत गलतियाँ, अलग-अलग मसौदे और पाठकों का ब्लाइंड मूल्यांकन तुलना करें। स्वतंत्र मूल्यांकन अभी नहीं हुआ है।"
+          "text": "मैंने न्यूनतम हस्तक्षेप से शुरुआत की। स्किल को ठोस समस्या पहचानकर समझाना चाहिए कि वह क्यों खराब है। अगर एक शब्द हटाना पर्याप्त है, तो पूरा अनुच्छेद फिर लिखने का कोई कारण नहीं। हर महत्वपूर्ण संपादन में पहले और बाद की तुलना होनी चाहिए।"
+        },
+        {
+          "type": "p",
+          "text": "दूसरा सिद्धांत तथ्यात्मक विश्वसनीयता है। मॉडल केवल विश्वसनीय सुनाई देने के लिए निजी अनुभव, आँकड़े, उद्धरण या विवरण न गढ़े। यदि मूल ड्राफ्ट में प्रत्यक्ष साक्ष्य नहीं है, तो कमी बताए और स्पष्टीकरण माँगे। नाम, तारीख, लिंक और सीधे उद्धरण अलग-अलग जाँचे जाएँ। स्रोत गलत हो तो संपादक चुपचाप सुधारने के बजाय लेखक को समस्या दिखाए।"
+        },
+        {
+          "type": "p",
+          "text": "कुछ शब्दों पर प्रतिबंध लगाने से लेखक की आवाज़ फिर नहीं बनाई जा सकती। कोई लंबे वाक्य लिखता है, कोई छोटी टिप्पणियाँ। संस्करण 1.1 में मैंने वॉइस नोट और लेखक के अपने लेखन के उदाहरणों से काम करने का विकल्प जोड़ा, ताकि मॉडल मूल सामग्री पर संशोधन आधारित कर सके।"
+        },
+        {
+          "type": "h2",
+          "text": "कैसे परखें कि स्किल वास्तव में मदद करती है"
+        },
+        {
+          "type": "p",
+          "text": "संस्करण 1.1 में दो तरीके हैं: मौजूदा पाठ का संपादन और लेखक के नोट या डिक्टेशन से लेख तैयार करना। दोनों की सामान्य संपादन से स्वतंत्र तुलना नहीं हुई है। एक उचित प्रयोग मॉडल से एक ही विषय पर कई प्रारूपों में काम करवाएगा और हर ड्राफ्ट सुरक्षित रखेगा।"
+        },
+        {
+          "type": "p",
+          "text": "इसके बाद संपादन का समय और तथ्यात्मक गलतियाँ मापेंगे। पाठकों को बिना बताए कि आउटपुट कैसे तैयार हुए, स्पष्टता, प्रभावशीलता और यह कि गद्य किसी पहचाने जा सकने वाले लेखक का लगता है या नहीं, का आकलन करने को कहा जा सकता है। जब तक ऐसा परीक्षण नहीं होता, यह दावा करने का आधार नहीं है कि स्किल संपादन का काम घटाती है या पाठकों का विश्वास बढ़ाती है।"
+        },
+        {
+          "type": "p",
+          "text": "संस्करण 1.1 के आर्काइव में बारह संपादन तकनीकें, डिक्टेशन से काम करने के निर्देश, स्रोत जाँच और परिणामों की तुलना का प्रोटोकॉल है। परीक्षण के बाद नियम इस आधार पर संशोधित किए जा सकते हैं कि कौन-से नियम वास्तव में समय बचाते और लेखन सुधारते हैं।"
         },
         {
           "type": "resource",
           "kit": "LEIMAN LAB KIT 001",
           "label": "No AI Tone v1.1 डाउनलोड करें (रूसी ZIP)",
-          "text": "बारह संपादन तकनीकें, स्रोत जाँच और तुलना प्रोटोकॉल। दस्तावेज़ रूसी में हैं।",
+          "text": "ड्राफ्ट सुधारने और मूल नोट्स से लेख तैयार करने की रूसी भाषा की संपादन स्किल: बारह तकनीकें, स्रोत जाँच और तुलना प्रोटोकॉल। स्वतंत्र मूल्यांकन अभी शेष है।",
           "file": "leiman-lab-kit-001-human-voice.zip",
           "format": "ZIP · RU",
           "note": "बारह संपादन तकनीकें, स्रोत जाँच और तुलना प्रोटोकॉल। दस्तावेज़ रूसी में हैं।"
@@ -1517,7 +1877,7 @@
           "type": "EDITORIAL PRACTICE"
         }
       ],
-      "sourceNote": "नोट: मूल लेख का संक्षिप्त संपादकीय रूपांतरण। छह पूरे उदाहरण मूल संस्करण में हैं। अंग्रेज़ी पर हुए अध्ययनों से हर AI लेख की पहचान सिद्ध नहीं होती।",
+      "sourceNote": "उदाहरण रूसी मूल के अनुवाद हैं। डाउनलोड करने योग्य स्किल अभी रूसी में है। विशिष्ट अध्ययनों के निष्कर्ष यह साबित नहीं करते कि AI-लिखित हर पाठ की विश्वसनीय पहचान संभव है। AI-सहायित अनुवाद; स्थानीय भाषा संपादक की समीक्षा शेष है।",
       "updated": "2026-12-09"
     },
     "id": {
@@ -1529,7 +1889,7 @@
       "description": "Riset pola bahasa AI, kepercayaan pembaca, dan metode penyuntingan dengan alat yang bisa diunduh.",
       "deck": "Riset pola bahasa AI, kepercayaan pembaca, dan metode penyuntingan dengan alat yang bisa diunduh.",
       "section": "RISET / PENULISAN DAN AI",
-      "readingMinutes": 5,
+      "readingMinutes": 14,
       "tags": [
         "AI writing",
         "Editorial practice",
@@ -1541,31 +1901,131 @@
       "paragraphs": [
         {
           "type": "lead",
-          "text": "Saya menulis artikel dengan bantuan AI, sering bermula dari catatan suara berisi gagasan dan pertanyaan. Model membantu menyusun draf dan mencari penelitian; kemudian saya memeriksa sumber dan menyunting. Transisi, kontras retoris, dan kesimpulan umum yang sama sering muncul. Dari masalah itu lahir No AI Tone, skill penyuntingan untuk Claude dan ChatGPT yang mengenali masalah konkret dan menyarankan perubahan minimal tanpa menghilangkan fakta dan gaya penulis."
-        },
-        {
-          "type": "h2",
-          "text": "Apa yang diketahui tentang bahasa AI"
+          "text": "Saya menulis artikel dengan bantuan AI. Sering kali saya mulai dari catatan suara, mendiktekan gagasan, pertanyaan, dan pengamatan. Model membantu menyusun draf, menemukan penelitian, dan menguji kemungkinan penjelasan. Terkadang hampir seluruh versi pertama dihasilkan oleh model. Setelah itu saya membuka sumber, memeriksa klaim, dan menyunting artikel."
         },
         {
           "type": "p",
-          "text": "Kobak dan kolega menganalisis lebih dari 15 juta abstrak biomedis dari 2010 hingga 2024. Mereka memperkirakan model bahasa terlibat dalam setidaknya 13,5% teks korpus itu pada 2024. Reinhart dan kolega (PNAS, 2025) menemukan pada model dan materi bahasa Inggris tertentu sekitar 1,5–2 kali lebih banyak nominalisasi dan 2–5 kali lebih banyak konstruksi partisipial. Temuan ini bukan aturan universal dan tidak langsung berlaku pada bahasa Indonesia."
-        },
-        {
-          "type": "h2",
-          "text": "Persepsi dan kepercayaan pembaca"
+          "text": "Pada tahap ini muncul pola yang tidak menyenangkan. Teks masih memuat gagasan saya, rujukan penelitian, dan terkadang argumen yang cukup rumit, tetapi prosanya menjadi terlalu mulus dan seragam. Transisi, pertentangan retoris, dan kesimpulan yang dapat dipertukarkan terus berulang. Ketika membaca kembali sebuah paragraf, saya menyadari bahwa saya harus menulisnya ulang."
         },
         {
           "type": "p",
-          "text": "Russell, Karpinska dan Iyyer (2025) meneliti lima pengguna ChatGPT yang sering menulis, yang menilai 300 artikel berbahasa Inggris. Keputusan gabungan menghasilkan satu kesalahan; ini bukan bukti kemampuan serupa pada pembaca umum. Altay dan Gilardi (2024) melakukan dua eksperimen dengan 4.976 peserta di AS dan Inggris. Label judul berita buatan AI menurunkan persepsi akurasi dan keinginan berbagi, bahkan bila manusia menulis judulnya. Mereka tidak menguji pola gaya dalam artikel panjang."
-        },
-        {
-          "type": "h2",
-          "text": "Cara saya menyunting artikel sendiri"
+          "text": "Masalah itu melahirkan versi pertama keterampilan penyuntingan untuk Claude dan ChatGPT bernama No AI Tone. Alat ini menganalisis draf yang sudah selesai, mengidentifikasi kelemahan tertentu, dan menyarankan revisi minimal untuk mempertahankan fakta dan ungkapan asli penulis. Arsip tersedia agar pembaca dapat mengujinya pada tulisan mereka sendiri.",
+          "links": [
+            {
+              "label": "Unduh No AI Tone v1.1 (ZIP bahasa Rusia)",
+              "url": "/files/leiman-lab-kit-001-human-voice.zip"
+            }
+          ]
         },
         {
           "type": "p",
-          "text": "Pada Black October dan Warhound saya menemukan 36 bagian untuk ditinjau dan memilih enam perbandingan. Pada artikel pertama, pertanyaan abstrak diganti contoh akses ke kode dan rahasia; pembukaan umum diganti fakta bertanggal; insiden terkait AI dipisahkan dari insiden lainnya. Pada Warhound, sampel sel yang menurut perusahaan sudah dikumpulkan dibedakan dari intervensi genetik yang direncanakan; kebutuhan perbandingan terkontrol diperjelas; kekhawatiran kesejahteraan hewan diubah menjadi pertanyaan terukur tentang cedera, kesehatan dan usia hidup. Enam contoh lengkap ada di artikel asli. Klise sudah ada sebelum AI generatif.",
+          "text": "Saya mengambil aturan dari sumber tertentu: analisis Dmitry Kobak dan rekan-rekannya terhadap bahasa dalam 15 juta abstrak biomedis (Science Advances, 2025); perbandingan tata bahasa manusia dan model oleh Reinhart dan rekan-rekannya (PNAS, 2025); eksperimen Russell, Karpinska, dan Iyyer tentang pengenalan teks buatan AI (ACL, 2025); serta penelitian Altay dan Gilardi tentang kepercayaan terhadap judul berita berlabel buatan AI (PNAS Nexus, 2024). Untuk penyuntingan, saya juga menggunakan buku berbahasa Rusia karya Nora Gal, The Living and the Dead Word. Teknik awal diuji pada Black October dan Warhound. Keterampilan itu sendiri belum menjalani evaluasi independen.",
+          "links": [
+            {
+              "label": "Kobak et al. (2025)",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/40601754/"
+            },
+            {
+              "label": "Reinhart et al. (2025)",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            },
+            {
+              "label": "Russell et al. (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            },
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            },
+            {
+              "label": "Nora Gal",
+              "url": "https://azbyka.ru/deti/slovo-zhivoe-i-mertvoe-nora-gal?print=1"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Dari mana gaya tulisan AI yang mudah dikenali berasal"
+        },
+        {
+          "type": "p",
+          "text": "Prosa yang dihasilkan AI memiliki pola yang dapat diukur. Dmitry Kobak dan para rekan penulis menganalisis lebih dari 15 juta abstrak biomedis yang terbit antara 2010 dan 2024. Setelah ChatGPT banyak digunakan, sejumlah kata muncul jauh lebih sering dalam abstrak berbahasa Inggris. Para peneliti memperkirakan model bahasa terlibat dalam penyusunan setidaknya 13,5% teks dalam korpus tersebut pada 2024.",
+          "links": [
+            {
+              "label": "Kobak et al., original study",
+              "url": "https://arxiv.org/abs/2406.07016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sebuah penelitian PNAS tahun 2025 membandingkan kebiasaan tata bahasa manusia dan model bahasa. Dalam materi berbahasa Inggris yang diteliti, beberapa model menggunakan nominalisasi sekitar 1,5 hingga 2 kali lebih sering dan konstruksi partisipial 2 hingga 5 kali lebih sering. Angka ini menggambarkan model dan kumpulan data tertentu. Angka tersebut tidak dapat langsung diterapkan pada tulisan bahasa Rusia.",
+          "links": [
+            {
+              "label": "Reinhart et al., PNAS",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2422455122"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Penyunting juga mengenali pola tanpa menghitungnya: kata sifat yang berlebihan, pembukaan yang sama, pakar tanpa nama, dan susunan retoris tiga bagian. Wikipedia memelihara daftar ciri semacam itu. Daftar ini berguna sebagai rujukan penyuntingan, tetapi tidak dapat memastikan dengan andal siapa atau apa yang menulis bagian tertentu.",
+          "links": [
+            {
+              "label": "Wikipedia: Signs of AI writing",
+              "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Untuk membedakan masalah yang benar-benar baru dari yang lama, saya membandingkan pengamatan ini dengan karya jurnalistik yang terbit antara 2013 dan 2016. Tulisan Dmitry Kryukov tentang pemindai 3D dimulai dengan adegan dalam gim sebelum membahas teknologinya. Artikel Sultan Suleymanov tentang AI pada 2016 membangun argumen melalui sistem konkret dan konsekuensinya. Kedua penulis memiliki ritme berbeda dan tidak perlu mengakhiri setiap paragraf dengan pelajaran umum. Namun, ungkapan yang kaku dan klise editorial sudah ada jauh sebelum AI generatif.",
+          "links": [
+            {
+              "label": "Dmitry Kryukov (2013)",
+              "url": "https://www.kommersant.ru/doc/2209651"
+            },
+            {
+              "label": "Sultan Suleymanov (2016)",
+              "url": "https://meduza.io/feature/2016/06/27/skynet-ischet-koshku"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Apa yang sebenarnya diperhatikan pembaca"
+        },
+        {
+          "type": "p",
+          "text": "Dalam penelitian Jenna Russell, Marzena Karpinska, dan Mohit Iyyer, lima peserta yang sering memakai ChatGPT untuk menulis menilai 300 artikel berbahasa Inggris. Ketika keputusan mereka digabungkan, hanya terdapat satu kesalahan. Ini adalah hasil dari kelompok kecil yang berpengalaman, bukan bukti bahwa khalayak umum dapat mengenali tulisan AI dengan akurasi setara.",
+          "links": [
+            {
+              "label": "Russell, Karpinska and Iyyer (2025)",
+              "url": "https://arxiv.org/abs/2501.15654"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ada bukti yang lebih langsung mengenai kepercayaan. Sacha Altay dan Fabrizio Gilardi melakukan dua eksperimen dengan 4.976 peserta di Amerika Serikat dan Inggris. Memberi label buatan AI pada judul berita mengurangi persepsi akurasi dan kesediaan membagikannya, bahkan ketika judul itu ditulis manusia. Dalam eksperimen kedua, efeknya bergantung pada bagaimana penggunaan model dijelaskan kepada peserta: bantuan merumuskan kalimat dipandang berbeda dari produksi yang sepenuhnya otomatis.",
+          "links": [
+            {
+              "label": "Altay and Gilardi (2024)",
+              "url": "https://academic.oup.com/pnasnexus/article/3/10/pgae403/7795946"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eksperimen tersebut membahas label yang dilekatkan pada judul berita. Penelitian itu tidak menguji apakah pola prosa yang dapat dikenali di dalam artikel panjang memicu reaksi yang sama. Perbedaan ini penting: pembaca mungkin mengenali frasa berulang dan menyimpulkan siapa penulisnya, tetapi kekuatan reaksi tersebut masih perlu diteliti."
+        },
+        {
+          "type": "h2",
+          "text": "Pengujian pada artikel saya sendiri"
+        },
+        {
+          "type": "p",
+          "text": "Saya kembali melihat riwayat penyuntingan Black October dan Warhound. Dari kedua tulisan itu, saya menemukan 36 bagian yang layak ditinjau kembali: bahasa teknis yang berat, pertanyaan umum, dan frasa yang melebih-lebihkan arti pentingnya sendiri. Perubahan menyangkut tulisan sekaligus argumentasi. Terkadang satu kata sudah cukup; terkadang bagian itu perlu dibangun ulang.",
           "links": [
             {
               "label": "Black October",
@@ -1574,26 +2034,106 @@
             {
               "label": "Warhound",
               "url": "/en/articles/warhound"
-            },
-            {
-              "label": "Original / English",
-              "url": "/en/articles/human-voice"
             }
           ]
         },
         {
+          "type": "p",
+          "text": "Untuk esai ini, saya memilih enam suntingan dari kedua artikel. Contohnya mencakup penghapusan klausa penutup yang mubazir, penulisan ulang pembukaan, dan penajaman argumen berdasarkan bukti. Setiap perbandingan menampilkan rumusan sebelumnya di sebelah kiri dan versi terbit di sebelah kanan. Contoh dalam edisi bahasa ini merupakan terjemahan dari naskah asli bahasa Rusia."
+        },
+        {
+          "type": "h3",
+          "text": "Black October: akses, agen, dan bukti"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "Pertanyaan utama adalah seberapa besar kewenangan yang sudah kita serahkan kepada AI dan apakah kita telah belajar membatasi kewenangan itu.",
+          "after": "Kita memberi sistem ini kode sumber, lingkungan produksi, dan informasi rahasia, lalu berharap sebuah prompt yang menyuruhnya bertindak secara bertanggung jawab sudah cukup.",
+          "note": "Pertanyaan abstrak diganti dengan sikap konkret penulis dan sumber daya tertentu yang berisiko. Bagian akhir yang mubazir tentang kontrol akses yang tepat dihapus karena contoh itu sendiri telah menjelaskan masalahnya.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "Belakangan saya semakin memikirkan betapa cerdasnya kecerdasan buatan. Khususnya, seberapa banyak akses yang kita berikan ke sistem dunia nyata.",
+          "after": "Dalam beberapa hari pada Oktober 2026, muncul laporan tentang dua kerentanan serius PHP, serangan yang melibatkan agen AI, rilis LiteLLM yang berbahaya, dan informasi rahasia yang terekspos di Railway. Keempat kejadian menyangkut akses ke kode atau infrastruktur. Namun, peran AI berbeda pada masing-masing kasus.",
+          "note": "Pembukaan tidak lagi menceritakan proses berpikir penulis. Pembukaan menyajikan kejadian konkret dan segera membedakan insiden yang melibatkan AI dari insiden lainnya.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "comparison",
+          "label": "BLACK OCTOBER / 001",
+          "before": "Tiga cerita berbeda bertemu. AI membantu menemukan kerentanan lebih cepat. Penyerang mengotomatiskan penyusupan dengan agen. Platform dan rantai pasok tetap rentan, dengan atau tanpa AI.",
+          "after": "Peneliti menggunakan AI untuk membantu menemukan kelemahan PHP. Dalam kampanye yang didokumentasikan CrowdStrike, model memilih tindakan dan menjalankan perintah untuk penyerang. LiteLLM mengalami kompromi rantai pasok perangkat lunak; Railway mengalami akses tanpa izin ke informasi rahasia. Dua insiden terakhir belum dikaitkan dengan agen otonom.",
+          "note": "Empat insiden konkret menggantikan skema abstrak tiga bagian. Penyuntingan menuntut klasifikasi ulang fakta; jika tidak, judul tentang agen akan menyiratkan hubungan yang tidak didukung bukti.",
+          "source": "/en/articles/black-october"
+        },
+        {
+          "type": "h3",
+          "text": "Warhound: klaim, pengujian, dan kesejahteraan hewan"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhound ingin membangun biobank lini sel dari anjing pekerja unggulan dan mengkloning mereka kelak. Perusahaan bermaksud menyunting gen terlebih dahulu untuk kesehatan: penyakit keturunan, sendi, dan otot.",
+          "after": "Menurut Ben Lamm, tim sudah mengumpulkan sampel sel dari anjing pekerja militer untuk rencana kloning. Intervensi genetik pertama akan menyasar risiko penyakit keturunan.",
+          "note": "Suntingan membedakan sampel sel yang dilaporkan sudah dikumpulkan dari prosedur yang baru diusulkan untuk masa depan. Sumber klaim juga disebutkan dan niat tidak disajikan seolah sudah menjadi hasil.",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Warhound menggabungkan genetika, pelatihan, dan perlengkapan dalam satu anjing. Saya bertanya-tanya apakah seseorang dapat mengetahui bagian mana yang berhasil.",
+          "after": "Menguji efek intervensi genetik memerlukan perbandingan terkontrol: hewan yang dilatih dengan program sebanding dan dipantau hasil kesehatannya. Warhound belum menerbitkan bukti tersebut.",
+          "note": "Pertanyaan retoris diubah menjadi persyaratan yang dapat diverifikasi, dengan menyebutkan perbandingan, variabel terkait, dan bukti yang belum tersedia. Ini adalah penyuntingan substantif, bukan perubahan kosmetik.",
+          "source": "/en/articles/warhound"
+        },
+        {
+          "type": "comparison",
+          "label": "WARHOUND / 002",
+          "before": "Saya lebih mengkhawatirkan apa yang akan terjadi pada anjing-anjing itu sendiri. Laporan mengenai misi yang selesai tidak akan banyak memberi tahu kita. Saya ingin melihat bagaimana mereka hidup sejak lahir hingga pensiun.",
+          "after": "Perusahaan menjanjikan perawatan sepanjang hidup hewan, termasuk setelah masa tugas. Menilai janji tersebut memerlukan data mendatang mengenai cedera, kesehatan, dan usia hidup. Data itu belum tersedia.",
+          "note": "Reaksi pribadi dirumuskan ulang menjadi pertanyaan tentang bukti: apa yang dijanjikan perusahaan dan informasi apa yang memungkinkan klaim kesejahteraan hewan dinilai.",
+          "source": "/en/articles/warhound"
+        },
+        {
           "type": "h2",
-          "text": "Metode dan evaluasi"
+          "text": "Apa yang terdapat dalam versi pertama keterampilan"
         },
         {
           "type": "p",
-          "text": "Skill menunjukkan masalah dan alasannya serta contoh sebelum dan sesudah untuk perubahan substansial. Jangan mengarang pengalaman, kutipan atau angka; periksa nama, tanggal, tautan dan sumber. Catatan suara dan contoh tulisan penulis menjadi acuan. Versi 1.1 berisi dua belas teknik dan dua mode: menyunting draf atau menyiapkan artikel dari catatan. Untuk menguji manfaat, bandingkan draf, waktu penyuntingan, kesalahan faktual dan penilaian pembaca tanpa mengetahui metode pembuatannya. Evaluasi independen belum dilakukan."
+          "text": "Saya mulai dengan intervensi minimal. Keterampilan ini harus mengidentifikasi masalah tertentu dan menjelaskan mengapa hal itu bermasalah. Jika menghapus satu kata sudah cukup, tidak ada alasan menulis ulang seluruh paragraf. Setiap suntingan substantif harus menyertakan perbandingan sebelum dan sesudah."
+        },
+        {
+          "type": "p",
+          "text": "Prinsip kedua adalah keandalan faktual. Model tidak boleh mengarang pengalaman pribadi, statistik, kutipan, atau detail hanya agar terdengar meyakinkan. Jika draf asli tidak memiliki bukti langsung, model perlu menunjukkan kekurangan itu dan meminta klarifikasi. Nama, tanggal, tautan, dan kutipan langsung harus diperiksa secara terpisah. Jika sumber keliru, penyunting harus memperlihatkan masalahnya kepada penulis alih-alih memperbaikinya diam-diam."
+        },
+        {
+          "type": "p",
+          "text": "Daftar larangan kata tertentu tidak dapat menciptakan kembali suara seorang penulis. Seseorang memakai kalimat panjang; yang lain menulis pengamatan singkat. Pada versi 1.1 saya menambahkan pilihan untuk bekerja dari catatan suara dan contoh tulisan penulis sendiri, agar model mendasarkan revisinya pada materi asli."
+        },
+        {
+          "type": "h2",
+          "text": "Cara menguji apakah keterampilan ini benar-benar membantu"
+        },
+        {
+          "type": "p",
+          "text": "Versi 1.1 memiliki dua mode: menyunting teks yang sudah ada dan menyiapkan artikel dari catatan atau dikte penulis. Keduanya belum dibandingkan secara independen dengan penyuntingan biasa. Eksperimen yang masuk akal akan meminta model mengerjakan topik yang sama dalam beberapa format dan menyimpan setiap draf."
+        },
+        {
+          "type": "p",
+          "text": "Kemudian kita akan mengukur waktu penyuntingan dan kesalahan faktual. Pembaca dapat diperlihatkan hasil tanpa diberi tahu bagaimana teks diproduksi, lalu diminta menilai kejelasan, daya persuasif, dan apakah prosanya terasa berasal dari penulis yang dapat dikenali. Sampai pengujian itu dilakukan, belum ada dasar untuk menyatakan keterampilan ini mengurangi pekerjaan penyuntingan atau meningkatkan kepercayaan pembaca."
+        },
+        {
+          "type": "p",
+          "text": "Arsip versi 1.1 memuat dua belas teknik penyuntingan, petunjuk bekerja dari dikte, verifikasi sumber, dan protokol perbandingan hasil. Setelah pengujian, aturan dapat direvisi berdasarkan teknik yang benar-benar menghemat waktu dan memperbaiki tulisan."
         },
         {
           "type": "resource",
           "kit": "LEIMAN LAB KIT 001",
           "label": "Unduh No AI Tone v1.1 (ZIP bahasa Rusia)",
-          "text": "Dua belas teknik penyuntingan, pemeriksaan sumber dan protokol perbandingan. Dokumentasi berbahasa Rusia.",
+          "text": "Keterampilan editorial berbahasa Rusia untuk merevisi draf dan membuat artikel dari catatan asli: dua belas teknik penyuntingan, pemeriksaan sumber, dan protokol perbandingan. Evaluasi independen masih belum dilakukan.",
           "file": "leiman-lab-kit-001-human-voice.zip",
           "format": "ZIP · RU",
           "note": "Dua belas teknik penyuntingan, pemeriksaan sumber dan protokol perbandingan. Dokumentasi berbahasa Rusia."
@@ -1651,7 +2191,7 @@
           "type": "EDITORIAL PRACTICE"
         }
       ],
-      "sourceNote": "Catatan: adaptasi editorial ringkas. Enam contoh lengkap tersedia dalam edisi asli. Studi bahasa Inggris tidak membuktikan semua teks AI bisa dideteksi.",
+      "sourceNote": "Contoh merupakan terjemahan naskah asli bahasa Rusia. Keterampilan yang dapat diunduh masih berbahasa Rusia. Temuan studi tertentu tidak membuktikan bahwa semua teks buatan AI dapat diidentifikasi secara andal. Terjemahan berbantuan AI; belum ditinjau editor penutur asli.",
       "updated": "2026-12-09"
     }
   }
