@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "updated": "2026-12-09",
+  "notes": "Candidate directory, not confirmed accounts, audience, payouts or publications. Priority is editorial hypothesis. Policy gate must be rechecked before every placement. Never automate prohibited or AI-generated posts. Revenue is recorded only via verified conversions.",
+  "platforms": [
+    {
+      "id": "medium",
+      "name": "Medium",
+      "url": "https://medium.com",
+      "market": "Global",
+      "languages": [
+        "en"
+      ],
+      "kind": "article",
+      "firstSlug": "human-voice",
+      "priority": 1,
+      "policy": "Independent articles; review AI and Partner Program rules before submitting.",
+      "evidence": "https://medium.com/policy",
+      "gate": "conditional",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "substack",
+      "name": "Substack",
+      "url": "https://substack.com",
+      "market": "Global / ES",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "kind": "newsletter",
+      "firstSlug": "ai-index-december-2026",
+      "priority": 2,
+      "policy": "Newsletter; paid subscriptions depend on payment-provider onboarding.",
+      "evidence": "https://substack.com/terms",
+      "gate": "conditional",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "hacker-news",
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com",
+      "market": "Global",
+      "languages": [
+        "en"
+      ],
+      "kind": "launch",
+      "firstSlug": "local-ai-pc-compatibility",
+      "priority": 1,
+      "policy": "Hand-write the post; no generated or AI-edited text or automated posting. Working tool required for Show HN.",
+      "evidence": "https://news.ycombinator.com/newsguidelines.html",
+      "gate": "human-only",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "product-hunt",
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com",
+      "market": "Global",
+      "languages": [
+        "en"
+      ],
+      "kind": "launch",
+      "firstSlug": "ai-index-december-2026",
+      "priority": 1,
+      "policy": "Launch a useful working product; verify submission and promotion rules before posting.",
+      "evidence": "https://www.producthunt.com",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "dev",
+      "name": "DEV",
+      "url": "https://dev.to",
+      "market": "Global",
+      "languages": [
+        "en"
+      ],
+      "kind": "article",
+      "firstSlug": "local-ai-pc-compatibility",
+      "priority": 1,
+      "policy": "Technical article; verify canonical and AI disclosure rules; avoid traffic-only posts.",
+      "evidence": "https://dev.to",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "indie-hackers",
+      "name": "Indie Hackers",
+      "url": "https://www.indiehackers.com",
+      "market": "Global",
+      "languages": [
+        "en"
+      ],
+      "kind": "community",
+      "firstSlug": "seo-distribution-system",
+      "priority": 2,
+      "policy": "Founder experience and substantive discussion; verify promotion rules.",
+      "evidence": "https://www.indiehackers.com",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "url": "https://gumroad.com",
+      "market": "Global",
+      "languages": [
+        "en"
+      ],
+      "kind": "store",
+      "firstSlug": "human-voice",
+      "priority": 1,
+      "policy": "Digital products; confirm payout country, KYC, taxes, fees and refund handling.",
+      "evidence": "https://gumroad.com/help",
+      "gate": "conditional",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com",
+      "market": "Global",
+      "languages": [
+        "en"
+      ],
+      "kind": "article",
+      "firstSlug": "ai-index-december-2026",
+      "priority": 2,
+      "policy": "Professional articles and B2B leads; human review and account permissions.",
+      "evidence": "https://www.linkedin.com/legal/user-agreement",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "note",
+      "name": "note",
+      "url": "https://note.com",
+      "market": "Japan",
+      "languages": [
+        "ja"
+      ],
+      "kind": "article/store",
+      "firstSlug": "suno-sonic-ritual",
+      "priority": 1,
+      "policy": "Paid articles and memberships documented; verify seller banking eligibility before pricing.",
+      "evidence": "https://note.jp/n/n8522197d1ced?hl=en",
+      "gate": "conditional",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "zenn",
+      "name": "Zenn",
+      "url": "https://zenn.dev",
+      "market": "Japan",
+      "languages": [
+        "ja"
+      ],
+      "kind": "article/store",
+      "firstSlug": "local-ai-pc-compatibility",
+      "priority": 1,
+      "policy": "Technical books and articles; check current AI guidelines and payout eligibility.",
+      "evidence": "https://zenn.dev/guideline",
+      "gate": "conditional",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "qiita",
+      "name": "Qiita",
+      "url": "https://qiita.com",
+      "market": "Japan",
+      "languages": [
+        "ja"
+      ],
+      "kind": "article",
+      "firstSlug": "local-ai-pc-compatibility",
+      "priority": 2,
+      "policy": "Do not publish material primarily intended for advertising or sales.",
+      "evidence": "https://qiita.com/terms",
+      "gate": "restricted",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "tabnews",
+      "name": "TabNews",
+      "url": "https://www.tabnews.com.br",
+      "market": "Brazil",
+      "languages": [
+        "pt-br"
+      ],
+      "kind": "community",
+      "firstSlug": "local-ai-pc-compatibility",
+      "priority": 1,
+      "policy": "Useful technical experience; strictly commercial content requires authorized sponsored format.",
+      "evidence": "https://www.tabnews.com.br/termos-de-uso",
+      "gate": "restricted",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "imasters",
+      "name": "iMasters",
+      "url": "https://imasters.com.br",
+      "market": "Brazil",
+      "languages": [
+        "pt-br"
+      ],
+      "kind": "editorial",
+      "firstSlug": "ai-index-december-2026",
+      "priority": 2,
+      "policy": "Editorial pitch; contributor access and rules must be confirmed.",
+      "evidence": "https://imasters.com.br",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "hotmart",
+      "name": "Hotmart",
+      "url": "https://hotmart.com",
+      "market": "Brazil / LATAM",
+      "languages": [
+        "pt-br",
+        "es"
+      ],
+      "kind": "store",
+      "firstSlug": "suno-sonic-ritual",
+      "priority": 1,
+      "policy": "Digital product checkout; verify seller eligibility and local payments before listing.",
+      "evidence": "https://help.hotmart.com",
+      "gate": "conditional",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "forobeta",
+      "name": "ForoBeta",
+      "url": "https://forobeta.com",
+      "market": "Spain / LATAM",
+      "languages": [
+        "es"
+      ],
+      "kind": "community/marketplace",
+      "firstSlug": "seo-distribution-system",
+      "priority": 1,
+      "policy": "Use relevant business section; no prohibited referral schemes, unsolicited deals or spam.",
+      "evidence": "https://forobeta.com/pages/reglas/",
+      "gate": "restricted",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "platzi",
+      "name": "Platzi",
+      "url": "https://platzi.com",
+      "market": "LATAM",
+      "languages": [
+        "es"
+      ],
+      "kind": "partnership",
+      "firstSlug": "local-ai-pc-compatibility",
+      "priority": 3,
+      "policy": "Partnership pitch only; not assumed to accept open author posts.",
+      "evidence": "https://platzi.com",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "analytics-vidhya",
+      "name": "Analytics Vidhya",
+      "url": "https://www.analyticsvidhya.com",
+      "market": "India",
+      "languages": [
+        "en"
+      ],
+      "kind": "editorial",
+      "firstSlug": "ai-index-december-2026",
+      "priority": 1,
+      "policy": "Original human-written technical article only; AI-generated content prohibited.",
+      "evidence": "https://lekhak.analyticsvidhya.com/article-guidelines",
+      "gate": "human-only",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "geeksforgeeks",
+      "name": "GeeksforGeeks",
+      "url": "https://www.geeksforgeeks.org",
+      "market": "India",
+      "languages": [
+        "en"
+      ],
+      "kind": "editorial",
+      "firstSlug": "local-ai-pc-compatibility",
+      "priority": 2,
+      "policy": "Original technical contribution; check current rights and originality conditions.",
+      "evidence": "https://www.geeksforgeeks.org/blogs/contribute/",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "yourstory",
+      "name": "YourStory",
+      "url": "https://yourstory.com",
+      "market": "India",
+      "languages": [
+        "en"
+      ],
+      "kind": "editorial",
+      "firstSlug": "seo-distribution-system",
+      "priority": 3,
+      "policy": "Editorial pitch about research business; not open autopublishing.",
+      "evidence": "https://yourstory.com",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "kompasiana",
+      "name": "Kompasiana",
+      "url": "https://www.kompasiana.com",
+      "market": "Indonesia",
+      "languages": [
+        "id"
+      ],
+      "kind": "article",
+      "firstSlug": "future-beyond-text",
+      "priority": 1,
+      "policy": "Local opinion and educational articles; current rules need manual review (robots blocked).",
+      "evidence": "https://www.kompasiana.com",
+      "gate": "review",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "requires-review"
+    },
+    {
+      "id": "idn-times",
+      "name": "IDN Times Community",
+      "url": "https://community.idntimes.com",
+      "market": "Indonesia",
+      "languages": [
+        "id"
+      ],
+      "kind": "editorial",
+      "firstSlug": "suno-sonic-ritual",
+      "priority": 2,
+      "policy": "Original work, moderation; personal blog previously published content may be allowed, other media not.",
+      "evidence": "https://idnmediasupport.zendesk.com/hc/id-id/articles/18333348819993--FAQ-Community-Bagaimana-Cara-agar-Tulisan-Saya-Terbit",
+      "gate": "restricted",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    },
+    {
+      "id": "karyakarsa",
+      "name": "KaryaKarsa",
+      "url": "https://karyakarsa.com",
+      "market": "Indonesia",
+      "languages": [
+        "id"
+      ],
+      "kind": "store",
+      "firstSlug": "suno-sonic-ritual",
+      "priority": 1,
+      "policy": "Creator bundles; withdrawal documentation names Indonesia, Malaysia, Philippines. Verify individual seller eligibility.",
+      "evidence": "https://help.karyakarsa.com/karyakarsa-usage-guide/creator-guides/panduan-dashboard-kreator/menu-dashboard/self-withdrawal",
+      "gate": "conditional",
+      "status": "candidate",
+      "accountStatus": "unverified",
+      "publicationStatus": "not-published",
+      "payoutStatus": "unverified",
+      "checkedAt": "2026-12-09",
+      "policyStatus": "source-reviewed"
+    }
+  ]
+}
