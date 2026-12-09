@@ -36,3 +36,6 @@ Read `docs/INTERNATIONAL_INTELLIGENCE.md` and `docs/DISTRIBUTION_RULES.md` befor
 
 ## Research support placement
 Read docs/RESEARCH_FUND.md for fund-related changes. Keep a single restrained support block at the end of public articles, a short shared nav/footer link, and consistent links on tools; use shared fundLink, not per-article donation addresses or copy. Translation and ordinary publication stay free. Never imply funds received or enable a payment address without verified owner/network/eligibility and reconciliation. Maintain online/offline HTML kit parity and clear destination language; do not add internal UTM.
+
+## Global editorial plan and NEURO
+For editorial planning, prioritization and any new issue, read `docs/GLOBAL_CONTENT_PLAN.md` first alongside the relevant existing program roadmap. Reconcile live status and issue IDs, maintain weekly queue and handoff, and never duplicate a scheduled audit. For NEURO read `docs/NEURO_ROADMAP.md`; parent rubric `mind`, cross-link FUTURE without changing its reserved IDs. Neural decoding is inference, not direct measurement of subjective experience. Do not publish claims of original tests or human research without documented evidence and required review.
