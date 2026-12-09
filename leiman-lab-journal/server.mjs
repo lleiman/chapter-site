@@ -32,6 +32,7 @@ import { buildIntelligence, searchComparisons } from './seo-intelligence.mjs';
 import { createSeoResearch, diagnose } from './seo-research.mjs';
 import { runTechnicalAudit } from './seo-technical.mjs';
 import { atlasHtml, internationalSummary } from './international-intelligence.mjs';
+import {fundContent,fundPlanApproved} from './research-fund.mjs';
 import {localeNames,localeUI,localeOG,localeKeys,localeTag,articlePath,hasLocale,articleAlternates,isResearchArticle,applyResearchUpdate} from './research-locales.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -355,7 +356,7 @@ function articleContents(a,lang){
 
 function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
   // All editorial pages use the paper design. Product interfaces retain their own theme.
-  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live)"/.test(bodyData);
+  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live|support)"/.test(bodyData);
   const instrumentShell = /data-page="(?:ai-index|income-desk|predictions|seo-radar|ai-film-awards|opportunities|organism)"/.test(bodyData);
   const structured = schema ? `<script type="application/ld+json">${jsonSafe(schema)}</script>` : '';
   return `<!doctype html>
@@ -384,7 +385,7 @@ ${primaryNav(lang, alternates)}
 ${content}
 <footer class="site-footer"><div class="container footer-inner">
 <div><span class="footer-brand">LEIMAN LAB<span class="red-dot">.</span></span><div class="micro muted">RESEARCH · TECHNOLOGY · CREATIVE PRACTICE</div></div>
-<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · <a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
+<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · ${fundPlanApproved ? `<a href="${lang === 'ru' ? '/support' : '/en/support'}">${lang === 'ru' ? 'ПОДДЕРЖАТЬ' : 'SUPPORT'}</a> · ` : ''}<a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
 </div></footer>
 ${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
 ${lang === 'ru' && !bodyData.includes('data-page="live"') ? editorLoader : ''}
@@ -470,6 +471,11 @@ function search(q) {
 }
 
 const aboutAlternates = [{lang:'ru',path:'/about'},{lang:'en',path:'/en/about'}];
+const supportAlternates=[{lang:'ru',path:'/support'},{lang:'en',path:'/en/support'}];
+function supportView(origin,lang){
+ const en=lang==='en',prefix=en?'/en':'',title=en?'Research Fund | Research Missions':'Фонд исследований | Исследовательские миссии';
+ return page({content:fundContent(lang,DATA_DIR,process.env.RESEARCH_FUND_WALLET_JSON),title:title+' — Leiman Lab',description:en?'Support open experimental research at Leiman Lab.':'Поддержите открытые эксперименты Leiman Lab.',canonical:origin+prefix+'/support',bodyData:' data-page="support"',lang,noindex:!fundPlanApproved,alternates:supportAlternates.map(({lang,path})=>({lang,href:origin+path}))});
+}
 
 function aboutView(origin, lang = 'ru') {
   const en = lang === 'en', prefix = en ? '/en' : '';
@@ -1260,6 +1266,7 @@ function sitemapEntries() {
   return [
     {path:'/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
     ...aboutAlternates.map(({path})=>({path,alts:aboutAlternates})),
+    ...(fundPlanApproved?supportAlternates.map(({path})=>({path,alts:supportAlternates})):[]),
     ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-12-01',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
     {path:'/ai-index',lastmod:articleBySlug.get('ai-index-december-2026')?.updated||articleBySlug.get('ai-index-december-2026')?.date||articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
     {path:'/ai-film-awards',lastmod:'2026-11-10'},
@@ -1857,6 +1864,7 @@ const server = http.createServer((req,res)=>{
   if(legacyOg && articleBySlug.has(legacyOg[1])){const data=readFileSync(path.join(PUBLIC,articleBySlug.get(legacyOg[1]).cover));return write(res,200,data,'image/png',{'Cache-Control':'public,max-age=600','Content-Length':data.length});}
   if(pathname==='/style.css')return write(res,301,'','text/plain',{Location:'/assets/site.css'});
   if(pathname==='/favicon.ico')return write(res,301,'','text/plain',{Location:'/favicon.svg'});
+  if(/^\/(en\/)?support\/?$/.test(pathname))return write(res,200,supportView(origin,pathname.startsWith('/en/')?'en':'ru'));
   if(/^\/(en\/)?about\/?$/.test(pathname))return write(res,200,aboutView(origin,pathname.startsWith('/en/')?'en':'ru'));
   if(pathname==='/search'){
     const q=String(url.searchParams.get('q')||'').slice(0,120).trim();
