@@ -1902,7 +1902,7 @@ const server = http.createServer((req,res)=>{
   const fileMatch=pathname.match(/^\/files\/([a-z0-9][a-z0-9._-]*)$/);
   if(fileMatch){
     try{
-      const data=readFileSync(path.join(FILES,fileMatch[1]));
+      const data=supportBundles.has(fileMatch[1])?Buffer.from(bundleWithFund(fileMatch[1]),'utf8'):readFileSync(path.join(FILES,fileMatch[1]));
       if(req.method==='GET' && !excludedTraffic(req)){
         const page=refererPage(req);
         const article=knownArticlePage(page)||sitemapEntries().some(e=>e.path===page);
@@ -1914,7 +1914,7 @@ const server = http.createServer((req,res)=>{
   if(pathname.startsWith('/assets/') || pathname==='/favicon.svg') {
     const staticFile=path.resolve(PUBLIC,'.'+pathname);
     if(!staticFile.startsWith(PUBLIC+path.sep))return write(res,403,'Forbidden','text/plain');
-    try { const s=statSync(staticFile);if(!s.isFile())throw Error('Not file');const data=pathname.startsWith('/files/')&&supportBundles.has(path.basename(staticFile))&&path.dirname(staticFile)===path.join(PUBLIC,'files')?Buffer.from(bundleWithFund(path.basename(staticFile)),'utf8'):readFileSync(staticFile);return write(res,200,data,mimeFor(staticFile),{'Cache-Control':pathname==='/assets/admin.js'?'no-cache':'public,max-age=600','Content-Length':data.length}); }
+    try { const s=statSync(staticFile);if(!s.isFile())throw Error('Not file');const data=readFileSync(staticFile);return write(res,200,data,mimeFor(staticFile),{'Cache-Control':pathname==='/assets/admin.js'?'no-cache':'public,max-age=600','Content-Length':data.length}); }
     catch{return write(res,404,'Not found','text/plain');}
   }
   const missing=`<main class="container not-found"><div class="eyebrow">404 / NOT FOUND</div><h1>СТРАНИЦА НЕ НАЙДЕНА.</h1><p>Такого материала в журнале нет.</p><a class="button button-primary" href="/">ВЕРНУТЬСЯ В ЖУРНАЛ ↗</a></main>`;
