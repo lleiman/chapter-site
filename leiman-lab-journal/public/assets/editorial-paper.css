@@ -59,8 +59,6 @@ body[data-theme="paper"] .callout p{color:#24211e}
 body[data-theme="paper"] .sources li{border-color:#d5d0c7;color:#3e3934}
 body[data-theme="paper"] .sources li a{color:#2b2927}
 body[data-theme="paper"] .sources li a:hover{color:#a82331}
-body[data-theme="paper"] .tg-follow{background:#e4dfd7}
-body[data-theme="paper"] .tg-follow p{color:#2c2823}
 body[data-theme="paper"] .button-line{border-color:#aaa49b;color:#282420}
 body[data-theme="paper"] .button-line:hover{color:#fff;background:#ad1f2e}
 body[data-theme="paper"] .story-info p{color:#55504b}
@@ -302,5 +300,162 @@ body[data-theme="paper"] [data-format="research-paper"] .sources { border-top-co
 @media (max-width: 359px) {
   body:is([data-theme="paper"],[data-shell="instrument"]) .site-header .primary-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Article utilities sit below the reading column in both editorial layouts. */
+body[data-theme="paper"] .report-paper .paper-engagement {
+  margin-top: 32px;
+  padding: 0;
+  border: 0;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0 clamp(14px, 2vw, 26px);
+  padding: 3px 0;
+  border-block: 1px solid var(--line);
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row .button,
+body[data-theme="paper"] .article-prose .tg-follow .button {
+  display: inline-flex;
+  justify-content: start;
+  gap: 6px;
+  width: auto;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  font: 650 12px/1.4 var(--sans);
+  letter-spacing: .015em;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row .button:hover,
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row .ll-like[aria-pressed="true"],
+body[data-theme="paper"] .article-prose .tg-follow .button:hover {
+  color: var(--red);
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row :is(a, #copy-link) {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .25em;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row .button:focus-visible,
+body[data-theme="paper"] .article-prose .tg-follow .button:focus-visible,
+body[data-theme="paper"] .ll-comments .ll-form .button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row .ll-like b {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-theme="paper"] .article-prose .tg-follow {
+  justify-content: flex-start;
+  gap: 0 16px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body[data-theme="paper"] .article-prose .tg-follow p {
+  flex: 0 1 auto;
+  margin: 0;
+  color: var(--quiet);
+  font: 400 13px/1.5 var(--sans);
+}
+
+body[data-theme="paper"] .article-prose .tg-follow .button {
+  color: var(--quiet);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments {
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments .sources-head {
+  justify-content: flex-start;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 0;
+  border: 0;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments h2.eyebrow {
+  margin: 0;
+  color: var(--paper);
+  font: 700 clamp(19px, 2vw, 24px)/1.25 var(--sans);
+  letter-spacing: -.025em;
+  text-transform: lowercase;
+}
+
+body[data-theme="paper"] .ll-comments h2 [data-stat="comments"] {
+  color: var(--quiet);
+  font-size: .8em;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments .sources-head .micro,
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments .ll-empty {
+  margin: 0;
+  color: var(--quiet);
+  font: 400 12px/1.5 var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments .ll-empty {
+  margin-top: 10px;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments .sources-head > .micro {
+  text-transform: lowercase;
+}
+
+body[data-theme="paper"] .ll-comments h2.eyebrow::first-letter,
+body[data-theme="paper"] .ll-comments .sources-head > .micro::first-letter {
+  text-transform: uppercase;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments .ll-form {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-form input[name="name"] {
+  width: min(100%, 250px);
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-form input[name="name"],
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-form textarea {
+  padding: 8px 10px;
+  color: var(--paper);
+  font: 400 16px/1.5 var(--sans);
+}
+
+body[data-theme="paper"] :is(.article-prose, .paper-engagement) .ll-comments .ll-form .button {
+  width: auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: 650 12px/1.4 var(--sans);
+  letter-spacing: .02em;
+}
+
+@media (max-width: 359px) {
+  body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row { column-gap: 10px; }
+  body[data-theme="paper"] :is(.article-prose, .paper-engagement) .share-row .button {
+    font-size: 11px;
+    letter-spacing: 0;
   }
 }
