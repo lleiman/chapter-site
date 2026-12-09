@@ -295,3 +295,9 @@ body[data-theme="paper"] [data-format="research-paper"] .sources { border-top-co
   body[data-theme="paper"] .library-list li { grid-template-columns: minmax(0, 1fr); }
   body[data-theme="paper"] .about-heading h2 { font-size: clamp(32px, 10vw, 46px); }
 }
+
+@media (max-width: 359px) {
+  body:is([data-theme="paper"],[data-shell="instrument"]) .site-header .primary-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
