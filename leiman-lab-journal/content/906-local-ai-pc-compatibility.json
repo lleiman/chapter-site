@@ -18,6 +18,20 @@
   "section": "RESEARCH / LOCAL AI 001",
   "readingMinutes": 6,
   "cover": "/assets/local-ai-001-ru.svg",
+  "editorialLead": {
+    "image": "/assets/local-ai-editorial-lead.webp",
+    "width": 1440,
+    "height": 960,
+    "toolLink": {
+      "ru": "Проверить свой компьютер",
+      "en": "Check your computer",
+      "es": "Comprueba tu equipo",
+      "pt-br": "Verifique seu computador",
+      "ja": "自分のPCを確認する",
+      "hi": "अपना कंप्यूटर जाँचें",
+      "id": "Periksa komputermu"
+    }
+  },
   "editorialFigures": {
     "ru": [
       {

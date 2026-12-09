@@ -429,6 +429,78 @@ body[data-theme="paper"] .editorial-reply .reply-text p {
   body[data-theme="paper"] .editorial-reply { --reply-marker: 34px; --reply-gap: 11px; }
 }
 
+body[data-theme="paper"] .article-head:has(.article-lead) {
+  padding-block: clamp(22px, 3.2vw, 44px) 23px;
+  border-bottom: 1px solid var(--line);
+}
+body[data-theme="paper"] .article-head:has(.article-lead) .back {
+  margin: 0 0 clamp(22px, 3.4vw, 46px);
+}
+body[data-theme="paper"] .article-lead h1 {
+  max-width: 1080px;
+  font-size: clamp(37px, 5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -.059em;
+  text-wrap: balance;
+  margin: clamp(18px, 2vw, 30px) 0 0;
+}
+body[data-theme="paper"] .article-lead-continuation {
+  display: block;
+  margin-top: .55em;
+  font-size: clamp(18px, 2.15vw, 28px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+  color: var(--soft);
+}
+body[data-theme="paper"] .article-lead-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  grid-template-areas: "copy art";
+  align-items: center;
+  gap: clamp(14px, 3vw, 44px);
+  margin: 10px 0 21px;
+}
+body[data-theme="paper"] .article-lead-copy { grid-area: copy; }
+body[data-theme="paper"] .article-lead-copy .article-deck {
+  font-size: clamp(18px, 1.7vw, 23px);
+  margin: 0 0 12px;
+}
+body[data-theme="paper"] .article-lead-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  color: var(--red);
+  font: 650 .9375rem/1.35 Inter, Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+body[data-theme="paper"] .article-lead-art {
+  grid-area: art;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2;
+  object-fit: cover;
+  object-position: 50% 56%;
+  mix-blend-mode: multiply;
+  filter: saturate(.74) brightness(1.055);
+  mask-image: linear-gradient(to right, transparent, #000 13%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 15%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 680px) {
+  body[data-theme="paper"] .article-lead-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "art" "copy";
+    gap: 8px;
+    margin: 8px 0 13px;
+  }
+  body[data-theme="paper"] .article-lead-copy .article-deck { margin-bottom: 4px; }
+  body[data-theme="paper"] .article-lead-art { aspect-ratio: 1.9; }
+}
+
 /* Article utilities sit below the reading column in both editorial layouts. */
 body[data-theme="paper"] .report-paper .paper-engagement {
   margin-top: 32px;
