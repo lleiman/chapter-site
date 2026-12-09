@@ -66,6 +66,24 @@ const post=(page,headers={})=>fetch(origin+'/api/public/site-view',{
 const snapshot=async()=> (await (await fetch(origin+'/api/public/analytics')).json()).site;
 try{
   await start();
+  const {parseFundWallet,fundPlanApproved}=await import('../research-fund.mjs');
+  const fundPlan=JSON.parse(readFileSync(new URL('../content/research-fund.json',import.meta.url),'utf8'));
+  assert.equal(fundPlanApproved,false,'unapproved roadmap is preview only');
+  assert.equal(fundPlan.milestones.length,13);
+  assert.equal(fundPlan.milestones.reduce((sum,m)=>sum+m.incrementUsd,0),12000);
+  assert.ok(fundPlan.milestones.every((m,i)=>m.incrementUsd===m.targetUsd-(fundPlan.milestones[i-1]?.targetUsd||0)&&m.incrementUsd>0));
+  assert.equal(parseFundWallet(undefined),null);
+  assert.equal(parseFundWallet(JSON.stringify({enabled:true,ownerVerified:true,complianceReviewed:true,rail:'base-usdc',address:'0x'+'0'.repeat(40)})),null);
+  assert.equal(parseFundWallet(JSON.stringify({enabled:true,ownerVerified:false,complianceReviewed:true,rail:'base-usdc',address:'0x'+'1'.repeat(40)})),null);
+  for(const route of ['/support','/en/support']){
+    const r=await fetch(origin+route),body=await r.text();
+    assert.equal(r.status,200,route);
+    assert.ok(body.includes('data-theme="paper"'));
+    assert.ok(body.includes('noindex'));
+    assert.equal((body.match(/class="fund-mission"/g)||[]).length,13);
+    assert.ok(!body.includes('id="fund-address"'));
+  }
+  assert.ok(!(await (await fetch(origin+'/sitemap.xml')).text()).includes('/support</loc>'));
   const {pilotSlugs}=await import('../international-intelligence.mjs');
   const langs=['ru','en','es','pt-br','ja','hi','id'];
   const routes=pilotSlugs.flatMap(slug=>langs.map(lang=>(lang==='ru'?'':'/'+lang)+'/articles/'+slug));
