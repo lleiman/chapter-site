@@ -84,6 +84,13 @@ async function main() {
   await incomeOpsRoutesTest();
   await allArticleTranslationsTest();
   await editorialPaperThemeTest();
+  for(const route of ['/','/en/']){
+    const body=await html(route);
+    for(const anchor of ['research','instruments','library','journal']) assert.ok(body.includes('id="'+anchor+'"'),route+' missing '+anchor);
+    assert.ok(body.includes('class="primary-nav"'));
+    assert.ok(!body.includes('ПРОСМ. · ♥'),'public cards should not expose counts');
+  }
+
   await liveBroadcastTest();
   await passwordlessAnalyticsTests();
   await commonsTests();

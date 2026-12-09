@@ -250,6 +250,61 @@ const editorLoader = `<script>(()=>{const load=()=>import('/assets/admin.js');le
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.code==='KeyE'){e.preventDefault();window.llAdmin?window.llAdmin.toggle():load()}});
 if(on||/[?&]edit(=|&|$)/.test(location.search))load()})()</script>`;
 
+
+/* Living Knowledge: reusable editorial discovery, not a second content database. */
+const editorialLabels = {
+  ru:['Журнал','Исследования','Инструменты','Сообщество','Об авторе','Поиск'],
+  en:['Journal','Research','Tools','Commons','About (RU)','Search (RU)'],
+  es:['Revista','Investigación','Herramientas','Comunidad','Autor (RU)','Buscar (RU)'],
+  'pt-br':['Revista','Pesquisa','Ferramentas','Comunidade','Autor (RU)','Busca (RU)'],
+  ja:['ジャーナル','研究','ツール','コミュニティ','著者 (RU)','検索 (RU)'],
+  hi:['जर्नल','शोध','उपकरण','समुदाय','लेखक (RU)','खोज (RU)'],
+  id:['Jurnal','Riset','Alat','Komunitas','Penulis (RU)','Cari (RU)']
+};
+function primaryNav(lang, alternates){
+  const labels=editorialLabels[lang]||editorialLabels.en, prefix=lang==='ru'?'':'/en';
+  const paths=[prefix+'/#journal',prefix+'/#research',prefix+'/#instruments','/commons','/about','/search'];
+  const links=paths.map((href,i)=>'<a href="'+href+'">'+escaped(labels[i])+'</a>').join('');
+  const target=lang==='ru'?'en':'ru';
+  const language=alternates.find(x=>x.lang===target)?.href||(target==='en'?'/en/':'/');
+  return '<nav class="primary-nav" aria-label="'+escaped(labels[0])+'">'+links+'<a class="locale-switch" href="'+escaped(language)+'" lang="'+target+'">'+target.toUpperCase()+'</a></nav>';
+}
+const rubricEnglish={ai:'AI & technology',mind:'Consciousness & psychology',business:'Production & business',art:'Art & experiments',mao:'MAO · Body architecture',future:'FUTURE · Understanding the future','generative-audio':'GENERATIVE AUDIO · Music direction'};
+function editorialRubric(r,lang){return lang==='en'?(r.titleEn||rubricEnglish[r.slug]||r.slug):r.title;}
+function discoverySections(list,lang){
+  const en=lang==='en', prefix=en?'/en':'';
+  const programIds=['future','mao','generative-audio'];
+  const programs=programIds.map(slug=>{
+    const rubric=rubricBySlug.get(slug), item=list.find(a=>a.rubric===slug);
+    if(!rubric||!item)return '';
+    return '<a class="discovery-program" href="'+prefix+'/rubrics/'+slug+'"><img src="'+escaped(asset(item.cover))+'" alt="" loading="lazy" width="1200" height="630"><span class="micro muted">'+escaped(slug.toUpperCase())+' / '+list.filter(a=>a.rubric===slug).length+'</span><h3>'+escaped(editorialRubric(rubric,lang))+' ↗</h3><p>'+escaped(en?(rubric.descriptionEn||'Research program'):rubric.description)+'</p></a>';
+  }).join('');
+  const products=[
+    ['AI INDEX','/ai-index','Сравнение моделей ИИ и их стоимости.','Compare AI models and costs.'],
+    ['INCOME INTELLIGENCE',prefix+'/income-desk','Гранты, конкурсы, контракты и вакансии.','Grants, competitions, contracts and jobs.'],
+    ['PREDICTION OS','/predictions','Гипотезы и данные о жизненных траекториях.','Hypotheses and data on life trajectories.'],
+    ['LOCAL AI', '/research/local-ai','Подбор моделей для своего компьютера.','Explore models for your computer.'],
+    ['SONIC RITUAL','/research/sonic-ritual'+(en?'?lang=en':''),'Интерактивный конструктор музыки.','Interactive music composition builder.'],
+    ['AI FILM AWARDS','/ai-film-awards','Конкурсы и фестивали ИИ-кино.','AI film competitions and festivals.'],
+    ['OPPORTUNITIES',prefix+'/opportunities','Каталог возможностей финансирования.','Funding and work opportunities directory.'],
+    ['SEO RADAR',prefix+'/seo-radar','Публичное исследование поисковой видимости.','Public research on search visibility.'],
+    ['ORGANISM',prefix+'/organism','Экспериментальная модель системы.','Experimental system model.']
+  ];
+  const featured=['suno-sonic-ritual','local-ai-pc-compatibility','ai-index-december-2026'].map(slug=>list.find(a=>a.slug===slug)).find(Boolean)||list[0];
+  const resources=list.filter(a=>a.paragraphs?.some(b=>b.type==='resource'));
+  const rule=(id,title)=>'<div class="section-rule"><h2>'+title+' <span class="accent">/</span></h2><span class="micro muted">'+id+'</span></div>';
+  return (featured?'<section class="container discovery-section" aria-label="'+(en?'Featured publication':'Выбор редакции')+'">'+rule('01',en?'FEATURED':'ВЫБОР РЕДАКЦИИ')+'<div class="featured-story">'+card(featured,'featured',lang)+'</div></section>':'')+
+  '<section id="research" class="container discovery-section">'+rule('02',en?'RESEARCH PROGRAMS':'ИССЛЕДОВАТЕЛЬСКИЕ ПРОГРАММЫ')+'<div class="discovery-grid">'+programs+'</div></section>'+
+  '<section id="instruments" class="container discovery-section">'+rule('03',en?'INSTRUMENTS':'ИНСТРУМЕНТЫ')+'<div class="instrument-grid">'+products.map((p,i)=>'<a class="instrument-link" href="'+p[1]+'"><span class="micro muted">'+String(i+1).padStart(2,'0')+'</span><h3>'+p[0]+' <span aria-hidden="true">↗</span></h3><p>'+p[en?3:2]+'</p></a>').join('')+'</div></section>'+
+  '<section id="library" class="container discovery-section">'+rule('04',en?'RESEARCH LIBRARY':'БИБЛИОТЕКА МАТЕРИАЛОВ')+'<p class="discovery-intro">'+(en?'Guides, skills and research kits are attached to their original publications. Check the language and terms of each download.':'Гайды, скилы и исследовательские наборы доступны в исходных публикациях. Язык и условия указаны у материала.')+'</p><div class="library-list">'+resources.map(a=>'<a href="'+prefix+'/articles/'+escaped(a.slug)+'"><span>'+escaped(a.title)+'</span><span aria-hidden="true">↗</span></a>').join('')+'</div></section>';
+}
+function articleContents(blocks,lang){
+  const headings=(blocks||[]).map((b,i)=>({b,i})).filter(x=>x.b.type==='h2'&&x.b.text);
+  if(headings.length<2)return '';
+  const label=lang==='ru'?'Содержание':lang==='en'?'Contents':({es:'Contenido','pt-br':'Sumário',ja:'目次',hi:'विषय-सूची',id:'Daftar isi'}[lang]||'Contents');
+  return '<nav class="article-contents" aria-label="'+label+'"><div class="micro muted">'+label+'</div><ol>'+headings.map(x=>'<li><a href="#section-'+x.i+'">'+escaped(x.b.text)+'</a></li>').join('')+'</ol></nav>';
+}
+
 function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
   // All editorial pages use the paper design. Product interfaces retain their own theme.
   const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live)"/.test(bodyData);
@@ -275,12 +330,12 @@ ${date ? `<meta property="article:published_time" content="${escaped(date)}">` :
 </head><body${bodyData}${paper ? ' data-theme="paper"' : ''}>
 <header class="site-header"><div class="container header-inner">
 <a class="identity" href="${lang === 'en' ? '/en/' : '/'}" aria-label="Leiman Lab — home">${logo}<span class="wordmark">LEIMAN <b>LAB</b></span></a>
-<nav aria-label="${lang === 'en' ? 'Main navigation' : 'Основная навигация'}"><a href="${lang === 'en' ? '/en/#journal' : '/#journal'}">${lang === 'en' ? 'Journal' : 'Журнал'}</a><a href="${lang === 'en' ? '/en/income-desk' : '/income-desk'}">INCOME</a><a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a><a href="/ai-index">AI INDEX</a><a href="/ai-film-awards">AI FILM AWARDS</a><a href="/predictions">PREDICTION OS</a><a href="${lang === 'en' ? '/en/rubrics/mao' : '/rubrics/mao'}">MAO</a><a href="/commons">COMMONS</a><a href="/about">${lang === 'en' ? 'Author' : 'Об авторе'}</a><a href="/search">${lang === 'en' ? 'Search (RU)' : 'Поиск'}</a><a class="locale-switch" href="${escaped(alternates.find(x => x.lang !== lang)?.href || (lang === 'en' ? '/' : '/en/'))}" lang="${lang === 'en' ? 'ru' : 'en'}">${lang === 'en' ? 'RU' : 'EN'}</a><a href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer"><span class="nav-long">Telegram</span><span class="nav-short">TG</span> ↗</a></nav>
+${primaryNav(lang, alternates)}
 </div></header>
 ${content}
 <footer class="site-footer"><div class="container footer-inner">
 <div><span class="footer-brand">LEIMAN LAB<span class="red-dot">.</span></span><div class="micro muted">RESEARCH · TECHNOLOGY · CREATIVE PRACTICE</div></div>
-<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">СТАТИСТИКА</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · <a href="https://t.me/leimanleo" rel="noopener">COMMERCIAL INQUIRIES ↗</a></div>
+<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · <a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
 </div></footer>
 ${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
 ${lang === 'ru' && !bodyData.includes('data-page="live"') ? editorLoader : ''}
@@ -294,14 +349,14 @@ function cardStats(slug) {
 function card(a, size = '', lang = 'ru') {
   return `<a class="story-card ${size}" href="${lang === 'en' ? '/en' : ''}/articles/${escaped(a.slug)}">
   <div class="story-image"><img src="${escaped(asset(a.cover))}" alt="${lang === 'en' ? 'Cover: ' : 'Обложка '}${escaped(a.cardTitle)}" loading="lazy" width="1200" height="630"><span class="image-index mono">${escaped(a.issue)} ↗</span></div>
-  <div class="story-info"><div class="micro story-meta">${rubricBySlug.has(a.rubric) ? `${escaped(rubricBySlug.get(a.rubric).title.toUpperCase())} <span class="line"></span> ` : ''}${escaped(a.section)} <span class="line"></span> ${escaped(a.dateLabel)}</div>
-  <h3>${escaped(a.title)}</h3><p>${escaped(a.summary)}</p><div class="story-foot"><span class="micro muted">${escaped(a.readingMinutes)} ${lang === 'en' ? 'MIN READ' : 'МИН ЧТЕНИЯ'}${lang === 'en' ? '' : cardStats(a.slug)}</span><span class="read-link micro">${lang === 'en' ? 'READ' : 'ЧИТАТЬ'} ↗</span></div></div>
+  <div class="story-info"><div class="micro story-meta">${rubricBySlug.has(a.rubric) ? `${escaped(editorialRubric(rubricBySlug.get(a.rubric),lang).toUpperCase())} <span class="line"></span> ` : ''}${escaped(a.section)} <span class="line"></span> ${escaped(a.dateLabel)}</div>
+  <h3>${escaped(a.title)}</h3><p>${escaped(a.summary)}</p><div class="story-foot"><span class="micro muted">${escaped(a.readingMinutes)} ${lang === 'en' ? 'MIN READ' : 'МИН ЧТЕНИЯ'}</span><span class="read-link micro">${lang === 'en' ? 'READ' : 'ЧИТАТЬ'} ↗</span></div></div>
   </a>`;
 }
 
 // Home page texts editable in the on-site editor; defaults live here, edits in DATA_DIR/site.json.
 const SITE_DEFAULTS = {
-  'home.lead': 'Пишу про ИИ, технологии, продакшен, бизнес, сознание и искусство.',
+  'home.lead': 'Независимая лаборатория исследований человеческой природы, искусственного интеллекта и новых технологий.',
   'home.about.1': 'Leiman Lab — личная исследовательская и проектная лаборатория Льва Леймана.',
   'home.about.2': 'Здесь я собираю то, над чем работаю: AI-продукты, продакшен, исследования поведения людей, экспериментальные инструменты и искусство. Кроме выводов пишу, как шла работа, где упёрся и на какие источники опирался.',
   'about.lead': 'Предприниматель, практикующий психолог, исследователь сознания и разработчик AI-продуктов.',
@@ -314,7 +369,7 @@ const siteText = key => `<span data-edit="${key}">${escaped(siteTexts[key] ?? SI
 
 function rubricNav(active) {
   const list = published(), count = slug => list.filter(a => a.rubric === slug).length;
-  return `<nav class="rubric-nav" aria-label="Рубрики"><a href="/#journal"${active ? '' : ' class="active" aria-current="page"'}>ВСЕ <small>${list.length}</small></a>${rubrics.map(r =>
+  return `<nav class="rubric-nav" aria-label="Рубрики"><a href="/#journal"${active ? '' : ' class="active" aria-current="page"'}>ВСЕ <small>${list.length}</small></a>${rubrics.filter(r=>count(r.slug)>0||r.slug===active).map(r =>
     `<a href="/rubrics/${escaped(r.slug)}"${active === r.slug ? ' class="active" aria-current="page"' : ''}>${escaped(r.title.toUpperCase())} <small>${count(r.slug)}</small></a>`).join('')}</nav>`;
 }
 
@@ -384,6 +439,7 @@ function aboutView(origin) {
       <a class="button button-line" href="/rss.xml">RSS</a>
     </div>
   </section>
+  <section class="container discovery-section"><div class="section-rule"><h2>СОТРУДНИЧЕСТВО <span class="accent">/</span></h2></div><div class="instrument-grid"><a class="instrument-link" href="/#research"><h3>Исследования ↗</h3><p>Совместные гипотезы, методология и экспериментальные проекты.</p></a><a class="instrument-link" href="/#instruments"><h3>Инструменты ↗</h3><p>Разработка и применение исследовательских систем.</p></a><a class="instrument-link" href="https://t.me/leimanleo" rel="noopener"><h3>Консалтинг и продакшен ↗</h3><p>Обсудить задачу, заказное исследование или проект.</p></a></div></section>
   <section class="container journal-section"><div class="section-rule"><h2>ПОСЛЕДНИЕ МАТЕРИАЛЫ <span class="accent">/</span></h2><a class="micro muted" href="/#journal">ВЕСЬ ЖУРНАЛ ↗</a></div>
     <div class="featured-story">${published().slice(0, 2).map(a => card(a, 'featured')).join('')}</div></section>
   </main>`;
@@ -402,10 +458,11 @@ function home(origin) {
     </div>
     <div class="intro-visual" aria-hidden="true"><div class="visual-index mono">FIG. 001 / LL MONOGRAM</div><div class="large-mark">${logo}</div><span class="visual-code mono">[ 01 / OPEN SYSTEM ]</span></div>
   </section>
+  ${discoverySections(list,"ru")}
   <section id="journal" class="container journal-section" aria-labelledby="journal-title">
-    <div class="section-rule"><h2 id="journal-title">ЖУРНАЛ <span class="accent">/</span> <small>01</small></h2><span class="micro muted">${list.length} PUBLICATIONS · NEWEST FIRST</span></div>
+    <div class="section-rule"><h2 id="journal-title">ЖУРНАЛ <span class="accent">/</span> <small>05</small></h2><span class="micro muted">${list.length} ПУБЛИКАЦИЙ</span></div>
     ${rubricNav(null)}
-    <div class="featured-story">${list.map(a=>card(a,'featured')).join('')}</div>
+    <div class="journal-grid">${list.map(a=>card(a)).join('')}</div>
   </section>
   <section id="about" class="container about-section"><div class="about-heading"><div class="eyebrow">02 / WHO'S BEHIND THE LAB</div><h2>Вопросы.<br>Практика.<br><span class="accent">Результаты.</span></h2></div>
   <div class="about-copy"><p>${siteText('home.about.1')}</p>
@@ -425,7 +482,8 @@ function englishHome(origin) {
     <div class="intro-actions"><a class="button button-primary" href="#journal">EXPLORE RESEARCH ↘</a><span class="micro muted">OBSERVATIONS · EXPERIMENTS · EVIDENCE</span></div>
     ${liveLink('en')}
     </div><div class="intro-visual" aria-hidden="true"><div class="visual-index mono">FIG. 001 / LL MONOGRAM</div><div class="large-mark">${logo}</div><span class="visual-code mono">[ 01 / OPEN SYSTEM ]</span></div></section>
-    <section id="journal" class="container journal-section"><div class="section-rule"><h2>JOURNAL <span class="accent">/</span> <small>01</small></h2><span class="micro muted">${list.length} ENGLISH PUBLICATIONS</span></div><nav class="rubric-nav" aria-label="Research programs"><a href="/en/rubrics/future">FUTURE</a><a href="/en/rubrics/mao">MAO</a><a href="/en/rubrics/generative-audio">GENERATIVE AUDIO</a></nav><div class="featured-story">${list.map(a => card(a, 'featured', 'en')).join('')}</div></section>
+    ${discoverySections(list,"en")}
+    <section id="journal" class="container journal-section"><div class="section-rule"><h2>JOURNAL <span class="accent">/</span> <small>05</small></h2><span class="micro muted">${list.length} ENGLISH PUBLICATIONS</span></div><nav class="rubric-nav" aria-label="Research programs"><a href="/en/rubrics/future">FUTURE</a><a href="/en/rubrics/mao">MAO</a><a href="/en/rubrics/generative-audio">GENERATIVE AUDIO</a></nav><div class="journal-grid">${list.map(a => card(a, '', 'en')).join('')}</div></section>
     <section class="container about-section"><div class="about-heading"><div class="eyebrow">02 / RESEARCH PRACTICE</div><h2>Questions.<br>Methods.<br><span class="accent">Results.</span></h2></div><div class="about-copy"><p>Leiman Lab is an independent research and creative technology journal.</p><p>Each research note separates sourced findings, interpretation and proposals. Full English editions appear here once editorially reviewed; the Russian archive remains available in the language selector.</p><div class="about-services"><span>AI RESEARCH</span><span>PRODUCTION</span><span>ECONOMICS</span><span>BEHAVIOUR</span></div><div class="about-links"><a class="button button-line" href="/en/opportunities">JOBS, GRANTS & CONTRACTS ↗</a><a class="button button-line" href="/about">ABOUT THE AUTHOR (RU) ↗</a></div></div></section></main>`;
   return page({content:body,title:'Leiman Lab — Independent Research Journal',description:'Independent research on AI, jobs and grants, technology, economics, psychology and creative practice.',canonical:origin+'/en/',cover:origin+socialCover(featured),bodyData:' data-page="home-en"',lang:'en',alternates:[{lang:'en',href:origin+'/en/'},{lang:'ru',href:origin+'/'}],schema:{'@context':'https://schema.org','@type':'WebSite',name:'Leiman Lab',url:origin+'/en/',inLanguage:'en-US'}});
 }
@@ -485,7 +543,7 @@ function renderBlockContent(block, i) {
         ${block.note ? `<p class="compare-note">${escaped(block.note)}</p>` : ''}${link}
       </figure>`;
     }
-    case 'h2': return `<h2>${t}</h2>`;
+    case 'h2': return `<h2 id="section-${i}">${t}</h2>`;
     case 'h3': return `<h3>${t}</h3>`;
     case 'aside': { const label = block.label ?? 'НАБЛЮДЕНИЕ'; return `<aside class="callout">${label ? `<span class="micro accent" data-edit="b.${i}.label">${escaped(label)}</span>` : ''}<p>${t}</p></aside>`; }
     case 'quote': return `<blockquote>${t}</blockquote>`;
@@ -585,7 +643,7 @@ function internationalArticleView(a,origin,lang){
  const ed=a.translations[lang],u=localeUI[lang],canonical=origin+articlePath(a.slug,lang);
  const localized={...a,...ed,lang};
  const cover=ed.cover||a.translations.en?.cover||a.cover;
- const body='<main><article itemscope itemtype="https://schema.org/Article"><header class="container article-head"><a class="back mono" href="/en/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">FIELD NOTE '+escaped(a.issue)+'</span><span class="micro muted">'+escaped(ed.section)+'</span></div><h1 itemprop="headline">'+escaped(ed.title)+'</h1><p class="article-deck" itemprop="description">'+escaped(ed.deck)+'</p><div class="article-byline micro"><span>LEV LEIMAN</span><span class="thin-sep"></span><time datetime="'+escaped(a.date)+'">'+escaped(a.date)+'</time><span class="thin-sep"></span><span>'+escaped(u[4])+' '+escaped(ed.updated||ed.translationPublished||a.date)+'</span></div>'+researchLanguageNav(a,lang)+'</header><div class="container feature-image"><img src="'+escaped(asset(cover))+'" width="1200" height="630" alt="'+escaped(ed.title)+'" fetchpriority="high"><div class="image-caption micro">LEIMAN LAB / '+escaped(a.issue)+'</div></div><div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">RESEARCH NOTE<br>'+escaped(a.issue)+' / 2026</div></aside><div class="article-prose" itemprop="articleBody">'+ed.paragraphs.map((b,i)=>renderInternationalBlock(b,i,lang)).join('\n')+(isResearchArticle(a)?researchEmbed(a,lang):'')+'<section class="sources"><div class="sources-head"><span class="eyebrow">'+escaped(u[3])+'</span></div><ol>'+(ed.sources||a.sources||[]).map(s=>'<li><a href="'+escaped(s.url)+'" target="_blank" rel="noopener noreferrer">'+escaped(s.title)+' ↗</a></li>').join('')+'</ol>'+(ed.sourceNote?'<p class="micro muted source-note">'+escaped(ed.sourceNote)+'</p>':'')+'</section>'+(isResearchArticle(a)?'<div class="callout"><a href="'+escaped(articlePath(a.slug==='local-ai-pc-compatibility'?'ai-index-december-2026':'local-ai-pc-compatibility',lang))+'">'+escaped(a.slug==='local-ai-pc-compatibility'?'AI INDEX / 002':'LOCAL AI / 001')+' ↗</a></div>':'')+'</div></div></article></main>';
+ const body='<main><article itemscope itemtype="https://schema.org/Article"><header class="container article-head"><a class="back mono" href="/en/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">FIELD NOTE '+escaped(a.issue)+'</span><span class="micro muted">'+escaped(ed.section)+'</span></div><h1 itemprop="headline">'+escaped(ed.title)+'</h1><p class="article-deck" itemprop="description">'+escaped(ed.deck)+'</p><div class="article-byline micro"><span>LEV LEIMAN</span><span class="thin-sep"></span><time datetime="'+escaped(a.date)+'">'+escaped(a.date)+'</time><span class="thin-sep"></span><span>'+escaped(u[4])+' '+escaped(ed.updated||ed.translationPublished||a.date)+'</span></div>'+researchLanguageNav(a,lang)+'</header><div class="container feature-image"><img src="'+escaped(asset(cover))+'" width="1200" height="630" alt="'+escaped(ed.title)+'" fetchpriority="high"><div class="image-caption micro">LEIMAN LAB / '+escaped(a.issue)+'</div></div><div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">RESEARCH NOTE<br>'+escaped(a.issue)+' / 2026</div></aside><div class="article-prose" itemprop="articleBody">'+articleContents(ed.paragraphs,lang)+ed.paragraphs.map((b,i)=>renderInternationalBlock(b,i,lang)).join('\n')+(isResearchArticle(a)?researchEmbed(a,lang):'')+'<section class="sources"><div class="sources-head"><span class="eyebrow">'+escaped(u[3])+'</span></div><ol>'+(ed.sources||a.sources||[]).map(s=>'<li><a href="'+escaped(s.url)+'" target="_blank" rel="noopener noreferrer">'+escaped(s.title)+' ↗</a></li>').join('')+'</ol>'+(ed.sourceNote?'<p class="micro muted source-note">'+escaped(ed.sourceNote)+'</p>':'')+'</section>'+(isResearchArticle(a)?'<div class="callout"><a href="'+escaped(articlePath(a.slug==='local-ai-pc-compatibility'?'ai-index-december-2026':'local-ai-pc-compatibility',lang))+'">'+escaped(a.slug==='local-ai-pc-compatibility'?'AI INDEX / 002':'LOCAL AI / 001')+' ↗</a></div>':'')+'</div></div></article></main>';
  return page({content:body,lang,alternates:articleAlternates(a,origin),title:ed.seoTitle+' — Leiman Lab',description:ed.description,canonical,cover:origin+socialCover({...localized,lang:'en'}),type:'article',date:a.date,modified:ed.updated||ed.translationPublished,noindex:!!a.draft,bodyData:' data-page="article" data-slug="'+escaped(a.slug)+'"',schema:{'@context':'https://schema.org','@type':'Article',headline:ed.title,description:ed.description,url:canonical,mainEntityOfPage:canonical,inLanguage:localeTag(lang),datePublished:a.date,dateModified:ed.updated||ed.translationPublished,author:{'@type':'Person',name:'Lev Leiman'},publisher:{'@type':'Organization',name:'Leiman Lab'},image:[origin+socialCover({...localized,lang:'en'})]}});
 }
 
@@ -632,7 +690,7 @@ function articleView(a, origin, lang = 'ru') {
     <div class="container feature-image"><img src="${escaped(asset(a.cover))}" width="1200" height="630" alt="Редакционная иллюстрация к статье ${escaped(a.cardTitle)}" fetchpriority="high">
     <div class="image-caption micro">LEIMAN LAB / ${escaped(a.issue)} &nbsp; · &nbsp; EDITORIAL ILLUSTRATION</div></div>
     <div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">RESEARCH NOTE<br>${escaped(a.issue)} / 2026</div><div class="aside-divider"></div><div class="mono small">LEIMAN<br>LAB<span class="accent">.</span></div></aside>
-    <div class="article-prose" itemprop="articleBody">${localeKeys.some(k=>!['ru','en'].includes(k)&&hasLocale(a,k))?researchLanguageNav(a,lang):''}${storyBox}${a.paragraphs.map(renderBlock).join('\n')}${isResearchArticle(a)?researchEmbed(a,lang):''}${contextualBox}
+    <div class="article-prose" itemprop="articleBody">${localeKeys.some(k=>!['ru','en'].includes(k)&&hasLocale(a,k))?researchLanguageNav(a,lang):''}${articleContents(a.paragraphs,lang)}${storyBox}${a.paragraphs.map(renderBlock).join('\n')}${isResearchArticle(a)?researchEmbed(a,lang):''}${contextualBox}
       <section class="sources"><div class="sources-head"><span class="eyebrow" data-edit="sourcesLabel">${escaped(a.sourcesLabel || 'ИСТОЧНИКИ / SOURCES')}</span><span class="micro muted">${(a.sources || []).length} LINKS</span></div>
       <ol>${(a.sources || []).map((s,i)=>`<li><a href="${escaped(s.url)}" rel="noopener noreferrer" target="_blank"><span data-edit="s.${i}">${escaped(s.title)}</span> ↗</a>${s.type ? `<span class="micro muted">${escaped(s.type)}</span>` : ''}</li>`).join('')}</ol>
       <p class="micro muted source-note" data-edit="sourceNote">${escaped(a.sourceNote || 'Факты относятся к дате публикации. В продолжающихся расследованиях оценки могут измениться. Заявления компаний помечены в тексте как заявления компаний.')}</p></section>

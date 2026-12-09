@@ -61,3 +61,6 @@ AI Index 002 and LOCAL AI 001 use shared article language routes RU, EN, ES, PT-
 
 ## International Intelligence / Distribution Atlas (09 Dec, draft)
 Existing `/seo-radar` and `/en/seo-radar` host the candidate platform directory and protected international measurements. Pilot five slugs × seven languages; complete new Human Voice and SEO Distribution editions staged. Shared locale routing, canonical/hreflang, PAPER and distribution attribution. No new production service or public administrative endpoint. Detailed protocol in `INTERNATIONAL_INTELLIGENCE.md`; not a live-release assertion.
+
+## Living Knowledge / 2026-12-09 (candidate)
+Existing RU/EN home routes gain #research, #instruments and #library anchors; #journal and existing routes remain. Public SEO Radar and analytics stay addressable; administrative authentication is unchanged. Library derives article links from published resource blocks rather than a new data store. No sitemap/canonical/UTM changes and no new route aliases. About retains editable biography and adds collaboration paths. Candidate only until tests, visual QA and deploy verification.
