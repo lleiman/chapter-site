@@ -68,6 +68,18 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Вместо мистического «шанса успеха 93%» предлагаю о"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "Instead of a fabricated '93% chance of success', I"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

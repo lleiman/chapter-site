@@ -103,6 +103,43 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Я начал с минимальной редактуры. Скилл должен снач"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "I began with minimal intervention. The skill shoul"
+      }
+    ],
+    "es": [
+      {
+        "anchor": "Empecé por una intervención mínima. La herramienta"
+      }
+    ],
+    "pt-br": [
+      {
+        "anchor": "Comecei pela intervenção mínima. A ferramenta deve"
+      }
+    ],
+    "ja": [
+      {
+        "anchor": "まず最小限の介入から始めた。スキルは具体的な問題を特定し、なぜ文章の弱点なのかを説明する。一語を削除"
+      }
+    ],
+    "hi": [
+      {
+        "anchor": "मैंने न्यूनतम हस्तक्षेप से शुरुआत की। स्किल को ठोस"
+      }
+    ],
+    "id": [
+      {
+        "anchor": "Saya mulai dengan intervensi minimal. Keterampilan"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

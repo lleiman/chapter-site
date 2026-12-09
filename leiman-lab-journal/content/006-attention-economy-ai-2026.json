@@ -101,6 +101,18 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Я различаю три слоя. Заёмный охват — показы из рек"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "I distinguish three layers. Borrowed reach comes f"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

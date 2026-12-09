@@ -90,6 +90,7 @@ async function main() {
     assert.ok(body.includes('class="primary-nav"'));
     assert.ok(body.includes('class="container research-masthead"'),route+' masthead missing');
     assert.ok(body.includes('class="research-orbit"'),route+' orbital figure missing');
+    assert.ok(body.includes('class="orbit-control"') && body.includes('/assets/research-orbit.js'));
     assert.ok(body.includes('class="masthead-feature-link"'),route+' featured cover missing');
 
     assert.match(body, /class="masthead-feature-link" href="(?:\/en)?\/articles\/future-beyond-text"/);
@@ -109,6 +110,9 @@ async function main() {
   }
   assert.match(await html('/en/about'), /hreflang="ru" href="[^"]+\/about"/);
   assert.match(await html('/articles/future-beyond-text'), /data-figure-kind="metrics"/);
+  const future = await html('/articles/future-beyond-text');
+  assert.match(future, /class="reply-avatar" aria-hidden="true">ЛЛ<\/span>/);
+  assert.match(future, /<blockquote class="reply-text" cite="https:\/\/www\.math\.uwaterloo\.ca\/[^"]+"/);
   assert.match(await html('/en/articles/human-voice'), /data-figure-kind="image"/);
   assert.match(await html('/ja/articles/seo-distribution-system'), /data-figure-kind="sequence"/);
 

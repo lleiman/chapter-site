@@ -67,6 +67,18 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Я собрал AI Index: каталог моделей, подбор по зада"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "I built AI Index: a model directory, task-based re"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

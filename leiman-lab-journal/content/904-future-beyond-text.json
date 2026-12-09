@@ -76,6 +76,34 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "В руководстве Рубинштейна математик может пройти п",
+        "source": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+        "name": "Майкл Рубинштейн",
+        "context": "О разборе исходной версии",
+        "sourceLabel": "Источник",
+        "quotation": "Цель — дать изложение, которое человек может прочесть, в стиле классической аналитической теории чисел."
+      },
+      {
+        "anchor": "Я бы дал читателю схему зависимостей. От любого уз"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "Rubinstein’s guide lets a mathematician trace the ",
+        "source": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+        "name": "Michael Rubinstein",
+        "context": "On his guide to the original proof",
+        "sourceLabel": "Source",
+        "quotation": "It aims at a human-readable account in the style of classical analytic number theory."
+      },
+      {
+        "anchor": "I would give readers a map of the dependencies. Fr"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

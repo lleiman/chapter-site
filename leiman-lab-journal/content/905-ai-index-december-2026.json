@@ -203,6 +203,18 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Я разделяю четыре признака: бесплатный облачный до"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "I distinguish four attributes: free hosted access,"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",
