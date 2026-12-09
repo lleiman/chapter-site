@@ -300,6 +300,11 @@ function coverFeature(a,lang){
   return '<section class="container discovery-section masthead-feature"><div class="masthead-feature-rule"><h2>01 / '+(en?'FEATURED RESEARCH':'ГЛАВНОЕ ИССЛЕДОВАНИЕ')+'</h2><time datetime="'+escaped(a.date)+'">'+escaped(label)+'</time></div><a class="masthead-feature-link" href="'+prefix+'/articles/'+escaped(a.slug)+'"><img src="'+escaped(asset(a.cover))+'" alt="" width="1200" height="630" fetchpriority="high"><h3>'+escaped(a.title)+'</h3><p>'+escaped(rubric?editorialRubric(rubric,lang):a.section)+' / '+escaped(formatLabel(a))+'</p></a>'+liveLink(lang)+'</section>';
 }
 
+function featuredResearch(list) {
+  return ['future-beyond-text','suno-sonic-ritual','local-ai-pc-compatibility','ai-index-december-2026']
+    .map(slug=>list.find(a=>a.slug===slug)).find(Boolean)||list[0];
+}
+
 function discoverySections(list,lang){
   const en=lang==='en', prefix=en?'/en':'';
   const programIds=['future','mao','generative-audio'];
@@ -319,9 +324,8 @@ function discoverySections(list,lang){
     ['SEO RADAR',prefix+'/seo-radar','Публичное исследование поисковой видимости.','Public research on search visibility.'],
     ['ORGANISM',prefix+'/organism','Экспериментальная модель системы.','Experimental system model.']
   ];
-  const featured=['future-beyond-text','suno-sonic-ritual','local-ai-pc-compatibility','ai-index-december-2026'].map(slug=>list.find(a=>a.slug===slug)).find(Boolean)||list[0];
   const rule=(id,title)=>'<div class="section-rule"><h2>'+title+' <span class="accent">/</span></h2><span class="micro muted">'+id+'</span></div>';
-  return coverFeature(featured,lang)+
+  return coverFeature(featuredResearch(list),lang)+
   '<section id="research" class="container discovery-section">'+rule('02',en?'RESEARCH PROGRAMS':'ИССЛЕДОВАТЕЛЬСКИЕ ПРОГРАММЫ')+'<div class="discovery-grid">'+programs+'</div></section>'+
   '<section id="instruments" class="container discovery-section">'+rule('03',en?'INSTRUMENTS':'ИНСТРУМЕНТЫ')+'<div class="instrument-grid">'+products.map(p=>'<a class="instrument-link" href="'+p[1]+'"><h3>'+p[0]+' <span aria-hidden="true">↗</span></h3><p>'+p[en?3:2]+'</p></a>').join('')+'</div></section>'+
   librarySection(list, lang, rule('04',en?'RESEARCH LIBRARY':'БИБЛИОТЕКА МАТЕРИАЛОВ'));
@@ -506,7 +510,7 @@ function aboutView(origin, lang = 'ru') {
 }
 
 function home(origin) {
-  const list = published(), featured = list[0] || articles[0];
+  const list = published(), featured = featuredResearch(list) || articles[0];
   const html = `<main>
   ${researchMasthead("ru")}
   ${discoverySections(list,"ru")}
@@ -525,7 +529,7 @@ function home(origin) {
 }
 function englishHome(origin) {
   const list = published().filter(hasEnglish).map(a => localiseArticle(a, 'en'));
-  const featured = list[0] || articles[0];
+  const featured = featuredResearch(list) || articles[0];
   const body = `<main>${researchMasthead("en")}
     ${discoverySections(list,"en")}
     <section id="journal" class="container journal-section"><div class="section-rule"><h2>JOURNAL <span class="accent">/</span> <small>05</small></h2><span class="micro muted">${list.length} ENGLISH PUBLICATIONS</span></div><nav class="rubric-nav" aria-label="Research programs">${rubrics.filter(r=>r.titleEn&&list.some(a=>a.rubric===r.slug)).map(r=>`<a href="/en/rubrics/${r.slug}">${escaped(r.titleEn)}</a>`).join('')}</nav><div class="journal-grid">${list.map(a => card(a, '', 'en')).join('')}</div></section>
@@ -672,6 +676,9 @@ function paperResearchView(a, origin) {
   // Trusted authored JSON: retain special report layout within the shared paper theme.
   const pageUrl = origin + '/articles/' + a.slug;
   const stats = engagement.counts(a.slug);
+  const cover = '<figure class="feature-image"><img src="'+escaped(asset(a.cover))+
+    '" alt="" width="1200" height="630" fetchpriority="high"></figure>';
+  const report = paperCommentAnchors(a).replace(/<\/h1>/i, closing => closing+cover);
   const share = 'https://t.me/share/url?url='+encodeURIComponent(pageUrl)+'&text='+encodeURIComponent(a.title);
   const draftBanner = a.draft
     ? '<div class="draft-banner micro"><div class="container">ПРЕДПРОСМОТР · НОВАЯ СВЕТЛАЯ РЕДАКЦИЯ · В ЖУРНАЛЕ ПОКА НЕ ПОКАЗЫВАЕТСЯ</div></div>' : '';
@@ -697,7 +704,7 @@ function paperResearchView(a, origin) {
     '<span><b data-stat="views">'+fmt(stats.views)+'</b> просмотров</span>'+
     '<span>♥ <b data-stat="likes">'+fmt(stats.likes)+'</b> лайков</span>'+
     '<a href="#comments"><b data-stat="comments">'+fmt(stats.comments)+'</b> комментариев ↓</a></div>'+
-    '<article class="full paper-prose" itemscope itemtype="https://schema.org/Article">'+paperCommentAnchors(a)+
+    '<article class="full paper-prose" itemscope itemtype="https://schema.org/Article">'+report+
     '<div class="paper-engagement">'+
       '<div class="share-row">'+
         '<button class="button button-line ll-like" type="button" aria-pressed="false"><span class="ll-heart">♡</span> НРАВИТСЯ <b data-stat="likes">'+fmt(stats.likes)+'</b></button>'+

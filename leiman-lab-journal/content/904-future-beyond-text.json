@@ -14,6 +14,10 @@
   "description": "Почему машинные доказательства трудно осмыслить и как диаграммы, симуляции, звук и тактильные интерфейсы могут расширить человеческое понимание.",
   "deck": "Почему машинные доказательства трудно осмыслить и как диаграммы, симуляции, звук и тактильные интерфейсы могут расширить человеческое понимание.",
   "readingMinutes": 5,
+  "updated": "2026-12-09",
+  "changes": [
+    {"date": "2026-12-09", "text": "Уточнено, что делает читатель после машинной проверки и как можно проверить понимание."}
+  ],
   "cover": "/assets/future-001.svg",
   "tags": [
     "FUTURE",
@@ -33,7 +37,7 @@
     },
     {
       "type": "p",
-      "text": "Меня интересует, что происходит с человеком в этой истории. Между получением результата и его пониманием возникает отдельный этап работы. Даже если формальная проверка не находит ошибок, кому-то ещё предстоит объяснить, почему доказательство устроено именно так, какие идеи в нём существенны и что из них следует."
+      "text": "В руководстве Рубинштейна математик может пройти путь от гипотезы Римана к оценке суммы по простым числам. Дальше он увидит, какие шаги разобраны в тексте, а для каких нужно открыть доказательство в Lean. Если он поймёт, почему сработало это сведение, тот же приём можно будет попробовать в другой задаче. [1]"
     },
     {
       "type": "h2",
@@ -53,7 +57,7 @@
     },
     {
       "type": "p",
-      "text": "Возьмём биологическую систему. В тексте можно описать каждую молекулу, её свойства и взаимодействия. Но для понимания пространственной структуры иногда достаточно увидеть модель, а для исследования динамики — изменить условия и понаблюдать за поведением системы."
+      "text": "Чтобы увидеть, где две молекулы соприкасаются, можно повернуть их трёхмерную модель. Если нужно понять, как меняется их взаимное положение, можно изменить условия в симуляции и проследить за движением."
     },
     {
       "type": "p",
@@ -65,7 +69,7 @@
     },
     {
       "type": "p",
-      "text": "Для научного материала я бы проектировал несколько взаимосвязанных представлений: исходные данные и формальное описание, граф зависимостей, интерактивную модель и объяснение. Читатель должен иметь возможность переходить от общей картины к конкретному аргументу, а затем к источнику. График полезен там, где показывает отношения; текст и формулы сохраняют необходимые определения и ограничения."
+      "text": "Я бы дал читателю схему зависимостей. От любого узла он мог бы перейти к аргументу, изменить условия в модели и открыть исходные данные или формальную запись. Определения и ограничения нужны рядом с теми шагами, где на них опирается вывод."
     },
     {
       "type": "h2",
@@ -77,7 +81,7 @@
     },
     {
       "type": "p",
-      "text": "Представим интерактивную модель, в которой пользователь ощущает изменение сопротивления при приближении системы к границе устойчивости. Звук сообщает о другой переменной, а пространственное движение показывает взаимосвязь элементов. Возможно, при обучении человек сможет распознавать сочетания этих сигналов быстрее, чем при чтении отдельных чисел. Это гипотеза о формировании навыка, которую предстоит проверить. Сенсорное замещение само по себе не доказывает, что абстрактные знания можно непосредственно передавать мозгу."
+      "text": "В симуляции приближение к границе устойчивости можно передать через сопротивление в рукоятке. Звук будет меняться вместе с другой переменной, а на экране можно следить за взаимным движением элементов. Мне интересно проверить, научится ли человек по сочетанию этих сигналов распознавать приближение к границе быстрее, чем по ряду чисел. Исследования сенсорного замещения сами по себе не дают ответа на этот вопрос и не подтверждают, что так можно передавать абстрактные знания напрямую."
     },
     {
       "type": "h2",
@@ -89,7 +93,7 @@
     },
     {
       "type": "p",
-      "text": "У метода есть уязвимость. Красивое объяснение может скрыть слабое допущение; наглядная симуляция может воспроизводить ошибочную модель. Поэтому я бы оценивал такие интерфейсы по тому, что способен сделать человек после их использования: предсказать поведение системы, найти ошибку, объяснить причинную связь и перенести знание на новую задачу."
+      "text": "В наглядной симуляции легко пропустить допущение, от которого зависит ответ. Поэтому я бы дал читателю новую задачу и посмотрел, сможет ли он предсказать поведение системы, заметить ошибку и объяснить, какая переменная меняет результат."
     },
     {
       "type": "p",
@@ -97,7 +101,7 @@
     },
     {
       "type": "p",
-      "text": "Так я хочу начать FUTURE, новую рубрику LEIMAN LAB. В ней буду исследовать технологии и способы мышления, которые понадобятся человеку по мере изменения среды. Первое направление — инструменты, позволяющие осмыслять результаты, которые уже трудно охватить в исходном виде."
+      "text": "С этого я хочу начать FUTURE. Первые выпуски будут о том, как читать, проверять и применять результаты, которые одному человеку трудно разобрать в исходном виде."
     }
   ],
   "sources": [
@@ -170,6 +174,10 @@
       "deck": "As AI generates complex scientific results, can diagrams, interactive simulations and sensory interfaces help humans understand them?",
       "section": "FUTURE / COGNITION",
       "readingMinutes": 5,
+      "updated": "2026-12-09",
+      "changes": [
+        {"date": "2026-12-09", "text": "Clarified what the reader does after machine verification and how understanding could be tested."}
+      ],
       "tags": [
         "FUTURE",
         "AI",
@@ -188,7 +196,7 @@
         },
         {
           "type": "p",
-          "text": "What interests me is the position of the human researcher in this process. Understanding the result has become a separate stage of work. Even when a formal checker finds no errors, someone still has to explain why the argument works, identify its essential ideas and work out what follows from them."
+          "text": "Rubinstein’s guide lets a mathematician trace the steps from the Riemann hypothesis to a bound on a sum over primes. It shows which arguments are worked out in the guide and which still require consulting the Lean proof. Once readers understand why that reduction works, they can try the same technique on another problem. [1]"
         },
         {
           "type": "h2",
@@ -208,7 +216,7 @@
         },
         {
           "type": "p",
-          "text": "Consider a biological system. A written account can describe individual molecules, their properties and interactions. A spatial model may make their arrangement easier to grasp. To investigate their dynamics, we could change the conditions and observe how the system behaves."
+          "text": "You can rotate a three-dimensional model to see where two molecules touch. To see how their positions change relative to each other, adjust the conditions in a simulation and watch them move."
         },
         {
           "type": "p",
@@ -220,7 +228,7 @@
         },
         {
           "type": "p",
-          "text": "I would design scientific material as a set of connected representations: source data and formal descriptions, dependency graphs, interactive models and explanations. Readers should be able to move from an overview to a particular argument and then to its source. A diagram is useful when it exposes relationships; text and equations preserve definitions and constraints."
+          "text": "I would give readers a map of the dependencies. From any node they could open the argument, change the conditions in the model and inspect the source data or the formal statement. Definitions and limitations belong alongside the steps that rely on them."
         },
         {
           "type": "h2",
@@ -232,7 +240,7 @@
         },
         {
           "type": "p",
-          "text": "Imagine an interactive model in which a user feels increasing resistance as the system approaches an instability threshold. Sound conveys another variable, while spatial movement reveals relationships among components. With training, a person might recognize combinations of these signals faster than by reading individual numbers. That is a hypothesis about skill acquisition, and it needs to be tested. Sensory substitution does not establish that abstract knowledge can be transmitted directly into the brain."
+          "text": "In a simulation, a control handle could offer more resistance as the system nears instability. Sound would change with a second variable, and the screen would show how the components move in relation to each other. I want to test whether people can learn to spot the approach to instability faster from these combined signals than from a series of numbers. Studies of sensory substitution leave that question open and do not establish that abstract knowledge can be transmitted directly."
         },
         {
           "type": "h2",
@@ -244,7 +252,7 @@
         },
         {
           "type": "p",
-          "text": "There is a weakness in this approach. An elegant explanation can conceal a questionable assumption; a convincing simulation may reproduce a flawed model. I would therefore evaluate these interfaces by what a person can do after using them: predict system behavior, detect an error, explain a causal relationship and transfer knowledge to a new problem."
+          "text": "A clear simulation can make it easy to overlook an assumption that determines the answer. I would give the reader a new problem and see whether they can predict the system’s behaviour, spot an error and explain which variable changes the outcome."
         },
         {
           "type": "p",
@@ -252,7 +260,7 @@
         },
         {
           "type": "p",
-          "text": "This is where I want to begin FUTURE, a new LEIMAN LAB series on technologies and ways of thinking that may become necessary as our environment changes. Its first line of inquiry concerns tools for making sense of results that are already difficult to grasp in their original form."
+          "text": "This is where I want to begin FUTURE. The first issues will look at how to read, verify and use results that are hard for one person to work through in their original form."
         }
       ],
       "sources": [
