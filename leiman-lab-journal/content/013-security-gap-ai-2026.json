@@ -67,6 +67,18 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Я продолжаю октябрьское исследование цифровых дост"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "This is the third instalment of my research into d"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

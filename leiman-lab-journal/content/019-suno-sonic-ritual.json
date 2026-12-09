@@ -131,6 +131,18 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Я стараюсь представить будущую композицию как посл"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "I try to imagine the piece as a sequence of audibl"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

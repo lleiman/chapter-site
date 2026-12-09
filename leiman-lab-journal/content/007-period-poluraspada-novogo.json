@@ -66,6 +66,18 @@
       }
     ]
   },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Я сопоставил восемь научных работ о культурной дин"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "I compared eight scientific papers on cultural dyn"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

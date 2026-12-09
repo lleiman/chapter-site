@@ -287,10 +287,15 @@ const rubricEnglish={ai:'AI & technology',mind:'Consciousness & psychology',busi
 function editorialRubric(r,lang){return lang==='en'?(r.titleEn||rubricEnglish[r.slug]||r.slug):r.title;}
 
 /* User-approved masthead: a geometric research figure, not a replacement logo. */
-const researchFigure = '<svg class="research-orbit" viewBox="-106 -106 212 212" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.35">'+Array.from({length:12},(_,i)=>'<ellipse rx="100" ry="26" transform="rotate('+i*15+')"/>').join('')+'<circle r="20"/></g></svg>';
+const orbitLayer = offset => '<g class="orbit-layer">'+Array.from({length:6},(_,i)=>
+  '<ellipse rx="100" ry="26" transform="rotate('+(i*30+offset)+')"/>').join('')+'</g>';
+const researchFigure = '<svg class="research-orbit" viewBox="-106 -106 212 212" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-width="1.35">'+orbitLayer(0)+orbitLayer(15)+'<circle r="20"/></g></svg>';
 function researchMasthead(lang){
   const en=lang==='en';
-  return '<section class="container research-masthead" aria-labelledby="hero-title"><div class="masthead-kicker">'+(en?'INDEPENDENT RESEARCH LABORATORY / EST. 2026':'НЕЗАВИСИМАЯ ИССЛЕДОВАТЕЛЬСКАЯ ЛАБОРАТОРИЯ / С 2026')+'</div><div class="masthead-composition"><h1 id="hero-title" class="masthead-title">LEIMAN<br>LAB.</h1>'+researchFigure+'</div><p class="masthead-lead">'+(en?'A laboratory for understanding intelligence, human nature and emerging technologies.':siteText('home.lead'))+'</p></section>';
+  const orbit = '<div class="masthead-orbit">'+researchFigure+
+    '<button type="button" class="orbit-control" aria-label="'+(en?'Pause the orbit':'Остановить движение')+
+    '" data-resume="'+(en?'Resume the orbit':'Возобновить движение')+'" hidden></button></div>';
+  return '<section class="container research-masthead" aria-labelledby="hero-title"><div class="masthead-kicker">'+(en?'INDEPENDENT RESEARCH LABORATORY / EST. 2026':'НЕЗАВИСИМАЯ ИССЛЕДОВАТЕЛЬСКАЯ ЛАБОРАТОРИЯ / С 2026')+'</div><div class="masthead-composition"><h1 id="hero-title" class="masthead-title">LEIMAN<br>LAB.</h1>'+orbit+'</div><p class="masthead-lead">'+(en?'A laboratory for understanding intelligence, human nature and emerging technologies.':siteText('home.lead'))+'</p></section><script type="module" src="'+asset('/assets/research-orbit.js')+'"></script>';
 }
 function coverFeature(a,lang){
   if(!a)return '';
@@ -653,6 +658,23 @@ function editorialFigure(figure) {
   </figure>`;
 }
 
+function editorialReply(body, {name, context, source, sourceLabel, author=false}={}) {
+  const nameText=typeof name==='string'?name.trim():'';
+  const initials=nameText.split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join('').toUpperCase();
+  const cite=/^https:\/\//i.test(source||'')?escaped(source):'';
+  const speaker=nameText?`<strong>${escaped(nameText)}</strong>`:'';
+  const caption=context?`<span class="reply-context">${escaped(context)}</span>`:'';
+  const link=cite?`<a href="${cite}" target="_blank" rel="noopener noreferrer">${escaped(sourceLabel||'Source')} ↗</a>`:'';
+  const text=author?`<div class="reply-text">${body}</div>`:
+    `<blockquote class="reply-text"${cite?` cite="${cite}"`:''}>${body}</blockquote>`;
+  return `<figure class="editorial-reply">
+    <figcaption class="reply-person">
+      <span class="reply-avatar" aria-hidden="true">${escaped(initials||'❝')}</span>
+      <span class="reply-attribution">${speaker}${caption}${link}</span>
+    </figcaption>${text}
+  </figure>`;
+}
+
 function renderArticleBody(a, lang) {
   const figures=a.editorialFigures?.[lang]||[];
   const byHeading=new Map();
@@ -665,10 +687,18 @@ function renderArticleBody(a, lang) {
     byHeading.delete(key);
     return section.map(editorialFigure).join('');
   };
+  const replies=a.editorialReplies?.[lang]||[];
+  const author=lang==='ru'?'Лев Лейман':'Lev Leiman';
   let heading='';
   const blocks=a.paragraphs.map((block,i)=>{
     const rendered=lang==='ru'||lang==='en'?renderBlock(block,i):renderInternationalBlock(block,i,lang);
-    if(block.type!=='h2')return rendered;
+    if(block.type!=='h2'){
+      const reply=block.type==='p'&&replies.find(item=>block.text?.startsWith(item.anchor));
+      if(!reply)return rendered;
+      if(!reply.quotation)return editorialReply(rendered,{name:author,author:true});
+      const source=(a.sources||[]).find(item=>item.url===reply.source);
+      return source?rendered+editorialReply(`<p>${escaped(reply.quotation)}</p>`,{...reply,source:source.url}):rendered;
+    }
     const previous=flush(heading);
     heading=block.text;
     return previous+rendered;
@@ -703,7 +733,7 @@ function renderBlockContent(block, i) {
     case 'h2': return `<h2 id="section-${i}">${t}</h2>`;
     case 'h3': return `<h3>${t}</h3>`;
     case 'aside': { const label = block.label ?? 'НАБЛЮДЕНИЕ'; return `<aside class="callout">${label ? `<span class="micro accent" data-edit="b.${i}.label">${escaped(label)}</span>` : ''}<p>${t}</p></aside>`; }
-    case 'quote': return `<blockquote>${t}</blockquote>`;
+    case 'quote': return editorialReply(`<p>${t}</p>`,{name:block.speaker});
     case 'list': return `<ul>${(block.items||[]).map((x,j)=>`<li><span data-edit="b.${i}.${j}">${escaped(x)}</span></li>`).join('')}</ul>`;
     default: return '';
   }
