@@ -254,6 +254,8 @@
       "label": "Скилл «Без ИИ-тона» · v1.1",
       "text": "Редактура готового текста и сборка статьи из авторских заметок: двенадцать приёмов правки, проверка источников, сохранение исходного смысла и протокол оценки результата. Версия 1.1. Независимые испытания ещё впереди.",
       "file": "leiman-lab-kit-001-human-voice.zip",
+      "fileLanguage": "RU",
+      "version": "1.1",
       "format": "ZIP · СКИЛ ДЛЯ CLAUDE, ПОДХОДИТ ДЛЯ CHATGPT",
       "note": "Как подключить — в README внутри архива."
     }
@@ -565,6 +567,8 @@
           "label": "No AI Tone editing skill · v1.1 (Russian)",
           "text": "Russian-language editorial skill for revising drafts and building articles from original notes: twelve editing techniques, source checks and a comparison protocol. Independent evaluation is still pending.",
           "file": "leiman-lab-kit-001-human-voice.zip",
+          "fileLanguage": "RU",
+          "version": "1.1",
           "format": "ZIP · RUSSIAN-LANGUAGE SKILL FOR CLAUDE / CHATGPT",
           "note": "Documentation inside the archive is currently in Russian."
         }
@@ -879,6 +883,8 @@
           "label": "Descargar No AI Tone v1.1 (ZIP en ruso)",
           "text": "Una herramienta editorial en ruso para revisar borradores y elaborar artículos a partir de notas originales: doce técnicas de edición, comprobación de fuentes y un protocolo de comparación. La evaluación independiente sigue pendiente.",
           "file": "leiman-lab-kit-001-human-voice.zip",
+          "fileLanguage": "RU",
+          "version": "1.1",
           "format": "ZIP · RU",
           "note": "El archivo contiene doce técnicas, comprobación de fuentes y protocolo comparativo. La documentación está en ruso."
         }
@@ -1193,6 +1199,8 @@
           "label": "Baixar No AI Tone v1.1 (ZIP em russo)",
           "text": "Ferramenta editorial em russo para revisar rascunhos e elaborar artigos a partir de notas originais: doze técnicas de edição, verificação de fontes e um protocolo de comparação. A avaliação independente ainda está pendente.",
           "file": "leiman-lab-kit-001-human-voice.zip",
+          "fileLanguage": "RU",
+          "version": "1.1",
           "format": "ZIP · RU",
           "note": "Doze técnicas, verificação de fontes e protocolo de comparação. A documentação está em russo."
         }
@@ -1507,6 +1515,8 @@
           "label": "No AI Tone v1.1をダウンロード（ロシア語ZIP）",
           "text": "草稿の修正とオリジナルのメモから記事を作るためのロシア語編集スキル。十二の編集手法、出典確認、比較プロトコルを収録。独立評価はまだ行われていない。",
           "file": "leiman-lab-kit-001-human-voice.zip",
+          "fileLanguage": "RU",
+          "version": "1.1",
           "format": "ZIP · RU",
           "note": "12の編集技法、出典確認、比較手順を収録。説明書はロシア語。"
         }
@@ -1821,6 +1831,8 @@
           "label": "No AI Tone v1.1 डाउनलोड करें (रूसी ZIP)",
           "text": "ड्राफ्ट सुधारने और मूल नोट्स से लेख तैयार करने की रूसी भाषा की संपादन स्किल: बारह तकनीकें, स्रोत जाँच और तुलना प्रोटोकॉल। स्वतंत्र मूल्यांकन अभी शेष है।",
           "file": "leiman-lab-kit-001-human-voice.zip",
+          "fileLanguage": "RU",
+          "version": "1.1",
           "format": "ZIP · RU",
           "note": "बारह संपादन तकनीकें, स्रोत जाँच और तुलना प्रोटोकॉल। दस्तावेज़ रूसी में हैं।"
         }
@@ -2135,6 +2147,8 @@
           "label": "Unduh No AI Tone v1.1 (ZIP bahasa Rusia)",
           "text": "Keterampilan editorial berbahasa Rusia untuk merevisi draf dan membuat artikel dari catatan asli: dua belas teknik penyuntingan, pemeriksaan sumber, dan protokol perbandingan. Evaluasi independen masih belum dilakukan.",
           "file": "leiman-lab-kit-001-human-voice.zip",
+          "fileLanguage": "RU",
+          "version": "1.1",
           "format": "ZIP · RU",
           "note": "Dua belas teknik penyuntingan, pemeriksaan sumber dan protokol perbandingan. Dokumentasi berbahasa Rusia."
         }

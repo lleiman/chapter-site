@@ -6,6 +6,7 @@ Updated 2026-12-01. Scope: this directory and descendants. Entry point for any A
 3. [docs/MAO_ROADMAP.md](docs/MAO_ROADMAP.md): MAO issues, hypotheses, experiments and status.
 4. [docs/VISUAL_SYSTEM.md](docs/VISUAL_SYSTEM.md) — PAPER v2, обязательный светлый дизайн для всех статей; README.md, docs/DEPLOY.md. Historical docs/STATE_AND_HANDOFF.md may be stale.
 5. Inspect relevant current source, live pages, branch head and active Railway deployment. If documentation conflicts with verified implementation, record the discrepancy and update it.
+Before any UI, cover, article-layout or product-interface work, read [docs/LIVING_KNOWLEDGE_DESIGN_GUIDE.md](docs/LIVING_KNOWLEDGE_DESIGN_GUIDE.md) and its SVG examples. The owner-approved masthead supersedes the old boxed home hero; PAPER v2 remains mandatory. Preserve approved composition and document any deviation.
 ## Operating contract
 - Canonical site https://leimanlab.com; repo lleiman/chapter-site, branch leiman-lab-journal, app root leiman-lab-journal/. Do not work on main or unrelated projects. Railway journal-web deploys this branch. Verify configuration before changes.
 - All journal articles and editorial pages use the shared PAPER v2 theme (warm white background, dark type, red accent). Never add per-slug style rules. All RU/EN releases must pass `editorialPaperThemeTest` and live visual checks; see docs/VISUAL_SYSTEM.md. Product dashboards remain separately styled.

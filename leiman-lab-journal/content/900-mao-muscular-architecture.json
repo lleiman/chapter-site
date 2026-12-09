@@ -1,6 +1,7 @@
 {
   "slug": "mao-muscular-architecture",
   "issue": "MAO-001",
+  "publicationType": "research-paper",
   "rubric": "mao",
   "section": "BODY / RESEARCH",
   "date": "2026-11-29",
@@ -67,7 +68,9 @@
     },
     {
       "type": "h2",
-      "text": "04 / MAO Protocol v0.1"
+      "text": "04 / MAO Protocol v0.1",
+      "libraryKind": "methodology",
+      "version": "0.1"
     },
     {
       "type": "p",
@@ -220,7 +223,9 @@
         },
         {
           "type": "h2",
-          "text": "04 / MAO Protocol v0.1"
+          "text": "04 / MAO Protocol v0.1",
+          "libraryKind": "methodology",
+          "version": "0.1"
         },
         {
           "type": "p",

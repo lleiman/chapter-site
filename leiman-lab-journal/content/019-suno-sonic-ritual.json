@@ -1,6 +1,7 @@
 {
   "slug": "suno-sonic-ritual",
   "issue": "019",
+  "publicationType": "visual-essay",
   "section": "GENERATIVE AUDIO / GA-001",
   "rubric": "generative-audio",
   "story": "GENERATIVE AUDIO",
@@ -298,6 +299,8 @@
       "label": "SONIC RITUAL / AI SKILL — RU",
       "text": "Инструкция для ИИ: девять измерений, алгоритм музыкальной режиссуры, формат двух промптов и контроль качества. Загрузите PDF в ИИ и попросите применить его к вашему проекту.",
       "file": "sonic-ritual-ai-skill-ru.pdf",
+      "fileLanguage": "RU",
+      "version": "1.0",
       "format": "PDF · 11 страниц",
       "note": "v1.0 / Русский"
     },
@@ -307,6 +310,8 @@
       "label": "SKILL.md — текстовый скил",
       "text": "Версия для ИИ-агентов и систем, поддерживающих Markdown-инструкции. Можно использовать без PDF.",
       "file": "sonic-ritual-skill-ru.md",
+      "fileLanguage": "RU",
+      "version": "1.2",
       "format": "Markdown",
       "note": "v1.2 / RU"
     }
@@ -634,6 +639,8 @@
           "label": "SONIC RITUAL / AI SKILL — EN",
           "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
           "file": "sonic-ritual-ai-skill-en.pdf",
+          "fileLanguage": "EN",
+          "version": "1.0",
           "format": "PDF · 4 pages",
           "note": "v1.0 / English"
         },
@@ -643,6 +650,8 @@
           "label": "SKILL.md — machine-readable edition",
           "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
           "file": "sonic-ritual-skill-en.md",
+          "fileLanguage": "EN",
+          "version": "1.2",
           "format": "Markdown",
           "note": "v1.2 / EN"
         }
@@ -849,6 +858,8 @@
           "label": "SONIC RITUAL / AI SKILL — EN",
           "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
           "file": "sonic-ritual-ai-skill-en.pdf",
+          "fileLanguage": "EN",
+          "version": "1.0",
           "format": "PDF · 4 pages",
           "note": "v1.0 / English"
         },
@@ -858,6 +869,8 @@
           "label": "SKILL.md — machine-readable edition",
           "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
           "file": "sonic-ritual-skill-en.md",
+          "fileLanguage": "EN",
+          "version": "1.2",
           "format": "Markdown",
           "note": "v1.2 / EN"
         }
@@ -1066,6 +1079,8 @@
           "label": "SONIC RITUAL / AI SKILL — EN",
           "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
           "file": "sonic-ritual-ai-skill-en.pdf",
+          "fileLanguage": "EN",
+          "version": "1.0",
           "format": "PDF · 4 pages",
           "note": "v1.0 / English"
         },
@@ -1075,6 +1090,8 @@
           "label": "SKILL.md — machine-readable edition",
           "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
           "file": "sonic-ritual-skill-en.md",
+          "fileLanguage": "EN",
+          "version": "1.2",
           "format": "Markdown",
           "note": "v1.2 / EN"
         }
@@ -1283,6 +1300,8 @@
           "label": "SONIC RITUAL / AI SKILL — EN",
           "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
           "file": "sonic-ritual-ai-skill-en.pdf",
+          "fileLanguage": "EN",
+          "version": "1.0",
           "format": "PDF · 4 pages",
           "note": "v1.0 / English"
         },
@@ -1292,6 +1311,8 @@
           "label": "SKILL.md — machine-readable edition",
           "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
           "file": "sonic-ritual-skill-en.md",
+          "fileLanguage": "EN",
+          "version": "1.2",
           "format": "Markdown",
           "note": "v1.2 / EN"
         }
@@ -1500,6 +1521,8 @@
           "label": "SONIC RITUAL / AI SKILL — EN",
           "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
           "file": "sonic-ritual-ai-skill-en.pdf",
+          "fileLanguage": "EN",
+          "version": "1.0",
           "format": "PDF · 4 pages",
           "note": "v1.0 / English"
         },
@@ -1509,6 +1532,8 @@
           "label": "SKILL.md — machine-readable edition",
           "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
           "file": "sonic-ritual-skill-en.md",
+          "fileLanguage": "EN",
+          "version": "1.2",
           "format": "Markdown",
           "note": "v1.2 / EN"
         }
@@ -1717,6 +1742,8 @@
           "label": "SONIC RITUAL / AI SKILL — EN",
           "text": "An instruction manual for AI: nine dimensions, a music direction workflow, two prompt blocks and quality control. Attach the PDF and ask the AI to apply the method to your project.",
           "file": "sonic-ritual-ai-skill-en.pdf",
+          "fileLanguage": "EN",
+          "version": "1.0",
           "format": "PDF · 4 pages",
           "note": "v1.0 / English"
         },
@@ -1726,6 +1753,8 @@
           "label": "SKILL.md — machine-readable edition",
           "text": "A Markdown instruction for AI agents and systems supporting reusable skills. No PDF extraction required.",
           "file": "sonic-ritual-skill-en.md",
+          "fileLanguage": "EN",
+          "version": "1.2",
           "format": "Markdown",
           "note": "v1.2 / EN"
         }

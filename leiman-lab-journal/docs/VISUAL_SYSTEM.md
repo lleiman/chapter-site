@@ -35,7 +35,7 @@
 
 ## Сетка и композиция
 
-- Desktop container 1180px. На главной разделение верхней секции: большая типографика слева и LL-монограмма справа.
+- Desktop container 1180px. На главной большая двухстрочная типографика слева и орбитальная графика справа; прежний boxed hero с большой LL-монограммой заменён утверждённой концепцией.
 - Тонкие серые горизонтальные линии, ясная иерархия и большие поля.
 - Статья: крупный title, deck, дата, hero-изображение, узкая колонка текста и небольшой левый editorial rail.
 - Mobile: одна колонка, 18px margin, метаданные в одну/две строки, заголовок не должен выходить за экран.
@@ -72,3 +72,11 @@ Desktop 1440×900, iPhone около 390×844. Проверить шапку и 
 ## Release gate
 
 `npm test` включает `editorialPaperThemeTest`: все опубликованные RU/EN статьи и основные редакционные маршруты должны иметь `data-theme="paper"`, светлую мета-тему, общий CSS без slug-селекторов. Проверять на production после деплоя. Дополнительно визуально проверить computed background, типографику, навигацию, ссылки, комментарии, формы, сравнения, специальные отчёты на desktop 1440px и mobile 390px. Не подменять визуальную проверку проверкой HTML.
+
+## Living Knowledge / Editorial System 02 (candidate 09.12.2026)
+PAPER v2 remains the mandatory base; retain existing red #B32434, warm paper #F2F0E9, LL monogram, Inter / Georgia and shared stylesheet. Do not introduce a competing palette or a second CSS theme. New editorial discovery: featured publication (explicit editorial slug priority with published-only fallback), research programs, instruments, library, complete chronological journal. Primary nav: Journal, Research, Tools, Commons, Author; search and locale are utilities. Do not imply product-language parity; RU-only search/about labeled. No public card-level view/like/comment counts; preserve underlying engagement and article-level controls. Hide empty rubrics from discovery, preserve direct routes. Article contents derived from authored h2 blocks, stable within edition, no slug-specific CSS. Responsive three-column discovery to single-column mobile; focus-visible and no new animations. Visual QA at 1440/390 required. Four future editorial formats (Research Paper, Field Note, Visual Essay, Practical Guide) should be explicit content metadata, not inferred from slug. Product interiors, newsletter backend, payments, author credentials and native localization require separate verified implementation; do not claim them live from this candidate.
+
+## Approved masthead reference / 09.12.2026
+Owner approved the light editorial mockup with the two-line oversized LEIMAN LAB. masthead, rust-red intersecting orbital ellipses, full-width mission statement, thin divider, featured-research label/date and wide image above its title. This is the controlling reference for both home editions; it supersedes the previous boxed hero and large LL monogram layout on the home only. Retain the existing LL monogram as favicon and on other routes. The orbit is an original decorative SVG, not an empirical diagram and not a new institutional logo. Use #A7442C as a local masthead figure/label accent; the global PAPER palette remains unchanged. Use actual localized article title, date and existing authorized cover (the third-party Neuroscience News preview visible in the reference is not a licensed asset). Feature priority FUTURE, then SONIC RITUAL and other published fallback. Preserve Live Room access below the feature, as well as all approved discovery sections. No decorative hero buttons. Confirm proportions against owner screenshot on desktop and phone; no crop of text or orb, no page overflow. Mobile nav remains accessible. 
+
+Подробная спецификация, визуальные примеры и release gate: [Living Knowledge Design Guide](LIVING_KNOWLEDGE_DESIGN_GUIDE.md).
