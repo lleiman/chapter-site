@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "updated": "2026-12-09",
+  "status": "approved",
+  "principle": {
+    "en": "Open results, no paywall. Funding covers genuine incremental experimental costs, not translation, routine publishing or basic maintenance.",
+    "ru": "Открытые результаты без платного доступа. Финансирование покрывает дополнительные затраты на эксперименты, а не переводы, обычные публикации или базовое обслуживание."
+  },
+  "milestones": [
+    {
+      "id": "rf-01",
+      "targetUsd": 100,
+      "incrementUsd": 100,
+      "title": {
+        "en": "The Intelligence Test",
+        "ru": "Испытание интеллекта"
+      },
+      "description": {
+        "en": "Use a capped $100 budget for paid model inference; publish the test tasks, model versions, outputs, costs, scoring and failures.",
+        "ru": "Использовать до $100 на платные вызовы моделей; опубликовать задания, версии моделей, ответы, расходы, оценивание и ошибки."
+      },
+      "expense": {
+        "en": "Model inference credits",
+        "ru": "Вычислительные кредиты"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-02",
+      "targetUsd": 250,
+      "incrementUsd": 150,
+      "title": {
+        "en": "Can You Hear the AI?",
+        "ru": "Можно ли услышать ИИ?"
+      },
+      "description": {
+        "en": "Run a small compensated blind-listening feasibility test comparing rights-cleared human and AI music; publish anonymous results and limitations.",
+        "ru": "Провести небольшой оплачиваемый слепой пилот сравнения музыки человека и ИИ с соблюдением прав; опубликовать обезличенные результаты и ограничения."
+      },
+      "expense": {
+        "en": "Participant compensation and licensed materials",
+        "ru": "Вознаграждение участников и материалы"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-03",
+      "targetUsd": 500,
+      "incrementUsd": 250,
+      "title": {
+        "en": "Local AI Under Pressure",
+        "ru": "Локальный ИИ под нагрузкой"
+      },
+      "description": {
+        "en": "Rent remote GPU time and benchmark selected models under documented memory, speed and quality constraints; publish reproducible configurations.",
+        "ru": "Арендовать GPU и проверить выбранные модели с фиксированными ограничениями памяти, скорости и качества; опубликовать воспроизводимые конфигурации."
+      },
+      "expense": {
+        "en": "GPU rental",
+        "ru": "Аренда GPU"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-04",
+      "targetUsd": 750,
+      "incrementUsd": 250,
+      "title": {
+        "en": "The Sound Archive",
+        "ru": "Звуковой архив"
+      },
+      "description": {
+        "en": "Record original physical sounds and publish a curated sound library with recordings, metadata and a clear open license.",
+        "ru": "Записать оригинальные физические звуки и выпустить библиотеку с метаданными и ясной открытой лицензией."
+      },
+      "expense": {
+        "en": "Field recording, equipment and access",
+        "ru": "Полевая запись, оборудование и доступ"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-05",
+      "targetUsd": 1000,
+      "incrementUsd": 250,
+      "title": {
+        "en": "One Film, Five Machines",
+        "ru": "Один фильм, пять машин"
+      },
+      "description": {
+        "en": "Attempt the same short cinematic sequence using five AI workflows; release comparable outputs, costs and production notes, including failed attempts.",
+        "ru": "Попытаться создать одну короткую кинематографическую сцену пятью AI-пайплайнами; опубликовать сравнимые результаты, затраты и производственные заметки, включая неудачные попытки."
+      },
+      "expense": {
+        "en": "Generation credits and rendering",
+        "ru": "Кредиты генерации и рендер"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-06",
+      "targetUsd": 1500,
+      "incrementUsd": 500,
+      "title": {
+        "en": "The Human Voice Experiment",
+        "ru": "Эксперимент Human Voice"
+      },
+      "description": {
+        "en": "Pilot a compensated blinded reader comparison of human, AI and AI-assisted writing; publish the protocol and anonymized findings.",
+        "ru": "Провести оплачиваемое пилотное слепое сравнение человеческих, AI и AI-ассистированных текстов; опубликовать протокол и обезличенные результаты."
+      },
+      "expense": {
+        "en": "Reader compensation and test preparation",
+        "ru": "Вознаграждение читателей и подготовка теста"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-07",
+      "targetUsd": 2000,
+      "incrementUsd": 500,
+      "title": {
+        "en": "The Autonomous Researcher",
+        "ru": "Автономный исследователь"
+      },
+      "description": {
+        "en": "Give competing research agents the same question and capped budgets; audit source accuracy, unsupported claims, time and expenses.",
+        "ru": "Дать исследовательским агентам один вопрос и ограниченные бюджеты; проверить точность источников, неподтверждённые утверждения, время и расходы."
+      },
+      "expense": {
+        "en": "Agent API and independent checking",
+        "ru": "API агентов и проверка"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-08",
+      "targetUsd": 3000,
+      "incrementUsd": 1000,
+      "title": {
+        "en": "The Machine Economy",
+        "ru": "Экономика машин"
+      },
+      "description": {
+        "en": "Test AI-assisted discovery and completion of legitimate paid opportunities, respecting platform rules. Publish actual work, costs and revenue; no earnings guarantee.",
+        "ru": "Проверить поиск и выполнение легальных оплачиваемых задач при помощи ИИ с соблюдением правил площадок. Опубликовать реальные работы, расходы и доходы без гарантий заработка."
+      },
+      "expense": {
+        "en": "Compute, research access and scoped execution",
+        "ru": "Вычисления, доступ к данным и выполнение задач"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-09",
+      "targetUsd": 4000,
+      "incrementUsd": 1000,
+      "title": {
+        "en": "Anatomy of Performance",
+        "ru": "Анатомия работоспособности"
+      },
+      "description": {
+        "en": "Fund access to measurement equipment for an MAO feasibility study; document calibration, repeatability and limitations. No invasive or participant testing without appropriate review.",
+        "ru": "Профинансировать доступ к измерительному оборудованию для оценки осуществимости MAO; документировать калибровку, повторяемость и ограничения. Исследования с участниками и инвазивные процедуры только после надлежащей проверки."
+      },
+      "expense": {
+        "en": "Measurement access and qualified consultation",
+        "ru": "Измерения и консультации специалистов"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-10",
+      "targetUsd": 5000,
+      "incrementUsd": 1000,
+      "title": {
+        "en": "Prediction OS: Independent Test",
+        "ru": "Prediction OS: независимая проверка"
+      },
+      "description": {
+        "en": "Acquire eligible datasets or access and test selected preregistered hypotheses on held-out data; disclose selection and privacy limitations.",
+        "ru": "Получить доступ к допустимым наборам данных и проверить выбранные пререгистрированные гипотезы на отложенной выборке; раскрыть ограничения отбора и приватности."
+      },
+      "expense": {
+        "en": "Data access and methodological review",
+        "ru": "Доступ к данным и методологическая проверка"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-11",
+      "targetUsd": 7500,
+      "incrementUsd": 2500,
+      "title": {
+        "en": "The Future of Thought",
+        "ru": "Будущее мысли"
+      },
+      "description": {
+        "en": "Pilot a consent-based experiment comparing comprehension through text, interactive diagrams and audiovisual explanations; publish the protocol and aggregate results.",
+        "ru": "Провести пилот с информированным согласием: сравнить понимание информации через текст, интерактивные схемы и аудиовизуальные объяснения; опубликовать протокол и агрегированные результаты."
+      },
+      "expense": {
+        "en": "Participant compensation, stimuli and qualified review",
+        "ru": "Вознаграждение участников, материалы и проверка"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-12",
+      "targetUsd": 10000,
+      "incrementUsd": 2500,
+      "title": {
+        "en": "Field Lab",
+        "ru": "Полевая лаборатория"
+      },
+      "description": {
+        "en": "Scope and undertake a focused documentary research trip with appropriate permissions, consent and safety review; publish field notes and a short documentary within the budget.",
+        "ru": "Спланировать и провести локальную документальную исследовательскую экспедицию с необходимыми разрешениями, согласием и оценкой безопасности; опубликовать полевые заметки и короткий фильм в пределах бюджета."
+      },
+      "expense": {
+        "en": "Travel, local logistics, recording and rights",
+        "ru": "Поездка, местная логистика, запись и права"
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-13",
+      "targetUsd": 12000,
+      "incrementUsd": 2000,
+      "title": {
+        "en": "Open Lab: Season 01",
+        "ru": "Open Lab: сезон 01"
+      },
+      "description": {
+        "en": "Complete a scoped research cycle and public methods/results/expenditure report; commission qualified independent review where the remaining budget permits.",
+        "ru": "Завершить согласованный исследовательский цикл и публичный отчёт о методах, результатах и расходах; привлечь независимых рецензентов в пределах оставшегося бюджета."
+      },
+      "expense": {
+        "en": "Research completion and external review",
+        "ru": "Завершение исследований и внешняя проверка"
+      },
+      "status": "proposed"
+    }
+  ]
+}

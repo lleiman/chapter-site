@@ -66,6 +66,50 @@ const post=(page,headers={})=>fetch(origin+'/api/public/site-view',{
 const snapshot=async()=> (await (await fetch(origin+'/api/public/analytics')).json()).site;
 try{
   await start();
+  const {parseFundWallet,fundPlanApproved,fundLink}=await import('../research-fund.mjs');
+  const fundPlan=JSON.parse(readFileSync(new URL('../content/research-fund.json',import.meta.url),'utf8'));
+  assert.equal(fundPlanApproved,true,'roadmap discovery approved; individual budgets remain proposed');
+  assert.equal(fundLink('en',undefined,{enabled:false}),'');
+  assert.ok(fundLink('en',undefined,{block:true}).includes('Research missions'));
+  assert.ok(fundLink('ja',undefined,{block:true}).includes('/en/support'));
+  assert.ok(fundPlan.milestones.every(m=>m.status==='proposed'));
+  assert.equal(fundPlan.milestones.length,13);
+  assert.equal(fundPlan.milestones.reduce((sum,m)=>sum+m.incrementUsd,0),12000);
+  assert.ok(fundPlan.milestones.every((m,i)=>m.incrementUsd===m.targetUsd-(fundPlan.milestones[i-1]?.targetUsd||0)&&m.incrementUsd>0));
+  assert.equal(parseFundWallet(undefined),null);
+  const sampleBtc='1BoatSLRHtKNngkdXEeobR76b53LETtpyT';
+  const btcConfig={enabled:true,ownerVerified:true,complianceReviewed:true,rail:'bitcoin-btc',address:sampleBtc};
+  assert.equal(parseFundWallet(JSON.stringify(btcConfig))?.uri,'bitcoin:'+sampleBtc);
+  assert.equal(parseFundWallet(JSON.stringify({...btcConfig,address:sampleBtc.slice(0,-1)+'U'})),null,'reject bad Bitcoin checksum');
+  assert.equal(parseFundWallet(JSON.stringify({...btcConfig,complianceReviewed:false})),null);
+  assert.ok(fundLink('en',JSON.stringify(btcConfig),{block:true}).includes('Support the research'));
+  assert.ok(!fundLink('en',JSON.stringify(btcConfig),{block:true}).includes(sampleBtc));
+
+  assert.equal(parseFundWallet(JSON.stringify({enabled:true,ownerVerified:true,complianceReviewed:true,rail:'base-usdc',address:'0x'+'0'.repeat(40)})),null);
+  assert.equal(parseFundWallet(JSON.stringify({enabled:true,ownerVerified:false,complianceReviewed:true,rail:'base-usdc',address:'0x'+'1'.repeat(40)})),null);
+  for(const route of ['/support','/en/support']){
+    const r=await fetch(origin+route),body=await r.text();
+    assert.equal(r.status,200,route);
+    assert.ok(body.includes('data-theme="paper"'));
+    assert.ok(!body.includes('name="robots" content="noindex"'));
+    assert.equal((body.match(/class="fund-mission"/g)||[]).length,13);
+    assert.ok(!body.includes('id="fund-address"'));
+  }
+  assert.ok((await (await fetch(origin+'/sitemap.xml')).text()).includes('/support</loc>'));
+  for(const route of ['/','/en/','/about','/en/about','/ai-index','/income-desk','/seo-radar','/articles/after-black-october']){
+    const html=await (await fetch(origin+route)).text();
+    assert.equal((html.match(/class="fund-cta"/g)||[]).length,1,route+' single organic support block');
+  }
+  for(const [online,offline] of [
+    ['/research/sonic-ritual','/files/sonic-ritual-constructor.html'],
+    ['/research/sonic-ritual?lang=en','/files/sonic-ritual-constructor-en.html'],
+    ['/research/local-ai','/files/local-ai-research-kit.html'],
+    ['/research/ai-index','/files/ai-index-research-kit.html']
+  ]){
+    const a=await (await fetch(origin+online)).text(),b=await (await fetch(origin+offline)).text();
+    assert.equal(a,b,online+' online/offline parity');
+    assert.ok(a.includes('https://leimanlab.com/en/support'),online+' support link');
+  }
   const {pilotSlugs}=await import('../international-intelligence.mjs');
   const langs=['ru','en','es','pt-br','ja','hi','id'];
   const routes=pilotSlugs.flatMap(slug=>langs.map(lang=>(lang==='ru'?'':'/'+lang)+'/articles/'+slug));
@@ -75,6 +119,7 @@ try{
     assert.equal(response.status,200,route);
     const html=await response.text();
     assert.ok(html.includes('data-theme="paper"'),route+' PAPER');
+    assert.equal((html.match(/class="fund-cta"/g)||[]).length,1,route+' support block');
     assert.ok(html.includes('rel="canonical"')&&html.includes('property="og:title"'),route+' metadata');
     assert.ok(sitemap.includes(route+'</loc>'),route+' sitemap');
     const slug=route.split('/').at(-1);

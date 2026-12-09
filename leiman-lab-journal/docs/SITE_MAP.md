@@ -64,3 +64,8 @@ Existing `/seo-radar` and `/en/seo-radar` host the candidate platform directory 
 
 ## Living Knowledge / 2026-12-09 (candidate)
 Existing RU/EN home routes gain #research, #instruments and #library anchors; #journal and existing routes remain. Public SEO Radar and analytics stay addressable; administrative authentication is unchanged. Library derives article links from published resource blocks rather than a new data store. No sitemap/canonical/UTM changes and no new route aliases. About retains editable biography and adds collaboration paths. Candidate only until tests, visual QA and deploy verification.
+
+## Research Fund (09 Dec 2026, proposed)
+`/support` and `/en/support`: 13 cumulative cost-bearing experimental missions. Preview only until owner approval, noindex and excluded from navigation/sitemap; no crypto address enabled. Translation and routine publishing remain free. See `docs/RESEARCH_FUND.md` for activation, contribution verification and constraints.
+
+09 Dec update: public Research Fund roadmap linked organically via shared nav/footer, all article templates, public editorial/instrument endings and four standalone research-kit deliveries. Individual budgets remain proposed, contributions closed pending verified wallet. No duplicate fund service. See RESEARCH_FUND.md.
