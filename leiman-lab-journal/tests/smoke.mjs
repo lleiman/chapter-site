@@ -88,6 +88,10 @@ async function main() {
     const body=await html(route);
     for(const anchor of ['research','instruments','library','journal']) assert.ok(body.includes('id="'+anchor+'"'),route+' missing '+anchor);
     assert.ok(body.includes('class="primary-nav"'));
+    assert.ok(body.includes('class="research-masthead"'),route+' masthead missing');
+    assert.ok(body.includes('class="research-orbit"'),route+' orbital figure missing');
+    assert.ok(body.includes('class="masthead-feature-link"'),route+' featured cover missing');
+
     assert.ok(!body.includes('ПРОСМ. · ♥'),'public cards should not expose counts');
   }
 

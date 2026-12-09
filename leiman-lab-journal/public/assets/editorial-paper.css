@@ -138,3 +138,33 @@ body[data-theme="paper"] .journal-grid .story-card p{min-height:0}
  body[data-theme="paper"] .journal-grid{grid-template-columns:1fr}
  body[data-theme="paper"] .article-contents ol{columns:1}
 }
+
+/* 09.12.2026 — approved Living Knowledge masthead.
+   The orbit is an original schematic SVG, not a scientific measurement or logo. */
+body[data-theme="paper"]:is([data-page="home"],[data-page="home-en"]){--masthead-accent:#A7442C}
+body[data-theme="paper"]:is([data-page="home"],[data-page="home-en"]) .site-header{border-bottom:0}
+body[data-theme="paper"]:is([data-page="home"],[data-page="home-en"]) .header-inner{border-bottom:1px solid var(--line);min-height:68px;height:auto;gap:16px}
+body[data-theme="paper"]:is([data-page="home"],[data-page="home-en"]) .identity .ll-sign,
+body[data-theme="paper"]:is([data-page="home"],[data-page="home-en"]) .identity .wordmark{display:none}
+body[data-theme="paper"] .masthead-shortmark{font:800 19px/1 Inter,Arial,sans-serif;letter-spacing:-.03em}
+body[data-theme="paper"] .research-masthead{padding-block:clamp(20px,3.1vw,42px) clamp(21px,3vw,36px);container-type:inline-size}
+body[data-theme="paper"] .masthead-kicker{font:500 clamp(12px,1.7cqw,20px)/1.35 Inter,Arial,sans-serif;color:var(--quiet);letter-spacing:.01em;margin-bottom:clamp(10px,2cqw,24px)}
+body[data-theme="paper"] .masthead-composition{display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);align-items:center;gap:0}
+body[data-theme="paper"] .masthead-title{font:900 clamp(42px,16.1cqw,210px)/.88 Inter,Arial,sans-serif;letter-spacing:-.082em;margin:0;color:var(--paper);white-space:nowrap}
+body[data-theme="paper"] .research-orbit{display:block;width:100%;height:auto;max-width:100%;color:var(--masthead-accent);overflow:visible}
+body[data-theme="paper"] .masthead-lead{font:400 clamp(15px,1.85cqw,22px)/1.45 Inter,Arial,sans-serif;color:var(--paper);margin:clamp(15px,2.5cqw,30px) 0 0;max-width:none}
+body[data-theme="paper"] .masthead-feature-rule{border-top:1px solid var(--paper);display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:clamp(14px,2.5vw,26px) 0 14px;font:500 14px/1.4 Inter,Arial,sans-serif;text-transform:uppercase}
+body[data-theme="paper"] .masthead-feature-rule h2{font:inherit;color:var(--masthead-accent);margin:0}
+body[data-theme="paper"] .masthead-feature-rule time{color:var(--quiet);white-space:nowrap}
+body[data-theme="paper"] .masthead-feature-link{display:block;color:var(--paper)}
+body[data-theme="paper"] .masthead-feature-link img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;background:var(--panel)}
+body[data-theme="paper"] .masthead-feature .masthead-feature-link h3{font:750 clamp(23px,3vw,38px)/1.16 Inter,Arial,sans-serif;letter-spacing:-.045em;margin:17px 0 8px}
+body[data-theme="paper"] .masthead-feature .masthead-feature-link p{font:500 13px/1.45 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--quiet);margin:0}
+body[data-theme="paper"] .masthead-feature-link:hover h3{color:var(--masthead-accent)}
+@media(max-width:760px){
+ body[data-theme="paper"] .masthead-composition{grid-template-columns:minmax(0,66fr) minmax(0,34fr)}
+ body[data-theme="paper"] .masthead-title{font-size:clamp(38px,16.3cqw,122px)}
+ body[data-theme="paper"] .masthead-kicker{font-size:11px}
+ body[data-theme="paper"] .masthead-feature-rule{font-size:12px}
+ body[data-theme="paper"] .masthead-feature .masthead-feature-link h3{font-size:24px}
+}
