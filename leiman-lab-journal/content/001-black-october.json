@@ -19,6 +19,52 @@
   "readingMinutes": 6,
   "cover": "/assets/black-october-1200x630.png",
   "featured": false,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "comparison",
+        "title": "Где участвовал ИИ",
+        "items": [
+          {
+            "label": "Исследование PHP",
+            "detail": "Исследователи искали уязвимости с помощью модели."
+          },
+          {
+            "label": "Кампании из отчёта CrowdStrike",
+            "detail": "Модели выполняли часть действий злоумышленников."
+          },
+          {
+            "label": "LiteLLM и Railway",
+            "detail": "Для этих инцидентов участие автономных агентов не установлено."
+          }
+        ],
+        "caption": "Группировка по сведениям из статьи. Инциденты не образуют единую кампанию.",
+        "afterHeading": "02 / Что объединяет эти истории"
+      }
+    ],
+    "en": [
+      {
+        "kind": "comparison",
+        "title": "Where AI was involved",
+        "items": [
+          {
+            "label": "PHP research",
+            "detail": "Researchers used models to help identify vulnerabilities."
+          },
+          {
+            "label": "Campaigns reported by CrowdStrike",
+            "detail": "Models performed some of the attackers’ actions."
+          },
+          {
+            "label": "LiteLLM and Railway",
+            "detail": "There is no confirmed involvement of autonomous agents in these incidents."
+          }
+        ],
+        "caption": "A grouping based on the reports cited in the article. The incidents were separate.",
+        "afterHeading": "02 / What these incidents have in common"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "p",

@@ -20,6 +20,52 @@
     "биомеханика",
     "силовые тренировки"
   ],
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "sequence",
+        "title": "Как устроен пилот MAO",
+        "items": [
+          {
+            "label": "Один участник",
+            "detail": "Сторону для каждого режима распределяют случайно."
+          },
+          {
+            "label": "Два режима",
+            "detail": "Сопоставляют амплитуду, число подходов и близость к отказу."
+          },
+          {
+            "label": "Измерения",
+            "detail": "Сравнивают региональную толщину мышц, силу и выносливость."
+          }
+        ],
+        "caption": "Предложенный дизайн исследования. Перенос адаптации между сторонами возможен.",
+        "afterHeading": "05 / Как проверить гипотезу"
+      }
+    ],
+    "en": [
+      {
+        "kind": "sequence",
+        "title": "How the MAO pilot is designed",
+        "items": [
+          {
+            "label": "One participant",
+            "detail": "Randomly assign one training condition to each side."
+          },
+          {
+            "label": "Two conditions",
+            "detail": "Match range of motion, set count and proximity to failure."
+          },
+          {
+            "label": "Measurements",
+            "detail": "Compare regional muscle thickness, strength and endurance."
+          }
+        ],
+        "caption": "Proposed study design. Adaptations may transfer between sides.",
+        "afterHeading": "05 / Testing the hypothesis"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

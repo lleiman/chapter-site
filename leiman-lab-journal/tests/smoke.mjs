@@ -93,6 +93,7 @@ async function main() {
     assert.ok(body.includes('class="masthead-feature-link"'),route+' featured cover missing');
 
     assert.match(body, /class="masthead-feature-link" href="(?:\/en)?\/articles\/future-beyond-text"/);
+    assert.match(body, /\/assets\/editorial\/future-proof\.webp\?v=/);
     assert.match(body, /property="og:image" content="[^"]+\/og\/future-beyond-text\.png\?v=/);
     assert.ok(body.includes('href="/files/sonic-ritual-ai-skill-en.pdf" download'));
     assert.ok(body.includes('href="/files/local-ai-research-kit.html" download'));
@@ -107,6 +108,9 @@ async function main() {
     }
   }
   assert.match(await html('/en/about'), /hreflang="ru" href="[^"]+\/about"/);
+  assert.match(await html('/articles/future-beyond-text'), /data-figure-kind="metrics"/);
+  assert.match(await html('/en/articles/human-voice'), /data-figure-kind="image"/);
+  assert.match(await html('/ja/articles/seo-distribution-system'), /data-figure-kind="sequence"/);
 
   await liveBroadcastTest();
   await passwordlessAnalyticsTests();
@@ -628,7 +632,7 @@ async function seoTests() {
   const articleAlt=await html('/articles/after-black-october');
   assert.ok(articleAlt.includes('/og/after-black-october.png?v='), 'research OG PNG');
   assert.match(articleAlt, /<figure class="feature-image"><img src="\/assets\/after-black-october-cover\.svg\?v=/);
-  for (const route of ['/og/ai-index-2026.png','/og/after-black-october.png']) {
+  for (const route of ['/og/ai-index-2026.png','/og/after-black-october.png','/og/future-beyond-text.png']) {
     const response=await get(route);
     assert.equal(response.status,200,'raster OG '+route);
     assert.equal(response.headers.get('content-type'),'image/png');

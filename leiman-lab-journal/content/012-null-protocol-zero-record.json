@@ -20,6 +20,20 @@
   "readingMinutes": 10,
   "cover": "/assets/null-protocol-cover.svg",
   "featured": true,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "image",
+        "title": "На границе города",
+        "src": "/assets/editorial/zero-record.webp",
+        "alt": "Фигура у бетонного проёма на береговом моле",
+        "width": 1320,
+        "height": 660,
+        "caption": "Сгенерированная концепт-иллюстрация к вымышленному миру NULL.",
+        "afterHeading": "01 / Мир, который уже начался"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "p",

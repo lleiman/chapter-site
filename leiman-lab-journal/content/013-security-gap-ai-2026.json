@@ -21,6 +21,52 @@
   "featured": true,
   "cover": "/assets/security-gap-ai-2026.svg",
   "story": "Security Intelligence",
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "sequence",
+        "title": "Что может измерить команда защиты",
+        "items": [
+          {
+            "label": "Обнаружение",
+            "detail": "Зафиксировать, когда команда впервые заметила проблему."
+          },
+          {
+            "label": "Изоляция",
+            "detail": "Записать время ограничения доступа и отзыва полномочий."
+          },
+          {
+            "label": "Восстановление",
+            "detail": "Подтвердить время возврата системы в рабочее состояние."
+          }
+        ],
+        "caption": "Эти отметки измеряют готовность команды. Момент начала атаки может оставаться неизвестным.",
+        "afterHeading": "05 / Практический протокол"
+      }
+    ],
+    "en": [
+      {
+        "kind": "sequence",
+        "title": "What a defence team can measure",
+        "items": [
+          {
+            "label": "Detection",
+            "detail": "Record when the team first saw the problem."
+          },
+          {
+            "label": "Containment",
+            "detail": "Record when access was restricted and privileges revoked."
+          },
+          {
+            "label": "Recovery",
+            "detail": "Confirm when the system returned to operation."
+          }
+        ],
+        "caption": "These timestamps measure response readiness. The actual start of an attack may be unknown.",
+        "afterHeading": "05 / A practical response protocol"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

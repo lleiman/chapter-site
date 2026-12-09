@@ -20,6 +20,218 @@
     "индексация",
     "аналитика"
   ],
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "sequence",
+        "title": "Пять ступеней наблюдения",
+        "items": [
+          {
+            "label": "Доступность",
+            "detail": "Можно ли открыть страницу?"
+          },
+          {
+            "label": "Индексация",
+            "detail": "Есть ли URL в индексе?"
+          },
+          {
+            "label": "Видимость",
+            "detail": "Появляется ли материал в поиске?"
+          },
+          {
+            "label": "Дистрибуция",
+            "detail": "Откуда приходят переходы?"
+          },
+          {
+            "label": "Вовлечение",
+            "detail": "Что читатель делает после перехода?"
+          }
+        ],
+        "caption": "Каждый уровень измеряется отдельно.",
+        "afterHeading": "01 / Пять стадий видимости"
+      }
+    ],
+    "en": [
+      {
+        "kind": "sequence",
+        "title": "Five stages to measure",
+        "items": [
+          {
+            "label": "Access",
+            "detail": "Can the page be opened?"
+          },
+          {
+            "label": "Indexing",
+            "detail": "Is the URL in the index?"
+          },
+          {
+            "label": "Visibility",
+            "detail": "Does the page appear in search?"
+          },
+          {
+            "label": "Distribution",
+            "detail": "Where do visits come from?"
+          },
+          {
+            "label": "Engagement",
+            "detail": "What does the reader do after arriving?"
+          }
+        ],
+        "caption": "Measure each stage separately.",
+        "afterHeading": "01 / Five layers of visibility"
+      }
+    ],
+    "es": [
+      {
+        "kind": "sequence",
+        "title": "Cinco etapas de medición",
+        "items": [
+          {
+            "label": "Acceso",
+            "detail": "¿Se puede abrir la página?"
+          },
+          {
+            "label": "Indexación",
+            "detail": "¿La URL figura en el índice?"
+          },
+          {
+            "label": "Visibilidad",
+            "detail": "¿Aparece en los resultados?"
+          },
+          {
+            "label": "Distribución",
+            "detail": "¿De dónde llegan las visitas?"
+          },
+          {
+            "label": "Interacción",
+            "detail": "¿Qué hace el lector al llegar?"
+          }
+        ],
+        "caption": "Cada etapa se mide por separado.",
+        "afterHeading": "01 / Cinco niveles de visibilidad"
+      }
+    ],
+    "pt-br": [
+      {
+        "kind": "sequence",
+        "title": "Cinco etapas de medição",
+        "items": [
+          {
+            "label": "Acesso",
+            "detail": "A página pode ser aberta?"
+          },
+          {
+            "label": "Indexação",
+            "detail": "A URL está no índice?"
+          },
+          {
+            "label": "Visibilidade",
+            "detail": "A página aparece na busca?"
+          },
+          {
+            "label": "Distribuição",
+            "detail": "De onde vêm as visitas?"
+          },
+          {
+            "label": "Engajamento",
+            "detail": "O que o leitor faz ao chegar?"
+          }
+        ],
+        "caption": "Meça cada etapa separadamente.",
+        "afterHeading": "01 / Cinco camadas de visibilidade"
+      }
+    ],
+    "ja": [
+      {
+        "kind": "sequence",
+        "title": "観測する5つの段階",
+        "items": [
+          {
+            "label": "アクセス",
+            "detail": "ページを開けるか"
+          },
+          {
+            "label": "インデックス登録",
+            "detail": "URLが登録されているか"
+          },
+          {
+            "label": "検索表示",
+            "detail": "検索結果に表示されるか"
+          },
+          {
+            "label": "流入",
+            "detail": "どの経路から訪れるか"
+          },
+          {
+            "label": "閲覧後の行動",
+            "detail": "読者は訪問後に何をするか"
+          }
+        ],
+        "caption": "各段階を個別に測定する。",
+        "afterHeading": "01 / 可視性を構成する五つの層"
+      }
+    ],
+    "hi": [
+      {
+        "kind": "sequence",
+        "title": "मापन के पाँच चरण",
+        "items": [
+          {
+            "label": "पहुँच",
+            "detail": "क्या पेज खुलता है?"
+          },
+          {
+            "label": "इंडेक्सिंग",
+            "detail": "क्या URL इंडेक्स में है?"
+          },
+          {
+            "label": "खोज में दृश्यता",
+            "detail": "क्या पेज खोज में दिखता है?"
+          },
+          {
+            "label": "वितरण",
+            "detail": "पाठक कहाँ से आते हैं?"
+          },
+          {
+            "label": "जुड़ाव",
+            "detail": "पाठक आने के बाद क्या करते हैं?"
+          }
+        ],
+        "caption": "हर चरण को अलग से मापें।",
+        "afterHeading": "01 / दृश्यता की पाँच परतें"
+      }
+    ],
+    "id": [
+      {
+        "kind": "sequence",
+        "title": "Lima tahap pengukuran",
+        "items": [
+          {
+            "label": "Akses",
+            "detail": "Apakah halaman dapat dibuka?"
+          },
+          {
+            "label": "Pengindeksan",
+            "detail": "Apakah URL ada di indeks?"
+          },
+          {
+            "label": "Visibilitas",
+            "detail": "Apakah halaman tampil di pencarian?"
+          },
+          {
+            "label": "Distribusi",
+            "detail": "Dari mana kunjungan datang?"
+          },
+          {
+            "label": "Keterlibatan",
+            "detail": "Apa yang dilakukan pembaca setelah tiba?"
+          }
+        ],
+        "caption": "Ukur setiap tahap secara terpisah.",
+        "afterHeading": "01 / Lima lapisan visibilitas"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

@@ -22,6 +22,52 @@
   "readingMinutes": 15,
   "featured": true,
   "cover": "/assets/income-intelligence-cover.svg",
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "sequence",
+        "title": "Как оценивать возможность",
+        "items": [
+          {
+            "label": "Подтвердить",
+            "detail": "Найти первоисточник, сумму и актуальный срок."
+          },
+          {
+            "label": "Проверить допуск",
+            "detail": "Сверить обязательные условия с данными человека."
+          },
+          {
+            "label": "Оценить соответствие",
+            "detail": "Сопоставить работу, время и затраты с целями."
+          }
+        ],
+        "caption": "Авторская модель отбора. Балл соответствует критериям, вероятность найма и победы здесь не оценивалась.",
+        "afterHeading": "04 / Рейтинг возможностей: измеряем соответствие, а не судьбу"
+      }
+    ],
+    "en": [
+      {
+        "kind": "sequence",
+        "title": "How to assess an opportunity",
+        "items": [
+          {
+            "label": "Verify",
+            "detail": "Find the primary source, payment and current deadline."
+          },
+          {
+            "label": "Check eligibility",
+            "detail": "Compare the mandatory requirements with the applicant’s circumstances."
+          },
+          {
+            "label": "Assess fit",
+            "detail": "Weigh the work, time and costs against the applicant’s goals."
+          }
+        ],
+        "caption": "The author’s screening model. The score describes fit. It gives no probability of getting hired or winning.",
+        "afterHeading": "04 / An opportunity score should measure fit, not destiny"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

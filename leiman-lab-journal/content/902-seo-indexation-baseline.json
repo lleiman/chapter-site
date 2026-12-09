@@ -20,6 +20,50 @@
     "аналитика",
     "дистрибуция"
   ],
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "metrics",
+        "title": "Исходный срез SEO Radar",
+        "items": [
+          {
+            "label": "Индексирование",
+            "value": 42,
+            "total": 46,
+            "detail": "URL с положительным статусом проверки"
+          },
+          {
+            "label": "Поисковые показатели",
+            "value": 23,
+            "detail": "строки показателей в другом срезе"
+          }
+        ],
+        "caption": "Два среза Search Console из статьи. Строки поисковых показателей имеют другую единицу учёта.",
+        "afterHeading": "01 / Два измерения"
+      }
+    ],
+    "en": [
+      {
+        "kind": "metrics",
+        "title": "SEO Radar baseline",
+        "items": [
+          {
+            "label": "Index inspection",
+            "value": 42,
+            "total": 46,
+            "detail": "URLs with a positive inspection status"
+          },
+          {
+            "label": "Search performance",
+            "value": 23,
+            "detail": "performance rows in a separate snapshot"
+          }
+        ],
+        "caption": "Two Search Console snapshots from the article. Search-performance rows use a different unit.",
+        "afterHeading": "01 / Two measurements"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

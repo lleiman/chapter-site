@@ -19,6 +19,88 @@
   "description": "Экономика внимания в эпоху ИИ: 10 исследований о доходах авторов, рекламе, психологии внимания и практический 90-дневный гайд.",
   "readingMinutes": 17,
   "featured": true,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "image",
+        "title": "За что конкурируют форматы",
+        "src": "/assets/editorial/attention.webp",
+        "alt": "Рука удерживает светлый фрагмент рядом с красными полосами",
+        "width": 1320,
+        "height": 660,
+        "caption": "Сгенерированная редакционная иллюстрация к исследованию внимания.",
+        "afterHeading": "01 / Внимание — сложнее, чем минуты просмотра"
+      },
+      {
+        "kind": "sequence",
+        "title": "Пять состояний внимания",
+        "items": [
+          {
+            "label": "Первый контакт",
+            "detail": "Материал встречается человеку."
+          },
+          {
+            "label": "Удержание",
+            "detail": "Человек успевает понять его смысл."
+          },
+          {
+            "label": "Возвращение",
+            "detail": "Сам ищет продолжение."
+          },
+          {
+            "label": "Доверие",
+            "detail": "Учитывает материал при принятии решения."
+          },
+          {
+            "label": "Действие",
+            "detail": "Делает заранее определённый значимый шаг."
+          }
+        ],
+        "caption": "Авторская исследовательская рамка. Ступени помогают выбирать показатели, это не универсальная траектория читателя.",
+        "afterHeading": "08 / Модель Leiman Lab: пять состояний внимания"
+      }
+    ],
+    "en": [
+      {
+        "kind": "image",
+        "title": "What media formats compete for",
+        "src": "/assets/editorial/attention.webp",
+        "alt": "A hand holds a pale fragment next to red strips",
+        "width": 1320,
+        "height": 660,
+        "caption": "Generated editorial illustration for the study of attention.",
+        "afterHeading": "01 / Attention is more complex than minutes watched"
+      },
+      {
+        "kind": "sequence",
+        "title": "Five states of attention",
+        "items": [
+          {
+            "label": "First contact",
+            "detail": "A person encounters the material."
+          },
+          {
+            "label": "Retention",
+            "detail": "They stay long enough to grasp it."
+          },
+          {
+            "label": "Return",
+            "detail": "They seek out more on their own."
+          },
+          {
+            "label": "Trust",
+            "detail": "They consider the material when making a decision."
+          },
+          {
+            "label": "Action",
+            "detail": "They take a significant step defined in advance."
+          }
+        ],
+        "caption": "The author’s research framework. Use the stages to choose measures. Readers may take different paths.",
+        "afterHeading": "08 / The Leiman Lab model: five states of attention"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

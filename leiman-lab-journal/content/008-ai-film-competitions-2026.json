@@ -20,6 +20,52 @@
   "readingMinutes": 12,
   "featured": true,
   "cover": "/assets/ai-film-awards-cover.svg",
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "sequence",
+        "title": "Проверка конкурса до съёмки",
+        "items": [
+          {
+            "label": "Допуск",
+            "detail": "Страна, язык, формат и требования к модели."
+          },
+          {
+            "label": "Права",
+            "detail": "Музыка, голоса, материалы и условия публикации."
+          },
+          {
+            "label": "Бюджет",
+            "detail": "Взнос, генерации, часы команды и возможность подать фильм ещё куда-то."
+          }
+        ],
+        "caption": "По протоколу статьи. Для заявки действуют актуальные правила конкретного конкурса.",
+        "afterHeading": "04 / Как отбирать конкурс до производства"
+      }
+    ],
+    "en": [
+      {
+        "kind": "sequence",
+        "title": "Check a competition before production",
+        "items": [
+          {
+            "label": "Eligibility",
+            "detail": "Country, language, format and model requirements."
+          },
+          {
+            "label": "Rights",
+            "detail": "Music, voices, assets and publication terms."
+          },
+          {
+            "label": "Budget",
+            "detail": "Entry fees, generation costs, team time and reuse at other festivals."
+          }
+        ],
+        "caption": "From the article’s protocol. Check the current rules of the competition before submitting.",
+        "afterHeading": "04 / How to evaluate a competition before production"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

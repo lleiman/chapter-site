@@ -18,7 +18,7 @@
   "changes": [
     {"date": "2026-12-09", "text": "Уточнено, что делает читатель после машинной проверки и как можно проверить понимание."}
   ],
-  "cover": "/assets/future-001.svg",
+  "cover": "/assets/editorial/future-proof.webp",
   "tags": [
     "FUTURE",
     "ИИ",
@@ -26,6 +26,56 @@
     "человеческое мышление",
     "визуализация данных"
   ],
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "metrics",
+        "title": "Три способа прочесть доказательство",
+        "items": [
+          {
+            "label": "20 ноября · исходный архив",
+            "value": "17 млн",
+            "detail": "строк Lean в первой версии"
+          },
+          {
+            "label": "25 ноября · компактная сборка",
+            "value": "76 тыс.",
+            "detail": "строк Lean с теми же утверждениями"
+          },
+          {
+            "label": "27 ноября · руководство",
+            "value": "45",
+            "detail": "страниц, чтобы проследить устройство аргумента"
+          }
+        ],
+        "caption": "Майкл Рубинштейн, сопоставление версий [1]. Числа описывают размер материалов в разных единицах. Некоторые теоремы в руководстве опираются на формальное доказательство."
+      }
+    ],
+    "en": [
+      {
+        "kind": "metrics",
+        "title": "Three ways into the proof",
+        "items": [
+          {
+            "label": "20 Nov · original archive",
+            "value": "17m",
+            "detail": "lines of Lean in the first version"
+          },
+          {
+            "label": "25 Nov · compact build",
+            "value": "76,000",
+            "detail": "lines of Lean with the same theorem statements"
+          },
+          {
+            "label": "27 Nov · study guide",
+            "value": "45",
+            "detail": "pages that trace the structure of the argument"
+          }
+        ],
+        "caption": "Michael Rubinstein’s notes on the three versions [1]. The counts use different units. The guide still relies on the formal proof for some theorems."
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

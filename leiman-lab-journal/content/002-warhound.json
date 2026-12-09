@@ -16,6 +16,52 @@
   "readingMinutes": 5,
   "cover": "/assets/warhound-1200x630.png",
   "featured": true,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "comparison",
+        "title": "Что объявлено и что можно проверить",
+        "items": [
+          {
+            "label": "Планы компании",
+            "detail": "Warhound объявила программу и её финансирование."
+          },
+          {
+            "label": "Публичные данные",
+            "detail": "Сравнительные результаты работы и здоровья животных пока не опубликованы."
+          },
+          {
+            "label": "Как читать заявление",
+            "detail": "Заявленная цель не позволяет судить о готовности продукта."
+          }
+        ],
+        "caption": "Статус на момент публикации. Редакционная схема основана на источниках статьи.",
+        "afterHeading": "Что интересно"
+      }
+    ],
+    "en": [
+      {
+        "kind": "comparison",
+        "title": "Announcements and public evidence",
+        "items": [
+          {
+            "label": "Company announcement",
+            "detail": "Warhound announced its programme and funding."
+          },
+          {
+            "label": "Public evidence",
+            "detail": "Comparative animal health and performance data had not been published."
+          },
+          {
+            "label": "How to read the claim",
+            "detail": "A stated objective leaves product readiness open."
+          }
+        ],
+        "caption": "Status at publication, based on the sources cited in the article.",
+        "afterHeading": "What is worth watching"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

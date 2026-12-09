@@ -24,6 +24,185 @@
   ],
   "featured": false,
   "draft": false,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "comparison",
+        "title": "Четыре свойства, которые проверяются отдельно",
+        "items": [
+          {
+            "label": "Облачный доступ",
+            "detail": "Цена, лимиты и передача данных провайдеру."
+          },
+          {
+            "label": "Веса",
+            "detail": "Доступен ли файл весов модели."
+          },
+          {
+            "label": "Развёртывание",
+            "detail": "Можно ли запустить модель в своей среде."
+          },
+          {
+            "label": "Лицензия",
+            "detail": "Разрешена ли конкретная цель использования."
+          }
+        ],
+        "caption": "Условия зависят от версии модели и поставщика.",
+        "afterHeading": "Бесплатная модель и бесплатный сервис"
+      }
+    ],
+    "en": [
+      {
+        "kind": "comparison",
+        "title": "Four questions to ask separately",
+        "items": [
+          {
+            "label": "Hosted access",
+            "detail": "Price, limits and data sent to the provider."
+          },
+          {
+            "label": "Weights",
+            "detail": "Are the model weights available?"
+          },
+          {
+            "label": "Deployment",
+            "detail": "Can the model run in your own environment?"
+          },
+          {
+            "label": "Licence",
+            "detail": "Is your intended use permitted?"
+          }
+        ],
+        "caption": "Terms vary by model version and provider.",
+        "afterHeading": "Free models versus free services"
+      }
+    ],
+    "es": [
+      {
+        "kind": "comparison",
+        "title": "Cuatro preguntas independientes",
+        "items": [
+          {
+            "label": "Acceso alojado",
+            "detail": "Precio, límites y datos enviados al proveedor."
+          },
+          {
+            "label": "Pesos",
+            "detail": "¿Están disponibles los pesos?"
+          },
+          {
+            "label": "Despliegue",
+            "detail": "¿Puede ejecutarse en tu entorno?"
+          },
+          {
+            "label": "Licencia",
+            "detail": "¿Se permite el uso previsto?"
+          }
+        ],
+        "caption": "Las condiciones varían según la versión y el proveedor."
+      }
+    ],
+    "pt-br": [
+      {
+        "kind": "comparison",
+        "title": "Quatro perguntas separadas",
+        "items": [
+          {
+            "label": "Acesso na nuvem",
+            "detail": "Preço, limites e dados enviados ao provedor."
+          },
+          {
+            "label": "Pesos",
+            "detail": "Os pesos estão disponíveis?"
+          },
+          {
+            "label": "Implantação",
+            "detail": "O modelo roda no seu ambiente?"
+          },
+          {
+            "label": "Licença",
+            "detail": "O uso pretendido é permitido?"
+          }
+        ],
+        "caption": "As condições variam por versão e provedor."
+      }
+    ],
+    "ja": [
+      {
+        "kind": "comparison",
+        "title": "個別に確認する4項目",
+        "items": [
+          {
+            "label": "クラウド",
+            "detail": "料金、上限、提供元に送るデータ"
+          },
+          {
+            "label": "重み",
+            "detail": "モデルの重みを取得できるか"
+          },
+          {
+            "label": "実行環境",
+            "detail": "自分の環境で動かせるか"
+          },
+          {
+            "label": "ライセンス",
+            "detail": "想定する用途が許可されているか"
+          }
+        ],
+        "caption": "条件はバージョンと提供元で異なる。"
+      }
+    ],
+    "hi": [
+      {
+        "kind": "comparison",
+        "title": "चार अलग सवाल",
+        "items": [
+          {
+            "label": "क्लाउड पहुँच",
+            "detail": "कीमत, सीमाएँ और प्रदाता को भेजा गया डेटा।"
+          },
+          {
+            "label": "वेट्स",
+            "detail": "क्या मॉडल के वेट्स उपलब्ध हैं?"
+          },
+          {
+            "label": "तैनाती",
+            "detail": "क्या मॉडल आपके सिस्टम पर चल सकता है?"
+          },
+          {
+            "label": "लाइसेंस",
+            "detail": "क्या आपके उपयोग की अनुमति है?"
+          }
+        ],
+        "caption": "शर्तें मॉडल के संस्करण और प्रदाता पर निर्भर हैं।"
+      }
+    ],
+    "id": [
+      {
+        "kind": "comparison",
+        "title": "Empat hal yang diperiksa terpisah",
+        "items": [
+          {
+            "label": "Akses cloud",
+            "detail": "Harga, batas dan data yang dikirim ke penyedia."
+          },
+          {
+            "label": "Bobot",
+            "detail": "Apakah bobot model tersedia?"
+          },
+          {
+            "label": "Penerapan",
+            "detail": "Bisakah model berjalan di lingkungan sendiri?"
+          },
+          {
+            "label": "Lisensi",
+            "detail": "Apakah penggunaan yang direncanakan diizinkan?"
+          }
+        ],
+        "caption": "Ketentuan berbeda menurut versi model dan penyedia."
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",
