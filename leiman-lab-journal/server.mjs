@@ -32,7 +32,7 @@ import { buildIntelligence, searchComparisons } from './seo-intelligence.mjs';
 import { createSeoResearch, diagnose } from './seo-research.mjs';
 import { runTechnicalAudit } from './seo-technical.mjs';
 import { atlasHtml, internationalSummary } from './international-intelligence.mjs';
-import {fundContent,fundPlanApproved} from './research-fund.mjs';
+import {fundContent,fundPlanApproved,fundLink,fundBundleHtml} from './research-fund.mjs';
 import {localeNames,localeUI,localeOG,localeKeys,localeTag,articlePath,hasLocale,articleAlternates,isResearchArticle,applyResearchUpdate} from './research-locales.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -41,6 +41,9 @@ const DIR = path.join(ROOT, 'content');
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const supportLink=(lang,block=false)=>fundLink(lang,process.env.RESEARCH_FUND_WALLET_JSON,{block});
+const supportBundles=new Set(['sonic-ritual-constructor.html','sonic-ritual-constructor-en.html','local-ai-research-kit.html','ai-index-research-kit.html']);
+const bundleWithFund=file=>fundBundleHtml(readFileSync(path.join(PUBLIC,'files',file),'utf8'),process.env.RESEARCH_FUND_WALLET_JSON);
 const SEARCH_CONSOLE_CREDENTIALS = process.env.GSC_SERVICE_ACCOUNT_JSON;
 const searchConsole = createSearchConsole(SEARCH_CONSOLE_CREDENTIALS);
 const HISTORY_LIMIT = 100;
@@ -269,7 +272,7 @@ function primaryNav(lang, alternates){
   const links=paths.map((href,i)=>'<a href="'+href+'">'+escaped(labels[i])+'</a>').join('');
   const target=lang==='ru'?'en':'ru';
   const language=alternates.find(x=>x.lang===target)?.href||(target==='en'?'/en/':'/');
-  return '<nav class="primary-nav" aria-label="'+(lang==='ru'?'Основная навигация':'Main navigation')+'">'+links+'<a class="locale-switch" href="'+escaped(language)+'" lang="'+target+'">'+target.toUpperCase()+'</a></nav>';
+  return '<nav class="primary-nav" aria-label="'+(lang==='ru'?'Основная навигация':'Main navigation')+'">'+links+supportLink(lang)+'<a class="locale-switch" href="'+escaped(language)+'" lang="'+target+'">'+target.toUpperCase()+'</a></nav>';
 }
 const publicationFormats = new Map([
   ['research-paper', 'Research Paper'],
@@ -383,9 +386,10 @@ ${date ? `<meta property="article:published_time" content="${escaped(date)}">` :
 ${primaryNav(lang, alternates)}
 </div></header>
 ${content}
+${!noindex && type!=='article' && !bodyData.includes('data-page="support"') && (paper||instrumentShell) ? '<div class="container fund-page-end">'+supportLink(lang,true)+'</div>' : ''}
 <footer class="site-footer"><div class="container footer-inner">
 <div><span class="footer-brand">LEIMAN LAB<span class="red-dot">.</span></span><div class="micro muted">RESEARCH · TECHNOLOGY · CREATIVE PRACTICE</div></div>
-<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · ${fundPlanApproved ? `<a href="${lang === 'ru' ? '/support' : '/en/support'}">${lang === 'ru' ? 'ПОДДЕРЖАТЬ' : 'SUPPORT'}</a> · ` : ''}<a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
+<div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · ${fundPlanApproved ? supportLink(lang)+' · ' : ''}<a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
 </div></footer>
 ${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
 ${lang === 'ru' && !bodyData.includes('data-page="live"') ? editorLoader : ''}
@@ -474,7 +478,7 @@ const aboutAlternates = [{lang:'ru',path:'/about'},{lang:'en',path:'/en/about'}]
 const supportAlternates=[{lang:'ru',path:'/support'},{lang:'en',path:'/en/support'}];
 function supportView(origin,lang){
  const en=lang==='en',prefix=en?'/en':'',title=en?'Research Fund | Research Missions':'Фонд исследований | Исследовательские миссии';
- return page({content:fundContent(lang,DATA_DIR,process.env.RESEARCH_FUND_WALLET_JSON),title:title+' — Leiman Lab',description:en?'Support open experimental research at Leiman Lab.':'Поддержите открытые эксперименты Leiman Lab.',canonical:origin+prefix+'/support',bodyData:' data-page="support"',lang,noindex:!fundPlanApproved,alternates:supportAlternates.map(({lang,path})=>({lang,href:origin+path}))});
+ return page({content:fundContent(lang,DATA_DIR,process.env.RESEARCH_FUND_WALLET_JSON),title:title+' — Leiman Lab',description:en?'Support open experimental research at Leiman Lab.':'Поддержите открытые эксперименты Leiman Lab.',canonical:origin+prefix+'/support',cover:origin+'/assets/research-fund-cover.svg',bodyData:' data-page="support"',lang,noindex:!fundPlanApproved,alternates:supportAlternates.map(({lang,path})=>({lang,href:origin+path}))});
 }
 
 function aboutView(origin, lang = 'ru') {
@@ -761,7 +765,7 @@ function paperResearchView(a, origin) {
     '<span>♥ <b data-stat="likes">'+fmt(stats.likes)+'</b> лайков</span>'+
     '<a href="#comments"><b data-stat="comments">'+fmt(stats.comments)+'</b> комментариев ↓</a></div>'+
     '<article class="full paper-prose" itemscope itemtype="https://schema.org/Article">'+report+
-    '<div class="paper-engagement">'+
+    (a.draft?'':supportLink('ru',true))+'<div class="paper-engagement">'+
       '<div class="share-row">'+
         '<button class="button button-line ll-like" type="button" aria-pressed="false"><span class="ll-heart">♡</span> НРАВИТСЯ <b data-stat="likes">'+fmt(stats.likes)+'</b></button>'+
         '<a class="button button-primary" href="'+escaped(share)+'" target="_blank" rel="noopener noreferrer">ПОДЕЛИТЬСЯ В TELEGRAM ↗</a>'+
@@ -809,7 +813,7 @@ function internationalArticleView(a,origin,lang){
  const ed=a.translations[lang],u=localeUI[lang],canonical=origin+articlePath(a.slug,lang);
  const localized={...a,...ed,lang};
  const cover=ed.cover||a.translations.en?.cover||a.cover;
- const body='<main><article data-format="'+publicationFormat(a)+'" itemscope itemtype="https://schema.org/Article"><header class="container article-head"><a class="back mono" href="/en/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">'+formatLabel(a)+' '+escaped(a.issue)+'</span><span class="micro muted">'+escaped(ed.section)+'</span></div><h1 itemprop="headline">'+escaped(ed.title)+'</h1><p class="article-deck" itemprop="description">'+escaped(ed.deck)+'</p><div class="article-byline micro"><span>LEV LEIMAN</span><span class="thin-sep"></span><time datetime="'+escaped(a.date)+'">'+escaped(a.date)+'</time><span class="thin-sep"></span><span>'+escaped(u[4])+' '+escaped(ed.updated||ed.translationPublished||a.date)+'</span></div>'+researchLanguageNav(a,lang)+'</header><div class="container feature-image"><img src="'+escaped(asset(cover))+'" width="1200" height="630" alt="'+escaped(ed.title)+'" fetchpriority="high"><div class="image-caption micro">LEIMAN LAB / '+escaped(a.issue)+'</div></div><div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">'+formatLabel(a)+'<br>'+escaped(a.issue)+' / 2026</div></aside><div class="article-prose" itemprop="articleBody">'+articleContents(localized,lang)+renderArticleBody(localized,lang)+(isResearchArticle(a)?researchEmbed(a,lang):'')+'<section class="sources" id="article-sources"><div class="sources-head"><span class="eyebrow">'+escaped(u[3])+'</span></div><ol>'+(ed.sources||a.sources||[]).map(s=>'<li><a href="'+escaped(s.url)+'" target="_blank" rel="noopener noreferrer">'+escaped(s.title)+' ↗</a></li>').join('')+'</ol>'+(ed.sourceNote?'<p class="micro muted source-note">'+escaped(ed.sourceNote)+'</p>':'')+'</section>'+(isResearchArticle(a)?'<div class="callout"><a href="'+escaped(articlePath(a.slug==='local-ai-pc-compatibility'?'ai-index-december-2026':'local-ai-pc-compatibility',lang))+'">'+escaped(a.slug==='local-ai-pc-compatibility'?'AI INDEX / 002':'LOCAL AI / 001')+' ↗</a></div>':'')+'</div></div></article></main>';
+ const body='<main><article data-format="'+publicationFormat(a)+'" itemscope itemtype="https://schema.org/Article"><header class="container article-head"><a class="back mono" href="/en/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">'+formatLabel(a)+' '+escaped(a.issue)+'</span><span class="micro muted">'+escaped(ed.section)+'</span></div><h1 itemprop="headline">'+escaped(ed.title)+'</h1><p class="article-deck" itemprop="description">'+escaped(ed.deck)+'</p><div class="article-byline micro"><span>LEV LEIMAN</span><span class="thin-sep"></span><time datetime="'+escaped(a.date)+'">'+escaped(a.date)+'</time><span class="thin-sep"></span><span>'+escaped(u[4])+' '+escaped(ed.updated||ed.translationPublished||a.date)+'</span></div>'+researchLanguageNav(a,lang)+'</header><div class="container feature-image"><img src="'+escaped(asset(cover))+'" width="1200" height="630" alt="'+escaped(ed.title)+'" fetchpriority="high"><div class="image-caption micro">LEIMAN LAB / '+escaped(a.issue)+'</div></div><div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">'+formatLabel(a)+'<br>'+escaped(a.issue)+' / 2026</div></aside><div class="article-prose" itemprop="articleBody">'+articleContents(localized,lang)+renderArticleBody(localized,lang)+(isResearchArticle(a)?researchEmbed(a,lang):'')+'<section class="sources" id="article-sources"><div class="sources-head"><span class="eyebrow">'+escaped(u[3])+'</span></div><ol>'+(ed.sources||a.sources||[]).map(s=>'<li><a href="'+escaped(s.url)+'" target="_blank" rel="noopener noreferrer">'+escaped(s.title)+' ↗</a></li>').join('')+'</ol>'+(ed.sourceNote?'<p class="micro muted source-note">'+escaped(ed.sourceNote)+'</p>':'')+'</section>'+(isResearchArticle(a)?'<div class="callout"><a href="'+escaped(articlePath(a.slug==='local-ai-pc-compatibility'?'ai-index-december-2026':'local-ai-pc-compatibility',lang))+'">'+escaped(a.slug==='local-ai-pc-compatibility'?'AI INDEX / 002':'LOCAL AI / 001')+' ↗</a></div>':'')+(a.draft?'':supportLink(lang,true))+'</div></div></article></main>';
  return page({content:body,lang,alternates:articleAlternates(a,origin),title:ed.seoTitle+' — Leiman Lab',description:ed.description,canonical,cover:origin+socialCover({...localized,lang:'en'}),type:'article',date:a.date,modified:ed.updated||ed.translationPublished,noindex:!!a.draft,bodyData:' data-page="article" data-slug="'+escaped(a.slug)+'"',schema:{'@context':'https://schema.org','@type':'Article',headline:ed.title,description:ed.description,url:canonical,mainEntityOfPage:canonical,inLanguage:localeTag(lang),datePublished:a.date,dateModified:ed.updated||ed.translationPublished,author:{'@type':'Person',name:'Lev Leiman'},publisher:{'@type':'Organization',name:'Leiman Lab'},image:[origin+socialCover({...localized,lang:'en'})]}});
 }
 
@@ -862,6 +866,7 @@ function articleView(a, origin, lang = 'ru') {
       <p class="micro muted source-note" data-edit="sourceNote">${escaped(a.sourceNote || 'Факты относятся к дате публикации. В продолжающихся расследованиях оценки могут измениться. Заявления компаний помечены в тексте как заявления компаний.')}</p></section>
       ${a.tags?.length ? `<nav class="tag-list" aria-label="${english ? 'Tags' : 'Теги'}">${a.tags.map(t => `<a href="${escaped(tagUrl(t, lang))}">#${escaped(t)}</a>`).join('')}</nav>` : ''}
       ${changes.length ? `<section class="changes" id="changes"><div class="sources-head"><span class="eyebrow">ИСТОРИЯ ПРАВОК</span><span class="micro muted">${changes.length}</span></div><ul>${changes.map(c => `<li><time class="micro muted" datetime="${escaped(c.date)}">${escaped(dateLabel(c.date))}</time><span>${escaped(c.text)}</span></li>`).join('')}</ul></section>` : ''}
+      ${a.draft?'':supportLink(lang,true)}
       <div class="share-row"><button class="button button-line ll-like" type="button" aria-pressed="false"><span class="ll-heart">♡</span> НРАВИТСЯ <b data-stat="likes">${fmt(stats.likes)}</b></button><a class="button button-primary" href="${escaped(share)}" target="_blank" rel="noopener noreferrer">ПОДЕЛИТЬСЯ В TELEGRAM ↗</a><button id="copy-link" class="button button-line" type="button" data-url="${escaped(pageUrl)}">КОПИРОВАТЬ ССЫЛКУ</button></div>
       <script>document.getElementById('copy-link')?.addEventListener('click',async e=>{try{await navigator.clipboard.writeText(e.currentTarget.dataset.url);e.currentTarget.textContent='ССЫЛКА СКОПИРОВАНА ✓'}catch(e){e.currentTarget.textContent='КОПИРОВАНИЕ НЕДОСТУПНО'}})</script>
       <aside class="tg-follow"><p>${english ? 'Short research notes and announcements appear in the Leiman Lab Telegram channel.' : siteText('follow.text')}</p><a class="button button-primary" href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer">ЧИТАТЬ В TELEGRAM ↗</a></aside>
@@ -1832,13 +1837,13 @@ const server = http.createServer((req,res)=>{
       return write(res,308,'','text/plain; charset=utf-8',{Location:'/research/sonic-ritual'+url.search});
     }
     const file=sonicBundle(en);
-    try{return write(res,200,readFileSync(path.join(PUBLIC,'files',file)),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
+    try{return write(res,200,bundleWithFund(file),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
   }
    if(pathname==='/research/local-ai'||pathname==='/research/local-ai/'){
-    try{return write(res,200,readFileSync(path.join(PUBLIC,'files','local-ai-research-kit.html')),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
+    try{return write(res,200,bundleWithFund('local-ai-research-kit.html'),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
   }
    if(pathname==='/research/ai-index'||pathname==='/research/ai-index/'){
-    try{return write(res,200,readFileSync(path.join(PUBLIC,'files','ai-index-research-kit.html')),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
+    try{return write(res,200,bundleWithFund('ai-index-research-kit.html'),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300'});}catch{return write(res,404,'Research Kit unavailable','text/plain');}
   }
   if(pathname==='/ai-index'||pathname==='/ai-index/'){
      const content=readFileSync(path.join(PUBLIC,'assets','ai-index.html'),'utf8');
@@ -1909,7 +1914,7 @@ const server = http.createServer((req,res)=>{
   if(pathname.startsWith('/assets/') || pathname==='/favicon.svg') {
     const staticFile=path.resolve(PUBLIC,'.'+pathname);
     if(!staticFile.startsWith(PUBLIC+path.sep))return write(res,403,'Forbidden','text/plain');
-    try { const s=statSync(staticFile);if(!s.isFile())throw Error('Not file');const data=readFileSync(staticFile);return write(res,200,data,mimeFor(staticFile),{'Cache-Control':pathname==='/assets/admin.js'?'no-cache':'public,max-age=600','Content-Length':data.length}); }
+    try { const s=statSync(staticFile);if(!s.isFile())throw Error('Not file');const data=pathname.startsWith('/files/')&&supportBundles.has(path.basename(staticFile))&&path.dirname(staticFile)===path.join(PUBLIC,'files')?Buffer.from(bundleWithFund(path.basename(staticFile)),'utf8'):readFileSync(staticFile);return write(res,200,data,mimeFor(staticFile),{'Cache-Control':pathname==='/assets/admin.js'?'no-cache':'public,max-age=600','Content-Length':data.length}); }
     catch{return write(res,404,'Not found','text/plain');}
   }
   const missing=`<main class="container not-found"><div class="eyebrow">404 / NOT FOUND</div><h1>СТРАНИЦА НЕ НАЙДЕНА.</h1><p>Такого материала в журнале нет.</p><a class="button button-primary" href="/">ВЕРНУТЬСЯ В ЖУРНАЛ ↗</a></main>`;
