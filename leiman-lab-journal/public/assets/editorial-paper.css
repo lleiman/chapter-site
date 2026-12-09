@@ -550,3 +550,17 @@ body[data-theme="paper"] .editorial-figure-metrics meter { display: block; width
     grid-template-columns: 1fr;
   }
 }
+
+/* Research Fund: shared editorial-paper components, no standalone theme. */
+body[data-theme="paper"] .fund-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:clamp(24px,5vw,70px);margin-block:28px 80px;align-items:start}
+body[data-theme="paper"] .fund-summary{border-top:1px solid var(--line);padding-top:18px;position:sticky;top:24px;min-width:0}
+body[data-theme="paper"] .fund-summary h2{font-size:30px;line-height:1.1;letter-spacing:-.045em}
+body[data-theme="paper"] .fund-summary p{line-height:1.55;overflow-wrap:anywhere}
+body[data-theme="paper"] .fund-summary progress{width:100%;accent-color:var(--red)}
+body[data-theme="paper"] .fund-mission{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);gap:20px;padding-block:24px;border-top:1px solid var(--line)}
+body[data-theme="paper"] .fund-mission h2{margin:0 0 9px;font:750 clamp(22px,3vw,32px)/1.12 var(--sans);letter-spacing:-.05em}
+body[data-theme="paper"] .fund-mission p{font:18px/1.55 Georgia,serif;margin:0 0 12px}
+body[data-theme="paper"] .fund-mission .micro{margin-top:5px;overflow-wrap:anywhere}
+body[data-theme="paper"] .fund-amount{display:block;margin:6px 0;font:800 clamp(24px,3vw,38px)/1.1 var(--sans);letter-spacing:-.055em}
+body[data-theme="paper"] .fund-address{display:block;width:100%;min-width:0;box-sizing:border-box;font:13px/1.5 var(--mono);padding:10px;background:var(--ink);color:var(--paper);border:1px solid var(--line)}
+@media(max-width:760px){body[data-theme="paper"] .fund-layout{grid-template-columns:1fr}body[data-theme="paper"] .fund-summary{position:static}body[data-theme="paper"] .fund-mission{grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:12px}}
