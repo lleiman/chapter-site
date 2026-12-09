@@ -67,3 +67,5 @@ Existing RU/EN home routes gain #research, #instruments and #library anchors; #j
 
 ## Research Fund (09 Dec 2026, proposed)
 `/support` and `/en/support`: 13 cumulative cost-bearing experimental missions. Preview only until owner approval, noindex and excluded from navigation/sitemap; no crypto address enabled. Translation and routine publishing remain free. See `docs/RESEARCH_FUND.md` for activation, contribution verification and constraints.
+
+09 Dec update: public Research Fund roadmap linked organically via shared nav/footer, all article templates, public editorial/instrument endings and four standalone research-kit deliveries. Individual budgets remain proposed, contributions closed pending verified wallet. No duplicate fund service. See RESEARCH_FUND.md.
