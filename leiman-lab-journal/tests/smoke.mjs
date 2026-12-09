@@ -41,7 +41,7 @@ async function main() {
     assert.ok(html.includes('property="og:image"'), 'OG image missing');
     assert.ok(html.includes('"@type":"Article"'), 'JSON-LD article missing');
     assert.ok(html.includes('"mainEntityOfPage"'), 'schema canonical entity missing');
-    assert.ok(html.includes('<section class="sources">'), 'Primary sources missing');
+    assert.ok(html.includes('<section class="sources" id="article-sources">'), 'Primary sources missing');
     assert.ok(html.includes('LEIMAN LAB'), 'Brand missing');
     console.log('✓ article metadata', slug);
   }
@@ -88,12 +88,24 @@ async function main() {
     const body=await html(route);
     for(const anchor of ['research','instruments','library','journal']) assert.ok(body.includes('id="'+anchor+'"'),route+' missing '+anchor);
     assert.ok(body.includes('class="primary-nav"'));
-    assert.ok(body.includes('class="research-masthead"'),route+' masthead missing');
+    assert.ok(body.includes('class="container research-masthead"'),route+' masthead missing');
     assert.ok(body.includes('class="research-orbit"'),route+' orbital figure missing');
     assert.ok(body.includes('class="masthead-feature-link"'),route+' featured cover missing');
 
+    assert.match(body, /class="masthead-feature-link" href="(?:\/en)?\/articles\/future-beyond-text"/);
+    assert.ok(body.includes('href="/files/sonic-ritual-ai-skill-en.pdf" download'));
+    assert.ok(body.includes('href="/files/local-ai-research-kit.html" download'));
     assert.ok(!body.includes('ПРОСМ. · ♥'),'public cards should not expose counts');
   }
+  for(const [slug,format] of [
+    ['future-beyond-text','field-note'], ['mao-muscular-architecture','research-paper'],
+    ['suno-sonic-ritual','visual-essay'], ['local-ai-pc-compatibility','practical-guide']
+  ]) {
+    for (const prefix of ['', '/en']) {
+      assert.ok((await html(prefix+'/articles/'+slug)).includes('data-format="'+format+'"'));
+    }
+  }
+  assert.match(await html('/en/about'), /hreflang="ru" href="[^"]+\/about"/);
 
   await liveBroadcastTest();
   await passwordlessAnalyticsTests();
@@ -659,7 +671,7 @@ async function aiIndexTests() {
   const route = await get('/ai-index');
   assert.equal(route.status, 200, 'AI Index route');
   const index = await route.text();
-  for (const text of ['Какую', 'AI INDEX', 'ai-task', 'ai-model-grid', 'ai-compare-output', 'ai-result-cost', 'id="method"']) {
+  for (const text of ['Какую', 'AI Index', 'ai-task', 'ai-model-grid', 'ai-compare-output', 'ai-result-cost', 'id="method"']) {
     assert.ok(index.includes(text), 'missing AI Index component: ' + text);
   }
   assert.ok(index.includes('name="viewport"'), 'AI Index viewport');
@@ -889,9 +901,9 @@ async function engagementTests() {
   await call('POST', `/api/comments/${slug}`, { visitor: 'A', text: 'Ещё один' });
   const html = await (await get(`/articles/${slug}`)).text();
   assert.ok(html.includes('data-stat="likes">2<') && html.includes('data-stat="views">1<') && html.includes('data-stat="comments">1<'), 'counters in article');
-  assert.ok((await (await get('/')).text()).includes('1 ПРОСМ. · ♥ 2 · 1 КОММ.'), 'counters on home card');
+  assert.ok(!(await (await get('/')).text()).includes('1 ПРОСМ. · ♥ 2 · 1 КОММ.'), 'counters hidden on home card');
   assert.ok(html.includes('/assets/engage.js?v='), 'engage.js missing');
-  console.log('✓ counters rendered on article and home');
+  console.log('✓ counters remain on article and stay off home cards');
 
   let limited = 0;
   for (let i = 0; i < 6; i++) if ((await call('POST', `/api/comments/${slug}`, { visitor: 'A', text: `flood ${i}` })).status === 429) limited++;

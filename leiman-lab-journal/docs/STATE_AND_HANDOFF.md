@@ -104,3 +104,9 @@ Owner selected the light editorial screenshot with large two-line wordmark and o
 
 ## 2026-12-09 · Living Knowledge design guide
 Owner requested permanent guide with examples for Codex and future agents. Added docs/LIVING_KNOWLEDGE_DESIGN_GUIDE.md and two original editable SVG wireframes under docs/design-examples/; mandatory reference linked from app AGENTS.md and VISUAL_SYSTEM.md. Wireframes are reconstructed examples, not production screenshots or copies of third-party assets. Documentation-only commit in PR #11; no merge/deploy or browser testing performed here.
+
+## 09.12.2026 · Living Knowledge / PR #11
+
+Утверждённая главная RU/EN, библиотека из ресурсов редакции, четыре типа публикаций в общей теме и двуязычная страница автора. Публичные инструменты получили единое оформление навигации. Внутренние интерфейсы продуктов и закрытые рабочие области проверяются поэтапно. База PR включает International Intelligence (`2fe1c58868551d93e11e89b9b103d4afb3e9cf1d`). Предыдущая рабочая сборка Railway `b696617c-dddb-456b-9f6b-e5380f9ae092` подходит для отката приложения.
+
+Прочитаны оба AGENTS, дизайн-гайд и два SVG, визуальная система, карта сайта, редакционные правила, DEPLOY, STATE_AND_HANDOFF, правила дистрибуции, International Intelligence и применимые документы исследовательских программ. Возможность SSH-инвентаризации файлов тома ограничена отсутствием зарегистрированного SSH-ключа. Применимость пользовательских правок проверяется по публичному контенту и функциональным тестам с тестовыми overrides.
