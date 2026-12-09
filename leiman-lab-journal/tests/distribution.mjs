@@ -77,6 +77,14 @@ try{
   assert.equal(fundPlan.milestones.reduce((sum,m)=>sum+m.incrementUsd,0),12000);
   assert.ok(fundPlan.milestones.every((m,i)=>m.incrementUsd===m.targetUsd-(fundPlan.milestones[i-1]?.targetUsd||0)&&m.incrementUsd>0));
   assert.equal(parseFundWallet(undefined),null);
+  const sampleBtc='1BoatSLRHtKNngkdXEeobR76b53LETtpyT';
+  const btcConfig={enabled:true,ownerVerified:true,complianceReviewed:true,rail:'bitcoin-btc',address:sampleBtc};
+  assert.equal(parseFundWallet(JSON.stringify(btcConfig))?.uri,'bitcoin:'+sampleBtc);
+  assert.equal(parseFundWallet(JSON.stringify({...btcConfig,address:sampleBtc.slice(0,-1)+'U'})),null,'reject bad Bitcoin checksum');
+  assert.equal(parseFundWallet(JSON.stringify({...btcConfig,complianceReviewed:false})),null);
+  assert.ok(fundLink('en',JSON.stringify(btcConfig),{block:true}).includes('Support the research'));
+  assert.ok(!fundLink('en',JSON.stringify(btcConfig),{block:true}).includes(sampleBtc));
+
   assert.equal(parseFundWallet(JSON.stringify({enabled:true,ownerVerified:true,complianceReviewed:true,rail:'base-usdc',address:'0x'+'0'.repeat(40)})),null);
   assert.equal(parseFundWallet(JSON.stringify({enabled:true,ownerVerified:false,complianceReviewed:true,rail:'base-usdc',address:'0x'+'1'.repeat(40)})),null);
   for(const route of ['/support','/en/support']){
