@@ -101,3 +101,6 @@ Base commit 2fe1c58868551d93e11e89b9b103d4afb3e9cf1d. Read repository and app AG
 
 ## 2026-12-09 · Owner-approved masthead refinement (PR #11)
 Owner selected the light editorial screenshot with large two-line wordmark and orbital figure. Updated both home templates to reproduce its composition, with compact LL. header, original inline SVG, full-width featured cover and actual title/date. Selected existing FUTURE issue rather than copying the external image from the screenshot. Existing PAPER palette preserved; local rust accent only. All discovery sections and live room access retained. No data migration, no production deploy. Require actual browser comparison at 1440, 1060 and 390 px and full npm/distribution checks before merging.
+
+## 2026-12-09 · Living Knowledge design guide
+Owner requested permanent guide with examples for Codex and future agents. Added docs/LIVING_KNOWLEDGE_DESIGN_GUIDE.md and two original editable SVG wireframes under docs/design-examples/; mandatory reference linked from app AGENTS.md and VISUAL_SYSTEM.md. Wireframes are reconstructed examples, not production screenshots or copies of third-party assets. Documentation-only commit in PR #11; no merge/deploy or browser testing performed here.

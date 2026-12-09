@@ -35,7 +35,7 @@
 
 ## Сетка и композиция
 
-- Desktop container 1180px. На главной разделение верхней секции: большая типографика слева и LL-монограмма справа.
+- Desktop container 1180px. На главной большая двухстрочная типографика слева и орбитальная графика справа; прежний boxed hero с большой LL-монограммой заменён утверждённой концепцией.
 - Тонкие серые горизонтальные линии, ясная иерархия и большие поля.
 - Статья: крупный title, deck, дата, hero-изображение, узкая колонка текста и небольшой левый editorial rail.
 - Mobile: одна колонка, 18px margin, метаданные в одну/две строки, заголовок не должен выходить за экран.
@@ -78,3 +78,5 @@ PAPER v2 remains the mandatory base; retain existing red #B32434, warm paper #F2
 
 ## Approved masthead reference / 09.12.2026
 Owner approved the light editorial mockup with the two-line oversized LEIMAN LAB. masthead, rust-red intersecting orbital ellipses, full-width mission statement, thin divider, featured-research label/date and wide image above its title. This is the controlling reference for both home editions; it supersedes the previous boxed hero and large LL monogram layout on the home only. Retain the existing LL monogram as favicon and on other routes. The orbit is an original decorative SVG, not an empirical diagram and not a new institutional logo. Use #A7442C as a local masthead figure/label accent; the global PAPER palette remains unchanged. Use actual localized article title, date and existing authorized cover (the third-party Neuroscience News preview visible in the reference is not a licensed asset). Feature priority FUTURE, then SONIC RITUAL and other published fallback. Preserve Live Room access below the feature, as well as all approved discovery sections. No decorative hero buttons. Confirm proportions against owner screenshot on desktop and phone; no crop of text or orb, no page overflow. Mobile nav remains accessible. 
+
+Подробная спецификация, визуальные примеры и release gate: [Living Knowledge Design Guide](LIVING_KNOWLEDGE_DESIGN_GUIDE.md).
