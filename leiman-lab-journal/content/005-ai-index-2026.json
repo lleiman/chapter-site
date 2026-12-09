@@ -21,6 +21,52 @@
   "cover": "/assets/ai-index-cover.svg",
   "featured": false,
   "draft": false,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "comparison",
+        "title": "Из чего складывается цена результата",
+        "items": [
+          {
+            "label": "Генерация",
+            "detail": "Четыре попытки по 1,50 доллара."
+          },
+          {
+            "label": "Проверка",
+            "detail": "По пять минут на попытку при ставке 25 долларов в час."
+          },
+          {
+            "label": "Пример из статьи",
+            "detail": "Ожидаемая полная стоимость пригодного результата — 14,33 доллара."
+          }
+        ],
+        "caption": "Условный расчёт при доле пригодных результатов 25%. Показатель зависит от задачи и тарифа.",
+        "afterHeading": "Цена одной генерации мало что говорит о себестоимости"
+      }
+    ],
+    "en": [
+      {
+        "kind": "comparison",
+        "title": "What goes into the cost of a usable result",
+        "items": [
+          {
+            "label": "Generation",
+            "detail": "Four attempts at $1.50 each."
+          },
+          {
+            "label": "Review",
+            "detail": "Five minutes per attempt at $25 per hour."
+          },
+          {
+            "label": "Worked example",
+            "detail": "The expected cost of a usable result is about $14.33."
+          }
+        ],
+        "caption": "Illustrative calculation with a 25% usable-result rate. Actual costs depend on the task and tariff.",
+        "afterHeading": "The price of one generation is not the cost of one usable result"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

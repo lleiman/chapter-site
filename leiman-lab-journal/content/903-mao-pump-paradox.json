@@ -21,6 +21,52 @@
     "кожа",
     "морфологическая стабильность"
   ],
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "comparison",
+        "title": "Временный объём и устойчивое изменение",
+        "items": [
+          {
+            "label": "После тренировки",
+            "detail": "Кровоток и жидкость могут временно изменить объём."
+          },
+          {
+            "label": "На серии измерений",
+            "detail": "Долговременное изменение ищут при сопоставимых условиях."
+          },
+          {
+            "label": "Открытый вопрос",
+            "detail": "Связь между обычным пампом и растяжимостью кожи остаётся гипотезой."
+          }
+        ],
+        "caption": "Сопоставление из статьи. Схема не показывает величину эффекта.",
+        "afterHeading": "04 / Морфологическая стабильность"
+      }
+    ],
+    "en": [
+      {
+        "kind": "comparison",
+        "title": "Temporary volume and persistent change",
+        "items": [
+          {
+            "label": "After training",
+            "detail": "Blood flow and fluid can temporarily change volume."
+          },
+          {
+            "label": "Across measurements",
+            "detail": "Look for lasting change under comparable conditions."
+          },
+          {
+            "label": "Open question",
+            "detail": "A link between the ordinary pump and skin extensibility remains a hypothesis."
+          }
+        ],
+        "caption": "A comparison from the article. The diagram does not show the size of an effect.",
+        "afterHeading": "04 / Morphological stability"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

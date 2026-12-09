@@ -18,6 +18,157 @@
   "section": "RESEARCH / LOCAL AI 001",
   "readingMinutes": 6,
   "cover": "/assets/local-ai-001-ru.svg",
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "comparison",
+        "title": "Три разных устройства памяти",
+        "items": [
+          {
+            "label": "Дискретная GPU",
+            "detail": "VRAM и RAM проверяются отдельно."
+          },
+          {
+            "label": "Apple Silicon",
+            "detail": "Система, CPU и GPU делят объединённую память."
+          },
+          {
+            "label": "Запуск на CPU",
+            "detail": "Учитывают RAM и пропускную способность."
+          }
+        ],
+        "caption": "Размер весов не включает контекст и буферы. Скорость измеряют на конкретной задаче.",
+        "afterHeading": "Почему объём памяти не равен возможностям"
+      }
+    ],
+    "en": [
+      {
+        "kind": "comparison",
+        "title": "Three memory arrangements",
+        "items": [
+          {
+            "label": "Discrete GPU",
+            "detail": "Check VRAM and system RAM separately."
+          },
+          {
+            "label": "Apple Silicon",
+            "detail": "The system, CPU and GPU share unified memory."
+          },
+          {
+            "label": "CPU inference",
+            "detail": "Consider system RAM and its bandwidth."
+          }
+        ],
+        "caption": "Weights omit context and buffers. Measure speed on your actual workload.",
+        "afterHeading": "Why memory alone does not define capability"
+      }
+    ],
+    "es": [
+      {
+        "kind": "comparison",
+        "title": "Tres configuraciones de memoria",
+        "items": [
+          {
+            "label": "GPU discreta",
+            "detail": "Comprueba por separado la VRAM y la RAM."
+          },
+          {
+            "label": "Apple Silicon",
+            "detail": "El sistema, la CPU y la GPU comparten memoria."
+          },
+          {
+            "label": "Ejecución en CPU",
+            "detail": "Considera la RAM y su ancho de banda."
+          }
+        ],
+        "caption": "El tamaño de los pesos no incluye el contexto ni los búferes. Mide la velocidad con la tarea real."
+      }
+    ],
+    "pt-br": [
+      {
+        "kind": "comparison",
+        "title": "Três arranjos de memória",
+        "items": [
+          {
+            "label": "GPU discreta",
+            "detail": "Verifique a VRAM e a RAM separadamente."
+          },
+          {
+            "label": "Apple Silicon",
+            "detail": "Sistema, CPU e GPU dividem a memória unificada."
+          },
+          {
+            "label": "Execução na CPU",
+            "detail": "Considere a RAM e sua largura de banda."
+          }
+        ],
+        "caption": "Os pesos não incluem contexto nem buffers. Meça a velocidade na tarefa real."
+      }
+    ],
+    "ja": [
+      {
+        "kind": "comparison",
+        "title": "メモリーの3つの構成",
+        "items": [
+          {
+            "label": "独立GPU",
+            "detail": "VRAMとシステムRAMを別々に確認する。"
+          },
+          {
+            "label": "Apple Silicon",
+            "detail": "OSとCPU、GPUがユニファイドメモリを共有する。"
+          },
+          {
+            "label": "CPUでの推論",
+            "detail": "RAM容量と帯域幅を確認する。"
+          }
+        ],
+        "caption": "重みのサイズには文脈やバッファが含まれない。速度は実際の作業で測定する。"
+      }
+    ],
+    "hi": [
+      {
+        "kind": "comparison",
+        "title": "मेमोरी की तीन व्यवस्थाएँ",
+        "items": [
+          {
+            "label": "अलग GPU",
+            "detail": "VRAM और सिस्टम RAM को अलग-अलग देखें।"
+          },
+          {
+            "label": "Apple Silicon",
+            "detail": "सिस्टम, CPU और GPU एक साझा मेमोरी इस्तेमाल करते हैं।"
+          },
+          {
+            "label": "CPU पर चलाना",
+            "detail": "RAM और उसकी बैंडविड्थ देखें।"
+          }
+        ],
+        "caption": "वेट्स के आकार में संदर्भ और बफ़र शामिल नहीं हैं। गति वास्तविक काम पर मापें।"
+      }
+    ],
+    "id": [
+      {
+        "kind": "comparison",
+        "title": "Tiga susunan memori",
+        "items": [
+          {
+            "label": "GPU diskret",
+            "detail": "Periksa VRAM dan RAM sistem secara terpisah."
+          },
+          {
+            "label": "Apple Silicon",
+            "detail": "Sistem, CPU dan GPU berbagi memori terpadu."
+          },
+          {
+            "label": "Inferensi di CPU",
+            "detail": "Perhatikan RAM dan bandwidth-nya."
+          }
+        ],
+        "caption": "Ukuran bobot belum mencakup konteks dan buffer. Ukur kecepatan pada tugas nyata."
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

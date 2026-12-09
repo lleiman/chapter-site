@@ -20,6 +20,52 @@
   "description": "Когда менять дизайн бренда: влияние ИИ на творчество, реакция клиентов на редизайн, узнаваемость и ритм изменений. Исследования и гайд Leiman Lab.",
   "readingMinutes": 16,
   "featured": true,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "comparison",
+        "title": "Что менять в айдентике",
+        "items": [
+          {
+            "label": "Ядро",
+            "detail": "Элементы, по которым аудитория узнаёт бренд."
+          },
+          {
+            "label": "Подвижный слой",
+            "detail": "Форматы и детали, которые можно обновлять последовательно."
+          },
+          {
+            "label": "Проверка",
+            "detail": "Узнаёт ли аудитория бренд после изменения и стало ли яснее его сообщение."
+          }
+        ],
+        "caption": "Схема к авторскому протоколу. Скорость привыкания зависит от аудитории и условий показа.",
+        "afterHeading": "06 / Архитектура преемственности"
+      }
+    ],
+    "en": [
+      {
+        "kind": "comparison",
+        "title": "What to change in an identity",
+        "items": [
+          {
+            "label": "Core",
+            "detail": "The cues people use to recognise the brand."
+          },
+          {
+            "label": "Flexible layer",
+            "detail": "Formats and details that can change gradually."
+          },
+          {
+            "label": "Check",
+            "detail": "Can people still recognise the brand, and is the message clearer?"
+          }
+        ],
+        "caption": "An outline of the author’s protocol. Habituation depends on the audience and context.",
+        "afterHeading": "06 / An architecture of continuity"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

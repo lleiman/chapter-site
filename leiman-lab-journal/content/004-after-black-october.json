@@ -22,6 +22,31 @@
   "featured": false,
   "draft": false,
   "theme": "paper",
+  "editorialFigures": {
+    "ru": [],
+    "en": [
+      {
+        "kind": "sequence",
+        "title": "From containment to recovery",
+        "items": [
+          {
+            "label": "Contain",
+            "detail": "Limit the affected access and preserve the record of what happened."
+          },
+          {
+            "label": "Review",
+            "detail": "Identify the accounts, keys and dependent systems that may be affected."
+          },
+          {
+            "label": "Restore",
+            "detail": "Recover from a trusted copy and verify that the restored service works."
+          }
+        ],
+        "caption": "A summary of the defensive response discussed in the report.",
+        "afterHeading": "Do not start with panic. Start by containing the damage."
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "p",

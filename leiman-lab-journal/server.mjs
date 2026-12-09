@@ -216,8 +216,9 @@ const canonicalOrigin = req => {
   const host = requestHost(req);
   return isLocalHost(host) ? `http://${host}` : PUBLIC_ORIGIN;
 };
+const needsSocialRaster = file => /\.(svg|webp)$/i.test(file || '');
 const socialCover = a => {
-  if (!/\.svg$/i.test(a.cover || '')) return asset(a.cover);
+  if (!needsSocialRaster(a.cover)) return asset(a.cover);
   const localised = a.lang === 'en' && !!a.translations?.en?.cover;
   const src = !localised && a.slug === 'ai-index-2026' ? '/assets/ai-index-dark-og.svg' : a.cover;
   const version = asset(src).split('?v=')[1] || '1';
@@ -625,6 +626,55 @@ function renderBlock(block, i) {
   const listen=l?'<aside class="callout" id="listening-'+i+'"><div class="micro accent">LISTENING ROOM</div><h3>'+escaped(l.title||'')+'</h3><p>'+escaped(l.text||'')+'</p>'+player+(l.status?'<p class="micro muted">'+escaped(l.status)+'</p>':'')+'</aside>':'';
   return base+img+guide+listen;
 }
+
+function editorialFigure(figure) {
+  const {kind,title,caption,items,src,alt,width,height}=figure;
+  let visual;
+  if (kind==='image' && /^\/assets\/editorial\/[a-z0-9-]+\.webp$/.test(src||'') &&
+      Number.isSafeInteger(width) && Number.isSafeInteger(height) && width>0 && height>0) {
+    visual=`<img src="${escaped(asset(src))}" alt="${escaped(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
+  } else if (['sequence','comparison'].includes(kind) && items?.length) {
+    const tag=kind==='sequence'?'ol':'ul';
+    visual=`<${tag} class="editorial-figure-items">${items.map(({label,detail})=>
+      `<li><strong>${escaped(label)}</strong><span>${escaped(detail)}</span></li>`).join('')}</${tag}>`;
+  } else if (kind==='metrics' && items?.length) {
+    visual=`<dl class="editorial-figure-metrics">${items.map(({label,value,detail,total})=>{
+      const ratio=Number.isFinite(total)&&total>0&&Number.isFinite(value)&&value>=0&&value<=total;
+      return `<div><dt>${escaped(label)}</dt><dd><strong>${escaped(value)}${ratio?' / '+total:''}</strong><span>${escaped(detail)}</span>
+        ${ratio?`<meter min="0" max="${total}" value="${value}" aria-label="${escaped(label)}">${value} / ${total}</meter>`:''}</dd></div>`;
+    }).join('')}</dl>`;
+  } else {
+    return '';
+  }
+  return `<figure class="editorial-figure" data-figure-kind="${kind}">
+    <div class="editorial-figure-title">${escaped(title)}</div>
+    ${visual}
+    <figcaption>${escaped(caption)}</figcaption>
+  </figure>`;
+}
+
+function renderArticleBody(a, lang) {
+  const figures=a.editorialFigures?.[lang]||[];
+  const byHeading=new Map();
+  for (const figure of figures) {
+    const key=figure.afterHeading||'';
+    byHeading.set(key,(byHeading.get(key)||[]).concat(figure));
+  }
+  const flush=(key)=>{
+    const section=byHeading.get(key)||[];
+    byHeading.delete(key);
+    return section.map(editorialFigure).join('');
+  };
+  let heading='';
+  const blocks=a.paragraphs.map((block,i)=>{
+    const rendered=lang==='ru'||lang==='en'?renderBlock(block,i):renderInternationalBlock(block,i,lang);
+    if(block.type!=='h2')return rendered;
+    const previous=flush(heading);
+    heading=block.text;
+    return previous+rendered;
+  });
+  return blocks.join('\n')+flush(heading)+[...byHeading.values()].flat().map(editorialFigure).join('');
+}
 function renderBlockContent(block, i) {
   const t = `<span data-edit="b.${i}" data-multiline="${block.type==='p'?1:0}">${escaped(block.text)}</span>`;
   switch(block.type) {
@@ -753,7 +803,7 @@ function internationalArticleView(a,origin,lang){
  const ed=a.translations[lang],u=localeUI[lang],canonical=origin+articlePath(a.slug,lang);
  const localized={...a,...ed,lang};
  const cover=ed.cover||a.translations.en?.cover||a.cover;
- const body='<main><article data-format="'+publicationFormat(a)+'" itemscope itemtype="https://schema.org/Article"><header class="container article-head"><a class="back mono" href="/en/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">'+formatLabel(a)+' '+escaped(a.issue)+'</span><span class="micro muted">'+escaped(ed.section)+'</span></div><h1 itemprop="headline">'+escaped(ed.title)+'</h1><p class="article-deck" itemprop="description">'+escaped(ed.deck)+'</p><div class="article-byline micro"><span>LEV LEIMAN</span><span class="thin-sep"></span><time datetime="'+escaped(a.date)+'">'+escaped(a.date)+'</time><span class="thin-sep"></span><span>'+escaped(u[4])+' '+escaped(ed.updated||ed.translationPublished||a.date)+'</span></div>'+researchLanguageNav(a,lang)+'</header><div class="container feature-image"><img src="'+escaped(asset(cover))+'" width="1200" height="630" alt="'+escaped(ed.title)+'" fetchpriority="high"><div class="image-caption micro">LEIMAN LAB / '+escaped(a.issue)+'</div></div><div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">'+formatLabel(a)+'<br>'+escaped(a.issue)+' / 2026</div></aside><div class="article-prose" itemprop="articleBody">'+articleContents(localized,lang)+ed.paragraphs.map((b,i)=>renderInternationalBlock(b,i,lang)).join('\n')+(isResearchArticle(a)?researchEmbed(a,lang):'')+'<section class="sources" id="article-sources"><div class="sources-head"><span class="eyebrow">'+escaped(u[3])+'</span></div><ol>'+(ed.sources||a.sources||[]).map(s=>'<li><a href="'+escaped(s.url)+'" target="_blank" rel="noopener noreferrer">'+escaped(s.title)+' ↗</a></li>').join('')+'</ol>'+(ed.sourceNote?'<p class="micro muted source-note">'+escaped(ed.sourceNote)+'</p>':'')+'</section>'+(isResearchArticle(a)?'<div class="callout"><a href="'+escaped(articlePath(a.slug==='local-ai-pc-compatibility'?'ai-index-december-2026':'local-ai-pc-compatibility',lang))+'">'+escaped(a.slug==='local-ai-pc-compatibility'?'AI INDEX / 002':'LOCAL AI / 001')+' ↗</a></div>':'')+'</div></div></article></main>';
+ const body='<main><article data-format="'+publicationFormat(a)+'" itemscope itemtype="https://schema.org/Article"><header class="container article-head"><a class="back mono" href="/en/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">'+formatLabel(a)+' '+escaped(a.issue)+'</span><span class="micro muted">'+escaped(ed.section)+'</span></div><h1 itemprop="headline">'+escaped(ed.title)+'</h1><p class="article-deck" itemprop="description">'+escaped(ed.deck)+'</p><div class="article-byline micro"><span>LEV LEIMAN</span><span class="thin-sep"></span><time datetime="'+escaped(a.date)+'">'+escaped(a.date)+'</time><span class="thin-sep"></span><span>'+escaped(u[4])+' '+escaped(ed.updated||ed.translationPublished||a.date)+'</span></div>'+researchLanguageNav(a,lang)+'</header><div class="container feature-image"><img src="'+escaped(asset(cover))+'" width="1200" height="630" alt="'+escaped(ed.title)+'" fetchpriority="high"><div class="image-caption micro">LEIMAN LAB / '+escaped(a.issue)+'</div></div><div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">'+formatLabel(a)+'<br>'+escaped(a.issue)+' / 2026</div></aside><div class="article-prose" itemprop="articleBody">'+articleContents(localized,lang)+renderArticleBody(localized,lang)+(isResearchArticle(a)?researchEmbed(a,lang):'')+'<section class="sources" id="article-sources"><div class="sources-head"><span class="eyebrow">'+escaped(u[3])+'</span></div><ol>'+(ed.sources||a.sources||[]).map(s=>'<li><a href="'+escaped(s.url)+'" target="_blank" rel="noopener noreferrer">'+escaped(s.title)+' ↗</a></li>').join('')+'</ol>'+(ed.sourceNote?'<p class="micro muted source-note">'+escaped(ed.sourceNote)+'</p>':'')+'</section>'+(isResearchArticle(a)?'<div class="callout"><a href="'+escaped(articlePath(a.slug==='local-ai-pc-compatibility'?'ai-index-december-2026':'local-ai-pc-compatibility',lang))+'">'+escaped(a.slug==='local-ai-pc-compatibility'?'AI INDEX / 002':'LOCAL AI / 001')+' ↗</a></div>':'')+'</div></div></article></main>';
  return page({content:body,lang,alternates:articleAlternates(a,origin),title:ed.seoTitle+' — Leiman Lab',description:ed.description,canonical,cover:origin+socialCover({...localized,lang:'en'}),type:'article',date:a.date,modified:ed.updated||ed.translationPublished,noindex:!!a.draft,bodyData:' data-page="article" data-slug="'+escaped(a.slug)+'"',schema:{'@context':'https://schema.org','@type':'Article',headline:ed.title,description:ed.description,url:canonical,mainEntityOfPage:canonical,inLanguage:localeTag(lang),datePublished:a.date,dateModified:ed.updated||ed.translationPublished,author:{'@type':'Person',name:'Lev Leiman'},publisher:{'@type':'Organization',name:'Leiman Lab'},image:[origin+socialCover({...localized,lang:'en'})]}});
 }
 
@@ -800,7 +850,7 @@ function articleView(a, origin, lang = 'ru') {
     <div class="container feature-image"><img src="${escaped(asset(a.cover))}" width="1200" height="630" alt="Редакционная иллюстрация к статье ${escaped(a.cardTitle)}" fetchpriority="high">
     <div class="image-caption micro">LEIMAN LAB / ${escaped(a.issue)} &nbsp; · &nbsp; EDITORIAL ILLUSTRATION</div></div>
     <div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">${formatLabel(a)}<br>${escaped(a.issue)} / 2026</div><div class="aside-divider"></div><div class="mono small">LEIMAN<br>LAB<span class="accent">.</span></div></aside>
-    <div class="article-prose" itemprop="articleBody">${localeKeys.some(k=>!['ru','en'].includes(k)&&hasLocale(a,k))?researchLanguageNav(a,lang):''}${articleContents(a,lang)}${storyBox}${a.paragraphs.map(renderBlock).join('\n')}${isResearchArticle(a)?researchEmbed(a,lang):''}${contextualBox}
+    <div class="article-prose" itemprop="articleBody">${localeKeys.some(k=>!['ru','en'].includes(k)&&hasLocale(a,k))?researchLanguageNav(a,lang):''}${articleContents(a,lang)}${storyBox}${renderArticleBody(a,lang)}${isResearchArticle(a)?researchEmbed(a,lang):''}${contextualBox}
       <section class="sources" id="article-sources"><div class="sources-head"><span class="eyebrow" data-edit="sourcesLabel">${escaped(a.sourcesLabel || 'ИСТОЧНИКИ / SOURCES')}</span><span class="micro muted">${(a.sources || []).length} LINKS</span></div>
       <ol>${(a.sources || []).map((s,i)=>`<li><a href="${escaped(s.url)}" rel="noopener noreferrer" target="_blank"><span data-edit="s.${i}">${escaped(s.title)}</span> ↗</a>${s.type ? `<span class="micro muted">${escaped(s.type)}</span>` : ''}</li>`).join('')}</ol>
       <p class="micro muted source-note" data-edit="sourceNote">${escaped(a.sourceNote || 'Факты относятся к дате публикации. В продолжающихся расследованиях оценки могут измениться. Заявления компаний помечены в тексте как заявления компаний.')}</p></section>
@@ -1787,14 +1837,17 @@ const server = http.createServer((req,res)=>{
      const content=readFileSync(path.join(PUBLIC,'assets','ai-index.html'),'utf8');
      return write(res,200,page({content,title:'AI Index: какую нейросеть для чего использовать — Leiman Lab',description:'Независимый путеводитель по моделям ИИ: Каталог ИИ-моделей: 14 сценариев, бесплатные API, открытые веса, локальный запуск, сравнение и калькулятор затрат. Обновление 3 декабря 2026.',canonical:origin+'/ai-index',cover:origin+socialCover(articleBySlug.get('ai-index-2026')),extraStylesheet:'/assets/ai-index.css',bodyData:' data-page="ai-index"',schema:{'@context':'https://schema.org','@type':'TechArticle',headline:'Какую нейросеть для чего использовать',datePublished:'2026-11-04',dateModified:'2026-12-03',author:{'@type':'Person',name:'Лев Лейман'},publisher:{'@type':'Organization',name:'Leiman Lab'},inLanguage:'ru'}}));
    }
-  // Generate proper PNG Open Graph previews for articles with SVG editorial covers.
+  // Keep the existing PNG share URLs for vector and WebP covers.
   const rasterOg=pathname.match(/^\/og\/(?:(en)\/)?([a-z0-9-]+)\.png$/);
   const ogArticle=rasterOg ? articleBySlug.get(rasterOg[2]) : null;
   const ogLocalized=!!(rasterOg?.[1] && ogArticle?.translations?.en?.cover && hasEnglish(ogArticle));
   const ogSource=ogArticle ? (ogLocalized ? ogArticle.translations.en.cover : ogArticle.slug==='ai-index-2026'?'/assets/ai-index-dark-og.svg':ogArticle.cover) : '';
-  if(ogArticle&&(!rasterOg[1]||ogLocalized)&&/\.svg$/i.test(ogSource||'')){
+  if(ogArticle&&(!rasterOg[1]||ogLocalized)&&needsSocialRaster(ogSource)){
     const src=ogSource;
-    if(!ogPngCache.has(src))ogPngCache.set(src,sharp(readFileSync(path.join(PUBLIC,src))).resize(1200,630).png({compressionLevel:9}).toBuffer());
+    if(!ogPngCache.has(src)){
+      const fit=/\.webp$/i.test(src)?{fit:'contain',background:'#161d21'}:{};
+      ogPngCache.set(src,sharp(readFileSync(path.join(PUBLIC,src))).resize(1200,630,fit).png({compressionLevel:9}).toBuffer());
+    }
     ogPngCache.get(src).then(data=>write(res,200,req.method==='HEAD'?'':data,'image/png',{'Content-Length':data.length,'Cache-Control':'public,max-age=86400'}))
       .catch(err=>{console.error('OG preview:',err);write(res,500,'Preview unavailable','text/plain');});
     return;

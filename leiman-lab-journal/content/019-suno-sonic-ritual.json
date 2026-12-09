@@ -23,6 +23,114 @@
     "музыкальные промпты",
     "SONIC RITUAL"
   ],
+  "editorialFigures": {
+    "ru": [],
+    "es": [
+      {
+        "kind": "comparison",
+        "title": "Tres campos del constructor",
+        "items": [
+          {
+            "label": "Style of Music",
+            "detail": "Género, textura, instrumentos y dirección sonora."
+          },
+          {
+            "label": "Lyrics",
+            "detail": "Letra, estructura e indicaciones de interpretación."
+          },
+          {
+            "label": "Exclude Styles",
+            "detail": "Rasgos y estilos que quieres excluir."
+          }
+        ],
+        "caption": "Los campos siguen el método SONIC RITUAL descrito en este artículo."
+      }
+    ],
+    "pt-br": [
+      {
+        "kind": "comparison",
+        "title": "Três campos do construtor",
+        "items": [
+          {
+            "label": "Style of Music",
+            "detail": "Gênero, textura, instrumentos e direção sonora."
+          },
+          {
+            "label": "Lyrics",
+            "detail": "Letra, estrutura e indicações de interpretação."
+          },
+          {
+            "label": "Exclude Styles",
+            "detail": "Características e estilos que você quer evitar."
+          }
+        ],
+        "caption": "Os campos seguem o método SONIC RITUAL descrito no artigo."
+      }
+    ],
+    "ja": [
+      {
+        "kind": "comparison",
+        "title": "ビルダーの3つの入力欄",
+        "items": [
+          {
+            "label": "Style of Music",
+            "detail": "ジャンル、音色、楽器、音の方向性。"
+          },
+          {
+            "label": "Lyrics",
+            "detail": "歌詞、構成、歌唱の指示。"
+          },
+          {
+            "label": "Exclude Styles",
+            "detail": "避けたい特徴やスタイル。"
+          }
+        ],
+        "caption": "各入力欄は記事で解説したSONIC RITUALの方法に対応する。"
+      }
+    ],
+    "hi": [
+      {
+        "kind": "comparison",
+        "title": "बिल्डर के तीन फ़ील्ड",
+        "items": [
+          {
+            "label": "Style of Music",
+            "detail": "शैली, ध्वनि का रंग, वाद्य और संगीत की दिशा।"
+          },
+          {
+            "label": "Lyrics",
+            "detail": "गीत, उसकी संरचना और प्रस्तुति के निर्देश।"
+          },
+          {
+            "label": "Exclude Styles",
+            "detail": "वे गुण और शैलियाँ जिन्हें आप हटाना चाहते हैं।"
+          }
+        ],
+        "caption": "ये फ़ील्ड लेख में वर्णित SONIC RITUAL पद्धति पर आधारित हैं।"
+      }
+    ],
+    "id": [
+      {
+        "kind": "comparison",
+        "title": "Tiga isian pada pembuat prompt",
+        "items": [
+          {
+            "label": "Style of Music",
+            "detail": "Genre, tekstur, instrumen dan arah suara."
+          },
+          {
+            "label": "Lyrics",
+            "detail": "Lirik, struktur dan petunjuk penampilan."
+          },
+          {
+            "label": "Exclude Styles",
+            "detail": "Ciri dan gaya yang ingin dihindari."
+          }
+        ],
+        "caption": "Isian mengikuti metode SONIC RITUAL yang dijelaskan di artikel."
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",

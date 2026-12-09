@@ -17,6 +17,92 @@
   "readingMinutes": 7,
   "cover": "/assets/human-voice-1200x630.png",
   "featured": false,
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "image",
+        "title": "Голос после правки",
+        "src": "/assets/editorial/human-voice.webp",
+        "alt": "Растровый фрагмент лица и красные редакторские зачёркивания",
+        "width": 1320,
+        "height": 660,
+        "caption": "Сгенерированная редакционная иллюстрация к выбору автора, какие правки оставить.",
+        "afterHeading": "Что замечают читатели"
+      }
+    ],
+    "en": [
+      {
+        "kind": "image",
+        "title": "A voice after editing",
+        "src": "/assets/editorial/human-voice.webp",
+        "alt": "A halftone fragment of a face beside red editorial strike-throughs",
+        "width": 1320,
+        "height": 660,
+        "caption": "Generated editorial illustration of a writer choosing which edits to keep.",
+        "afterHeading": "What readers actually notice"
+      }
+    ],
+    "es": [
+      {
+        "kind": "image",
+        "title": "La voz después de editar",
+        "src": "/assets/editorial/human-voice.webp",
+        "alt": "Fragmento de un rostro en semitono junto a marcas rojas de corrección",
+        "width": 1320,
+        "height": 660,
+        "caption": "Ilustración editorial generada sobre la elección de qué cambios conservar.",
+        "afterHeading": "Lo que realmente perciben los lectores"
+      }
+    ],
+    "pt-br": [
+      {
+        "kind": "image",
+        "title": "A voz depois da edição",
+        "src": "/assets/editorial/human-voice.webp",
+        "alt": "Fragmento de um rosto em retícula ao lado de marcas vermelhas de revisão",
+        "width": 1320,
+        "height": 660,
+        "caption": "Ilustração editorial gerada sobre a escolha de quais alterações manter.",
+        "afterHeading": "O que os leitores realmente percebem"
+      }
+    ],
+    "ja": [
+      {
+        "kind": "image",
+        "title": "推敲後に残る声",
+        "src": "/assets/editorial/human-voice.webp",
+        "alt": "網点で描かれた顔の一部と赤い取り消し線",
+        "width": 1320,
+        "height": 660,
+        "caption": "どの修正を残すかという著者の選択を表す生成イラスト。",
+        "afterHeading": "読者は実際に何に気づくのか"
+      }
+    ],
+    "hi": [
+      {
+        "kind": "image",
+        "title": "संपादन के बाद लेखक की आवाज़",
+        "src": "/assets/editorial/human-voice.webp",
+        "alt": "अर्धटोन में चेहरे का एक हिस्सा और लाल संपादन चिह्न",
+        "width": 1320,
+        "height": 660,
+        "caption": "कौन-से बदलाव रखें, इस लेखक के निर्णय पर बनाई गई संपादकीय छवि।",
+        "afterHeading": "पाठक वास्तव में क्या पहचानते हैं"
+      }
+    ],
+    "id": [
+      {
+        "kind": "image",
+        "title": "Suara penulis setelah penyuntingan",
+        "src": "/assets/editorial/human-voice.webp",
+        "alt": "Potongan wajah bertekstur halftone di samping coretan penyuntingan merah",
+        "width": 1320,
+        "height": 660,
+        "caption": "Ilustrasi editorial generatif tentang pilihan penulis untuk mempertahankan suntingan.",
+        "afterHeading": "Apa yang sebenarnya diperhatikan pembaca"
+      }
+    ]
+  },
   "paragraphs": [
     {
       "type": "lead",
