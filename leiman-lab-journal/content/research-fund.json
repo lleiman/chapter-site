@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "updated": "2026-12-09",
+  "status": "proposed",
+  "milestones": [
+    {
+      "id": "rf-01",
+      "targetUsd": 100,
+      "title": {
+        "en": "Human Voice / English toolkit",
+        "ru": "Human Voice / английская версия"
+      },
+      "description": {
+        "en": "Translate the downloadable editing skill into English and publish practical examples.",
+        "ru": "Перевести скачиваемый редакторский скилл на английский и опубликовать практические примеры."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-02",
+      "targetUsd": 250,
+      "title": {
+        "en": "Human Voice / five more languages",
+        "ru": "Human Voice / ещё пять языков"
+      },
+      "description": {
+        "en": "Localize the toolkit for Spanish, Brazilian Portuguese, Japanese, Hindi and Indonesian; check instructions and examples.",
+        "ru": "Локализовать набор на испанский, бразильский португальский, японский, хинди и индонезийский; проверить инструкции и примеры."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-03",
+      "targetUsd": 500,
+      "title": {
+        "en": "Local AI / compatibility calculator",
+        "ru": "Local AI / калькулятор совместимости"
+      },
+      "description": {
+        "en": "Expand hardware configurations and document model compatibility with available evidence.",
+        "ru": "Расширить список конфигураций и документировать совместимость моделей с опорой на доступные данные."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-04",
+      "targetUsd": 750,
+      "title": {
+        "en": "Sonic Ritual / sound design library",
+        "ru": "Sonic Ritual / библиотека саунд-дизайна"
+      },
+      "description": {
+        "en": "Publish additional composition structures and sound-design methods with worked examples.",
+        "ru": "Выпустить дополнительные структуры композиций и методы саунд-дизайна с примерами."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-05",
+      "targetUsd": 1000,
+      "title": {
+        "en": "AI Index / benchmark experiment",
+        "ru": "AI Index / эксперимент"
+      },
+      "description": {
+        "en": "Compare selected AI models on real-world tasks and publish the protocol and observed results.",
+        "ru": "Сравнить выбранные модели на практических задачах и опубликовать протокол и наблюдаемые результаты."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-06",
+      "targetUsd": 1500,
+      "title": {
+        "en": "International research library",
+        "ru": "Международная библиотека"
+      },
+      "description": {
+        "en": "Localize selected practical guides and downloadable research materials; check language and resource links.",
+        "ru": "Локализовать выбранные практические руководства и скачиваемые материалы, проверить язык и ссылки."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-07",
+      "targetUsd": 2000,
+      "title": {
+        "en": "Open research workshop",
+        "ru": "Открытый исследовательский практикум"
+      },
+      "description": {
+        "en": "Record a practical AI-assisted creative production workshop and publish its materials.",
+        "ru": "Записать практикум по творческому производству с ИИ и опубликовать материалы."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-08",
+      "targetUsd": 3000,
+      "title": {
+        "en": "FUTURE / visual research series",
+        "ru": "FUTURE / визуальная серия"
+      },
+      "description": {
+        "en": "Produce visual essays on cognition, information and adaptation, distinguishing evidence from hypotheses.",
+        "ru": "Подготовить визуальные эссе о мышлении, информации и адаптации, отделяя данные от гипотез."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-09",
+      "targetUsd": 4000,
+      "title": {
+        "en": "Prediction OS / reproducibility",
+        "ru": "Prediction OS / воспроизводимость"
+      },
+      "description": {
+        "en": "Document methodology and validation; release aggregate data only where rights and privacy permit.",
+        "ru": "Документировать методологию и проверку; публиковать агрегированные данные только при соблюдении прав и приватности."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-10",
+      "targetUsd": 5000,
+      "title": {
+        "en": "Income Intelligence / global coverage",
+        "ru": "Income Intelligence / международный охват"
+      },
+      "description": {
+        "en": "Expand verified opportunity sources, country filters and research tools.",
+        "ru": "Расширить проверенные источники возможностей, фильтры стран и инструменты исследования."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-11",
+      "targetUsd": 7500,
+      "title": {
+        "en": "MAO / pilot preparation",
+        "ru": "MAO / подготовка пилота"
+      },
+      "description": {
+        "en": "Prepare a preregistration draft, measurement plan and feasibility assessment; any participant research requires appropriate ethics review and consent.",
+        "ru": "Подготовить проект пререгистрации, план измерений и оценку осуществимости; исследования с участниками требуют этической проверки и согласия."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-12",
+      "targetUsd": 10000,
+      "title": {
+        "en": "Independent review",
+        "ru": "Независимая проверка"
+      },
+      "description": {
+        "en": "Seek qualified external reviewers for selected methods within an approved budget; publish scope and findings.",
+        "ru": "Привлечь квалифицированных внешних рецензентов в пределах согласованного бюджета; опубликовать рамки и результаты."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "rf-13",
+      "targetUsd": 12000,
+      "title": {
+        "en": "Open research programme",
+        "ru": "Открытая исследовательская программа"
+      },
+      "description": {
+        "en": "Fund a defined cycle of research releases, tool maintenance and public reporting; publish the scoped budget before work.",
+        "ru": "Профинансировать определённый цикл публикаций, поддержки инструментов и открытой отчётности; перед работой опубликовать согласованный бюджет."
+      },
+      "status": "proposed"
+    }
+  ]
+}
