@@ -36,3 +36,6 @@ Read `docs/INTERNATIONAL_INTELLIGENCE.md` and `docs/DISTRIBUTION_RULES.md` befor
 
 ## Research support placement
 Read docs/RESEARCH_FUND.md for fund-related changes. Keep a single restrained support block at the end of public articles, a short shared nav/footer link, and consistent links on tools; use shared fundLink, not per-article donation addresses or copy. Translation and ordinary publication stay free. Never imply funds received or enable a payment address without verified owner/network/eligibility and reconciliation. Maintain online/offline HTML kit parity and clear destination language; do not add internal UTM.
+
+## REGULATION series
+Read `docs/REGULATION_ROADMAP.md` before any regulation issue or tracker change. Verify current bill text, version and procedural status; distinguish proposed deadlines from binding law and company statements from independently verified compliance.
