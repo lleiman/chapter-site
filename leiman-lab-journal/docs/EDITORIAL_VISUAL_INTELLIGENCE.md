@@ -1,0 +1,27 @@
+# Editorial visual intelligence / archive audit
+2026-12-10 · Candidate v0.2. Design: PAPER v2, native SVG, shared registry, no extra dependencies. Use only where the reader gains understanding: a mechanism, quantified relationship, comparison, dependency or manipulable model. Never fabricate measured values or add decoration to meet a quota. All figures additive by stable article slug and matching section headings; don't modify article text, override files, comments, dates, SEO metadata or prior resources. RU and EN matching sections use same geometry and translated labels. Other locales are not given mismatched English figures. Review them separately if the target articles acquire additional locale editions.
+## Catalogue audit (19 Russian works, 18 English editions listed)
+| Work | Decision |
+|---|---|
+| FUTURE-001 | Add dependency map with expandable nodes, explicitly a generic illustrative argument, not an actual proof. |
+| MAO-002 | Existing interactive pump model, verified present in public EN article; deployment afa09c3f1dc274ab7084cbac118376ed44a6232f succeeded. |
+| MAO-001 | Retain existing pilot design figure. |
+| SEO-002 | Add two distinct count charts; inspection vs search rows, no fictitious conversion funnel. Snapshot dates Nov 30/Dec 1. |
+| SEO-001 | Retain existing five-stage diagram, no duplicate. |
+| 013 Security time gap | Add interactive hypothetical timeline, max(0,t_p−t_a). |
+| 009 Income Intelligence | Add proposed weighted model, hard eligibility gate and uncertainty labels; not a probability. |
+| 008 AI film competitions | Add same-scale break-even probability comparison from section 06; no current eligibility or prize claims. Existing external calculator remains canonical. |
+| 006 Attention economy | Add illustrative Pareto survival curves, explicitly defined convention, not reconstructed creator income data; retain five-state editorial framework. |
+| 007 Half-life of novelty | Add three independent hypothetical decay curves, adjustable time constants. |
+| 005 AI Index | Retain existing task navigator and cost tool. |
+| 905 December AI Index | Retain existing research kit; no parallel model catalogue. |
+| 906 Local AI | Retain existing compatibility kit; no invented hardware benchmarks. |
+| 019 SONIC RITUAL | Retain existing builder and diagrams; no unmeasured waveform. |
+| 003 Human Voice | Retain six before/after editorial examples as primary visual method. |
+| 002 Warhound | Retain existing announcement/evidence comparison; no speculative engineering diagram. |
+| 001 Black October | Retain existing incident role-of-AI comparison. |
+| 004 After Black October | Retain special longform report layout; separate detailed visual audit needed before altering its independent paper template. |
+| 012 NULL | Fiction/graphic episode; do not inject scientific charts. |
+## Implementation and verification
+editorial-visuals.mjs renders five native SVG figures (one includes native disclosure nodes) and two standalone HTML simulations. Same file for online and existing tracked download. No API requests, no CDN, no new packages. Section heading matches rather than paragraph indexes preserve annotations and editorial overrides. Use exact heading or numbered section verified in public editions. Registry not a per-slug theme. Simulation controls are keyboard accessible; actual browser QA pending. Added smoke assertions for 14 RU/EN pages and both online/offline bundles.
+Preflight: both AGENTS, SITE_MAP, EDITORIAL_RULES, MAO_ROADMAP, VISUAL_SYSTEM, README, DEPLOY, LIVING_KNOWLEDGE_DESIGN_GUIDE, DISTRIBUTION_RULES, RESEARCH_KIT, INTERNATIONAL_INTELLIGENCE, LOCAL_AI_ROADMAP, GENERATIVE_AUDIO_ROADMAP and rubrics fetched; production branch/server source, public home/catalogue and relevant public section content read. Existing paper and public article overrides not modified; cannot inspect private override file contents from this session, therefore verify actual live placements after deploy. Existing NEURO draft #19 untouched. No independent revalidation of older article claims; new graphics express the articles' stated values/models, not fresh data. No local npm/browser run in connector session; require CI, review mobile/desktop and keyboard, live RU/EN, links/downloads and deployment SHA before declaring complete.

@@ -5,6 +5,7 @@
  * Editor changes live in DATA_DIR (Railway volume) and take precedence over Git.
  */
 import http from 'node:http';
+import {renderEditorialVisual} from './editorial-visuals.mjs';
 import { createLiveRoom } from './live.mjs';
 import { liveLink, livePage } from './live-page.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -710,7 +711,7 @@ function renderArticleBody(a, lang) {
   const flush=(key)=>{
     const section=byHeading.get(key)||[];
     byHeading.delete(key);
-    return section.map(editorialFigure).join('')+editorialInteractive(a,lang,key);
+    return section.map(editorialFigure).join('')+editorialInteractive(a,lang,key)+renderEditorialVisual(a.slug,lang,key);
   };
   const replies=a.editorialReplies?.[lang]||[];
   const author=lang==='ru'?'Лев Лейман':'Lev Leiman';
@@ -1965,6 +1966,11 @@ const server = http.createServer((req,res)=>{
     const a = articleBySlug.get(match[1]);
     return write(res,200,a.slug === 'after-black-october' && a.theme === 'paper' ? paperResearchView(a,origin) : articleView(a,origin),
       'text/html; charset=utf-8', a.draft ? {'Cache-Control':'no-store'} : {});
+  }
+  const editorialFigureMatch=pathname.match(/^\/research\/editorial-figure\/(security-gap|novelty)$/);
+  if(editorialFigureMatch) {
+    try { return write(res,200,readFileSync(path.join(PUBLIC,'files','editorial-'+editorialFigureMatch[1]+'.html'),'utf8'),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300','X-Robots-Tag':'noindex'}); }
+    catch { return write(res,404,'Figure unavailable','text/plain'); }
   }
   if(pathname==='/research/mao-pump-explorer') {
     try { return write(res,200,readFileSync(path.join(PUBLIC,'files','mao-pump-explorer.html'),'utf8'),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300','X-Robots-Tag':'noindex'}); }
