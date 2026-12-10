@@ -18,11 +18,24 @@ export function livePage(lang) {
     <section class="live-stage" aria-label="${en ? 'Broadcast player' : 'Плеер эфира'}">
       <div class="live-video">
         <video id="live-video" playsinline controls hidden aria-label="${en ? 'Live stream' : 'Прямой эфир'}"></video>
-        <audio id="live-audio" controls hidden aria-label="${en ? 'Live audio' : 'Звук эфира'}"></audio>
         <div class="live-empty" id="live-empty">
           <p id="live-wait">${en ? 'There’s no broadcast right now.' : 'Сейчас эфира нет.'}</p>
           <button type="button" class="live-button live-primary" id="live-watch" hidden>${en ? 'Join broadcast' : 'Подключиться'}</button>
         </div>
+      </div>
+      <audio id="live-audio" controls playsinline hidden style="width:100%;margin-top:12px" aria-label="${en ? 'Live audio' : 'Звук эфира'}"></audio>
+      <div id="live-listener" class="live-notes" style="margin-top:12px" hidden>
+        <h2>${en ? 'Audio playback' : 'Воспроизведение звука'}</h2>
+        <p id="live-listener-status" role="status"></p>
+        <p style="margin-top:12px"><label for="live-listener-level">${en ? 'Incoming signal' : 'Входящий сигнал'}</label>
+          <meter id="live-listener-level" min="-60" max="0" low="-45" high="-3" optimum="-12" value="-60" style="width:100%"></meter>
+          <span id="live-listener-db">−60 dBFS</span></p>
+        <p id="live-listener-packets" class="live-message"></p>
+        <div class="live-actions">
+          <button id="live-listener-resume" type="button" class="live-button live-primary">${en ? 'Enable sound' : 'Включить звук'}</button>
+          <button id="live-listener-route" type="button" class="live-button">${en ? 'Switch playback mode' : 'Сменить режим плеера'}</button>
+        </div>
+        <p class="live-message">${en ? 'If the meter moves but you hear nothing, turn up media volume or switch playback mode. Keep this page open.' : 'Если индикатор движется, но звука нет, прибавь громкость мультимедиа или смени режим плеера. Не закрывай эту страницу.'}</p>
       </div>
       <p id="live-view-message" role="status" class="live-message" hidden></p>
     </section>
@@ -82,5 +95,5 @@ export function livePage(lang) {
   </details>
   <noscript><p>${en ? 'Enable JavaScript to watch the broadcast.' : 'Чтобы смотреть эфир, включите JavaScript.'}</p></noscript>
 </main>
-<script type="module" src="/assets/live-room.js?v=3"></script>` };
+<script type="module" src="/assets/live-room.js?v=4"></script>` };
 }

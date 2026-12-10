@@ -265,6 +265,13 @@ async function liveBroadcastTest() {
   assert.deepEqual(await state(), { id: null });
   assert.equal((await api('view', { room }, ticket)).status, 409);
   assert.match(await html('/live'), /value="daw"/);
+  for(const route of ['/live','/en/live']) {
+    const page=await html(route);
+    assert.match(page,/id="live-listener-level"/);
+    assert.match(page,/id="live-listener-resume"/);
+    assert.match(page,/id="live-listener-route"/);
+    assert.match(page,/live-room\.js\?v=4/);
+  }
   const dawStart = await api('start', {mode:'audio',sampleRate:48000},credentials);
   assert.equal(dawStart.status,200);
   const daw = await dawStart.json();
