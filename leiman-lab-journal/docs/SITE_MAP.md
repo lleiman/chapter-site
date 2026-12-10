@@ -82,3 +82,6 @@ New rubric `regulation` / `REGULATION · Регулирование ИИ` / `REG
 
 ### 2026-12-10 — audio transport follow-up
 Audio-only browser sessions now use authenticated HTTPS PCM relay (24 kHz stereo, bounded in-memory recent chunks, no recording on disk), avoiding STUN/TURN connectivity requirements; video/screen still use WebRTC. Host upload requires the active room key, viewer pull uses room tickets and existing viewer limits. Added API smoke assertions. Real music quality and playback across devices remain to be verified. Audio mode requires a fresh page and new broadcast after deployment.
+
+### 2026-12-10 — DAW input mode
+Host can select DAW / Ableton and enumerate audio inputs after explicit permission; choose a virtual stereo loopback or hardware input. DAW mode requests 48 kHz and stereo, disables browser voice processing, sends 16-bit stereo PCM via existing bounded HTTPS relay with larger packets, shows dBFS input level and accepted upload count. Existing screen/tab audio remains 24 kHz; video remains WebRTC. No changes to Ableton or local Ghost process. Real input routing, audio quality, latency and mobile playback still require an actual host session. At full rate ~2 Mbit/s per listener with base64 overhead, eight-listener cap unchanged.

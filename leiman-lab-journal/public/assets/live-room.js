@@ -93,10 +93,13 @@ function render() {
   stage.audio.hidden = Boolean(viewer?.relay) || !(host || watching) || onAir.mode !== 'audio' || Boolean(host);
   if (host && onAir.mode === 'audio') {
     el('empty').hidden = false;
-    el('wait').textContent = say('Звук компьютера идёт в эфир.', 'Computer audio is live.');
+    el('wait').textContent = host.daw ? say('DAW · звук передаётся через сервер', 'DAW · audio relayed via server') : say('Звук компьютера идёт в эфир.', 'Computer audio is live.');
   }
   source.disabled = Boolean(host || starting);
   el('screen-sound').disabled = Boolean(host || starting);
+  el('daw-device').disabled = Boolean(host || starting);
+  el('daw-scan').disabled = Boolean(host || starting);
+  el('level-row').hidden = !host || host.mode !== 'audio';
   el('start').hidden = Boolean(host);
   el('start').disabled = starting;
   el('mic').hidden = !host;
@@ -210,7 +213,7 @@ async function syncViewer(session) {
       session.cursor = chunk.seq;
       const raw = atob(chunk.pcm);
       const frames = raw.length / 4;
-      const buffer = context.createBuffer(2, frames, 24000);
+      const buffer = context.createBuffer(2, frames, result.sampleRate === 48000 ? 48000 : 24000);
       const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
       for (let i = 0; i < frames; i++) {
         const j = i * 4;
@@ -267,14 +270,38 @@ el('watch').addEventListener('click', () => {
 function updateSourceHelp() {
   const mode = source.querySelector(':checked').value;
   el('screen-sound-row').hidden = mode !== 'screen';
+  el('daw-row').hidden = mode !== 'daw';
   el('source-help').textContent = {
     audio: say('Выбери вкладку или экран и включи общий доступ к звуку. Зрители услышат только звук.', 'Choose a tab or screen and enable audio sharing. Viewers will hear audio only.'),
+    daw: say('Выбери BlackHole, Loopback или стереовход интерфейса. Вокальная обработка отключена; в эфир идёт мастер DAW.', 'Choose BlackHole, Loopback or a stereo interface input. Voice processing is disabled; the DAW master is broadcast.'),
     camera: say('В эфир пойдёт камера. Голос можно включить отдельно.', 'Your camera will go live. You can turn on your microphone separately.'),
     screen: say('Можно показать окно, вкладку или весь экран.', 'Share a window, tab, or your entire screen.'),
   }[mode];
 }
 source.addEventListener('change', updateSourceHelp);
 updateSourceHelp();
+
+function rawAudio(deviceId) {
+  return { ...(deviceId ? {deviceId:{exact:deviceId}} : {}), channelCount:{ideal:2}, sampleRate:{ideal:48000},
+    echoCancellation:false, noiseSuppression:false, autoGainControl:false };
+}
+async function scanDawDevices() {
+  let permission;
+  try {
+    el('daw-scan').disabled = true;
+    permission = await navigator.mediaDevices.getUserMedia({audio:rawAudio(),video:false});
+    const devices = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput' && d.deviceId && d.deviceId!=='default' && d.deviceId!=='communications');
+    const select = el('daw-device');
+    const previous = select.value;
+    select.replaceChildren(new Option(say('Выбери аудиовход','Select an input'),''));
+    for (const d of devices) select.add(new Option(d.label || say('Аудиовход','Audio input'),d.deviceId));
+    const preferred = devices.find(d=>d.deviceId===previous) || devices.find(d=>/blackhole|loopback|soundflower/i.test(d.label));
+    if (preferred) select.value=preferred.deviceId;
+    message('host',devices.length ? '' : say('Аудиовходы не найдены.', 'No audio inputs found.'));
+  } catch(error) { message('host',captureError(error)); }
+  finally { stopTracks(permission); el('daw-scan').disabled = Boolean(host || starting); }
+}
+el('daw-scan').addEventListener('click',scanDawDevices);
 
 function unlock() {
   el('login').hidden = true;
@@ -330,7 +357,7 @@ function releaseCapture(session) {
 function startAudioRelay(session) {
   const context = session.context;
   const input = context.createMediaStreamSource(session.stream);
-  const processor = context.createScriptProcessor(8192, 2, 2);
+  const processor = context.createScriptProcessor(session.daw ? 16384 : 8192, 2, 2);
   const mute = context.createGain();
   mute.gain.value = 0;
   Object.assign(session, { relayInput: input, relayProcessor: processor, relayMute: mute });
@@ -344,6 +371,8 @@ function startAudioRelay(session) {
         const pcm = queue.shift();
         try {
           await hostRequest(session, 'audio', { pcm });
+          session.sent = (session.sent || 0) + 1;
+          el('relay-info').textContent = (session.daw ? '48 kHz' : '24 kHz') + ' · stereo · ' + say('отправлено пакетов: ', 'packets sent: ') + session.sent;
           if (session.relayError) { session.relayError = false; message('host'); }
         } catch (error) {
           if (host !== session) return;
@@ -358,10 +387,16 @@ function startAudioRelay(session) {
     if (host !== session) return;
     const source = event.inputBuffer;
     const left = source.getChannelData(0), right = source.numberOfChannels > 1 ? source.getChannelData(1) : left;
-    const ratio = source.sampleRate / 24000;
+    let peak = 0;
+    for (let i=0;i<left.length;i++) peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
+    const db=Math.max(-60,20*Math.log10(Math.max(peak,0.001)));
+    el('level').value=db;
+    el('level-text').textContent=db.toFixed(1)+' dBFS';
+    const ratio = source.sampleRate / (session.daw ? 48000 : 24000);
     const count = Math.floor(source.length / ratio);
-    for (let offset = 0; offset < count; offset += 4096) {
-      const n = Math.min(4096, count - offset);
+    const batchFrames = session.daw ? 16384 : 4096;
+    for (let offset = 0; offset < count; offset += batchFrames) {
+      const n = Math.min(batchFrames, count - offset);
       const bytes = new Uint8Array(n * 4);
       const view = new DataView(bytes.buffer);
       for (let i = 0; i < n; i++) {
@@ -370,7 +405,9 @@ function startAudioRelay(session) {
         view.setInt16(i * 4, pcm(left[pos]), true);
         view.setInt16(i * 4 + 2, pcm(right[pos]), true);
       }
-      queue.push(btoa(String.fromCharCode(...bytes)));
+      let binary='';
+      for(let j=0;j<bytes.length;j+=8192) binary+=String.fromCharCode(...bytes.subarray(j,j+8192));
+      queue.push(btoa(binary));
     }
     while (queue.length > 8) queue.shift();
     drain();
@@ -392,7 +429,8 @@ function stopHost(text = '') {
   hostRequest(session, 'stop', {}, true).catch(() => {});
 }
 
-async function openCapture(mode, screenSound) {
+async function openCapture(mode, screenSound, dawDevice) {
+  if (dawDevice) return navigator.mediaDevices.getUserMedia({audio:rawAudio(dawDevice),video:false});
   if (mode === 'camera') {
     return navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, frameRate: { ideal: 24, max: 30 } } });
   }
@@ -417,17 +455,24 @@ el('start').addEventListener('click', async () => {
     message('host', say('Открой эту страницу в современном браузере на компьютере.', 'Open this page in a modern desktop browser.'));
     return;
   }
-  const mode = source.querySelector(':checked').value;
-  const context = new AudioContext();
+  const selected = source.querySelector(':checked').value;
+  const daw = selected === 'daw';
+  const dawDevice = daw ? el('daw-device').value : '';
+  if (daw && !dawDevice) { message('host',say('Сначала найди и выбери аудиовход.', 'Find and select an audio input first.')); return; }
+  const mode = daw ? 'audio' : selected;
+  const context = new AudioContext(daw ? {sampleRate:48000} : undefined);
   const mixer = context.createMediaStreamDestination();
-  const session = { context, mixer, peers: new Map(), mode };
+  const session = { context, mixer, peers: new Map(), mode, daw };
+  el('relay-info').textContent='';
+  el('level').value=-60;
+  el('level-text').textContent='−60 dBFS';
   starting = true;
   message('host');
   render();
   try {
     const running = context.resume();
     running.catch(() => {});
-    session.capture = await openCapture(mode, el('screen-sound').checked);
+    session.capture = await openCapture(mode, el('screen-sound').checked, dawDevice);
     await running;
     const audio = session.capture.getAudioTracks()[0];
     const video = session.capture.getVideoTracks()[0];
@@ -440,7 +485,7 @@ el('start').addEventListener('click', async () => {
     requiredTrack.addEventListener('ended', () => {
       if (host === session) stopHost(say('Источник отключён. Эфир завершён.', 'The source disconnected. The broadcast has ended.'));
     }, { once: true });
-    Object.assign(session, await api('start', { mode }, { 'X-Admin-Password': password }));
+    Object.assign(session, await api('start', { mode, ...(daw ? {sampleRate:48000} : {}) }, { 'X-Admin-Password': password }));
     if (closed || requiredTrack.readyState === 'ended') {
       await hostRequest(session, 'stop', {}, true).catch(() => {});
       throw new Error(say('Источник отключён.', 'The source disconnected.'));
@@ -450,6 +495,7 @@ el('start').addEventListener('click', async () => {
     applyState(session);
     if (mode === 'audio') startAudioRelay(session);
     setPlayer(session.stream, mode, true).catch(() => {});
+    if (daw && audio?.getSettings().channelCount === 1) message('host',say('Выбран моно-вход. Для стерео выбери двухканальный источник.', 'Mono input selected. Choose a two-channel source for stereo.'));
     if (!audio && mode === 'screen' && el('screen-sound').checked) {
       message('host', say('Экран в эфире. Браузер не передал звук экрана.', 'The screen is live. The browser didn’t share its audio.'));
     }

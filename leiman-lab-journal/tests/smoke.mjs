@@ -264,7 +264,18 @@ async function liveBroadcastTest() {
   assert.equal((await api('stop', { room }, host)).status, 200);
   assert.deepEqual(await state(), { id: null });
   assert.equal((await api('view', { room }, ticket)).status, 409);
-  console.log('✓ live broadcast authentication, isolated signaling, comments and termination');
+  assert.match(await html('/live'), /value="daw"/);
+  const dawStart = await api('start', {mode:'audio',sampleRate:48000},credentials);
+  assert.equal(dawStart.status,200);
+  const daw = await dawStart.json();
+  const dawHost = {'X-Live-Host':daw.key};
+  const largePcm = Buffer.alloc(65536,1).toString('base64');
+  assert.equal((await api('audio',{room:daw.id,pcm:largePcm},dawHost)).status,200);
+  const dawListen = await (await api('listen',{room:daw.id},{'X-Live-Viewer':randomUUID()})).json();
+  assert.equal(dawListen.sampleRate,48000);
+  assert.equal(dawListen.chunks[0].pcm,largePcm);
+  assert.equal((await api('stop',{room:daw.id},dawHost)).status,200);
+  console.log('✓ live broadcast authentication, isolated signaling, comments, DAW audio and termination');
 }
 
 async function incomeOpsRoutesTest(){
