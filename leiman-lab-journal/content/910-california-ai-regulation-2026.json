@@ -267,6 +267,256 @@
         ],
         "caption": "These numbers refer to different triggers and proposals, not four enacted requirements."
       }
+    ],
+    "es": [
+      {
+        "kind": "sequence",
+        "title": "Bucle de retroalimentación recursiva",
+        "afterHeading": "01 / La IA se convierte en una herramienta para desarrollar IA",
+        "items": [
+          {
+            "label": "Modelo N",
+            "detail": "Ayuda en investigación y experimentos"
+          },
+          {
+            "label": "I+D",
+            "detail": "Mejoras verificadas y entrenamiento"
+          },
+          {
+            "label": "Modelo N+1",
+            "detail": "Puede aumentar la productividad de investigaciones posteriores"
+          },
+          {
+            "label": "Retroalimentación",
+            "detail": "Repetición sujeta a cuellos de botella"
+          }
+        ],
+        "caption": "Mecanismo conceptual, no curva de aceleración medida."
+      },
+      {
+        "kind": "comparison",
+        "title": "Tres propuestas distintas de espera",
+        "afterHeading": "04 / 14, 60 y 90 días",
+        "items": [
+          {
+            "label": "14 días",
+            "detail": "Experimento voluntario de Anthropic tras el entrenamiento"
+          },
+          {
+            "label": "60–90 días",
+            "detail": "Intervalo inicial propuesto por Amodei"
+          },
+          {
+            "label": "90 días",
+            "detail": "Patel: acceso público previo"
+          },
+          {
+            "label": "Sin especificar",
+            "detail": "Texto presentado de SB 27"
+          }
+        ],
+        "caption": "Las cifras corresponden a propuestas y puntos de partida diferentes, no a cuatro requisitos vigentes."
+      }
+    ],
+    "pt-br": [
+      {
+        "kind": "sequence",
+        "title": "Ciclo de retroalimentação recursiva",
+        "afterHeading": "01 / A IA se torna uma ferramenta para desenvolver IA",
+        "items": [
+          {
+            "label": "Modelo N",
+            "detail": "Apoio à pesquisa e aos experimentos"
+          },
+          {
+            "label": "P&D",
+            "detail": "Melhorias verificadas e treinamento"
+          },
+          {
+            "label": "Modelo N+1",
+            "detail": "Pode elevar a produtividade de pesquisas posteriores"
+          },
+          {
+            "label": "Retroalimentação",
+            "detail": "Repetição sujeita a gargalos"
+          }
+        ],
+        "caption": "Mecanismo conceitual, não uma curva de aceleração medida."
+      },
+      {
+        "kind": "comparison",
+        "title": "Três propostas distintas de espera",
+        "afterHeading": "04 / 14, 60 e 90 dias",
+        "items": [
+          {
+            "label": "14 dias",
+            "detail": "Experimento voluntário da Anthropic após treinamento"
+          },
+          {
+            "label": "60–90 dias",
+            "detail": "Intervalo inicial proposto por Amodei"
+          },
+          {
+            "label": "90 dias",
+            "detail": "Patel: acesso público prévio"
+          },
+          {
+            "label": "Não especificado",
+            "detail": "Texto apresentado do SB 27"
+          }
+        ],
+        "caption": "Os números se referem a propostas e pontos de partida distintos, não a quatro exigências em vigor."
+      }
+    ],
+    "ja": [
+      {
+        "kind": "sequence",
+        "title": "再帰的フィードバックループ",
+        "afterHeading": "01 / AIがAI開発の道具になる",
+        "items": [
+          {
+            "label": "モデルN",
+            "detail": "研究・実験の支援"
+          },
+          {
+            "label": "研究開発",
+            "detail": "検証済みの改善と学習"
+          },
+          {
+            "label": "モデルN+1",
+            "detail": "後続の研究の生産性を高める可能性"
+          },
+          {
+            "label": "フィードバック",
+            "detail": "制約の範囲内で反復"
+          }
+        ],
+        "caption": "概念的な仕組みであり、実測した加速曲線ではない。"
+      },
+      {
+        "kind": "comparison",
+        "title": "異なる三つの待機期間の提案",
+        "afterHeading": "04 / 14日、60日、90日",
+        "items": [
+          {
+            "label": "14日",
+            "detail": "Anthropicの学習後の自主実験"
+          },
+          {
+            "label": "60〜90日",
+            "detail": "アモデイが提案する初期の範囲"
+          },
+          {
+            "label": "90日",
+            "detail": "パテル：事前の一般公開"
+          },
+          {
+            "label": "未指定",
+            "detail": "SB 27の提出時本文"
+          }
+        ],
+        "caption": "数値は異なる提案と起算点を示しており、施行済みの四つの義務ではない。"
+      }
+    ],
+    "hi": [
+      {
+        "kind": "sequence",
+        "title": "पुनरावर्ती प्रतिपुष्टि चक्र",
+        "afterHeading": "01 / AI विकास के लिए AI एक उपकरण बन रहा है",
+        "items": [
+          {
+            "label": "मॉडल N",
+            "detail": "अनुसंधान और प्रयोग में सहायता"
+          },
+          {
+            "label": "R&D",
+            "detail": "सत्यापित सुधार और प्रशिक्षण"
+          },
+          {
+            "label": "मॉडल N+1",
+            "detail": "आगे के अनुसंधान की उत्पादकता बढ़ा सकता है"
+          },
+          {
+            "label": "प्रतिपुष्टि",
+            "detail": "सीमाओं के अधीन पुनरावृत्ति"
+          }
+        ],
+        "caption": "यह वैचारिक तंत्र है, मापी गई त्वरण वक्र नहीं।"
+      },
+      {
+        "kind": "comparison",
+        "title": "प्रतीक्षा अवधि के तीन अलग प्रस्ताव",
+        "afterHeading": "04 / 14, 60 और 90 दिन",
+        "items": [
+          {
+            "label": "14 दिन",
+            "detail": "प्रशिक्षण के बाद Anthropic का स्वैच्छिक प्रयोग"
+          },
+          {
+            "label": "60–90 दिन",
+            "detail": "अमोदेई की प्रस्तावित शुरुआती अवधि"
+          },
+          {
+            "label": "90 दिन",
+            "detail": "पटेल: पूर्व सार्वजनिक पहुँच"
+          },
+          {
+            "label": "निर्दिष्ट नहीं",
+            "detail": "SB 27 का प्रस्तुत पाठ"
+          }
+        ],
+        "caption": "ये संख्याएँ अलग प्रस्तावों और आरंभ बिंदुओं की हैं, लागू चार आवश्यकताओं की नहीं।"
+      }
+    ],
+    "id": [
+      {
+        "kind": "sequence",
+        "title": "Lingkar umpan balik rekursif",
+        "afterHeading": "01 / AI menjadi alat pengembangan AI",
+        "items": [
+          {
+            "label": "Model N",
+            "detail": "Bantuan penelitian dan eksperimen"
+          },
+          {
+            "label": "Litbang",
+            "detail": "Peningkatan terverifikasi dan pelatihan"
+          },
+          {
+            "label": "Model N+1",
+            "detail": "Dapat meningkatkan produktivitas penelitian berikutnya"
+          },
+          {
+            "label": "Umpan balik",
+            "detail": "Pengulangan dengan mempertimbangkan kendala"
+          }
+        ],
+        "caption": "Mekanisme konseptual, bukan kurva percepatan terukur."
+      },
+      {
+        "kind": "comparison",
+        "title": "Tiga usulan masa tunggu yang berbeda",
+        "afterHeading": "04 / 14, 60, dan 90 hari",
+        "items": [
+          {
+            "label": "14 hari",
+            "detail": "Eksperimen sukarela Anthropic setelah pelatihan"
+          },
+          {
+            "label": "60–90 hari",
+            "detail": "Rentang awal usulan Amodei"
+          },
+          {
+            "label": "90 hari",
+            "detail": "Patel: akses publik sebelumnya"
+          },
+          {
+            "label": "Belum ditentukan",
+            "detail": "Naskah SB 27 yang diajukan"
+          }
+        ],
+        "caption": "Angka tersebut merujuk pada usulan dan titik awal yang berbeda, bukan empat ketentuan yang sudah berlaku."
+      }
     ]
   },
   "translations": {
