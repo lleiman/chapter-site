@@ -224,10 +224,12 @@ const canonicalOrigin = req => {
 const needsSocialRaster = file => /\.(svg|webp)$/i.test(file || '');
 const socialCover = a => {
   if (!needsSocialRaster(a.cover)) return asset(a.cover);
-  const localised = a.lang === 'en' && !!a.translations?.en?.cover;
+  const locale = a.lang || 'ru';
+  const coverLocale = locale !== 'ru' && a.translations?.[locale]?.cover ? (locale !== 'en' && a.cover === a.translations?.en?.cover ? 'en' : locale) : (locale !== 'ru' && a.cover === a.translations?.en?.cover ? 'en' : '');
+  const localised = !!coverLocale;
   const src = !localised && a.slug === 'ai-index-2026' ? '/assets/ai-index-dark-og.svg' : a.cover;
   const version = asset(src).split('?v=')[1] || '1';
-  return `/og/${localised ? 'en/' : ''}${a.slug}.png?v=${version}`;
+  return `/og/${localised ? coverLocale+'/' : ''}${a.slug}.png?v=${version}`;
 };
 const makeSocialSchema = (a, origin, lang = 'ru') => ({
   '@context': 'https://schema.org',
@@ -883,7 +885,7 @@ function internationalArticleView(a,origin,lang){
  const localized={...a,...ed,lang};
  const cover=ed.cover||a.translations.en?.cover||a.cover;
  const body='<main><article data-format="'+publicationFormat(a)+'" itemscope itemtype="https://schema.org/Article"><header class="container article-head"><a class="back mono" href="/en/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">'+formatLabel(a)+' '+escaped(a.issue)+'</span><span class="micro muted">'+escaped(ed.section)+'</span></div>'+articleLead(localized,lang,ed.title,ed.deck)+'<div class="article-byline micro"><span>LEV LEIMAN</span><span class="thin-sep"></span><time datetime="'+escaped(a.date)+'">'+escaped(a.date)+'</time><span class="thin-sep"></span><span>'+escaped(u[4])+' '+escaped(ed.updated||ed.translationPublished||a.date)+'</span></div>'+researchLanguageNav(a,lang)+'</header>'+(localized.editorialLead?.image?'':'<div class="container feature-image"><img src="'+escaped(asset(cover))+'" width="1200" height="630" alt="'+escaped(ed.title)+'" fetchpriority="high"><div class="image-caption micro">LEIMAN LAB / '+escaped(a.issue)+'</div></div>')+'<div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">'+formatLabel(a)+'<br>'+escaped(a.issue)+' / 2026</div></aside><div class="article-prose" itemprop="articleBody">'+articleContents(localized,lang)+renderArticleBody(localized,lang)+(isResearchArticle(a)?researchEmbed(a,lang):'')+'<section class="sources" id="article-sources"><div class="sources-head"><span class="eyebrow">'+escaped(u[3])+'</span></div><ol>'+(ed.sources||a.sources||[]).map(s=>'<li><a href="'+escaped(s.url)+'" target="_blank" rel="noopener noreferrer">'+escaped(s.title)+' ↗</a></li>').join('')+'</ol>'+(ed.sourceNote?'<p class="micro muted source-note">'+escaped(ed.sourceNote)+'</p>':'')+'</section>'+(isResearchArticle(a)?'<div class="callout"><a href="'+escaped(articlePath(a.slug==='local-ai-pc-compatibility'?'ai-index-december-2026':'local-ai-pc-compatibility',lang))+'">'+escaped(a.slug==='local-ai-pc-compatibility'?'AI INDEX / 002':'LOCAL AI / 001')+' ↗</a></div>':'')+(a.draft?'':supportLink(lang,true))+'</div></div></article></main>';
- return page({content:body,lang,alternates:articleAlternates(a,origin),title:ed.seoTitle+' — Leiman Lab',description:ed.description,canonical,cover:origin+socialCover({...localized,lang:'en'}),type:'article',date:a.date,modified:ed.updated||ed.translationPublished,noindex:!!a.draft,bodyData:' data-page="article" data-slug="'+escaped(a.slug)+'"',schema:{'@context':'https://schema.org','@type':'Article',headline:ed.title,description:ed.description,url:canonical,mainEntityOfPage:canonical,inLanguage:localeTag(lang),datePublished:a.date,dateModified:ed.updated||ed.translationPublished,author:{'@type':'Person',name:'Lev Leiman'},publisher:{'@type':'Organization',name:'Leiman Lab'},image:[origin+socialCover({...localized,lang:'en'})]}});
+ return page({content:body,lang,alternates:articleAlternates(a,origin),title:ed.seoTitle+' — Leiman Lab',description:ed.description,canonical,cover:origin+socialCover({...localized,cover}),type:'article',date:a.date,modified:ed.updated||ed.translationPublished,noindex:!!a.draft,bodyData:' data-page="article" data-slug="'+escaped(a.slug)+'"',schema:{'@context':'https://schema.org','@type':'Article',headline:ed.title,description:ed.description,url:canonical,mainEntityOfPage:canonical,inLanguage:localeTag(lang),datePublished:a.date,dateModified:ed.updated||ed.translationPublished,author:{'@type':'Person',name:'Lev Leiman'},publisher:{'@type':'Organization',name:'Leiman Lab'},image:[origin+socialCover({...localized,cover})]}});
 }
 
 function articleView(a, origin, lang = 'ru') {
@@ -1918,10 +1920,11 @@ const server = http.createServer((req,res)=>{
      return write(res,200,page({content,title:'AI Index: какую нейросеть для чего использовать — Leiman Lab',description:'Независимый путеводитель по моделям ИИ: Каталог ИИ-моделей: 14 сценариев, бесплатные API, открытые веса, локальный запуск, сравнение и калькулятор затрат. Обновление 3 декабря 2026.',canonical:origin+'/ai-index',cover:origin+socialCover(articleBySlug.get('ai-index-2026')),extraStylesheet:'/assets/ai-index.css',bodyData:' data-page="ai-index"',schema:{'@context':'https://schema.org','@type':'TechArticle',headline:'Какую нейросеть для чего использовать',datePublished:'2026-11-04',dateModified:'2026-12-03',author:{'@type':'Person',name:'Лев Лейман'},publisher:{'@type':'Organization',name:'Leiman Lab'},inLanguage:'ru'}}));
    }
   // Keep the existing PNG share URLs for vector and WebP covers.
-  const rasterOg=pathname.match(/^\/og\/(?:(en)\/)?([a-z0-9-]+)\.png$/);
+  const rasterOg=pathname.match(/^\/og\/(?:(en|es|pt-br|ja|hi|id)\/)?([a-z0-9-]+)\.png$/);
   const ogArticle=rasterOg ? articleBySlug.get(rasterOg[2]) : null;
-  const ogLocalized=!!(rasterOg?.[1] && ogArticle?.translations?.en?.cover && hasEnglish(ogArticle));
-  const ogSource=ogArticle ? (ogLocalized ? ogArticle.translations.en.cover : ogArticle.slug==='ai-index-2026'?'/assets/ai-index-dark-og.svg':ogArticle.cover) : '';
+  const ogLocale=rasterOg?.[1];
+  const ogLocalized=!!(ogLocale && ogArticle?.translations?.[ogLocale]?.cover && hasLocale(ogArticle,ogLocale));
+  const ogSource=ogArticle ? (ogLocalized ? ogArticle.translations[ogLocale].cover : ogArticle.slug==='ai-index-2026'?'/assets/ai-index-dark-og.svg':ogArticle.cover) : '';
   if(ogArticle&&(!rasterOg[1]||ogLocalized)&&needsSocialRaster(ogSource)){
     const src=ogSource;
     if(!ogPngCache.has(src)){
