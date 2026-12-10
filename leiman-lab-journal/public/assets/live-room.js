@@ -81,15 +81,16 @@ function render() {
   el('status').textContent = onAir.id
     ? say('В эфире · ', 'Live · ') + modeName[onAir.mode]
     : say('Вне эфира', 'Off air');
-  el('empty').hidden = watching || Boolean(host);
+  el('empty').hidden = (watching && !viewer?.relay) || Boolean(host);
   el('wait').textContent = viewer
-    ? say('Подключение к эфиру…', 'Connecting to the broadcast…')
+    ? (viewer.relay && watching ? say('Звук эфира воспроизводится', 'Live audio playing') : say('Подключение к эфиру…', 'Connecting to the broadcast…'))
     : onAir.id
       ? say('Эфир идёт', 'The broadcast is live')
       : say('Сейчас эфира нет.', 'There’s no broadcast right now.');
-  el('watch').hidden = !onAir.id || Boolean(host || viewer);
+  el('watch').hidden = !onAir.id || Boolean(host || (viewer && !viewer.relay));
+  el('watch').textContent = viewer?.relay ? say('Отключиться', 'Disconnect') : say('Подключиться', 'Join broadcast');
   stage.video.hidden = !(host || watching) || onAir.mode === 'audio';
-  stage.audio.hidden = !(host || watching) || onAir.mode !== 'audio' || Boolean(host);
+  stage.audio.hidden = Boolean(viewer?.relay) || !(host || watching) || onAir.mode !== 'audio' || Boolean(host);
   if (host && onAir.mode === 'audio') {
     el('empty').hidden = false;
     el('wait').textContent = say('Звук компьютера идёт в эфир.', 'Computer audio is live.');
@@ -149,6 +150,7 @@ function leave(notify = true) {
   viewer = undefined;
   clearTimeout(session.deadline);
   session.peer?.close();
+  session.audioContext?.close().catch(() => {});
   clearPlayers();
   if (notify) viewerRequest(session, 'leave', {}, true).catch(() => {});
 }
@@ -194,6 +196,46 @@ async function connectViewer(session, offer) {
 }
 
 async function syncViewer(session) {
+  if (session.relay) {
+    const result = await viewerRequest(session, 'listen', { after: session.cursor });
+    if (viewer !== session) return;
+    const context = session.audioContext;
+    if (context.state !== 'running') {
+      message('view', say('Нажми «Отключиться» и подключись снова, чтобы разрешить звук.', 'Disconnect and join again to enable audio.'));
+      return;
+    }
+    for (const chunk of result.chunks || []) {
+      if (session.cursor != null && chunk.seq <= session.cursor) continue;
+      if (session.cursor != null && chunk.seq !== session.cursor + 1) session.nextAudio = 0;
+      session.cursor = chunk.seq;
+      const raw = atob(chunk.pcm);
+      const frames = raw.length / 4;
+      const buffer = context.createBuffer(2, frames, 24000);
+      const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
+      for (let i = 0; i < frames; i++) {
+        const j = i * 4;
+        left[i] = ((raw.charCodeAt(j) | raw.charCodeAt(j+1) << 8) << 16 >> 16) / 32768;
+        right[i] = ((raw.charCodeAt(j+2) | raw.charCodeAt(j+3) << 8) << 16 >> 16) / 32768;
+      }
+      const current = context.currentTime;
+      if (!session.nextAudio || session.nextAudio < current) session.nextAudio = current + 0.4;
+      if (session.nextAudio > current + 2.5) continue;
+      const node = context.createBufferSource();
+      node.buffer = buffer;
+      node.connect(context.destination);
+      node.start(session.nextAudio);
+      session.nextAudio += buffer.duration;
+      session.lastAudio = Date.now();
+      if (!session.playing) {
+        session.playing = true;
+        clearTimeout(session.deadline);
+        message('view');
+        render();
+      }
+    }
+    if (session.playing && Date.now() - session.lastAudio > 12000) playbackFailed(session, connectionError());
+    return;
+  }
   const result = await viewerRequest(session, 'view');
   if (viewer !== session) return;
   session.iceServers ??= result.iceServers;
@@ -203,12 +245,18 @@ async function syncViewer(session) {
 }
 
 el('watch').addEventListener('click', () => {
+  if (viewer?.relay) { leave(); render(); return; }
   if (!onAir.id || viewer || host) return;
-  if (!globalThis.RTCPeerConnection || !crypto.randomUUID) {
+  const relay = onAir.mode === 'audio';
+  if ((!relay && !globalThis.RTCPeerConnection) || (relay && !globalThis.AudioContext) || !crypto.randomUUID) {
     message('view', say('Открой эфир в современном браузере.', 'Open the broadcast in a modern browser.'));
     return;
   }
-  const session = { room: onAir.id, key: crypto.randomUUID() };
+  const session = { room: onAir.id, key: crypto.randomUUID(), relay };
+  if (relay) {
+    session.audioContext = new AudioContext();
+    session.audioContext.resume().catch(() => playbackFailed(session, connectionError()));
+  }
   viewer = session;
   session.deadline = setTimeout(() => playbackFailed(session, connectionError()), 22_000);
   message('view');
@@ -267,11 +315,69 @@ function stopTracks(stream) {
 }
 
 function releaseCapture(session) {
+  session.relayProcessor?.disconnect();
+  session.relayInput?.disconnect();
+  session.relayMute?.disconnect();
+  if (session.relayProcessor) session.relayProcessor.onaudioprocess = null;
   for (const slot of session.peers.values()) slot.peer.close();
   stopTracks(session.capture);
   stopTracks(session.microphone);
   stopTracks(session.mixer.stream);
   session.context.close().catch(() => {});
+}
+
+// Audio-only broadcasts use a bounded, authenticated PCM relay over HTTPS.
+function startAudioRelay(session) {
+  const context = session.context;
+  const input = context.createMediaStreamSource(session.stream);
+  const processor = context.createScriptProcessor(8192, 2, 2);
+  const mute = context.createGain();
+  mute.gain.value = 0;
+  Object.assign(session, { relayInput: input, relayProcessor: processor, relayMute: mute });
+  const queue = [];
+  let sending = false;
+  async function drain() {
+    if (sending) return;
+    sending = true;
+    try {
+      while (queue.length && host === session) {
+        const pcm = queue.shift();
+        try {
+          await hostRequest(session, 'audio', { pcm });
+          if (session.relayError) { session.relayError = false; message('host'); }
+        } catch (error) {
+          if (host !== session) return;
+          if ([401,409].includes(error.status)) { stopHost(error.message); return; }
+          session.relayError = true;
+          message('host', say('Не удалось отправить звук на сервер. Повторяем…', 'Audio upload failed. Retrying…'));
+        }
+      }
+    } finally { sending = false; }
+  }
+  processor.onaudioprocess = event => {
+    if (host !== session) return;
+    const source = event.inputBuffer;
+    const left = source.getChannelData(0), right = source.numberOfChannels > 1 ? source.getChannelData(1) : left;
+    const ratio = source.sampleRate / 24000;
+    const count = Math.floor(source.length / ratio);
+    for (let offset = 0; offset < count; offset += 4096) {
+      const n = Math.min(4096, count - offset);
+      const bytes = new Uint8Array(n * 4);
+      const view = new DataView(bytes.buffer);
+      for (let i = 0; i < n; i++) {
+        const pos = Math.min(source.length - 1, Math.floor((i + offset) * ratio));
+        const pcm = v => Math.round(Math.max(-1, Math.min(1, v)) * 32767);
+        view.setInt16(i * 4, pcm(left[pos]), true);
+        view.setInt16(i * 4 + 2, pcm(right[pos]), true);
+      }
+      queue.push(btoa(String.fromCharCode(...bytes)));
+    }
+    while (queue.length > 8) queue.shift();
+    drain();
+  };
+  input.connect(processor);
+  processor.connect(mute);
+  mute.connect(context.destination);
 }
 
 function stopHost(text = '') {
@@ -342,13 +448,15 @@ el('start').addEventListener('click', async () => {
     leave();
     host = session;
     applyState(session);
+    if (mode === 'audio') startAudioRelay(session);
     setPlayer(session.stream, mode, true).catch(() => {});
     if (!audio && mode === 'screen' && el('screen-sound').checked) {
       message('host', say('Экран в эфире. Браузер не передал звук экрана.', 'The screen is live. The browser didn’t share its audio.'));
     }
     reschedule(0);
   } catch (error) {
-    releaseCapture(session);
+    if (host === session) stopHost(captureError(error));
+    else releaseCapture(session);
     message('host', captureError(error));
     if (error.code === 'password') {
       password = '';
@@ -462,7 +570,7 @@ async function sync() {
     if (host !== session || closed) return;
     // A successful note submission can be newer than a pending state response.
     if (state.id !== onAir.id || (state.notes?.at(-1)?.id || 0) >= (onAir.notes?.at(-1)?.id || 0)) applyState(state);
-    if (session) syncPeers(session, state.viewers);
+    if (session && session.mode !== 'audio') syncPeers(session, state.viewers);
     if (viewer) {
       const watching = viewer;
       await syncViewer(watching).catch(error => {
@@ -473,7 +581,7 @@ async function sync() {
     if (session && host === session && [401, 409].includes(error.status)) stopHost(error.message);
   } finally {
     syncing = false;
-    reschedule(host || viewer ? 900 : 2_600);
+    reschedule(viewer?.relay ? 400 : host || viewer ? 900 : 2_600);
   }
 }
 
