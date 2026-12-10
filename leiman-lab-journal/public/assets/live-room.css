@@ -156,3 +156,17 @@
 @media (max-width: 760px) {
   .live-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Audio-only sessions present the generated instrument artwork, not an empty video surface. */
+.live-video.is-audio { aspect-ratio:auto; display:block; overflow:hidden; }
+.live-artwork { position:relative; margin:0; background:#110e0b; }
+.live-artwork img { width:100%; height:auto; display:block; }
+.live-artwork-onair { position:absolute; top:12px; right:12px; padding:6px 10px; color:#fff4df; background:#21160ee8; border:1px solid #d49a50; border-radius:3px; font:600 .72rem var(--mono); letter-spacing:.12em; }
+.live-artwork-onair i { display:inline-block; width:.65em; height:.65em; border-radius:50%; background:#ffb348; margin-right:6px; animation:live-amber 1.8s ease-in-out infinite; }
+@keyframes live-amber { 0%,100% {opacity:1;box-shadow:0 0 9px #ffb348;} 50% {opacity:.45;box-shadow:none;} }
+@media (prefers-reduced-motion:reduce) {.live-artwork-onair i {animation:none;} }
+.live-video.is-audio .live-empty {padding:14px 20px;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;text-align:left;}
+.live-player-modes { display:flex; gap:8px; flex-wrap:wrap; border:0; padding:0; margin:12px 0; }
+.live-player-modes legend { font-size:.8rem; font-weight:650; margin-bottom:8px; color:var(--soft); }
+.live-player-modes button { flex:1; min-width:125px; }
+@media(max-width:420px){.live-video.is-audio .live-empty{grid-template-columns:1fr;justify-items:center;text-align:center;}}
