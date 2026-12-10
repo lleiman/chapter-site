@@ -671,20 +671,26 @@ function editorialFigure(figure) {
   </figure>`;
 }
 
-function editorialReply(body, {name, context, source, sourceLabel, author=false}={}) {
+function editorialReply(body, {name, context, source, sourceLabel, author=false, kind, portrait, video}={}) {
   const nameText=typeof name==='string'?name.trim():'';
   const initials=nameText.split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join('').toUpperCase();
   const cite=/^https:\/\//i.test(source||'')?escaped(source):'';
   const speaker=nameText?`<strong>${escaped(nameText)}</strong>`:'';
   const caption=context?`<span class="reply-context">${escaped(context)}</span>`:'';
   const link=cite?`<a href="${cite}" target="_blank" rel="noopener noreferrer">${escaped(sourceLabel||'Source')} ↗</a>`:'';
-  const text=author?`<div class="reply-text">${body}</div>`:
+  const summary=kind==='source-summary';
+  const text=author||summary?`<div class="reply-text">${body}</div>`:
     `<blockquote class="reply-text"${cite?` cite="${cite}"`:''}>${body}</blockquote>`;
-  return `<figure class="editorial-reply">
+  const isHttps=value=>typeof value==='string'&&/^https:\/\//i.test(value);
+  const portraitOK=isHttps(portrait?.src)&&isHttps(portrait?.creditUrl)&&isHttps(portrait?.licenseUrl);
+  const avatar=portraitOK?`<span class="reply-avatar reply-avatar-photo" aria-hidden="true"><span>${escaped(initials||'❝')}</span><img src="${escaped(portrait.src)}" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"></span>`:`<span class="reply-avatar" aria-hidden="true">${escaped(initials||'❝')}</span>`;
+  const credit=portraitOK?`<small class="reply-photo-credit">${escaped(portrait.label||'Photo')}: <a href="${escaped(portrait.creditUrl)}" target="_blank" rel="noopener noreferrer">${escaped(portrait.credit)}</a> · <a href="${escaped(portrait.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escaped(portrait.license)}</a> · cropped</small>`:'';
+  const media=isHttps(video?.url)&&isHttps(video?.thumbnail)?`<div class="reply-media"><a class="reply-video" href="${escaped(video.url)}" target="_blank" rel="noopener noreferrer"><span class="reply-video-image"><img src="${escaped(video.thumbnail)}" alt="" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer"><span class="reply-play" aria-hidden="true">▶</span></span><span class="reply-video-title">${escaped(video.title)}</span><span class="reply-video-label">${escaped(video.label||'Watch on YouTube')} ↗</span></a></div>`:'';
+  return `<figure class="editorial-reply"${summary?' data-reply-kind="source-summary"':''}>
     <figcaption class="reply-person">
-      <span class="reply-avatar" aria-hidden="true">${escaped(initials||'❝')}</span>
+      ${avatar}
       <span class="reply-attribution">${speaker}${caption}${link}</span>
-    </figcaption>${text}
+    </figcaption>${text}${media}${credit}
   </figure>`;
 }
 
@@ -723,6 +729,10 @@ function renderArticleBody(a, lang) {
     if(block.type!=='h2'){
       const reply=block.type==='p'&&replies.find(item=>block.text?.startsWith(item.anchor));
       if(!reply)return rendered;
+      if(reply.kind==='source-summary'){
+        const source=(a.sources||[]).find(item=>item.url===reply.source);
+        return source?editorialReply(rendered,{...reply,source:source.url}):rendered;
+      }
       if(!reply.quotation)return editorialReply(rendered,{name:author,author:true});
       const source=(a.sources||[]).find(item=>item.url===reply.source);
       return source?rendered+editorialReply(`<p>${escaped(reply.quotation)}</p>`,{...reply,source:source.url}):rendered;

@@ -94,6 +94,10 @@ async function main() {
       const res=await get(route);assert.equal(res.status,200,route);
       const body=await res.text();
       assert.ok(body.includes('AB 1')&&body.includes('SB 27'),route+' bill IDs');
+      assert.ok(body.includes('data-reply-kind="source-summary"'),route+' attributed paraphrase');
+      assert.ok(body.includes('class="reply-avatar reply-avatar-photo"'),route+' portrait');
+      assert.ok(body.includes('https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg')&&body.includes('https://www.youtube.com/watch?v=f-D4266zN_U'),route+' video preview and link');
+      assert.ok(body.includes('CC BY 4.0')&&body.includes('TechCrunch'),route+' portrait credit');
       const locale=prefix.slice(1)||'ru';
       const cover='/assets/editorial/regulation-001-'+locale+'.webp';
       assert.ok(body.includes(cover),route+' localized cover');
