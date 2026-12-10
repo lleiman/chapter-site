@@ -318,7 +318,7 @@ function featuredResearch(list) {
 
 function discoverySections(list,lang){
   const en=lang==='en', prefix=en?'/en':'';
-  const programIds=['future','mao','generative-audio'];
+  const programIds=['future','mao','generative-audio','regulation'];
   const programs=programIds.map(slug=>{
     const rubric=rubricBySlug.get(slug), item=list.find(a=>a.rubric===slug);
     if(!rubric||!item)return '';
@@ -430,10 +430,10 @@ function rubricNav(active) {
 }
 
 function rubricView(r, origin, lang = "ru") {
-  if (["mao","future","generative-audio"].includes(r.slug)) {
+  if (["mao","future","generative-audio","regulation"].includes(r.slug)) {
     const en = lang === "en", prefix = en ? "/en" : "", title = en ? r.titleEn : r.title, description = en ? r.descriptionEn : r.description;
     const list = published().filter(a => a.rubric === r.slug && (!en || hasEnglish(a))).map(a => localiseArticle(a,lang));
-    const content = `<main><header class="container article-head rubric-head"><a class="back mono" href="${prefix}/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">RESEARCH PROGRAM / ${escaped(r.slug.toUpperCase())}</span><span class="micro muted">${en ? "PROTOCOL v0.1 · HYPOTHESIS" : "ПРОТОКОЛ v0.1 · ГИПОТЕЗА"}</span></div><h1>${escaped(title)}</h1><p class="article-deck">${escaped(description)}</p></header><section class="container journal-section rubric-section"><div class="section-rule"><h2>${en ? "RESEARCH NOTES" : "ИССЛЕДОВАНИЯ"} <span class="accent">/</span></h2><span class="micro muted">${list.length}</span></div><div class="featured-story">${list.map(a=>card(a,"featured",lang)).join("")}</div></section></main>`;
+    const content = `<main><header class="container article-head rubric-head"><a class="back mono" href="${prefix}/#journal">← JOURNAL / LEIMAN LAB</a><div class="article-overline"><span class="pill micro">RESEARCH PROGRAM / ${escaped(r.slug.toUpperCase())}</span><span class="micro muted">${r.slug==="regulation"?(en?"LEGISLATIVE MONITORING":"МОНИТОРИНГ ЗАКОНОДАТЕЛЬСТВА"):(en ? "PROTOCOL v0.1 · HYPOTHESIS" : "ПРОТОКОЛ v0.1 · ГИПОТЕЗА")}</span></div><h1>${escaped(title)}</h1><p class="article-deck">${escaped(description)}</p></header><section class="container journal-section rubric-section"><div class="section-rule"><h2>${en ? "RESEARCH NOTES" : "ИССЛЕДОВАНИЯ"} <span class="accent">/</span></h2><span class="micro muted">${list.length}</span></div><div class="featured-story">${list.map(a=>card(a,"featured",lang)).join("")}</div></section></main>`;
     const alternates = [{lang:"ru",href:origin+"/rubrics/"+r.slug},{lang:"en",href:origin+"/en/rubrics/"+r.slug}];
     return page({lang,alternates,content,title:title+" — Leiman Lab",description,canonical:origin+prefix+"/rubrics/"+r.slug,cover:origin+socialCover(list[0]||published()[0]),bodyData:" data-page=\"rubric\"",noindex:!list.length});
   }
@@ -921,7 +921,7 @@ function articleView(a, origin, lang = 'ru') {
   <article data-format="${publicationFormat(a)}" itemscope itemtype="https://schema.org/Article">
     ${a.draft ? '<div class="draft-banner micro"><div class="container">ЧЕРНОВИК · ВИДЕН ТОЛЬКО ПО ПРЯМОЙ ССЫЛКЕ · ОПУБЛИКОВАТЬ: ⌘⇧E → «ОПУБЛИКОВАТЬ»</div></div>' : ''}
     <header class="container article-head"><a class="back mono" href="${english ? '/en/' : '/'}">← JOURNAL / LEIMAN LAB</a>
-      <div class="article-overline"><span class="pill micro">${formatLabel(a)} ${escaped(a.issue)}</span>${rubricBySlug.has(a.rubric) ? `<a class="micro rubric-link" href="${english && ['mao','future','generative-audio'].includes(a.rubric) ? '/en' : ''}\/rubrics/${escaped(a.rubric)}">${escaped(english ? ({ai:'AI & TECHNOLOGY',mind:'MIND & PSYCHOLOGY',business:'BUSINESS & PRODUCTION',art:'ART & EXPERIMENTS',mao:'MAO · BODY ARCHITECTURE',future:'FUTURE','generative-audio':'GENERATIVE AUDIO'}[a.rubric] || 'RESEARCH') : rubricBySlug.get(a.rubric).title.toUpperCase())}</a>` : ''}<span class="micro muted">${escaped(a.section)}</span></div>
+      <div class="article-overline"><span class="pill micro">${formatLabel(a)} ${escaped(a.issue)}</span>${rubricBySlug.has(a.rubric) ? `<a class="micro rubric-link" href="${english && ['mao','future','generative-audio','regulation'].includes(a.rubric) ? '/en' : ''}\/rubrics/${escaped(a.rubric)}">${escaped(english ? ({ai:'AI & TECHNOLOGY',mind:'MIND & PSYCHOLOGY',business:'BUSINESS & PRODUCTION',art:'ART & EXPERIMENTS',mao:'MAO · BODY ARCHITECTURE',future:'FUTURE','generative-audio':'GENERATIVE AUDIO',regulation:'REGULATION'}[a.rubric] || 'RESEARCH') : rubricBySlug.get(a.rubric).title.toUpperCase())}</a>` : ''}<span class="micro muted">${escaped(a.section)}</span></div>
       ${articleLead(a, lang, a.headline || a.title, a.deck || a.summary, true)}
       <div class="article-byline micro"><span>ЛЕВ ЛЕЙМАН</span><span class="thin-sep"></span><time datetime="${escaped(a.date)}">${escaped(a.dateLabel)}</time>${a.updated ? `<span class="thin-sep"></span><a href="#changes">ОБНОВЛЕНО <time datetime="${escaped(a.updated)}">${escaped(dateLabel(a.updated))}</time></a>` : ''}<span class="thin-sep"></span><span>${escaped(a.readingMinutes)} МИН</span><span class="thin-sep"></span><span><b data-stat="views">${fmt(stats.views)}</b> <span data-plural="views">${plural(stats.views, ['ПРОСМОТР', 'ПРОСМОТРА', 'ПРОСМОТРОВ'])}</span></span><span class="thin-sep"></span><a href="#comments">♥ <b data-stat="likes">${fmt(stats.likes)}</b> · <b data-stat="comments">${fmt(stats.comments)}</b> КОММ.</a></div>
     </header>
@@ -1353,9 +1353,9 @@ function sitemapEntries() {
     {path:'/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
     {path:'/en/privacy',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/privacy'},{lang:'en',path:'/en/privacy'}]},
     {path:'/commons',lastmod:'2026-11-18'},
-    ...['mao','future','generative-audio'].flatMap(slug=>{const items=pub.filter(a=>a.rubric===slug&&hasEnglish(a));return items.length?[{path:'/en/rubrics/'+slug,lastmod:items.map(a=>a.updated||a.date).sort().at(-1),alts:[{lang:'ru',path:'/rubrics/'+slug},{lang:'en',path:'/en/rubrics/'+slug}]}]:[];}),
+    ...['mao','future','generative-audio','regulation'].flatMap(slug=>{const items=pub.filter(a=>a.rubric===slug&&hasEnglish(a));return items.length?[{path:'/en/rubrics/'+slug,lastmod:items.map(a=>a.updated||a.date).sort().at(-1),alts:[{lang:'ru',path:'/rubrics/'+slug},{lang:'en',path:'/en/rubrics/'+slug}]}]:[];}),
     ...rubrics.map(r=>({path:'/rubrics/'+r.slug,items:pub.filter(a=>a.rubric===r.slug)}))
-      .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(['/rubrics/mao','/rubrics/future','/rubrics/generative-audio'].includes(r.path)&&r.items.some(hasEnglish)?{alts:[{lang:'ru',path:r.path},{lang:'en',path:'/en'+r.path}]}:{})})),
+      .filter(r=>r.items.length).map(r=>({path:r.path,lastmod:r.items.map(a=>a.updated||a.date).sort().at(-1),...(['/rubrics/mao','/rubrics/future','/rubrics/generative-audio','/rubrics/regulation'].includes(r.path)&&r.items.some(hasEnglish)?{alts:[{lang:'ru',path:r.path},{lang:'en',path:'/en'+r.path}]}:{})})),
     ...sonics.map(({path})=>({path,lastmod:'2026-12-08',alts:sonics})),
     ...pub.map(a=>({path:'/articles/'+a.slug,lastmod:a.updated||a.date,alts:hasEnglish(a)?articleAlternates(a):[]})),
     {path:'/en/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
@@ -1957,7 +1957,7 @@ const server = http.createServer((req,res)=>{
       return write(res,200,listPage({origin,path:canonical,lang,pill:lang==='en'?'TAG':'ТЕГ',title:`#${title}`,list,empty:''}));
     }
   }
-  const enResearchRubric=pathname.match(/^\/en\/rubrics\/(mao|future|generative-audio)\/?$/);
+  const enResearchRubric=pathname.match(/^\/en\/rubrics\/(mao|future|generative-audio|regulation)\/?$/);
   if(enResearchRubric)return write(res,200,rubricView(rubricBySlug.get(enResearchRubric[1]),origin,'en'));
   const rubricMatch=pathname.match(/^\/rubrics\/([a-z0-9-]+)\/?$/);
   if(rubricMatch && rubricBySlug.has(rubricMatch[1]))return write(res,200,rubricView(rubricBySlug.get(rubricMatch[1]),origin));
