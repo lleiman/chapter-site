@@ -69,3 +69,6 @@ Existing RU/EN home routes gain #research, #instruments and #library anchors; #j
 `/support` and `/en/support`: 13 cumulative cost-bearing experimental missions. Preview only until owner approval, noindex and excluded from navigation/sitemap; no crypto address enabled. Translation and routine publishing remain free. See `docs/RESEARCH_FUND.md` for activation, contribution verification and constraints.
 
 09 Dec update: public Research Fund roadmap linked organically via shared nav/footer, all article templates, public editorial/instrument endings and four standalone research-kit deliveries. Individual budgets remain proposed, contributions closed pending verified wallet. No duplicate fund service. See RESEARCH_FUND.md.
+
+## REGULATION / 2026-12-10 (release candidate)
+New rubric `regulation` / `REGULATION · Регулирование ИИ` / `REGULATION · AI governance`; intended RU/EN routes `/rubrics/regulation`, `/en/rubrics/regulation`. Issue 001 `/articles/california-ai-regulation-2026` and `/en/articles/california-ai-regulation-2026`. See [REGULATION_ROADMAP.md](REGULATION_ROADMAP.md) for sources, tracker plan and release gate. Not yet verified in production.
