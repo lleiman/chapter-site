@@ -1784,6 +1784,18 @@ const server = http.createServer((req,res)=>{
     const items=published().map(a=>`<item><title>${xmlSafe(a.title)}</title><link>${origin}/articles/${a.slug}</link><guid>${origin}/articles/${a.slug}</guid><pubDate>${new Date(a.date+'T12:00:00Z').toUTCString()}</pubDate><description>${xmlSafe(a.summary)}</description></item>`).join('');
     return write(res,200,`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Leiman Lab</title><link>${origin}/</link><description>Исследования, технологии и искусство</description><language>ru</language>${items}</channel></rss>`,'application/rss+xml; charset=utf-8',{'X-Robots-Tag':'noindex'});
   }
+  if (pathname === '/og/live-room.png') {
+    const key = 'live-room-cover-v1';
+    if (!ogPngCache.has(key)) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#F2F0E9"/><rect x="56" y="56" width="1088" height="518" fill="none" stroke="#CAC6BD"/><text x="92" y="120" fill="#181817" font-family="DejaVu Sans,sans-serif" font-size="25" letter-spacing="6">LEIMAN LAB</text><circle cx="103" cy="244" r="11" fill="#B32434"/><text x="92" y="400" fill="#181817" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="126" letter-spacing="-4">LIVE</text><text x="96" y="474" fill="#6C655D" font-family="DejaVu Sans,sans-serif" font-size="26" letter-spacing="3">OPEN LABORATORY</text><g stroke="#B32434" stroke-width="4" fill="none"><circle cx="890" cy="315" r="64"/><circle cx="890" cy="315" r="110" opacity=".65"/><circle cx="890" cy="315" r="156" opacity=".35"/></g><circle cx="890" cy="315" r="16" fill="#B32434"/><path d="M92 526H1108" stroke="#CAC6BD"/></svg>';
+      ogPngCache.set(key, sharp(Buffer.from(svg)).png().toBuffer());
+    }
+    ogPngCache.get(key).then(data=>write(res,200,req.method==='HEAD'?'':data,'image/png',{'Content-Length':data.length,'Cache-Control':'public,max-age=86400'})).catch(()=>{
+      ogPngCache.delete(key);
+      write(res,500,'Cover unavailable','text/plain; charset=utf-8',{'Cache-Control':'no-store'});
+    });
+    return;
+  }
   if (/^\/(?:en\/)?live\/?$/.test(pathname)) {
     const lang = pathname.startsWith('/en/') ? 'en' : 'ru';
     const canonical = origin + (lang === 'en' ? '/en/live' : '/live');
@@ -1791,7 +1803,7 @@ const server = http.createServer((req,res)=>{
     return write(res,200,page({
       ...view, title: view.title + ' — Leiman Lab', lang, canonical,
       alternates: [{ lang:'ru', href:origin+'/live' }, { lang:'en', href:origin+'/en/live' }],
-      cover: origin+socialCover(published()[0]||articles[0]), noindex:true,
+      cover: origin+'/og/live-room.png?v=1', noindex:true,
       bodyData: ' data-page="live"', extraStylesheet: '/assets/live-room.css',
     }),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
