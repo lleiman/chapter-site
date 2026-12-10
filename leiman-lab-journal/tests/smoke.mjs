@@ -30,6 +30,7 @@ async function ready() {
 }
 async function main() {
   await ready();
+  await editorialVisualArchiveTest();
   for (const route of ['/', '/articles/warhound', '/articles/black-october', '/assets/site.css', '/assets/warhound-1200x630.png', '/assets/black-october-1200x630.png', '/favicon.svg', '/sitemap.xml', '/rss.xml', '/health']) {
     const response = await get(route);
     assert.equal(response.status, 200, `${route} should return 200`);
@@ -957,4 +958,24 @@ async function sonicRitualReleaseTest(){
    const audio=await get(route);assert.equal(audio.status,200);assert.equal(audio.headers.get('content-type'),'audio/mpeg');assert.equal(audio.headers.get('accept-ranges'),'bytes');assert.equal((await audio.arrayBuffer()).byteLength,size);
  }
  console.log('✓ SONIC RITUAL RU/EN, rubric and downloads');
+}
+
+async function editorialVisualArchiveTest(){
+ const kinds={'seo-indexation-baseline':'data-chart','future-beyond-text':'dependency-map','ai-income-opportunities':'model-weights','attention-economy-ai-2026':'illustrative-chart','ai-film-competitions-2026':'calculation','security-gap-ai-2026':'interactive','period-poluraspada-novogo':'interactive'};
+ for(const [slug,kind] of Object.entries(kinds))for(const prefix of ['', '/en']){
+   const route=prefix+'/articles/'+slug;
+   const response=await get(route);assert.equal(response.status,200,route);
+   const body=await response.text();assert.ok(body.includes('data-figure-kind="'+kind+'"'),route+' missing article figure');
+ }
+ for(const id of ['security-gap','novelty']){
+   const offline=await get('/files/editorial-'+id+'.html');
+   assert.equal(offline.status,200);assert.match(offline.headers.get('content-disposition'),/attachment/);
+   const data=await offline.text();assert.match(data,/type="range"/);assert.match(data,/lang/);
+   for(const lang of ['ru','en']){
+     const online=await get('/research/editorial-figure/'+id+'?lang='+lang);
+     assert.equal(online.status,200);assert.equal(await online.text(),data);
+   }
+ }
+ assert.equal((await get('/research/editorial-figure/not-a-figure')).status,404);
+ console.log('✓ editorial archive figures RU/EN and standalone HTML parity');
 }
