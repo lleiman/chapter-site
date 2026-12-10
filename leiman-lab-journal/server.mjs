@@ -1718,7 +1718,7 @@ const server = http.createServer((req,res)=>{
     if (!readOnly && req.headers['content-type']?.split(';',1)[0] !== 'application/json') {
       return sendJson(res,415,{error:'json'});
     }
-    const input = readOnly ? Promise.resolve({}) : readBody(req,32 * 1024);
+    const input = readOnly ? Promise.resolve({}) : readBody(req,liveAction === 'audio' ? 128 * 1024 : 32 * 1024);
     return input.then(body => {
       if (!body || typeof body !== 'object' || Array.isArray(body)) return sendJson(res,400,{error:'json'});
       const result = liveRoom.handle(liveAction, body, {
