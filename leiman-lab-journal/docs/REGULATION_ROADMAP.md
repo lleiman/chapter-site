@@ -19,3 +19,6 @@ Distribution planned (not published):
 - VC https://leimanlab.com/articles/california-ai-regulation-2026?utm_source=vc&utm_medium=referral&utm_campaign=california-ai-regulation-2026&utm_content=vc-post-01
 - Telegram https://leimanlab.com/articles/california-ai-regulation-2026?utm_source=telegram&utm_medium=messenger&utm_campaign=california-ai-regulation-2026&utm_content=tg-post-01
 Validate destinations before posting and register actual placement in Distribution Engine.
+
+## Multilingual release update · 10 December 2026
+Owner approved publishing all seven supported locales. RU, EN, ES, PT-BR, JA, HI, ID contain complete 20-block article, six source records, same source-URL sequence and two translated editorial figures. Five new editions reuse EN cover; native proofreading pending, AI assistance disclosed. Bilingual rubric route, home discovery, article links and reciprocal sitemap entries wired into existing server. Added smoke assertions for all seven routes. Live Room checked inactive before release preparation. Current branch source and public sitemap inspected; no persistent data modified. Local npm/browser unavailable; GitHub CI and live checks required. Publication status must follow actual deployment verification.
