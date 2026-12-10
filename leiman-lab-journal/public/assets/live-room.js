@@ -37,7 +37,7 @@ async function api(action, data, headers = {}, keepalive = false) {
   };
   const response = await fetch('/api/live/' + action, {
     ...options,
-    signal: keepalive ? undefined : AbortSignal.timeout(8_000),
+    signal: keepalive ? undefined : globalThis.AbortSignal?.timeout?.(8_000),
   });
   if (response.ok) return response.json();
   const { error } = await response.json().catch(() => ({}));
@@ -83,14 +83,16 @@ function render() {
     : say('Вне эфира', 'Off air');
   el('empty').hidden = (watching && !viewer?.relay) || Boolean(host);
   el('wait').textContent = viewer
-    ? (viewer.relay && watching ? say('Звук эфира воспроизводится', 'Live audio playing') : say('Подключение к эфиру…', 'Connecting to the broadcast…'))
+    ? (viewer.relay && viewer.received ? say('Аудиопоток получен', 'Audio stream received') : say('Подключение к эфиру…', 'Connecting to the broadcast…'))
     : onAir.id
       ? say('Эфир идёт', 'The broadcast is live')
       : say('Сейчас эфира нет.', 'There’s no broadcast right now.');
   el('watch').hidden = !onAir.id || Boolean(host || (viewer && !viewer.relay));
   el('watch').textContent = viewer?.relay ? say('Отключиться', 'Disconnect') : say('Подключиться', 'Join broadcast');
   stage.video.hidden = !(host || watching) || onAir.mode === 'audio';
-  stage.audio.hidden = Boolean(viewer?.relay) || !(host || watching) || onAir.mode !== 'audio' || Boolean(host);
+  stage.audio.hidden = viewer?.relay ? viewer.route !== 'media' : !(host || watching) || onAir.mode !== 'audio' || Boolean(host);
+  el('listener').hidden = !viewer?.relay;
+  if (viewer?.relay) renderListener(viewer);
   if (host && onAir.mode === 'audio') {
     el('empty').hidden = false;
     el('wait').textContent = host.daw ? say('DAW · звук передаётся через сервер', 'DAW · audio relayed via server') : say('Звук компьютера идёт в эфир.', 'Computer audio is live.');
@@ -107,6 +109,54 @@ function render() {
   el('note-form').hidden = !host;
   renderNotes(onAir);
 }
+
+function renderListener(session) {
+  if (viewer !== session) return;
+  const running = session.audioContext.state === 'running';
+  const active = running && (session.route === 'direct' || (!stage.audio.paused && !stage.audio.muted && !stage.audio.error));
+  const fresh = session.received && Date.now()-session.lastPacket < 5000;
+  const db = fresh ? session.incomingDb : -60;
+  el('listener-level').value=db;
+  el('listener-db').textContent=db.toFixed(1)+' dBFS';
+  el('listener-packets').textContent=(session.sampleRate ? session.sampleRate/1000+' kHz · stereo · ' : '')+say('получено пакетов: ','packets received: ')+(session.received||0);
+  el('listener-status').textContent=(session.route === 'media' ? say('Медиаплеер','Media player') : say('Web Audio','Web Audio'))+' · '+(!active ? say('нажми «Включить звук»','press Enable sound') : !fresh ? say('ожидание аудиоданных','waiting for audio') : db<=-60 ? say('поступает тишина','incoming silence') : say('сигнал получен, плеер включён','signal received, player enabled'));
+  el('listener-route').textContent=session.route==='media' ? say('Перейти на Web Audio','Use Web Audio') : say('Перейти на медиаплеер','Use media player');
+}
+function playbackAudioSession() {
+  try { if (navigator.audioSession) navigator.audioSession.type='playback'; } catch {}
+}
+function enableListenerSound(session) {
+  if (viewer!==session) return;
+  playbackAudioSession();
+  const resume=session.audioContext.resume();
+  resume.catch(()=>{if(viewer===session) message('view',say('Не удалось активировать звук. Нажми ещё раз.','Unable to enable sound. Tap again.'));});
+  if(session.route==='media') {
+    stage.audio.muted=false;
+    stage.audio.play().catch(()=>{if(viewer===session) message('view',say('Медиаплеер не запустился. Нажми «Включить звук» или перейди на Web Audio.','Media playback failed. Press Enable sound or use Web Audio.'));});
+  }
+  session.nextAudio=0;
+  renderListener(session);
+  reschedule(0);
+}
+function setListenerRoute(session, route) {
+  session.output.disconnect();
+  session.route=route;
+  if(route==='media') {
+    session.output.connect(session.mediaDestination);
+    stage.audio.srcObject=session.mediaDestination.stream;
+    stage.audio.muted=false;
+    stage.audio.controls=true;
+  } else {
+    stage.audio.pause();
+    stage.audio.srcObject=null;
+    session.output.connect(session.audioContext.destination);
+  }
+  render();
+  enableListenerSound(session);
+}
+el('listener-resume').addEventListener('click',()=>{if(viewer?.relay) enableListenerSound(viewer);});
+el('listener-route').addEventListener('click',()=>{if(viewer?.relay) setListenerRoute(viewer,viewer.route==='media'?'direct':'media');});
+for(const event of ['playing','pause','volumechange','error']) stage.audio.addEventListener(event,()=>{if(viewer?.relay) renderListener(viewer);});
 
 function applyState(room) {
   if (onAir.id !== room.id) {
@@ -154,6 +204,7 @@ function leave(notify = true) {
   clearTimeout(session.deadline);
   session.peer?.close();
   session.audioContext?.close().catch(() => {});
+  if(session.relay) { try { if(navigator.audioSession) navigator.audioSession.type='auto'; } catch {} }
   clearPlayers();
   if (notify) viewerRequest(session, 'leave', {}, true).catch(() => {});
 }
@@ -203,29 +254,34 @@ async function syncViewer(session) {
     const result = await viewerRequest(session, 'listen', { after: session.cursor });
     if (viewer !== session) return;
     const context = session.audioContext;
-    if (context.state !== 'running') {
-      message('view', say('Нажми «Отключиться» и подключись снова, чтобы разрешить звук.', 'Disconnect and join again to enable audio.'));
-      return;
-    }
+    const playable=context.state==='running' && (session.route==='direct' || (!stage.audio.paused && !stage.audio.muted));
+    session.sampleRate=result.sampleRate===48000?48000:24000;
+    let peak=0, receivedNow=0;
     for (const chunk of result.chunks || []) {
       if (session.cursor != null && chunk.seq <= session.cursor) continue;
       if (session.cursor != null && chunk.seq !== session.cursor + 1) session.nextAudio = 0;
       session.cursor = chunk.seq;
       const raw = atob(chunk.pcm);
       const frames = raw.length / 4;
-      const buffer = context.createBuffer(2, frames, result.sampleRate === 48000 ? 48000 : 24000);
+      const buffer = context.createBuffer(2, frames, session.sampleRate);
       const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
       for (let i = 0; i < frames; i++) {
         const j = i * 4;
         left[i] = ((raw.charCodeAt(j) | raw.charCodeAt(j+1) << 8) << 16 >> 16) / 32768;
         right[i] = ((raw.charCodeAt(j+2) | raw.charCodeAt(j+3) << 8) << 16 >> 16) / 32768;
+        peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
       }
+      receivedNow++;
+      session.received=(session.received||0)+1;
+      session.lastPacket=Date.now();
+      clearTimeout(session.deadline);
+      if(!playable) {session.nextAudio=0; continue;}
       const current = context.currentTime;
       if (!session.nextAudio || session.nextAudio < current) session.nextAudio = current + 0.4;
       if (session.nextAudio > current + 2.5) continue;
       const node = context.createBufferSource();
       node.buffer = buffer;
-      node.connect(context.destination);
+      node.connect(session.output);
       node.start(session.nextAudio);
       session.nextAudio += buffer.duration;
       session.lastAudio = Date.now();
@@ -236,7 +292,11 @@ async function syncViewer(session) {
         render();
       }
     }
-    if (session.playing && Date.now() - session.lastAudio > 12000) playbackFailed(session, connectionError());
+    if(receivedNow) session.incomingDb=Math.max(-60,20*Math.log10(Math.max(peak,0.001)));
+    if(session.received && Date.now()-session.lastPacket>12000) message('view',say('Аудиоданные перестали поступать.','Audio packets have stopped arriving.'));
+    else if(playable && receivedNow) message('view');
+    renderListener(session);
+    render();
     return;
   }
   const result = await viewerRequest(session, 'view');
@@ -256,13 +316,23 @@ el('watch').addEventListener('click', () => {
     return;
   }
   const session = { room: onAir.id, key: crypto.randomUUID(), relay };
-  if (relay) {
-    session.audioContext = new AudioContext();
-    session.audioContext.resume().catch(() => playbackFailed(session, connectionError()));
-  }
   viewer = session;
   session.deadline = setTimeout(() => playbackFailed(session, connectionError()), 22_000);
   message('view');
+  if(relay) {
+    try {
+      playbackAudioSession();
+      session.audioContext=new AudioContext();
+      session.output=session.audioContext.createGain();
+      session.mediaDestination=session.audioContext.createMediaStreamDestination();
+      session.incomingDb=-60;
+      session.audioContext.addEventListener('statechange',()=>{if(viewer===session) renderListener(session);});
+      setListenerRoute(session,'media');
+    } catch(error) {
+      playbackFailed(session,say('Не удалось создать аудиоплеер. Открой страницу в Safari или Chrome.','Could not create the audio player. Open this page in Safari or Chrome.'));
+      return;
+    }
+  }
   render();
   reschedule(0);
 });
