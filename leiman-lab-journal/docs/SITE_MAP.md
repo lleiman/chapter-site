@@ -88,3 +88,6 @@ Host can select DAW / Ableton and enumerate audio inputs after explicit permissi
 
 ### 2026-12-11 — listener/mobile audio
 Host input and uploads were verified via the live UI (-3.6 dBFS, 19,147 accepted packets), but phone audio was silent. Listener now explicitly requests AudioSession playback where supported, starts a native audio element from the join gesture, offers direct Web Audio fallback, manual audio activation, incoming peak dBFS/packet count, and distinguishes data received from playback enabled. Server capture and 24/48 kHz relay unchanged. Browser and actual phone sound require real-device confirmation. Source: WebKit issue 237322 (silent switch), MDN AudioSession.type. Restart interrupts active room; fresh host session required after deployment.
+
+### 2026-12-11 — audio viewer recovery and artwork
+Audio playback regressed on desktop after defaulting to the media-element route. Restore direct Web Audio as default; expose both routes and Enable sound before connecting. Use the previously generated artwork in the audio-only stage with a reduced-motion-aware ON AIR indicator and as versioned 1200×630 OG PNG. Keep host capture and relay unchanged; verify desktop and phone audibility separately after fresh reload. Real-device playback remains to be confirmed.
