@@ -72,3 +72,10 @@ Existing RU/EN home routes gain #research, #instruments and #library anchors; #j
 
 ## REGULATION / 2026-12-10 (release candidate)
 New rubric `regulation` / `REGULATION · Регулирование ИИ` / `REGULATION · AI governance`; intended RU/EN routes `/rubrics/regulation`, `/en/rubrics/regulation`. Issue 001 `/articles/california-ai-regulation-2026` and `/en/articles/california-ai-regulation-2026`. See [REGULATION_ROADMAP.md](REGULATION_ROADMAP.md) for sources, tracker plan and release gate. Not yet verified in production.
+
+
+## Live room — 2026-12-10 incident / draft follow-up
+- Public `/live` and `/en/live` were reachable; `/api/live/state` returned an active audio room. Playback was reported failing by the owner; end-to-end audio was not independently confirmed.
+- Existing OG metadata pointed to the latest article. This draft assigns both language routes a dedicated, static PAPER-style PNG at `/og/live-room.png?v=1` (1200 × 630); verify actual image and social metadata after deployment.
+- Production `journal-web` had neither `LIVE_TURN_URL` nor `LIVE_TURN_SECRET`; only STUN is available. Configure a managed TURN relay with time-limited HMAC credentials (existing `live.mjs` support), preferably UDP plus TCP/TLS fallback on 443; then test on separate networks and mobile browsers. Do not commit credentials. Check browser WebRTC diagnostics before attributing every failure to NAT.
+- Keep the active room uninterrupted: no production redeploy during broadcast. Full tests, visual verification, persistent-state inspection and real cross-network audio playback remain outstanding. No production or Railway configuration changed by this draft.
