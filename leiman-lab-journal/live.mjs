@@ -56,19 +56,30 @@ export function createLiveRoom({
       const startedAt = now();
       room = {
         id: randomUUID(), key: randomUUID(), mode: body.mode, startedAt,
-        seenAt: startedAt, viewers: new Map(), notes: [], nextNote: 1,
+        seenAt: startedAt, viewers: new Map(), notes: [], nextNote: 1, audioChunks: [], audioSeq: 0,
       };
       return ok({ ...state(room), key: room.key, iceServers: iceServers() });
     }
     if (!active || body.room !== active.id) return fail(409, 'ended');
 
-    if (['view', 'answer', 'leave'].includes(action)) {
+    if (['view', 'answer', 'leave', 'listen'].includes(action)) {
       if (typeof viewerKey !== 'string' || !uuid.test(viewerKey)) return fail(400, 'viewer');
       const viewer = active.viewers.get(viewerKey);
       if (viewer && viewer.client !== client) return fail(403, 'viewer');
       if (action === 'leave') {
         active.viewers.delete(viewerKey);
         return ok();
+      }
+      if (action === 'listen') {
+        if (active.mode !== 'audio') return fail(400, 'mode');
+        if (!viewer) {
+          const sameClient = [...active.viewers.values()].filter(v => v.client === client).length;
+          if (active.viewers.size >= viewerLimit || sameClient >= 3) return fail(429, 'full');
+          active.viewers.set(viewerKey, { client, seenAt: now() });
+        } else viewer.seenAt = now();
+        const after = Number.isSafeInteger(body.after) && body.after >= 0 ? body.after : null;
+        const chunks = after === null ? active.audioChunks.slice(-4) : active.audioChunks.filter(c => c.seq > after).slice(-16);
+        return ok({ chunks });
       }
       if (action === 'answer') {
         if (!viewer?.offer || !validDescription(body.description, 'answer')) return fail(400, 'answer');
@@ -94,6 +105,16 @@ export function createLiveRoom({
           ...state(active),
           viewers: [...active.viewers].map(([id, viewer]) => ({ id, answer: viewer.answer })),
         });
+      case 'audio': {
+        if (active.mode !== 'audio' || typeof body.pcm !== 'string' || body.pcm.length > 28000 || body.pcm.length < 4
+          || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.pcm) || body.pcm.length % 4) return fail(400, 'audio');
+        const bytes = Buffer.from(body.pcm, 'base64');
+        if (!bytes.length || bytes.length % 4 || bytes.length > 20000) return fail(400, 'audio');
+        active.seenAt = now();
+        active.audioChunks.push({ seq: ++active.audioSeq, pcm: body.pcm });
+        if (active.audioChunks.length > 36) active.audioChunks.shift();
+        return ok();
+      }
       case 'offer': {
         const viewer = active.viewers.get(body.viewer);
         if (!viewer) return fail(404, 'viewer');

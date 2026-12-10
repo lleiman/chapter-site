@@ -68,5 +68,5 @@ export function livePage(lang) {
   </details>
   <noscript><p>${en ? 'Enable JavaScript to watch the broadcast.' : 'Чтобы смотреть эфир, включите JavaScript.'}</p></noscript>
 </main>
-<script type="module" src="/assets/live-room.js"></script>` };
+<script type="module" src="/assets/live-room.js?v=2"></script>` };
 }
