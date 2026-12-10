@@ -85,6 +85,23 @@ async function main() {
   await incomeOpsRoutesTest();
   await allArticleTranslationsTest();
   await editorialPaperThemeTest();
+  // REGULATION 001: all seven complete editions and bilingual rubric routes.
+  {
+    const slug='california-ai-regulation-2026';
+    const prefixes=['','/en','/es','/pt-br','/ja','/hi','/id'];
+    for(const prefix of prefixes){
+      const route=prefix+'/articles/'+slug;
+      const res=await get(route);assert.equal(res.status,200,route);
+      const body=await res.text();
+      assert.ok(body.includes('AB 1')&&body.includes('SB 27'),route+' bill IDs');
+      assert.ok(body.includes('data-theme="paper"'),route+' PAPER');
+      assert.ok(body.includes('data-figure-kind="sequence"')&&body.includes('data-figure-kind="comparison"'),route+' figures');
+      for(const alt of prefixes)assert.ok(body.includes(origin+alt+'/articles/'+slug),route+' alternate '+alt);
+    }
+    for(const prefix of ['','/en'])assert.ok((await html(prefix+'/rubrics/regulation')).includes(prefix+'/articles/'+slug));
+    const sitemap=await html('/sitemap.xml');
+    for(const prefix of prefixes)assert.ok(sitemap.includes(origin+prefix+'/articles/'+slug));
+  }
   for(const route of ['/','/en/']){
     const body=await html(route);
     for(const anchor of ['research','instruments','library','journal']) assert.ok(body.includes('id="'+anchor+'"'),route+' missing '+anchor);
