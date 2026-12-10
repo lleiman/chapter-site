@@ -94,6 +94,14 @@ async function main() {
       const res=await get(route);assert.equal(res.status,200,route);
       const body=await res.text();
       assert.ok(body.includes('AB 1')&&body.includes('SB 27'),route+' bill IDs');
+      const locale=prefix.slice(1)||'ru';
+      const cover='/assets/editorial/regulation-001-'+locale+'.webp';
+      assert.ok(body.includes(cover),route+' localized cover');
+      const image=await get(cover);assert.equal(image.status,200,cover);assert.match(image.headers.get('content-type'),/image\/webp/);
+      const og='/og'+prefix+'/'+slug+'.png';
+      assert.ok(body.includes(og),route+' localized social image');
+      const preview=await get(og);assert.equal(preview.status,200,og);assert.equal(preview.headers.get('content-type'),'image/png');
+      const bytes=Buffer.from(await preview.arrayBuffer());assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);
       assert.ok(body.includes('data-theme="paper"'),route+' PAPER');
       assert.ok(body.includes('data-figure-kind="sequence"')&&body.includes('data-figure-kind="comparison"'),route+' figures');
       for(const alt of prefixes)assert.ok(body.includes(origin+alt+'/articles/'+slug),route+' alternate '+alt);

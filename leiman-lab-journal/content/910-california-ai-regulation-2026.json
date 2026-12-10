@@ -21,7 +21,7 @@
   "seoTitle": "Регулирование ИИ в Калифорнии: ASSURE Act AB 1 и SB 27 (2026)",
   "readingMinutes": 6,
   "featured": false,
-  "cover": "/assets/california-ai-regulation-2026.svg",
+  "cover": "/assets/editorial/regulation-001-ru.webp",
   "paragraphs": [
     {
       "type": "lead",
@@ -681,7 +681,7 @@
       "sourceNote": "Verified 10 December 2026. Introduced texts dated 7 December are available through Digital Democracy; the official LegInfo portal did not load in this editorial session. Company statements and individual proposals are not law. AI-assisted English translation.",
       "readingMinutes": 6,
       "translationPublished": "2026-12-10",
-      "cover": "/assets/california-ai-regulation-2026-en.svg"
+      "cover": "/assets/editorial/regulation-001-en.webp"
     },
     "es": {
       "title": "California propone limitar el ritmo de desarrollo de la IA: AB 1 y SB 27",
@@ -844,7 +844,7 @@
       "sourceNote": "Verificado el 10 de diciembre de 2026. Los textos presentados el 7 de diciembre están disponibles en Digital Democracy; el portal oficial LegInfo no se cargó durante la consulta editorial. Las declaraciones empresariales y las propuestas individuales no constituyen leyes. Traducción completa asistida por IA, sin revisión de un hablante nativo.",
       "readingMinutes": 6,
       "translationPublished": "2026-12-10",
-      "cover": "/assets/california-ai-regulation-2026-en.svg"
+      "cover": "/assets/editorial/regulation-001-es.webp"
     },
     "pt-br": {
       "title": "Califórnia propõe limitar o ritmo de desenvolvimento da IA: AB 1 e SB 27",
@@ -1007,7 +1007,7 @@
       "sourceNote": "Verificado em 10 de dezembro de 2026. Os textos apresentados em 7 de dezembro estão disponíveis no Digital Democracy; o portal oficial LegInfo não carregou durante a consulta editorial. Declarações de empresas e propostas individuais não são leis. Tradução integral assistida por IA, sem revisão por falante nativo.",
       "readingMinutes": 6,
       "translationPublished": "2026-12-10",
-      "cover": "/assets/california-ai-regulation-2026-en.svg"
+      "cover": "/assets/editorial/regulation-001-pt-br.webp"
     },
     "ja": {
       "title": "カリフォルニア州、AI開発の速度制限を提案：AB 1とSB 27",
@@ -1170,7 +1170,7 @@
       "sourceNote": "2026年12月10日確認。12月7日提出の法案本文はDigital Democracyで閲覧可能。編集時に公式LegInfoポータルは表示できなかった。企業の発表や個人の提案は法令ではない。AI支援による全文翻訳で、母語話者による校閲は未実施。",
       "readingMinutes": 6,
       "translationPublished": "2026-12-10",
-      "cover": "/assets/california-ai-regulation-2026-en.svg"
+      "cover": "/assets/editorial/regulation-001-ja.webp"
     },
     "hi": {
       "title": "कैलिफ़ोर्निया ने AI विकास की गति सीमित करने का प्रस्ताव रखा: AB 1 और SB 27",
@@ -1333,7 +1333,7 @@
       "sourceNote": "10 दिसंबर 2026 को सत्यापित। 7 दिसंबर को पेश पाठ Digital Democracy पर उपलब्ध हैं; संपादकीय जाँच में आधिकारिक LegInfo पोर्टल नहीं खुला। कंपनियों के वक्तव्य और व्यक्तिगत प्रस्ताव कानून नहीं हैं। AI की सहायता से पूर्ण अनुवाद; मूल भाषा के वक्ता द्वारा समीक्षा नहीं हुई है।",
       "readingMinutes": 6,
       "translationPublished": "2026-12-10",
-      "cover": "/assets/california-ai-regulation-2026-en.svg"
+      "cover": "/assets/editorial/regulation-001-hi.webp"
     },
     "id": {
       "title": "California mengusulkan pembatasan laju pengembangan AI: AB 1 dan SB 27",
@@ -1496,7 +1496,7 @@
       "sourceNote": "Diverifikasi pada 10 Desember 2026. Naskah yang diajukan 7 Desember tersedia di Digital Democracy; portal resmi LegInfo tidak dapat dimuat saat pemeriksaan editorial. Pernyataan perusahaan dan usulan individu bukan hukum. Terjemahan lengkap berbantuan AI, belum ditinjau penutur asli.",
       "readingMinutes": 6,
       "translationPublished": "2026-12-10",
-      "cover": "/assets/california-ai-regulation-2026-en.svg"
+      "cover": "/assets/editorial/regulation-001-id.webp"
     }
   }
 }

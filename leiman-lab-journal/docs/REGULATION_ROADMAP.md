@@ -4,7 +4,7 @@ Purpose: document how institutions govern advanced AI; separate law in force, in
 ## Issue plan
 | ID | Status | Subject |
 |---|---|---|
-| 001 | Candidate, 2026-12-10 | California AB 1 and SB 27; RSI, compute accounting and internal/external gap. /articles/california-ai-regulation-2026 |
+| 001 | Published, 2026-12-10 | California AB 1 and SB 27; RSI, compute accounting and internal/external gap. /articles/california-ai-regulation-2026 |
 | 002 | Planned | SB 11/SB 13; pause mechanisms and independent verification |
 | 003 | Planned | EU AI Act: scope, obligations and implementation calendar |
 | 004 | Planned | International AI governance: US, China, EU; enforcement and coordination |
@@ -22,3 +22,6 @@ Validate destinations before posting and register actual placement in Distributi
 
 ## Multilingual release update · 10 December 2026
 Owner approved publishing all seven supported locales. RU, EN, ES, PT-BR, JA, HI, ID contain complete 20-block article, six source records, same source-URL sequence and two translated editorial figures. Five new editions reuse EN cover; native proofreading pending, AI assistance disclosed. Bilingual rubric route, home discovery, article links and reciprocal sitemap entries wired into existing server. Added smoke assertions for all seven routes. Live Room checked inactive before release preparation. Current branch source and public sitemap inspected; no persistent data modified. Local npm/browser unavailable; GitHub CI and live checks required. Publication status must follow actual deployment verification.
+
+## Approved cover replacement · 10 December 2026
+Owner selected the halftone illustration of a hand and recursively multiplying cubes (chat attachment C9CFB904-21F5-437D-ACC7-14A98CC4ED0C.jpeg). Use the exact composition, paper texture, graphite typography and terracotta accent; RU original normalized to 1200×630 and localized headlines typeset onto the same illustration for EN/ES/PT-BR/JA/HI/ID. All seven WebP files 1200×630; no changes to article prose, dates, sources or figures. Shared locale-aware OG route selects each actual localized cover and preserves old EN-fallback URLs when the same cover is used. Original SVG covers retained. Local visual contact sheet inspected; Hindi glyph issue corrected. Full native proofreading and responsive browser screenshots pending. Previous release verified all seven live articles, both rubrics and sitemap at decf3a20091a6a54bcc64777606dd1848ac90a8f. Cover release requires CI and live asset/metadata verification; persistent /data untouched. Live Room inactive before release work.
