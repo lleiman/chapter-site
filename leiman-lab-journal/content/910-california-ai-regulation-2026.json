@@ -1,0 +1,1502 @@
+{
+  "slug": "california-ai-regulation-2026",
+  "issue": "910",
+  "date": "2026-12-10",
+  "dateLabel": "10 DEC 2026",
+  "section": "REGULATION / 001",
+  "rubric": "regulation",
+  "story": "REGULATION",
+  "publicationType": "field-note",
+  "tags": [
+    "Регулирование ИИ",
+    "Калифорния",
+    "RSI",
+    "Безопасность ИИ"
+  ],
+  "title": "Калифорния предлагает ограничить скорость развития ИИ: AB 1 и SB 27",
+  "cardTitle": "Кто контролирует скорость развития ИИ?",
+  "summary": "Два законопроекта о независимом надзоре, вычислениях и рекурсивном самосовершенствовании.",
+  "deck": "Как законодатели пытаются сделать наблюдаемым процесс, в котором искусственный интеллект помогает создавать более мощный искусственный интеллект.",
+  "description": "Разбор калифорнийских законопроектов ASSURE Act (AB 1) и Keeping Human Control of AI Act (SB 27): вычислительные лимиты, независимый аудит, RSI и предложения Anthropic.",
+  "seoTitle": "Регулирование ИИ в Калифорнии: ASSURE Act AB 1 и SB 27 (2026)",
+  "readingMinutes": 6,
+  "featured": false,
+  "cover": "/assets/california-ai-regulation-2026.svg",
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "7 декабря 2026 года в Калифорнии внесли AB 1 (ASSURE Act) и SB 27 (Keeping Human Control of AI Act). Они предлагают изменить правила разработки самых мощных моделей: от проверки мер безопасности до ограничения вычислений и времени, в течение которого модель может участвовать в создании своего преемника. На 10 декабря оба документа остаются законопроектами.",
+      "links": [
+        {
+          "label": "California Department of Justice — legislative package, 7 Dec 2026",
+          "url": "https://oag.ca.gov/node/633977"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "01 / ИИ становится инструментом собственного развития"
+    },
+    {
+      "type": "p",
+      "text": "Разработка модели включает написание кода, проектирование экспериментов, анализ результатов и обучение. Часть этих операций можно поручать ИИ. Если более сильная модель ускоряет создание следующей, а та снова ускоряет исследования, возникает положительная обратная связь. Рекурсивное самосовершенствование (RSI) может происходить через последовательность моделей, даже если ни одна из них самостоятельно не меняет собственные веса."
+    },
+    {
+      "type": "p",
+      "text": "ИИ уже участвует в исследовательской работе, но само наличие автоматизации не доказывает, что возник неконтролируемый цикл. Скорость ограничивают вычислительные ресурсы, эксперименты, качество данных и способность людей проверять результаты. Масштаб будущего ускорения неизвестен."
+    },
+    {
+      "type": "h2",
+      "text": "02 / AB 1: независимая проверка"
+    },
+    {
+      "type": "p",
+      "text": "Предложение Ребекки Бауэр-Кахан расширяет действующий режим SB 53, который уже требует публиковать и соблюдать собственные рамки безопасности и сообщать об определённых инцидентах. AB 1 добавляет требования к оценке и снижению катастрофического риска до использования или выпуска модели, способного затронуть третьих лиц, и к непрерывному человеческому надзору.",
+      "links": [
+        {
+          "label": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Крупные разработчики должны будут предоставить назначенным штатом независимым экспертам необходимый доступ к моделям, сотрудникам, инфраструктуре и информации. Предусмотрены планы локализации угроз, усиление защиты информаторов и полномочия CalOES издавать экстренные распоряжения. Значительная часть чувствительных отчётов останется конфиденциальной. Срок сообщения о критических инцидентах в проекте сокращён до 24 часов, а при непосредственной угрозе жизни — до одного часа."
+    },
+    {
+      "type": "h2",
+      "text": "03 / SB 27: ограничение скорости"
+    },
+    {
+      "type": "p",
+      "text": "Джош Бекер предлагает ежемесячную отчётность о возможностях наиболее сильной модели, включая невыпущенные версии, оценках сотрудниками собственной продуктивности и распределении вычислений между клиентами, безопасностью, исследованиями и прочими задачами. Категория особо крупных разработчиков учитывает расходы свыше $1 млрд за предыдущие 12 месяцев на деятельность, связанную с разработкой передовых моделей, включая оценку, безопасность, оплату труда и вычисления.",
+      "links": [
+        {
+          "label": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "В разделе 22757.22 предусмотрены два ограничения: максимальная доля вычислений для определённых исследований и период после последнего изменения весов модели, когда её нельзя использовать для повышения возможностей последующих моделей. Оба числовых значения оставлены пустыми. Обучение, оценка, обслуживание клиентов и работа над безопасностью допускаются в рамках перечисленных исключений; использование полученной информации для существенного улучшения архитектур или обучения ограничено."
+    },
+    {
+      "type": "p",
+      "text": "Внесённая редакция предлагает начало ограничений с 1 апреля 2027 года, первые ежемесячные отчёты — с мая, пересмотр лимитов CalOES — с июля. Это условные даты проекта, а не вступившие в силу обязательства. Отдельная норма о независимой верификации отчётов указывает 1 октября 2028 года. Эти сроки и параметры могут измениться."
+    },
+    {
+      "type": "h2",
+      "text": "04 / 14, 60 и 90 дней"
+    },
+    {
+      "type": "p",
+      "text": "Дарио Амодеи предлагает обсуждать начальную паузу в 60–90 дней для использования новых моделей в исследованиях, повышающих возможности следующего поколения. Anthropic объявила добровольный эксперимент с 14 днями после обучения, допуская надлежащим образом проверенную работу над безопасностью. Это заявление компании, а не независимое подтверждение соблюдения режима.",
+      "links": [
+        {
+          "label": "Dario Amodei — We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "2 декабря Дваркеш Патель предложил привязать 90-дневный интервал к публичному использованию модели: прежде чем она будет помогать создавать преемника, внешние пользователи должны получить доступ к ней в течение установленного срока. Автор допускает ограничения опасных возможностей и доступа к передовым ИИ-исследованиям. Публичный доступ не равнозначен открытым весам. Это предложение Пателя, не текст SB 27.",
+      "links": [
+        {
+          "label": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "05 / Разрыв между лабораторией и обществом"
+    },
+    {
+      "type": "p",
+      "text": "Если исследовательская отдача внутренней модели станет выше коммерческой отдачи от её выпуска, у компании может возникнуть стимул оставить её внутри. Тогда общество будет судить о возможностях ИИ по продуктам, отстающим от исследовательского фронтира. Это сценарий, а не доказанный универсальный разрыв."
+    },
+    {
+      "type": "p",
+      "text": "У публичного доступа есть и обратная сторона: распространение опасных возможностей, утечка интеллектуальной собственности, трудность проверки одинаковости внутренней и внешней версии. Ограничение вычислений также зависит от прозрачного учёта и разграничения исследований безопасности и возможностей; международная конкуренция усложняет единый режим. Независимая экспертиза, контролируемый внешний доступ и публикация агрегатов дают разные виды наблюдаемости и не заменяют друг друга."
+    },
+    {
+      "type": "h2",
+      "text": "06 / Что отслеживать дальше"
+    },
+    {
+      "type": "p",
+      "text": "AB 1 и SB 27 — часть более широкого законодательного пакета. Джерри Макнерни также представил SB 11 о временном моратории на определённые формы RSI и SB 13 об усилении независимого надзора. Следующие наблюдаемые события: новые редакции, конкретные числовые лимиты, сроки, исключения, голосования и фактическое соблюдение добровольных обязательств.",
+      "links": [
+        {
+          "label": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+          "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "В новой рубрике LEIMAN LAB мы будем сопоставлять техническое устройство ИИ с устройством институтов контроля. Для каждого документа будем фиксировать юрисдикцию, версию, юридический статус, механизм действия и границы применимости. Утверждение, что 2027 год станет моментом резкого ускорения или что это последнее окно для регулирования, пока остаётся прогнозом."
+    }
+  ],
+  "sources": [
+    {
+      "title": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+      "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+    },
+    {
+      "title": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+      "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+    },
+    {
+      "title": "California Department of Justice — legislative package, 7 Dec 2026",
+      "url": "https://oag.ca.gov/node/633977"
+    },
+    {
+      "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+      "title": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+      "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+    },
+    {
+      "title": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+      "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+    }
+  ],
+  "sourceNote": "Проверка 10.12.2026. Внесённые тексты от 07.12.2026 доступны через Digital Democracy; официальный портал LegInfo не открылся в редакционной сессии. Заявления компаний и авторские предложения не являются правовыми нормами. Перевод EN подготовлен с помощью ИИ.",
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "sequence",
+        "afterHeading": "01 / ИИ становится инструментом собственного развития",
+        "title": "Контур рекурсивного развития",
+        "items": [
+          {
+            "label": "Модель N",
+            "detail": "Помощь в исследованиях и экспериментах"
+          },
+          {
+            "label": "R&D",
+            "detail": "Проверенные улучшения и обучение"
+          },
+          {
+            "label": "Модель N+1",
+            "detail": "Может повысить продуктивность следующих исследований"
+          },
+          {
+            "label": "Обратная связь",
+            "detail": "Повторение с учётом ограничений"
+          }
+        ],
+        "caption": "Схема механизма, не измеренная кривая ускорения."
+      },
+      {
+        "kind": "comparison",
+        "afterHeading": "04 / 14, 60 и 90 дней",
+        "title": "Три разных режима ожидания",
+        "items": [
+          {
+            "label": "14 дней",
+            "detail": "Добровольный эксперимент Anthropic после обучения"
+          },
+          {
+            "label": "60–90 дней",
+            "detail": "Начальный диапазон в предложении Амодеи"
+          },
+          {
+            "label": "90 дней",
+            "detail": "Патель: предварительное публичное использование"
+          },
+          {
+            "label": "Не указано",
+            "detail": "Внесённая редакция SB 27"
+          }
+        ],
+        "caption": "Числа относятся к различным предложениям и точкам отсчёта, а не к действующим требованиям."
+      }
+    ],
+    "en": [
+      {
+        "kind": "sequence",
+        "afterHeading": "01 / AI becomes a tool for developing AI",
+        "title": "Recursive feedback loop",
+        "items": [
+          {
+            "label": "Model N",
+            "detail": "Research and experiment assistance"
+          },
+          {
+            "label": "R&D",
+            "detail": "Verified improvements and training"
+          },
+          {
+            "label": "Model N+1",
+            "detail": "May increase subsequent research productivity"
+          },
+          {
+            "label": "Feedback",
+            "detail": "Repeat subject to bottlenecks"
+          }
+        ],
+        "caption": "Conceptual mechanism, not a measured acceleration curve."
+      },
+      {
+        "kind": "comparison",
+        "afterHeading": "04 / 14, 60 and 90 days",
+        "title": "Three distinct waiting-period proposals",
+        "items": [
+          {
+            "label": "14 days",
+            "detail": "Anthropic voluntary experiment after training"
+          },
+          {
+            "label": "60–90 days",
+            "detail": "Amodei's proposed initial policy range"
+          },
+          {
+            "label": "90 days",
+            "detail": "Patel: prior public deployment"
+          },
+          {
+            "label": "Not specified",
+            "detail": "SB 27 introduced text"
+          }
+        ],
+        "caption": "These numbers refer to different triggers and proposals, not four enacted requirements."
+      }
+    ],
+    "es": [
+      {
+        "kind": "sequence",
+        "title": "Bucle de retroalimentación recursiva",
+        "afterHeading": "01 / La IA se convierte en una herramienta para desarrollar IA",
+        "items": [
+          {
+            "label": "Modelo N",
+            "detail": "Ayuda en investigación y experimentos"
+          },
+          {
+            "label": "I+D",
+            "detail": "Mejoras verificadas y entrenamiento"
+          },
+          {
+            "label": "Modelo N+1",
+            "detail": "Puede aumentar la productividad de investigaciones posteriores"
+          },
+          {
+            "label": "Retroalimentación",
+            "detail": "Repetición sujeta a cuellos de botella"
+          }
+        ],
+        "caption": "Mecanismo conceptual, no curva de aceleración medida."
+      },
+      {
+        "kind": "comparison",
+        "title": "Tres propuestas distintas de espera",
+        "afterHeading": "04 / 14, 60 y 90 días",
+        "items": [
+          {
+            "label": "14 días",
+            "detail": "Experimento voluntario de Anthropic tras el entrenamiento"
+          },
+          {
+            "label": "60–90 días",
+            "detail": "Intervalo inicial propuesto por Amodei"
+          },
+          {
+            "label": "90 días",
+            "detail": "Patel: acceso público previo"
+          },
+          {
+            "label": "Sin especificar",
+            "detail": "Texto presentado de SB 27"
+          }
+        ],
+        "caption": "Las cifras corresponden a propuestas y puntos de partida diferentes, no a cuatro requisitos vigentes."
+      }
+    ],
+    "pt-br": [
+      {
+        "kind": "sequence",
+        "title": "Ciclo de retroalimentação recursiva",
+        "afterHeading": "01 / A IA se torna uma ferramenta para desenvolver IA",
+        "items": [
+          {
+            "label": "Modelo N",
+            "detail": "Apoio à pesquisa e aos experimentos"
+          },
+          {
+            "label": "P&D",
+            "detail": "Melhorias verificadas e treinamento"
+          },
+          {
+            "label": "Modelo N+1",
+            "detail": "Pode elevar a produtividade de pesquisas posteriores"
+          },
+          {
+            "label": "Retroalimentação",
+            "detail": "Repetição sujeita a gargalos"
+          }
+        ],
+        "caption": "Mecanismo conceitual, não uma curva de aceleração medida."
+      },
+      {
+        "kind": "comparison",
+        "title": "Três propostas distintas de espera",
+        "afterHeading": "04 / 14, 60 e 90 dias",
+        "items": [
+          {
+            "label": "14 dias",
+            "detail": "Experimento voluntário da Anthropic após treinamento"
+          },
+          {
+            "label": "60–90 dias",
+            "detail": "Intervalo inicial proposto por Amodei"
+          },
+          {
+            "label": "90 dias",
+            "detail": "Patel: acesso público prévio"
+          },
+          {
+            "label": "Não especificado",
+            "detail": "Texto apresentado do SB 27"
+          }
+        ],
+        "caption": "Os números se referem a propostas e pontos de partida distintos, não a quatro exigências em vigor."
+      }
+    ],
+    "ja": [
+      {
+        "kind": "sequence",
+        "title": "再帰的フィードバックループ",
+        "afterHeading": "01 / AIがAI開発の道具になる",
+        "items": [
+          {
+            "label": "モデルN",
+            "detail": "研究・実験の支援"
+          },
+          {
+            "label": "研究開発",
+            "detail": "検証済みの改善と学習"
+          },
+          {
+            "label": "モデルN+1",
+            "detail": "後続の研究の生産性を高める可能性"
+          },
+          {
+            "label": "フィードバック",
+            "detail": "制約の範囲内で反復"
+          }
+        ],
+        "caption": "概念的な仕組みであり、実測した加速曲線ではない。"
+      },
+      {
+        "kind": "comparison",
+        "title": "異なる三つの待機期間の提案",
+        "afterHeading": "04 / 14日、60日、90日",
+        "items": [
+          {
+            "label": "14日",
+            "detail": "Anthropicの学習後の自主実験"
+          },
+          {
+            "label": "60〜90日",
+            "detail": "アモデイが提案する初期の範囲"
+          },
+          {
+            "label": "90日",
+            "detail": "パテル：事前の一般公開"
+          },
+          {
+            "label": "未指定",
+            "detail": "SB 27の提出時本文"
+          }
+        ],
+        "caption": "数値は異なる提案と起算点を示しており、施行済みの四つの義務ではない。"
+      }
+    ],
+    "hi": [
+      {
+        "kind": "sequence",
+        "title": "पुनरावर्ती प्रतिपुष्टि चक्र",
+        "afterHeading": "01 / AI विकास के लिए AI एक उपकरण बन रहा है",
+        "items": [
+          {
+            "label": "मॉडल N",
+            "detail": "अनुसंधान और प्रयोग में सहायता"
+          },
+          {
+            "label": "R&D",
+            "detail": "सत्यापित सुधार और प्रशिक्षण"
+          },
+          {
+            "label": "मॉडल N+1",
+            "detail": "आगे के अनुसंधान की उत्पादकता बढ़ा सकता है"
+          },
+          {
+            "label": "प्रतिपुष्टि",
+            "detail": "सीमाओं के अधीन पुनरावृत्ति"
+          }
+        ],
+        "caption": "यह वैचारिक तंत्र है, मापी गई त्वरण वक्र नहीं।"
+      },
+      {
+        "kind": "comparison",
+        "title": "प्रतीक्षा अवधि के तीन अलग प्रस्ताव",
+        "afterHeading": "04 / 14, 60 और 90 दिन",
+        "items": [
+          {
+            "label": "14 दिन",
+            "detail": "प्रशिक्षण के बाद Anthropic का स्वैच्छिक प्रयोग"
+          },
+          {
+            "label": "60–90 दिन",
+            "detail": "अमोदेई की प्रस्तावित शुरुआती अवधि"
+          },
+          {
+            "label": "90 दिन",
+            "detail": "पटेल: पूर्व सार्वजनिक पहुँच"
+          },
+          {
+            "label": "निर्दिष्ट नहीं",
+            "detail": "SB 27 का प्रस्तुत पाठ"
+          }
+        ],
+        "caption": "ये संख्याएँ अलग प्रस्तावों और आरंभ बिंदुओं की हैं, लागू चार आवश्यकताओं की नहीं।"
+      }
+    ],
+    "id": [
+      {
+        "kind": "sequence",
+        "title": "Lingkar umpan balik rekursif",
+        "afterHeading": "01 / AI menjadi alat pengembangan AI",
+        "items": [
+          {
+            "label": "Model N",
+            "detail": "Bantuan penelitian dan eksperimen"
+          },
+          {
+            "label": "Litbang",
+            "detail": "Peningkatan terverifikasi dan pelatihan"
+          },
+          {
+            "label": "Model N+1",
+            "detail": "Dapat meningkatkan produktivitas penelitian berikutnya"
+          },
+          {
+            "label": "Umpan balik",
+            "detail": "Pengulangan dengan mempertimbangkan kendala"
+          }
+        ],
+        "caption": "Mekanisme konseptual, bukan kurva percepatan terukur."
+      },
+      {
+        "kind": "comparison",
+        "title": "Tiga usulan masa tunggu yang berbeda",
+        "afterHeading": "04 / 14, 60, dan 90 hari",
+        "items": [
+          {
+            "label": "14 hari",
+            "detail": "Eksperimen sukarela Anthropic setelah pelatihan"
+          },
+          {
+            "label": "60–90 hari",
+            "detail": "Rentang awal usulan Amodei"
+          },
+          {
+            "label": "90 hari",
+            "detail": "Patel: akses publik sebelumnya"
+          },
+          {
+            "label": "Belum ditentukan",
+            "detail": "Naskah SB 27 yang diajukan"
+          }
+        ],
+        "caption": "Angka tersebut merujuk pada usulan dan titik awal yang berbeda, bukan empat ketentuan yang sudah berlaku."
+      }
+    ]
+  },
+  "translations": {
+    "en": {
+      "title": "California proposes limits on the pace of AI development: AB 1 and SB 27",
+      "cardTitle": "Who controls the pace of AI development?",
+      "summary": "Two bills on independent oversight, compute allocation and recursive self-improvement.",
+      "deck": "How lawmakers are trying to make observable a process in which artificial intelligence helps create more powerful artificial intelligence.",
+      "description": "California's ASSURE Act (AB 1) and Keeping Human Control of AI Act (SB 27): compute caps, independent oversight, RSI and Anthropic's proposals.",
+      "seoTitle": "California AI regulation: ASSURE Act AB 1 and SB 27 (2026)",
+      "section": "REGULATION / 001",
+      "tags": [
+        "AI regulation",
+        "California",
+        "RSI",
+        "AI safety"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "On 7 December 2026, California introduced AB 1 (the ASSURE Act) and SB 27 (the Keeping Human Control of AI Act). They propose changes to the rules governing the most powerful models, from verifying safeguards to limiting compute and the period in which a model may help develop its successor. As of 10 December, both remain bills.",
+          "links": [
+            {
+              "label": "California Department of Justice — legislative package, 7 Dec 2026",
+              "url": "https://oag.ca.gov/node/633977"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "01 / AI becomes a tool for developing AI"
+        },
+        {
+          "type": "p",
+          "text": "Model development includes writing code, designing experiments, analysing results and training. Some of these operations can be delegated to AI. If a stronger model accelerates the creation of the next model, which in turn accelerates research, a positive feedback loop emerges. Recursive self-improvement (RSI) can occur across successive models even if none autonomously modifies its own weights."
+        },
+        {
+          "type": "p",
+          "text": "AI already participates in research work, but automation alone does not establish an uncontrolled loop. Compute, experiments, data quality and human ability to verify results constrain the pace. The magnitude of future acceleration remains unknown."
+        },
+        {
+          "type": "h2",
+          "text": "02 / AB 1: independent verification"
+        },
+        {
+          "type": "p",
+          "text": "Rebecca Bauer-Kahan's proposal expands the existing SB 53 regime, which already requires developers to publish and follow their own safety frameworks and report specified incidents. AB 1 adds requirements to assess and mitigate catastrophic risk before model use or release that could affect third parties, and to maintain continuous human oversight.",
+          "links": [
+            {
+              "label": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Large developers would have to provide state-assigned independent evaluators with necessary access to models, staff, infrastructure and information. The bill includes containment plans, stronger whistleblower protection and emergency-order powers for CalOES. Much sensitive reporting would remain confidential. The proposal shortens critical incident reporting to 24 hours, or one hour where lives are in imminent danger."
+        },
+        {
+          "type": "h2",
+          "text": "03 / SB 27: limiting the pace"
+        },
+        {
+          "type": "p",
+          "text": "Josh Becker proposes monthly reports on the most capable model, including unreleased versions, employee estimates of their own productivity and compute allocated to customers, safety, research and other activities. The very-large-developer category counts more than $1 billion in spending over the preceding 12 months on activities contributing to frontier-model development, including evaluation, security, compensation and compute.",
+          "links": [
+            {
+              "label": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Section 22757.22 sets out two restrictions: a maximum share of compute for specified research and a period after a model's weights were last changed during which it cannot be used to improve successor capabilities. Both numerical values are blank. Training, evaluation, customer service and safety work are allowed within the stated exceptions; using resulting information to materially improve architectures or training processes is restricted."
+        },
+        {
+          "type": "p",
+          "text": "The introduced draft proposes restrictions starting 1 April 2027, initial monthly reports in May and CalOES reviews of limits from July. These are proposed dates, not obligations already in force. A separate provision specifies 1 October 2028 for independent verification of reports. Dates and parameters may change."
+        },
+        {
+          "type": "h2",
+          "text": "04 / 14, 60 and 90 days"
+        },
+        {
+          "type": "p",
+          "text": "Dario Amodei proposes discussing an initial 60–90-day waiting period before new models are applied to research that improves the capabilities of the next generation. Anthropic announced a voluntary experiment with 14 days after training, allowing suitably assessed safety work. This is a company announcement, not independent evidence of compliance.",
+          "links": [
+            {
+              "label": "Dario Amodei — We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On 2 December, Dwarkesh Patel proposed tying a 90-day interval to public use: before a model helps build its successor, outside users should have access for the specified period. He allows restrictions on dangerous capabilities and access to frontier AI research. Public access is not equivalent to open weights. This is Patel's proposal, not the text of SB 27.",
+          "links": [
+            {
+              "label": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+              "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / The gap between the lab and society"
+        },
+        {
+          "type": "p",
+          "text": "If the research returns from an internal model outweigh the commercial returns from releasing it, a company may have an incentive to retain it internally. Society could then judge AI capabilities from products that lag the research frontier. This is a scenario, not a proven universal gap."
+        },
+        {
+          "type": "p",
+          "text": "Public access also carries trade-offs: proliferation of dangerous capabilities, intellectual property leakage and difficulty verifying equivalence between internal and external variants. Compute limits depend on transparent accounting and distinctions between safety and capability research; international competition complicates a common regime. Independent evaluation, controlled external access and aggregate reporting provide different kinds of observability and cannot substitute for one another."
+        },
+        {
+          "type": "h2",
+          "text": "06 / What to track next"
+        },
+        {
+          "type": "p",
+          "text": "AB 1 and SB 27 are part of a wider legislative package. Jerry McNerney also introduced SB 11 on a temporary moratorium on certain forms of RSI and SB 13 on stronger independent oversight. The next observable events are amendments, concrete numerical limits, timelines, exceptions, votes and actual compliance with voluntary commitments.",
+          "links": [
+            {
+              "label": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+              "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In this new LEIMAN LAB rubric, we will examine the technical design of AI alongside the institutions that oversee it. For each document we will record jurisdiction, version, legal status, mechanism and scope. Claims that 2027 will bring dramatic acceleration or that this is the final opportunity for regulation remain forecasts."
+        }
+      ],
+      "sources": [
+        {
+          "title": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+        },
+        {
+          "title": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+        },
+        {
+          "title": "California Department of Justice — legislative package, 7 Dec 2026",
+          "url": "https://oag.ca.gov/node/633977"
+        },
+        {
+          "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "title": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        },
+        {
+          "title": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+          "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+        }
+      ],
+      "sourceNote": "Verified 10 December 2026. Introduced texts dated 7 December are available through Digital Democracy; the official LegInfo portal did not load in this editorial session. Company statements and individual proposals are not law. AI-assisted English translation.",
+      "readingMinutes": 6,
+      "translationPublished": "2026-12-10",
+      "cover": "/assets/california-ai-regulation-2026-en.svg"
+    },
+    "es": {
+      "title": "California propone limitar el ritmo de desarrollo de la IA: AB 1 y SB 27",
+      "cardTitle": "¿Quién controla el ritmo de desarrollo de la IA?",
+      "summary": "Dos proyectos de ley sobre supervisión independiente, recursos de cómputo y automejora recursiva.",
+      "deck": "Cómo los legisladores intentan hacer observable el proceso en el que la inteligencia artificial ayuda a crear otra más potente.",
+      "description": "Regulación de la IA en California: ASSURE Act, SB 27, límites de cómputo, auditoría independiente y automejora recursiva.",
+      "seoTitle": "Regulación de la IA en California: AB 1 y SB 27 (2026)",
+      "section": "REGULATION / 001",
+      "tags": [
+        "Regulación de IA",
+        "California",
+        "RSI",
+        "Seguridad de IA"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "El 7 de diciembre de 2026, California presentó AB 1 (ASSURE Act) y SB 27 (Keeping Human Control of AI Act). Proponen modificar las reglas aplicables a los modelos más potentes: desde la verificación de las medidas de seguridad hasta los límites de cómputo y del periodo en que un modelo puede contribuir al desarrollo de su sucesor. Al 10 de diciembre, ambos siguen siendo proyectos de ley.",
+          "links": [
+            {
+              "label": "California Department of Justice — legislative package, 7 Dec 2026",
+              "url": "https://oag.ca.gov/node/633977"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "01 / La IA se convierte en una herramienta para desarrollar IA"
+        },
+        {
+          "type": "p",
+          "text": "Desarrollar modelos implica escribir código, diseñar experimentos, analizar resultados y entrenarlos. Algunas de estas operaciones pueden delegarse a la IA. Si un modelo más potente acelera la creación del siguiente, que a su vez acelera la investigación, surge un bucle de retroalimentación positiva. La automejora recursiva (RSI) puede producirse entre generaciones sucesivas, aunque ningún modelo modifique autónomamente sus propios pesos."
+        },
+        {
+          "type": "p",
+          "text": "La IA ya participa en tareas de investigación, pero la automatización por sí sola no demuestra la existencia de un ciclo descontrolado. Los recursos de cómputo, los experimentos, la calidad de los datos y la capacidad humana de verificar resultados limitan el ritmo. Se desconoce la magnitud de la aceleración futura."
+        },
+        {
+          "type": "h2",
+          "text": "02 / AB 1: verificación independiente"
+        },
+        {
+          "type": "p",
+          "text": "La propuesta de Rebecca Bauer-Kahan amplía el régimen vigente de SB 53, que ya exige publicar y aplicar los marcos de seguridad propios e informar de determinados incidentes. AB 1 añade requisitos para evaluar y mitigar el riesgo catastrófico antes de utilizar o lanzar un modelo que pueda afectar a terceros, y mantener una supervisión humana continua.",
+          "links": [
+            {
+              "label": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los grandes desarrolladores tendrían que proporcionar a evaluadores independientes designados por el estado el acceso necesario a modelos, personal, infraestructura e información. El proyecto contempla planes de contención, mayor protección para denunciantes y facultades de CalOES para emitir órdenes de emergencia. Buena parte de los informes sensibles seguiría siendo confidencial. La propuesta reduce a 24 horas el plazo de notificación de incidentes críticos, o a una hora si existe peligro inminente para la vida."
+        },
+        {
+          "type": "h2",
+          "text": "03 / SB 27: limitar el ritmo"
+        },
+        {
+          "type": "p",
+          "text": "Josh Becker propone informes mensuales sobre el modelo más capaz, incluidas versiones no publicadas, estimaciones de productividad de los empleados y cómputo asignado a clientes, seguridad, investigación y otras actividades. La categoría de desarrolladores muy grandes comprende a quienes hayan gastado más de 1.000 millones de dólares en los 12 meses anteriores en actividades que contribuyen al desarrollo de modelos de frontera, incluida la evaluación, seguridad, remuneración y capacidad de cómputo.",
+          "links": [
+            {
+              "label": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La sección 22757.22 establece dos restricciones: una proporción máxima de cómputo para determinadas investigaciones y un periodo posterior a la última modificación de los pesos durante el cual no se puede utilizar el modelo para mejorar las capacidades de sus sucesores. Ambos valores numéricos están en blanco. Se permiten el entrenamiento, la evaluación, la atención a clientes y el trabajo de seguridad dentro de las excepciones indicadas; se restringe el uso de la información resultante para mejorar sustancialmente arquitecturas o procesos de entrenamiento."
+        },
+        {
+          "type": "p",
+          "text": "El texto presentado propone iniciar las restricciones el 1 de abril de 2027, los primeros informes mensuales en mayo y la revisión de los límites por CalOES a partir de julio. Son fechas propuestas, no obligaciones vigentes. Otra disposición fija el 1 de octubre de 2028 para la verificación independiente de informes. Las fechas y los parámetros pueden cambiar."
+        },
+        {
+          "type": "h2",
+          "text": "04 / 14, 60 y 90 días"
+        },
+        {
+          "type": "p",
+          "text": "Dario Amodei propone debatir un periodo inicial de espera de 60–90 días antes de aplicar nuevos modelos a investigaciones destinadas a mejorar las capacidades de la siguiente generación. Anthropic anunció un experimento voluntario de 14 días después del entrenamiento, permitiendo el trabajo de seguridad debidamente evaluado. Es un anuncio empresarial, no una prueba independiente de cumplimiento.",
+          "links": [
+            {
+              "label": "Dario Amodei — We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El 2 de diciembre, Dwarkesh Patel propuso vincular un intervalo de 90 días al uso público: antes de que un modelo ayude a construir su sucesor, los usuarios externos deberían tener acceso durante ese periodo. Admite restricciones sobre capacidades peligrosas y acceso a la investigación de IA de frontera. El acceso público no equivale a pesos abiertos. Es la propuesta de Patel, no el texto de SB 27.",
+          "links": [
+            {
+              "label": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+              "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / La brecha entre el laboratorio y la sociedad"
+        },
+        {
+          "type": "p",
+          "text": "Si el rendimiento de un modelo interno en investigación supera el rendimiento comercial de lanzarlo, la empresa puede tener incentivos para mantenerlo dentro de la organización. La sociedad podría entonces juzgar las capacidades de la IA a partir de productos rezagados respecto a la frontera de investigación. Es un escenario, no una brecha universal demostrada."
+        },
+        {
+          "type": "p",
+          "text": "El acceso público también implica contrapartidas: difusión de capacidades peligrosas, filtración de propiedad intelectual y dificultad para verificar la equivalencia entre versiones internas y externas. Los límites de cómputo dependen de una contabilidad transparente y de distinguir la investigación de seguridad de la de capacidades; la competencia internacional complica un régimen común. La evaluación independiente, el acceso externo controlado y los informes agregados ofrecen distintas formas de observabilidad y no se sustituyen mutuamente."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Qué observar a continuación"
+        },
+        {
+          "type": "p",
+          "text": "AB 1 y SB 27 forman parte de un paquete legislativo más amplio. Jerry McNerney presentó también SB 11, sobre una moratoria temporal de determinadas formas de RSI, y SB 13, sobre el refuerzo de la supervisión independiente. Los siguientes acontecimientos observables son las enmiendas, los límites numéricos concretos, los plazos, las excepciones, las votaciones y el cumplimiento real de los compromisos voluntarios.",
+          "links": [
+            {
+              "label": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+              "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En esta nueva sección de LEIMAN LAB examinaremos el diseño técnico de la IA junto con las instituciones que la supervisan. Para cada documento registraremos jurisdicción, versión, estado jurídico, mecanismo y ámbito de aplicación. Las afirmaciones de que 2027 traerá una aceleración drástica o que esta es la última oportunidad de regulación siguen siendo pronósticos."
+        }
+      ],
+      "sources": [
+        {
+          "title": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+        },
+        {
+          "title": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+        },
+        {
+          "title": "California Department of Justice — legislative package, 7 Dec 2026",
+          "url": "https://oag.ca.gov/node/633977"
+        },
+        {
+          "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "title": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        },
+        {
+          "title": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+          "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+        }
+      ],
+      "sourceNote": "Verificado el 10 de diciembre de 2026. Los textos presentados el 7 de diciembre están disponibles en Digital Democracy; el portal oficial LegInfo no se cargó durante la consulta editorial. Las declaraciones empresariales y las propuestas individuales no constituyen leyes. Traducción completa asistida por IA, sin revisión de un hablante nativo.",
+      "readingMinutes": 6,
+      "translationPublished": "2026-12-10",
+      "cover": "/assets/california-ai-regulation-2026-en.svg"
+    },
+    "pt-br": {
+      "title": "Califórnia propõe limitar o ritmo de desenvolvimento da IA: AB 1 e SB 27",
+      "cardTitle": "Quem controla o ritmo de desenvolvimento da IA?",
+      "summary": "Dois projetos de lei sobre supervisão independente, capacidade computacional e autoaperfeiçoamento recursivo.",
+      "deck": "Como legisladores buscam tornar observável o processo em que a inteligência artificial ajuda a criar uma IA mais poderosa.",
+      "description": "Regulação da IA na Califórnia: ASSURE Act, SB 27, limites computacionais, auditoria independente e RSI.",
+      "seoTitle": "Regulação da IA na Califórnia: AB 1 e SB 27 (2026)",
+      "section": "REGULATION / 001",
+      "tags": [
+        "Regulação da IA",
+        "Califórnia",
+        "RSI",
+        "Segurança da IA"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Em 7 de dezembro de 2026, a Califórnia apresentou o AB 1 (ASSURE Act) e o SB 27 (Keeping Human Control of AI Act). Eles propõem mudanças nas regras dos modelos mais poderosos, da verificação das medidas de segurança aos limites de computação e do período em que um modelo pode ajudar a desenvolver seu sucessor. Em 10 de dezembro, ambos continuam sendo projetos de lei.",
+          "links": [
+            {
+              "label": "California Department of Justice — legislative package, 7 Dec 2026",
+              "url": "https://oag.ca.gov/node/633977"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "01 / A IA se torna uma ferramenta para desenvolver IA"
+        },
+        {
+          "type": "p",
+          "text": "O desenvolvimento de modelos envolve escrever código, planejar experimentos, analisar resultados e realizar treinamento. Parte dessas operações pode ser delegada à IA. Se um modelo mais potente acelera a criação do próximo, que por sua vez acelera a pesquisa, surge um ciclo de retroalimentação positiva. O autoaperfeiçoamento recursivo (RSI) pode ocorrer entre gerações sucessivas mesmo que nenhum modelo modifique autonomamente seus próprios pesos."
+        },
+        {
+          "type": "p",
+          "text": "A IA já participa de atividades de pesquisa, mas a automação por si só não comprova um ciclo fora de controle. Recursos computacionais, experimentos, qualidade dos dados e capacidade humana de verificar resultados limitam o ritmo. A magnitude da aceleração futura é desconhecida."
+        },
+        {
+          "type": "h2",
+          "text": "02 / AB 1: verificação independente"
+        },
+        {
+          "type": "p",
+          "text": "A proposta de Rebecca Bauer-Kahan amplia o regime vigente do SB 53, que já exige a publicação e aplicação de estruturas próprias de segurança e a comunicação de determinados incidentes. O AB 1 acrescenta requisitos para avaliar e mitigar riscos catastróficos antes do uso ou lançamento de um modelo que possa afetar terceiros, além de manter supervisão humana contínua.",
+          "links": [
+            {
+              "label": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Grandes desenvolvedores teriam de oferecer a avaliadores independentes designados pelo estado o acesso necessário a modelos, equipes, infraestrutura e informações. O projeto prevê planos de contenção, maior proteção a denunciantes e poderes para o CalOES emitir ordens emergenciais. Grande parte dos relatórios sensíveis permaneceria confidencial. O prazo de notificação de incidentes críticos seria reduzido para 24 horas, ou uma hora quando houver risco iminente à vida."
+        },
+        {
+          "type": "h2",
+          "text": "03 / SB 27: limitar o ritmo"
+        },
+        {
+          "type": "p",
+          "text": "Josh Becker propõe relatórios mensais sobre o modelo mais capaz, inclusive versões não lançadas, estimativas de produtividade dos funcionários e recursos computacionais destinados a clientes, segurança, pesquisa e outras atividades. A categoria de desenvolvedores de grande porte abrange gastos superiores a US$ 1 bilhão nos 12 meses anteriores em atividades que contribuem para o desenvolvimento de modelos de fronteira, incluindo avaliação, segurança, remuneração e computação.",
+          "links": [
+            {
+              "label": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A seção 22757.22 estabelece duas restrições: uma proporção máxima de computação para pesquisas específicas e um período após a última alteração dos pesos em que o modelo não pode ser usado para melhorar as capacidades de seus sucessores. Os dois valores numéricos estão em branco. Treinamento, avaliação, atendimento a clientes e atividades de segurança são permitidos dentro das exceções indicadas; é restrito o uso das informações resultantes para melhorar substancialmente arquiteturas ou processos de treinamento."
+        },
+        {
+          "type": "p",
+          "text": "O texto apresentado propõe restrições a partir de 1º de abril de 2027, primeiros relatórios mensais em maio e revisões dos limites pelo CalOES a partir de julho. São datas propostas, não obrigações em vigor. Outra disposição prevê 1º de outubro de 2028 para a verificação independente dos relatórios. Datas e parâmetros podem mudar."
+        },
+        {
+          "type": "h2",
+          "text": "04 / 14, 60 e 90 dias"
+        },
+        {
+          "type": "p",
+          "text": "Dario Amodei propõe discutir um período inicial de espera de 60–90 dias antes de aplicar novos modelos a pesquisas que ampliem as capacidades da próxima geração. A Anthropic anunciou um experimento voluntário de 14 dias após o treinamento, permitindo atividades de segurança devidamente avaliadas. Trata-se de um anúncio da empresa, não de evidência independente de cumprimento.",
+          "links": [
+            {
+              "label": "Dario Amodei — We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Em 2 de dezembro, Dwarkesh Patel propôs vincular um intervalo de 90 dias ao uso público: antes de um modelo ajudar a construir seu sucessor, usuários externos deveriam ter acesso a ele durante esse período. Ele admite restrições a capacidades perigosas e ao acesso à pesquisa de IA de fronteira. Acesso público não equivale a pesos abertos. É a proposta de Patel, não o texto do SB 27.",
+          "links": [
+            {
+              "label": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+              "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / A distância entre laboratório e sociedade"
+        },
+        {
+          "type": "p",
+          "text": "Se o retorno de pesquisa de um modelo interno superar o retorno comercial de lançá-lo, a empresa poderá ter incentivo para mantê-lo internamente. A sociedade passaria a avaliar as capacidades da IA com base em produtos defasados em relação à fronteira da pesquisa. É um cenário, não uma distância universal comprovada."
+        },
+        {
+          "type": "p",
+          "text": "O acesso público também traz contrapartidas: disseminação de capacidades perigosas, vazamento de propriedade intelectual e dificuldade de verificar equivalência entre versões internas e externas. Limites computacionais dependem de contabilização transparente e de distinguir pesquisa de segurança de pesquisa de capacidades; a competição internacional dificulta um regime comum. Avaliação independente, acesso externo controlado e relatórios agregados oferecem diferentes formas de observabilidade e não substituem uns aos outros."
+        },
+        {
+          "type": "h2",
+          "text": "06 / O que acompanhar agora"
+        },
+        {
+          "type": "p",
+          "text": "AB 1 e SB 27 fazem parte de um pacote legislativo mais amplo. Jerry McNerney também apresentou o SB 11, sobre uma moratória temporária de certas formas de RSI, e o SB 13, sobre reforço da supervisão independente. Os próximos eventos observáveis são emendas, limites numéricos concretos, cronogramas, exceções, votações e cumprimento efetivo dos compromissos voluntários.",
+          "links": [
+            {
+              "label": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+              "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nesta nova seção do LEIMAN LAB, examinaremos o desenho técnico da IA juntamente com as instituições que a supervisionam. Para cada documento, registraremos jurisdição, versão, situação jurídica, mecanismo e âmbito de aplicação. As afirmações de que 2027 trará uma aceleração dramática ou de que esta é a última oportunidade de regulação continuam sendo previsões."
+        }
+      ],
+      "sources": [
+        {
+          "title": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+        },
+        {
+          "title": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+        },
+        {
+          "title": "California Department of Justice — legislative package, 7 Dec 2026",
+          "url": "https://oag.ca.gov/node/633977"
+        },
+        {
+          "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "title": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        },
+        {
+          "title": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+          "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+        }
+      ],
+      "sourceNote": "Verificado em 10 de dezembro de 2026. Os textos apresentados em 7 de dezembro estão disponíveis no Digital Democracy; o portal oficial LegInfo não carregou durante a consulta editorial. Declarações de empresas e propostas individuais não são leis. Tradução integral assistida por IA, sem revisão por falante nativo.",
+      "readingMinutes": 6,
+      "translationPublished": "2026-12-10",
+      "cover": "/assets/california-ai-regulation-2026-en.svg"
+    },
+    "ja": {
+      "title": "カリフォルニア州、AI開発の速度制限を提案：AB 1とSB 27",
+      "cardTitle": "AI開発の速度を誰が管理するのか",
+      "summary": "独立監督、計算資源、再帰的自己改善に関する二つの法案。",
+      "deck": "AIがより強力なAIの開発を支援する過程を、立法者はどのように外部から把握できるようにしようとしているのか。",
+      "description": "カリフォルニア州のAI規制：ASSURE Act、SB 27、計算資源の制限、独立監査、再帰的自己改善。",
+      "seoTitle": "カリフォルニア州のAI規制：AB 1とSB 27（2026年）",
+      "section": "REGULATION / 001",
+      "tags": [
+        "AI規制",
+        "カリフォルニア",
+        "RSI",
+        "AI安全性"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "2026年12月7日、カリフォルニア州でAB 1（ASSURE Act）とSB 27（Keeping Human Control of AI Act）が提出された。最先端モデルを対象に、安全対策の検証から計算資源の制限、後継モデルの開発に利用できる時期まで、規則の変更を提案している。12月10日時点では、いずれも法案の段階にある。",
+          "links": [
+            {
+              "label": "California Department of Justice — legislative package, 7 Dec 2026",
+              "url": "https://oag.ca.gov/node/633977"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "01 / AIがAI開発の道具になる"
+        },
+        {
+          "type": "p",
+          "text": "モデル開発には、コードの作成、実験設計、結果の分析、学習が含まれる。これらの一部はAIに委ねられる。より強力なモデルが次のモデルの開発を加速し、そのモデルがさらに研究を加速するなら、正のフィードバックループが生じる。各モデルが自らの重みを自律的に変更しなくても、世代をまたいだ再帰的自己改善（RSI）は起こり得る。"
+        },
+        {
+          "type": "p",
+          "text": "AIはすでに研究に関与しているが、自動化だけでは制御不能なループの存在は証明されない。計算資源、実験、データ品質、人間による結果の検証能力が開発速度を制約する。将来の加速の大きさは不明である。"
+        },
+        {
+          "type": "h2",
+          "text": "02 / AB 1：独立した検証"
+        },
+        {
+          "type": "p",
+          "text": "レベッカ・バウアー＝カハンの提案は、開発者に独自の安全性の枠組みの公表・遵守と特定の事故の報告を求める既存のSB 53を拡張する。AB 1は、第三者に影響を与え得るモデルの使用・公開前に破局的リスクを評価・軽減し、継続的な人間の監督を維持する要件を追加する。",
+          "links": [
+            {
+              "label": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "大規模開発者は、州が指定する独立評価者に、モデル、人員、インフラ、情報への必要なアクセスを提供することになる。法案にはリスク封じ込め計画、内部告発者の保護強化、CalOESの緊急命令権限が盛り込まれている。機密性の高い報告の多くは非公開のままとなる。重大な安全事故の報告期限は24時間、生命に差し迫った危険がある場合は1時間に短縮する提案である。"
+        },
+        {
+          "type": "h2",
+          "text": "03 / SB 27：開発速度の制限"
+        },
+        {
+          "type": "p",
+          "text": "ジョシュ・ベッカーは、未公開版も含めた最も高性能なモデル、従業員による生産性の自己評価、顧客向けサービス、安全性、研究、その他の活動への計算資源配分について月次報告を提案している。超大規模開発者の区分は、過去12か月間に最先端モデル開発に寄与する活動へ10億米ドルを超えて支出した事業者を対象とし、評価、セキュリティ、報酬、計算資源の費用も含む。",
+          "links": [
+            {
+              "label": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "第22757.22条には二つの制限がある。特定の研究に使用する計算資源の最大割合と、モデルの重みが最後に変更されてから後継モデルの能力向上に利用できない期間である。どちらの数値も空欄である。学習、評価、顧客向けサービス、安全性の作業は明示された例外の範囲で認められるが、そこで得た情報を利用してアーキテクチャや学習工程を大幅に改善することは制限される。"
+        },
+        {
+          "type": "p",
+          "text": "提出時の案では、2027年4月1日に制限を開始し、5月に最初の月次報告、7月以降にCalOESによる制限の見直しを行う。これらは提案上の日程であり、施行済みの義務ではない。報告の独立検証については別の規定が2028年10月1日を示している。日程と数値は変更され得る。"
+        },
+        {
+          "type": "h2",
+          "text": "04 / 14日、60日、90日"
+        },
+        {
+          "type": "p",
+          "text": "ダリオ・アモデイは、新しいモデルを次世代の能力向上につながる研究に利用する前に、当初60〜90日間の待機期間を設けることを議論するよう提案した。Anthropicは学習後14日間の自主的な実験を発表し、適切に評価された安全性研究は認めるとしている。これは企業発表であり、遵守を独立に確認した証拠ではない。",
+          "links": [
+            {
+              "label": "Dario Amodei — We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "12月2日、ドワーケシュ・パテルは90日間の待機を一般公開と結びつける案を示した。後継モデルの開発に使う前に、外部利用者がその期間アクセスできるようにするという。危険な能力や最先端AI研究へのアクセス制限は認める。一般公開はモデルの重みの公開と同義ではない。これはパテルの提案であり、SB 27の本文ではない。",
+          "links": [
+            {
+              "label": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+              "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / 研究所と社会の隔たり"
+        },
+        {
+          "type": "p",
+          "text": "内部モデルを研究に使う収益性が公開による商業的収益性を上回れば、企業には社内にとどめる動機が生まれ得る。社会は研究の最前線から遅れた製品を通じてAIの能力を判断することになるかもしれない。これは一つのシナリオであって、普遍的な隔たりが証明されたわけではない。"
+        },
+        {
+          "type": "p",
+          "text": "一般公開には、危険な能力の拡散、知的財産の流出、内部版と外部版の同等性の確認の難しさという問題もある。計算資源の制限には透明な計測と、安全性研究と能力向上研究の区別が必要であり、国際競争は共通の制度を難しくする。独立評価、管理された外部アクセス、集計報告はそれぞれ異なる可視性を提供し、互いに代替できない。"
+        },
+        {
+          "type": "h2",
+          "text": "06 / 今後追跡すべきこと"
+        },
+        {
+          "type": "p",
+          "text": "AB 1とSB 27はより広範な立法の一部である。ジェリー・マクナーニーも、一定のRSIを一時停止するSB 11と独立監督を強化するSB 13を提出した。次に観察できるのは修正案、具体的な数値制限、日程、例外、採決、自主的約束の実際の遵守である。",
+          "links": [
+            {
+              "label": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+              "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "LEIMAN LABの新しい連載では、AIの技術的設計とそれを監督する制度を併せて検討する。各文書について管轄、版、法的地位、仕組み、適用範囲を記録する。2027年に急激な加速が起こる、あるいは今が規制の最後の機会であるという主張は、依然として予測である。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+        },
+        {
+          "title": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+        },
+        {
+          "title": "California Department of Justice — legislative package, 7 Dec 2026",
+          "url": "https://oag.ca.gov/node/633977"
+        },
+        {
+          "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "title": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        },
+        {
+          "title": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+          "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+        }
+      ],
+      "sourceNote": "2026年12月10日確認。12月7日提出の法案本文はDigital Democracyで閲覧可能。編集時に公式LegInfoポータルは表示できなかった。企業の発表や個人の提案は法令ではない。AI支援による全文翻訳で、母語話者による校閲は未実施。",
+      "readingMinutes": 6,
+      "translationPublished": "2026-12-10",
+      "cover": "/assets/california-ai-regulation-2026-en.svg"
+    },
+    "hi": {
+      "title": "कैलिफ़ोर्निया ने AI विकास की गति सीमित करने का प्रस्ताव रखा: AB 1 और SB 27",
+      "cardTitle": "AI विकास की गति किसके नियंत्रण में है?",
+      "summary": "स्वतंत्र निगरानी, कंप्यूटिंग संसाधनों और पुनरावर्ती आत्म-सुधार पर दो विधेयक।",
+      "deck": "कानून निर्माता उस प्रक्रिया को कैसे देखने योग्य बनाना चाहते हैं जिसमें AI अधिक शक्तिशाली AI विकसित करने में मदद करता है।",
+      "description": "कैलिफ़ोर्निया में AI विनियमन: ASSURE Act, SB 27, कंप्यूटिंग सीमाएँ, स्वतंत्र समीक्षा और RSI।",
+      "seoTitle": "कैलिफ़ोर्निया AI विनियमन: AB 1 और SB 27 (2026)",
+      "section": "REGULATION / 001",
+      "tags": [
+        "AI विनियमन",
+        "कैलिफ़ोर्निया",
+        "RSI",
+        "AI सुरक्षा"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "7 दिसंबर 2026 को कैलिफ़ोर्निया में AB 1 (ASSURE Act) और SB 27 (Keeping Human Control of AI Act) पेश किए गए। इनमें सबसे शक्तिशाली मॉडलों के लिए नियम बदलने का प्रस्ताव है: सुरक्षा उपायों के सत्यापन से लेकर कंप्यूटिंग संसाधनों की सीमा और उस अवधि तक, जिसमें कोई मॉडल अपना अगला संस्करण विकसित करने में सहायता कर सकता है। 10 दिसंबर तक दोनों विधेयक ही हैं।",
+          "links": [
+            {
+              "label": "California Department of Justice — legislative package, 7 Dec 2026",
+              "url": "https://oag.ca.gov/node/633977"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "01 / AI विकास के लिए AI एक उपकरण बन रहा है"
+        },
+        {
+          "type": "p",
+          "text": "मॉडल विकास में कोड लिखना, प्रयोग तैयार करना, परिणामों का विश्लेषण और प्रशिक्षण शामिल हैं। इनमें से कुछ काम AI को सौंपे जा सकते हैं। यदि अधिक शक्तिशाली मॉडल अगले मॉडल का निर्माण तेज करता है और वह आगे अनुसंधान को गति देता है, तो सकारात्मक प्रतिपुष्टि का चक्र बनता है। पुनरावर्ती आत्म-सुधार (RSI) लगातार आने वाले मॉडलों के माध्यम से हो सकता है, भले ही कोई मॉडल अपने वेट्स स्वयं न बदले।"
+        },
+        {
+          "type": "p",
+          "text": "AI पहले से अनुसंधान में शामिल है, लेकिन स्वचालन मात्र से अनियंत्रित चक्र का अस्तित्व सिद्ध नहीं होता। कंप्यूटिंग संसाधन, प्रयोग, डेटा की गुणवत्ता और परिणामों की मानव जाँच की क्षमता विकास की गति को सीमित करते हैं। भविष्य में तेजी कितनी होगी, यह अज्ञात है।"
+        },
+        {
+          "type": "h2",
+          "text": "02 / AB 1: स्वतंत्र सत्यापन"
+        },
+        {
+          "type": "p",
+          "text": "रेबेका बाउर-काहन का प्रस्ताव मौजूदा SB 53 व्यवस्था का विस्तार करता है, जिसमें पहले से अपने सुरक्षा ढाँचे प्रकाशित करने, उनका पालन करने और निर्दिष्ट घटनाओं की सूचना देने की आवश्यकता है। AB 1 ऐसे मॉडल के उपयोग या जारी करने से पहले विनाशकारी जोखिम का आकलन और उसे कम करने तथा निरंतर मानव निगरानी बनाए रखने की शर्तें जोड़ता है, जिसका असर तीसरे पक्ष पर हो सकता है।",
+          "links": [
+            {
+              "label": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "बड़े डेवलपर्स को राज्य द्वारा नियुक्त स्वतंत्र मूल्यांकनकर्ताओं को मॉडल, कर्मचारियों, बुनियादी ढाँचे और जानकारी तक आवश्यक पहुँच देनी होगी। विधेयक में जोखिम को रोकने की योजनाएँ, अनियमितताओं की सूचना देने वालों की बेहतर सुरक्षा और CalOES को आपात आदेश जारी करने की शक्तियाँ शामिल हैं। संवेदनशील रिपोर्टों का बड़ा हिस्सा गोपनीय रहेगा। गंभीर सुरक्षा घटना की सूचना देने की समय-सीमा 24 घंटे, और जीवन को तत्काल खतरा होने पर एक घंटा करने का प्रस्ताव है।"
+        },
+        {
+          "type": "h2",
+          "text": "03 / SB 27: गति पर सीमा"
+        },
+        {
+          "type": "p",
+          "text": "जोश बेकर सबसे सक्षम मॉडल, अप्रकाशित संस्करणों सहित, कर्मचारियों के उत्पादकता अनुमानों और ग्राहकों, सुरक्षा, अनुसंधान तथा अन्य कार्यों के लिए आवंटित कंप्यूटिंग संसाधनों पर मासिक रिपोर्ट का प्रस्ताव रखते हैं। अत्यंत बड़े डेवलपर्स की श्रेणी में वे आते हैं जिन्होंने पिछले 12 महीनों में अग्रणी मॉडल विकास में योगदान देने वाली गतिविधियों पर 1 अरब अमेरिकी डॉलर से अधिक खर्च किया हो, जिसमें मूल्यांकन, सुरक्षा, पारिश्रमिक और कंप्यूटिंग शामिल हैं।",
+          "links": [
+            {
+              "label": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "धारा 22757.22 में दो प्रतिबंध हैं: निर्धारित अनुसंधान के लिए कंप्यूटिंग संसाधनों का अधिकतम अनुपात और मॉडल के वेट्स में अंतिम बदलाव के बाद की वह अवधि, जिसमें उसे अगले मॉडलों की क्षमता सुधारने में इस्तेमाल नहीं किया जा सकता। दोनों संख्यात्मक मान खाली हैं। निर्दिष्ट अपवादों के तहत प्रशिक्षण, मूल्यांकन, ग्राहक सेवा और सुरक्षा कार्य की अनुमति है; उनसे प्राप्त जानकारी का उपयोग आर्किटेक्चर या प्रशिक्षण प्रक्रियाओं में महत्वपूर्ण सुधार के लिए करना प्रतिबंधित है।"
+        },
+        {
+          "type": "p",
+          "text": "प्रस्तुत मसौदे में 1 अप्रैल 2027 से प्रतिबंध, मई में पहली मासिक रिपोर्ट और जुलाई से CalOES द्वारा सीमाओं की समीक्षा प्रस्तावित है। ये प्रस्तावित तारीखें हैं, लागू दायित्व नहीं। एक अलग प्रावधान रिपोर्टों के स्वतंत्र सत्यापन के लिए 1 अक्टूबर 2028 निर्धारित करता है। तारीखें और मान बदल सकते हैं।"
+        },
+        {
+          "type": "h2",
+          "text": "04 / 14, 60 और 90 दिन"
+        },
+        {
+          "type": "p",
+          "text": "डारियो अमोदेई का प्रस्ताव है कि नए मॉडलों को अगली पीढ़ी की क्षमताएँ बढ़ाने वाले अनुसंधान में लगाने से पहले शुरुआती 60–90 दिन की प्रतीक्षा अवधि पर चर्चा हो। Anthropic ने प्रशिक्षण के बाद 14 दिन का स्वैच्छिक प्रयोग घोषित किया है, जिसमें उचित मूल्यांकन के बाद सुरक्षा संबंधी काम की अनुमति है। यह कंपनी की घोषणा है, अनुपालन का स्वतंत्र प्रमाण नहीं।",
+          "links": [
+            {
+              "label": "Dario Amodei — We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "2 दिसंबर को द्वारकेश पटेल ने 90 दिन की अवधि को सार्वजनिक उपयोग से जोड़ने का प्रस्ताव दिया: कोई मॉडल अपना उत्तराधिकारी बनाने में मदद करे, उससे पहले बाहरी उपयोगकर्ताओं को निर्धारित अवधि तक पहुँच मिलनी चाहिए। वे खतरनाक क्षमताओं और अग्रणी AI अनुसंधान तक पहुँच पर प्रतिबंध की अनुमति देते हैं। सार्वजनिक पहुँच का अर्थ खुले मॉडल वेट्स नहीं है। यह पटेल का प्रस्ताव है, SB 27 का पाठ नहीं।",
+          "links": [
+            {
+              "label": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+              "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / प्रयोगशाला और समाज के बीच अंतर"
+        },
+        {
+          "type": "p",
+          "text": "यदि किसी आंतरिक मॉडल से मिलने वाला अनुसंधान लाभ उसे जारी करने के व्यावसायिक लाभ से अधिक हो, तो कंपनी को उसे भीतर रखने का प्रोत्साहन मिल सकता है। तब समाज AI की क्षमता का आकलन ऐसे उत्पादों से कर सकता है जो अनुसंधान की अग्रिम सीमा से पीछे हैं। यह एक संभावित परिदृश्य है, सिद्ध सार्वभौमिक अंतर नहीं।"
+        },
+        {
+          "type": "p",
+          "text": "सार्वजनिक पहुँच के भी जोखिम हैं: खतरनाक क्षमताओं का प्रसार, बौद्धिक संपदा का रिसाव और आंतरिक तथा बाहरी संस्करणों की समानता सत्यापित करने में कठिनाई। कंप्यूटिंग सीमाएँ पारदर्शी गणना और सुरक्षा व क्षमता अनुसंधान के बीच अंतर पर निर्भर हैं; अंतरराष्ट्रीय प्रतिस्पर्धा साझा व्यवस्था को कठिन बनाती है। स्वतंत्र मूल्यांकन, नियंत्रित बाहरी पहुँच और समेकित रिपोर्टिंग अलग प्रकार की दृश्यता प्रदान करते हैं और एक-दूसरे की जगह नहीं ले सकते।"
+        },
+        {
+          "type": "h2",
+          "text": "06 / आगे किन बातों पर नज़र रखें"
+        },
+        {
+          "type": "p",
+          "text": "AB 1 और SB 27 एक व्यापक विधायी पैकेज का हिस्सा हैं। जेरी मैकनर्नी ने भी RSI के कुछ रूपों पर अस्थायी रोक के लिए SB 11 और स्वतंत्र निगरानी को मजबूत करने के लिए SB 13 पेश किए। आगे देखने योग्य घटनाएँ संशोधन, निश्चित संख्यात्मक सीमाएँ, समय-सीमाएँ, अपवाद, मतदान और स्वैच्छिक प्रतिबद्धताओं का वास्तविक अनुपालन हैं।",
+          "links": [
+            {
+              "label": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+              "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "LEIMAN LAB के इस नए खंड में हम AI के तकनीकी स्वरूप और उसकी निगरानी करने वाली संस्थाओं को साथ में समझेंगे। हर दस्तावेज़ के लिए क्षेत्राधिकार, संस्करण, कानूनी स्थिति, तंत्र और लागू होने का दायरा दर्ज करेंगे। यह दावा कि 2027 में नाटकीय तेजी आएगी या यह विनियमन का अंतिम अवसर है, अभी पूर्वानुमान ही है।"
+        }
+      ],
+      "sources": [
+        {
+          "title": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+        },
+        {
+          "title": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+        },
+        {
+          "title": "California Department of Justice — legislative package, 7 Dec 2026",
+          "url": "https://oag.ca.gov/node/633977"
+        },
+        {
+          "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "title": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        },
+        {
+          "title": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+          "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+        }
+      ],
+      "sourceNote": "10 दिसंबर 2026 को सत्यापित। 7 दिसंबर को पेश पाठ Digital Democracy पर उपलब्ध हैं; संपादकीय जाँच में आधिकारिक LegInfo पोर्टल नहीं खुला। कंपनियों के वक्तव्य और व्यक्तिगत प्रस्ताव कानून नहीं हैं। AI की सहायता से पूर्ण अनुवाद; मूल भाषा के वक्ता द्वारा समीक्षा नहीं हुई है।",
+      "readingMinutes": 6,
+      "translationPublished": "2026-12-10",
+      "cover": "/assets/california-ai-regulation-2026-en.svg"
+    },
+    "id": {
+      "title": "California mengusulkan pembatasan laju pengembangan AI: AB 1 dan SB 27",
+      "cardTitle": "Siapa yang mengendalikan laju pengembangan AI?",
+      "summary": "Dua rancangan undang-undang tentang pengawasan independen, sumber daya komputasi, dan peningkatan diri rekursif.",
+      "deck": "Bagaimana pembuat undang-undang berusaha membuat proses AI yang membantu menciptakan AI lebih kuat dapat diamati.",
+      "description": "Regulasi AI California: ASSURE Act, SB 27, batas komputasi, audit independen, dan RSI.",
+      "seoTitle": "Regulasi AI di California: AB 1 dan SB 27 (2026)",
+      "section": "REGULATION / 001",
+      "tags": [
+        "Regulasi AI",
+        "California",
+        "RSI",
+        "Keamanan AI"
+      ],
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Pada 7 Desember 2026, California mengajukan AB 1 (ASSURE Act) dan SB 27 (Keeping Human Control of AI Act). Keduanya mengusulkan perubahan aturan bagi model paling kuat, mulai dari verifikasi langkah pengamanan hingga pembatasan sumber daya komputasi dan periode ketika model boleh membantu mengembangkan penerusnya. Per 10 Desember, keduanya masih berupa rancangan undang-undang.",
+          "links": [
+            {
+              "label": "California Department of Justice — legislative package, 7 Dec 2026",
+              "url": "https://oag.ca.gov/node/633977"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "01 / AI menjadi alat pengembangan AI"
+        },
+        {
+          "type": "p",
+          "text": "Pengembangan model mencakup penulisan kode, perancangan eksperimen, analisis hasil, dan pelatihan. Sebagian operasi ini dapat didelegasikan kepada AI. Jika model yang lebih kuat mempercepat pembuatan model berikutnya, yang kemudian kembali mempercepat penelitian, muncul lingkar umpan balik positif. Peningkatan diri rekursif (RSI) dapat terjadi antargenerasi model meskipun tidak ada satu pun yang secara mandiri mengubah bobotnya sendiri."
+        },
+        {
+          "type": "p",
+          "text": "AI sudah terlibat dalam kegiatan penelitian, tetapi otomatisasi saja tidak membuktikan adanya siklus tak terkendali. Sumber daya komputasi, eksperimen, kualitas data, dan kemampuan manusia memverifikasi hasil membatasi lajunya. Besarnya percepatan mendatang belum diketahui."
+        },
+        {
+          "type": "h2",
+          "text": "02 / AB 1: verifikasi independen"
+        },
+        {
+          "type": "p",
+          "text": "Usulan Rebecca Bauer-Kahan memperluas aturan SB 53 yang berlaku, yang sudah mewajibkan pengembang memublikasikan dan mematuhi kerangka keselamatan masing-masing serta melaporkan insiden tertentu. AB 1 menambahkan persyaratan untuk menilai dan mengurangi risiko katastrofik sebelum penggunaan atau peluncuran model yang dapat memengaruhi pihak ketiga, serta menjaga pengawasan manusia secara berkelanjutan.",
+          "links": [
+            {
+              "label": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pengembang besar harus memberikan akses yang diperlukan kepada evaluator independen yang ditunjuk negara bagian, meliputi model, staf, infrastruktur, dan informasi. Rancangan ini memuat rencana pembatasan dampak risiko, perlindungan pelapor pelanggaran yang lebih kuat, serta kewenangan CalOES menerbitkan perintah darurat. Sebagian besar laporan sensitif tetap bersifat rahasia. Usulan memperpendek tenggat pelaporan insiden kritis menjadi 24 jam, atau satu jam jika nyawa terancam secara langsung."
+        },
+        {
+          "type": "h2",
+          "text": "03 / SB 27: membatasi laju"
+        },
+        {
+          "type": "p",
+          "text": "Josh Becker mengusulkan laporan bulanan tentang model paling canggih, termasuk versi yang belum dirilis, perkiraan produktivitas karyawan, dan komputasi yang dialokasikan untuk pelanggan, keselamatan, penelitian, serta kegiatan lain. Kategori pengembang sangat besar mencakup pengeluaran lebih dari US$1 miliar selama 12 bulan sebelumnya untuk kegiatan yang berkontribusi pada pengembangan model terdepan, termasuk evaluasi, keamanan, remunerasi, dan komputasi.",
+          "links": [
+            {
+              "label": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pasal 22757.22 menetapkan dua pembatasan: proporsi maksimum komputasi untuk penelitian tertentu dan periode setelah bobot model terakhir diubah ketika model tidak boleh digunakan untuk meningkatkan kemampuan model penerus. Kedua nilai numerik masih kosong. Pelatihan, evaluasi, layanan pelanggan, dan pekerjaan keselamatan diperbolehkan sesuai pengecualian yang tercantum; penggunaan informasi yang dihasilkan untuk meningkatkan arsitektur atau proses pelatihan secara substansial dibatasi."
+        },
+        {
+          "type": "p",
+          "text": "Naskah yang diajukan mengusulkan pembatasan mulai 1 April 2027, laporan bulanan pertama pada Mei, dan peninjauan batas oleh CalOES mulai Juli. Ini tanggal yang diusulkan, bukan kewajiban yang sudah berlaku. Ketentuan lain menetapkan 1 Oktober 2028 untuk verifikasi laporan secara independen. Tanggal dan parameter dapat berubah."
+        },
+        {
+          "type": "h2",
+          "text": "04 / 14, 60, dan 90 hari"
+        },
+        {
+          "type": "p",
+          "text": "Dario Amodei mengusulkan pembahasan masa tunggu awal 60–90 hari sebelum model baru digunakan dalam penelitian yang meningkatkan kemampuan generasi berikutnya. Anthropic mengumumkan eksperimen sukarela 14 hari setelah pelatihan, dengan pengecualian untuk pekerjaan keselamatan yang dinilai secara layak. Ini pengumuman perusahaan, bukan bukti independen kepatuhan.",
+          "links": [
+            {
+              "label": "Dario Amodei — We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pada 2 Desember, Dwarkesh Patel mengusulkan agar periode 90 hari dikaitkan dengan penggunaan publik: sebelum sebuah model membantu membangun penerusnya, pengguna eksternal harus memiliki akses selama periode tersebut. Ia mengizinkan pembatasan kemampuan berbahaya dan akses terhadap penelitian AI terdepan. Akses publik tidak sama dengan bobot terbuka. Ini usulan Patel, bukan isi SB 27.",
+          "links": [
+            {
+              "label": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+              "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "05 / Kesenjangan antara laboratorium dan masyarakat"
+        },
+        {
+          "type": "p",
+          "text": "Jika hasil penelitian dari model internal lebih besar daripada keuntungan komersial dari merilisnya, perusahaan dapat terdorong untuk menyimpan model tersebut secara internal. Masyarakat kemudian mungkin menilai kemampuan AI berdasarkan produk yang tertinggal dari garis depan penelitian. Ini suatu skenario, bukan kesenjangan universal yang telah terbukti."
+        },
+        {
+          "type": "p",
+          "text": "Akses publik juga memiliki konsekuensi: penyebaran kemampuan berbahaya, kebocoran kekayaan intelektual, dan kesulitan memverifikasi kesetaraan versi internal dan eksternal. Batas komputasi bergantung pada pencatatan transparan serta pembedaan penelitian keselamatan dan kemampuan; persaingan internasional mempersulit rezim bersama. Evaluasi independen, akses eksternal terkendali, dan pelaporan agregat memberikan jenis keteramatan berbeda dan tidak dapat saling menggantikan."
+        },
+        {
+          "type": "h2",
+          "text": "06 / Hal yang perlu dipantau selanjutnya"
+        },
+        {
+          "type": "p",
+          "text": "AB 1 dan SB 27 adalah bagian dari paket legislasi yang lebih luas. Jerry McNerney juga mengajukan SB 11 mengenai moratorium sementara terhadap bentuk RSI tertentu dan SB 13 mengenai penguatan pengawasan independen. Peristiwa berikutnya yang dapat diamati meliputi amendemen, batas numerik konkret, jadwal, pengecualian, pemungutan suara, dan kepatuhan nyata terhadap komitmen sukarela.",
+          "links": [
+            {
+              "label": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+              "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dalam rubrik baru LEIMAN LAB ini, kami akan menelaah desain teknis AI bersama lembaga yang mengawasinya. Untuk setiap dokumen, kami akan mencatat yurisdiksi, versi, status hukum, mekanisme, dan cakupan. Klaim bahwa 2027 akan membawa percepatan dramatis atau bahwa ini adalah kesempatan terakhir untuk melakukan regulasi masih merupakan prediksi."
+        }
+      ],
+      "sources": [
+        {
+          "title": "California AB 1 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400594"
+        },
+        {
+          "title": "California SB 27 — introduced text, 7 Dec 2026 (Digital Democracy)",
+          "url": "https://calmatters.digitaldemocracy.org/bills/b-400672"
+        },
+        {
+          "title": "California Department of Justice — legislative package, 7 Dec 2026",
+          "url": "https://oag.ca.gov/node/633977"
+        },
+        {
+          "title": "Dario Amodei — We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "title": "Dwarkesh Patel — Anthropic & OpenAI should release their secret internal models, 2 Dec 2026",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+        },
+        {
+          "title": "Senator Jerry McNerney — SB 11 and SB 13, 7 Dec 2026",
+          "url": "https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development"
+        }
+      ],
+      "sourceNote": "Diverifikasi pada 10 Desember 2026. Naskah yang diajukan 7 Desember tersedia di Digital Democracy; portal resmi LegInfo tidak dapat dimuat saat pemeriksaan editorial. Pernyataan perusahaan dan usulan individu bukan hukum. Terjemahan lengkap berbantuan AI, belum ditinjau penutur asli.",
+      "readingMinutes": 6,
+      "translationPublished": "2026-12-10",
+      "cover": "/assets/california-ai-regulation-2026-en.svg"
+    }
+  }
+}

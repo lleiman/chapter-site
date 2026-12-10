@@ -39,5 +39,12 @@
     "description": "Генеративная музыка, музыкальные системы, саундтреки, звук и авторские методы работы с ИИ.",
     "titleEn": "GENERATIVE AUDIO · Music direction",
     "descriptionEn": "Generative music, musical systems, film scores, sound design and original methods for working with AI."
+  },
+  {
+    "slug": "regulation",
+    "title": "REGULATION · Регулирование ИИ",
+    "description": "Законы, законопроекты, независимый аудит и управление рисками ИИ. Версии документов, механизмы и последствия.",
+    "titleEn": "REGULATION · AI governance",
+    "descriptionEn": "AI laws, bills, independent evaluation and risk governance. Document versions, mechanisms and consequences."
   }
 ]
