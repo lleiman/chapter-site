@@ -52,11 +52,25 @@ export function livePage(lang) {
         <legend>${en ? 'Broadcast source' : 'Источник эфира'}</legend>
         <div class="live-sources">
           <label><input type="radio" name="live-source" value="audio" checked> ${en ? 'Computer audio' : 'Звук компьютера'}</label>
+          <label><input type="radio" name="live-source" value="daw"> ${en ? 'DAW / audio interface' : 'DAW / Ableton / аудиовход'}</label>
           <label><input type="radio" name="live-source" value="camera"> ${en ? 'Camera' : 'Камера'}</label>
           <label><input type="radio" name="live-source" value="screen"> ${en ? 'Screen' : 'Экран'}</label>
         </div>
       </fieldset>
       <p id="live-source-help" class="live-message"></p>
+      <div id="live-daw-row" hidden>
+        <label for="live-daw-device">${en ? 'Stereo input' : 'Стереовход'}</label>
+        <div class="live-actions">
+          <select id="live-daw-device"><option value="">${en ? 'Select an input' : 'Выбери аудиовход'}</option></select>
+          <button id="live-daw-scan" type="button" class="live-button">${en ? 'Find audio inputs' : 'Найти аудиовходы'}</button>
+        </div>
+      </div>
+      <div id="live-level-row" hidden>
+        <label for="live-level">${en ? 'Input level' : 'Уровень входа'}</label>
+        <meter id="live-level" min="-60" max="0" low="-45" high="-3" optimum="-12" value="-60"></meter>
+        <span id="live-level-text">−60 dBFS</span>
+        <p id="live-relay-info" class="live-message" role="status"></p>
+      </div>
       <label id="live-screen-sound-row" hidden><input type="checkbox" id="live-screen-sound"> ${en ? 'Share screen audio' : 'Передавать звук экрана'}</label>
       <div class="live-actions">
         <button id="live-start" type="button" class="live-button live-primary">${en ? 'Go live publicly' : 'Начать публичный эфир'}</button>
@@ -68,5 +82,5 @@ export function livePage(lang) {
   </details>
   <noscript><p>${en ? 'Enable JavaScript to watch the broadcast.' : 'Чтобы смотреть эфир, включите JavaScript.'}</p></noscript>
 </main>
-<script type="module" src="/assets/live-room.js?v=2"></script>` };
+<script type="module" src="/assets/live-room.js?v=3"></script>` };
 }
