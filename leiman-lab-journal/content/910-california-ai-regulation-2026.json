@@ -1498,5 +1498,175 @@
       "translationPublished": "2026-12-10",
       "cover": "/assets/editorial/regulation-001-id.webp"
     }
+  },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "2 декабря Дваркеш Патель предложил привязать 90-дневный интервал ",
+        "kind": "source-summary",
+        "name": "Дваркеш Патель",
+        "context": "Автор Dwarkesh Podcast · позиция в пересказе",
+        "source": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "sourceLabel": "Оригинальное эссе",
+        "portrait": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg",
+          "credit": "TechCrunch",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "label": "Фото"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+          "thumbnail": "https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg",
+          "title": "Mr. Amodei, tear down this wall",
+          "label": "Смотреть на YouTube"
+        }
+      }
+    ],
+    "en": [
+      {
+        "anchor": "On 2 December, Dwarkesh Patel proposed tying a 90-day interval to",
+        "kind": "source-summary",
+        "name": "Dwarkesh Patel",
+        "context": "Host of Dwarkesh Podcast · paraphrased position",
+        "source": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "sourceLabel": "Original essay",
+        "portrait": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg",
+          "credit": "TechCrunch",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "label": "Photo"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+          "thumbnail": "https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg",
+          "title": "Mr. Amodei, tear down this wall",
+          "label": "Watch on YouTube"
+        }
+      }
+    ],
+    "es": [
+      {
+        "anchor": "El 2 de diciembre, Dwarkesh Patel propuso vincular un intervalo d",
+        "kind": "source-summary",
+        "name": "Dwarkesh Patel",
+        "context": "Presentador de Dwarkesh Podcast · postura resumida",
+        "source": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "sourceLabel": "Original essay",
+        "portrait": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg",
+          "credit": "TechCrunch",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "label": "Foto"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+          "thumbnail": "https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg",
+          "title": "Mr. Amodei, tear down this wall",
+          "label": "Ver en YouTube"
+        }
+      }
+    ],
+    "pt-br": [
+      {
+        "anchor": "Em 2 de dezembro, Dwarkesh Patel propôs vincular um intervalo de ",
+        "kind": "source-summary",
+        "name": "Dwarkesh Patel",
+        "context": "Apresentador do Dwarkesh Podcast · posição resumida",
+        "source": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "sourceLabel": "Original essay",
+        "portrait": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg",
+          "credit": "TechCrunch",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "label": "Foto"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+          "thumbnail": "https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg",
+          "title": "Mr. Amodei, tear down this wall",
+          "label": "Assistir no YouTube"
+        }
+      }
+    ],
+    "ja": [
+      {
+        "anchor": "12月2日、ドワーケシュ・パテルは90日間の待機を一般公開と結びつける案を示した。後継モデルの開発に使う前に、外部利用者がその期間",
+        "kind": "source-summary",
+        "name": "ドワーケシュ・パテル",
+        "context": "Dwarkesh Podcast の司会者・主張の要約",
+        "source": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "sourceLabel": "Original essay",
+        "portrait": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg",
+          "credit": "TechCrunch",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "label": "写真"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+          "thumbnail": "https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg",
+          "title": "Mr. Amodei, tear down this wall",
+          "label": "YouTubeで見る"
+        }
+      }
+    ],
+    "hi": [
+      {
+        "anchor": "2 दिसंबर को द्वारकेश पटेल ने 90 दिन की अवधि को सार्वजनिक उपयोग से",
+        "kind": "source-summary",
+        "name": "द्वारकेश पटेल",
+        "context": "Dwarkesh Podcast के होस्ट · विचार का सार",
+        "source": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "sourceLabel": "Original essay",
+        "portrait": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg",
+          "credit": "TechCrunch",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "label": "फ़ोटो"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+          "thumbnail": "https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg",
+          "title": "Mr. Amodei, tear down this wall",
+          "label": "YouTube पर देखें"
+        }
+      }
+    ],
+    "id": [
+      {
+        "anchor": "Pada 2 Desember, Dwarkesh Patel mengusulkan agar periode 90 hari ",
+        "kind": "source-summary",
+        "name": "Dwarkesh Patel",
+        "context": "Pembawa acara Dwarkesh Podcast · ringkasan pandangan",
+        "source": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "sourceLabel": "Original essay",
+        "portrait": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg",
+          "credit": "TechCrunch",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "label": "Foto"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+          "thumbnail": "https://i.ytimg.com/vi/f-D4266zN_U/maxresdefault.jpg",
+          "title": "Mr. Amodei, tear down this wall",
+          "label": "Tonton di YouTube"
+        }
+      }
+    ]
   }
 }
