@@ -21,6 +21,7 @@ let noteKey = '';
 let starting = false;
 let closed = false;
 let syncTimer;
+let preferredRoute='direct';
 
 function message(place, text = '') {
   const target = el(place + '-message');
@@ -77,6 +78,9 @@ function renderNotes(room) {
 
 function render() {
   const watching = Boolean(viewer?.playing);
+  const audioLive=Boolean(onAir.id && onAir.mode==='audio');
+  el('stage').classList.toggle('is-audio',audioLive);
+  el('artwork').hidden=!audioLive;
   el('status').classList.toggle('is-live', Boolean(onAir.id));
   el('status').textContent = onAir.id
     ? say('В эфире · ', 'Live · ') + modeName[onAir.mode]
@@ -91,8 +95,15 @@ function render() {
   el('watch').textContent = viewer?.relay ? say('Отключиться', 'Disconnect') : say('Подключиться', 'Join broadcast');
   stage.video.hidden = !(host || watching) || onAir.mode === 'audio';
   stage.audio.hidden = viewer?.relay ? viewer.route !== 'media' : !(host || watching) || onAir.mode !== 'audio' || Boolean(host);
-  el('listener').hidden = !viewer?.relay;
+  el('listener').hidden = !audioLive || Boolean(host);
   if (viewer?.relay) renderListener(viewer);
+  else {
+    el('listener-level').value=-60;
+    el('listener-db').textContent='−60 dBFS';
+    el('listener-packets').textContent='';
+    el('listener-status').textContent=say('Выбери режим и нажми «Включить звук».','Choose a mode and press Enable sound.');
+    renderPlayerMode(preferredRoute);
+  }
   if (host && onAir.mode === 'audio') {
     el('empty').hidden = false;
     el('wait').textContent = host.daw ? say('DAW · звук передаётся через сервер', 'DAW · audio relayed via server') : say('Звук компьютера идёт в эфир.', 'Computer audio is live.');
@@ -120,8 +131,21 @@ function renderListener(session) {
   el('listener-db').textContent=db.toFixed(1)+' dBFS';
   el('listener-packets').textContent=(session.sampleRate ? session.sampleRate/1000+' kHz · stereo · ' : '')+say('получено пакетов: ','packets received: ')+(session.received||0);
   el('listener-status').textContent=(session.route === 'media' ? say('Медиаплеер','Media player') : say('Web Audio','Web Audio'))+' · '+(!active ? say('нажми «Включить звук»','press Enable sound') : !fresh ? say('ожидание аудиоданных','waiting for audio') : db<=-60 ? say('поступает тишина','incoming silence') : say('сигнал получен, плеер включён','signal received, player enabled'));
-  el('listener-route').textContent=session.route==='media' ? say('Перейти на Web Audio','Use Web Audio') : say('Перейти на медиаплеер','Use media player');
+  renderPlayerMode(session.route);
 }
+function renderPlayerMode(route) {
+  el('player-media').setAttribute('aria-pressed',String(route==='media'));
+  el('player-direct').setAttribute('aria-pressed',String(route==='direct'));
+}
+function choosePlayerMode(route) {
+  preferredRoute=route;
+  if(viewer?.relay) {
+    if(viewer.route!==route) setListenerRoute(viewer,route);
+    else enableListenerSound(viewer);
+  } else render();
+}
+el('player-media').addEventListener('click',()=>choosePlayerMode('media'));
+el('player-direct').addEventListener('click',()=>choosePlayerMode('direct'));
 function playbackAudioSession() {
   try { if (navigator.audioSession) navigator.audioSession.type='playback'; } catch {}
 }
@@ -154,8 +178,7 @@ function setListenerRoute(session, route) {
   render();
   enableListenerSound(session);
 }
-el('listener-resume').addEventListener('click',()=>{if(viewer?.relay) enableListenerSound(viewer);});
-el('listener-route').addEventListener('click',()=>{if(viewer?.relay) setListenerRoute(viewer,viewer.route==='media'?'direct':'media');});
+el('listener-resume').addEventListener('click',()=>{if(viewer?.relay) enableListenerSound(viewer);else if(onAir.id && onAir.mode==='audio' && !host) joinViewer();});
 for(const event of ['playing','pause','volumechange','error']) stage.audio.addEventListener(event,()=>{if(viewer?.relay) renderListener(viewer);});
 
 function applyState(room) {
@@ -307,8 +330,7 @@ async function syncViewer(session) {
   }
 }
 
-el('watch').addEventListener('click', () => {
-  if (viewer?.relay) { leave(); render(); return; }
+function joinViewer() {
   if (!onAir.id || viewer || host) return;
   const relay = onAir.mode === 'audio';
   if ((!relay && !globalThis.RTCPeerConnection) || (relay && !globalThis.AudioContext) || !crypto.randomUUID) {
@@ -327,7 +349,7 @@ el('watch').addEventListener('click', () => {
       session.mediaDestination=session.audioContext.createMediaStreamDestination();
       session.incomingDb=-60;
       session.audioContext.addEventListener('statechange',()=>{if(viewer===session) renderListener(session);});
-      setListenerRoute(session,'media');
+      setListenerRoute(session,preferredRoute);
     } catch(error) {
       playbackFailed(session,say('Не удалось создать аудиоплеер. Открой страницу в Safari или Chrome.','Could not create the audio player. Open this page in Safari or Chrome.'));
       return;
@@ -335,6 +357,10 @@ el('watch').addEventListener('click', () => {
   }
   render();
   reschedule(0);
+}
+el('watch').addEventListener('click',()=>{
+  if(viewer?.relay){leave();render();return;}
+  joinViewer();
 });
 
 function updateSourceHelp() {

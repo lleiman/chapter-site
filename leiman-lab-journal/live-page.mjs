@@ -16,7 +16,11 @@ export function livePage(lang) {
   </header>
   <div class="live-grid">
     <section class="live-stage" aria-label="${en ? 'Broadcast player' : 'Плеер эфира'}">
-      <div class="live-video">
+      <div class="live-video" id="live-stage">
+        <figure id="live-artwork" class="live-artwork" hidden>
+          <img src="/og/live-room.png?v=2" width="1200" height="630" alt="LEIMAN LAB LIVE — Open Laboratory, GHOST ORCHESTRA" />
+          <span class="live-artwork-onair"><i aria-hidden="true"></i> ON AIR</span>
+        </figure>
         <video id="live-video" playsinline controls hidden aria-label="${en ? 'Live stream' : 'Прямой эфир'}"></video>
         <div class="live-empty" id="live-empty">
           <p id="live-wait">${en ? 'There’s no broadcast right now.' : 'Сейчас эфира нет.'}</p>
@@ -27,13 +31,17 @@ export function livePage(lang) {
       <div id="live-listener" class="live-notes" style="margin-top:12px" hidden>
         <h2>${en ? 'Audio playback' : 'Воспроизведение звука'}</h2>
         <p id="live-listener-status" role="status"></p>
+        <fieldset class="live-player-modes">
+          <legend>${en ? 'Playback mode' : 'Режим плеера'}</legend>
+          <button id="live-player-direct" type="button" class="live-button" aria-pressed="true">Web Audio</button>
+          <button id="live-player-media" type="button" class="live-button" aria-pressed="false">${en ? 'Media player' : 'Медиаплеер'}</button>
+        </fieldset>
         <p style="margin-top:12px"><label for="live-listener-level">${en ? 'Incoming signal' : 'Входящий сигнал'}</label>
           <meter id="live-listener-level" min="-60" max="0" low="-45" high="-3" optimum="-12" value="-60" style="width:100%"></meter>
           <span id="live-listener-db">−60 dBFS</span></p>
         <p id="live-listener-packets" class="live-message"></p>
         <div class="live-actions">
           <button id="live-listener-resume" type="button" class="live-button live-primary">${en ? 'Enable sound' : 'Включить звук'}</button>
-          <button id="live-listener-route" type="button" class="live-button">${en ? 'Switch playback mode' : 'Сменить режим плеера'}</button>
         </div>
         <p class="live-message">${en ? 'If the meter moves but you hear nothing, turn up media volume or switch playback mode. Keep this page open.' : 'Если индикатор движется, но звука нет, прибавь громкость мультимедиа или смени режим плеера. Не закрывай эту страницу.'}</p>
       </div>
@@ -95,5 +103,5 @@ export function livePage(lang) {
   </details>
   <noscript><p>${en ? 'Enable JavaScript to watch the broadcast.' : 'Чтобы смотреть эфир, включите JavaScript.'}</p></noscript>
 </main>
-<script type="module" src="/assets/live-room.js?v=4"></script>` };
+<script type="module" src="/assets/live-room.js?v=5"></script>` };
 }
