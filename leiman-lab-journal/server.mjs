@@ -685,6 +685,21 @@ function editorialReply(body, {name, context, source, sourceLabel, author=false}
   </figure>`;
 }
 
+// Additive editorial illustrations: keep persisted article prose and comment anchors intact.
+const interactiveFigures = {
+  'mao-pump-paradox': {
+    ru: {afterHeading:'01 / Из чего складывается памп', title:'Временный объём и устойчивые изменения', download:'Скачать HTML'},
+    en: {afterHeading:'01 / What produces the pump?', title:'Temporary volume and lasting change', download:'Download HTML'},
+    route:'/research/mao-pump-explorer', file:'mao-pump-explorer.html'
+  }
+};
+function editorialInteractive(a, lang, heading) {
+  const entry=interactiveFigures[a.slug];
+  const locale=entry?.[lang];
+  if(!locale || locale.afterHeading!==heading) return '';
+  const online=entry.route+'?lang='+lang;
+  return '<figure class="editorial-figure" data-figure-kind="interactive"><div class="editorial-figure-title">'+escaped(locale.title)+'</div><iframe title="'+escaped(locale.title)+'" src="'+escaped(online)+'" loading="lazy" sandbox="allow-scripts" style="width:100%;height:650px;border:0;display:block" referrerpolicy="same-origin"></iframe><figcaption><a href="/files/'+escaped(entry.file)+'" download>'+escaped(locale.download)+' ↓</a> · <a href="'+escaped(online)+'" target="_blank" rel="noopener">'+(lang==='ru'?'Открыть отдельно':'Open separately')+' ↗</a></figcaption></figure>';
+}
 function renderArticleBody(a, lang) {
   const figures=a.editorialFigures?.[lang]||[];
   const byHeading=new Map();
@@ -695,7 +710,7 @@ function renderArticleBody(a, lang) {
   const flush=(key)=>{
     const section=byHeading.get(key)||[];
     byHeading.delete(key);
-    return section.map(editorialFigure).join('');
+    return section.map(editorialFigure).join('')+editorialInteractive(a,lang,key);
   };
   const replies=a.editorialReplies?.[lang]||[];
   const author=lang==='ru'?'Лев Лейман':'Lev Leiman';
@@ -1950,6 +1965,10 @@ const server = http.createServer((req,res)=>{
     const a = articleBySlug.get(match[1]);
     return write(res,200,a.slug === 'after-black-october' && a.theme === 'paper' ? paperResearchView(a,origin) : articleView(a,origin),
       'text/html; charset=utf-8', a.draft ? {'Cache-Control':'no-store'} : {});
+  }
+  if(pathname==='/research/mao-pump-explorer') {
+    try { return write(res,200,readFileSync(path.join(PUBLIC,'files','mao-pump-explorer.html'),'utf8'),'text/html; charset=utf-8',{'Cache-Control':'public,max-age=300','X-Robots-Tag':'noindex'}); }
+    catch { return write(res,404,'Figure unavailable','text/plain'); }
   }
   const fileMatch=pathname.match(/^\/files\/([a-z0-9][a-z0-9._-]*)$/);
   if(fileMatch){
