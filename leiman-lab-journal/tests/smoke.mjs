@@ -238,6 +238,14 @@ async function liveBroadcastTest() {
   const host = { 'X-Live-Host': key };
   assert.equal((await api('start', { mode: 'screen' }, credentials)).status, 409);
   assert.deepEqual(Object.keys(await state()).sort(), ['id', 'mode', 'notes', 'startedAt']);
+  const audio = { room, pcm: Buffer.from([1,0,2,0]).toString('base64') };
+  assert.equal((await api('audio', audio, credentials)).status, 401);
+  assert.equal((await api('audio', { ...audio, pcm: 'bad!' }, host)).status, 400);
+  assert.equal((await api('audio', audio, host)).status, 200);
+  const relayTicket = { 'X-Live-Viewer': randomUUID() };
+  assert.deepEqual((await (await api('listen', { room }, relayTicket)).json()).chunks, [{ seq: 1, pcm: audio.pcm }]);
+  assert.deepEqual((await (await api('listen', { room, after: 1 }, relayTicket)).json()).chunks, []);
+  assert.equal((await api('leave', { room }, relayTicket)).status, 200);
   const note = { room, text: '<b>Text only</b>' };
   assert.equal((await api('note', note, credentials)).status, 401);
   assert.equal((await api('note', note, host)).status, 200);
