@@ -683,12 +683,12 @@ function editorialReply(body, {name, context, source, sourceLabel, author=false,
     `<blockquote class="reply-text"${cite?` cite="${cite}"`:''}>${body}</blockquote>`;
   const isHttps=value=>typeof value==='string'&&/^https:\/\//i.test(value);
   const portraitOK=isHttps(portrait?.src)&&isHttps(portrait?.creditUrl)&&isHttps(portrait?.licenseUrl);
-  const avatar=portraitOK?`<span class="reply-avatar reply-avatar-photo" aria-hidden="true"><span>${escaped(initials||'❝')}</span><img src="${escaped(portrait.src)}" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"></span>`:`${avatar}`;
+  const avatar=portraitOK?`<span class="reply-avatar reply-avatar-photo" aria-hidden="true"><span>${escaped(initials||'❝')}</span><img src="${escaped(portrait.src)}" alt="" width="64" height="64" loading="lazy" referrerpolicy="no-referrer"></span>`:`<span class="reply-avatar" aria-hidden="true">${escaped(initials||'❝')}</span>`;
   const credit=portraitOK?`<small class="reply-photo-credit">${escaped(portrait.label||'Photo')}: <a href="${escaped(portrait.creditUrl)}" target="_blank" rel="noopener noreferrer">${escaped(portrait.credit)}</a> · <a href="${escaped(portrait.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escaped(portrait.license)}</a> · cropped</small>`:'';
   const media=isHttps(video?.url)&&isHttps(video?.thumbnail)?`<div class="reply-media"><a class="reply-video" href="${escaped(video.url)}" target="_blank" rel="noopener noreferrer"><span class="reply-video-image"><img src="${escaped(video.thumbnail)}" alt="" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer"><span class="reply-play" aria-hidden="true">▶</span></span><span class="reply-video-title">${escaped(video.title)}</span><span class="reply-video-label">${escaped(video.label||'Watch on YouTube')} ↗</span></a></div>`:'';
   return `<figure class="editorial-reply"${summary?' data-reply-kind="source-summary"':''}>
     <figcaption class="reply-person">
-      <span class="reply-avatar" aria-hidden="true">${escaped(initials||'❝')}</span>
+      ${avatar}
       <span class="reply-attribution">${speaker}${caption}${link}</span>
     </figcaption>${text}${media}${credit}
   </figure>`;
