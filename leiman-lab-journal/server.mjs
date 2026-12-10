@@ -1709,7 +1709,7 @@ const server = http.createServer((req,res)=>{
       return sendJson(res,err.code && err.code<500?err.code:500,{error:err.code && err.code<500?err.message:'Ошибка Commons'});
     });
   }
-  const liveAction = /^\/api\/live\/(state|login|start|host|offer|view|answer|leave|note|stop)$/.exec(apiPath)?.[1];
+  const liveAction = /^\/api\/live\/(state|login|start|host|offer|view|answer|leave|note|stop|audio|listen)$/.exec(apiPath)?.[1];
   if (liveAction) {
     const readOnly = liveAction === 'state';
     const method = readOnly ? 'GET' : 'POST';
