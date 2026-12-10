@@ -269,8 +269,11 @@ async function liveBroadcastTest() {
     const page=await html(route);
     assert.match(page,/id="live-listener-level"/);
     assert.match(page,/id="live-listener-resume"/);
-    assert.match(page,/id="live-listener-route"/);
-    assert.match(page,/live-room\.js\?v=4/);
+    assert.match(page,/id="live-player-direct"[^>]*aria-pressed="true"/);
+    assert.match(page,/id="live-player-media"/);
+    assert.match(page,/id="live-artwork"/);
+    assert.match(page,/\/og\/live-room\.png\?v=2/);
+    assert.match(page,/live-room\.js\?v=5/);
   }
   const dawStart = await api('start', {mode:'audio',sampleRate:48000},credentials);
   assert.equal(dawStart.status,200);
