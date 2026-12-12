@@ -91,3 +91,7 @@ Host input and uploads were verified via the live UI (-3.6 dBFS, 19,147 accepted
 
 ### 2026-12-11 — audio viewer recovery and artwork
 Audio playback regressed on desktop after defaulting to the media-element route. Restore direct Web Audio as default; expose both routes and Enable sound before connecting. Use the previously generated artwork in the audio-only stage with a reduced-motion-aware ON AIR indicator and as versioned 1200×630 OG PNG. Keep host capture and relay unchanged; verify desktop and phone audibility separately after fresh reload. Real-device playback remains to be confirmed.
+
+## Редакционный календарь · 2026-12-12
+
+/editorial-calendar — оболочка входа в редактор без данных о выпусках в HTML. Данные и действия в закрытом /api/admin/editorial-calendar. Первый экран — отложенные сообщения. Журнал, эфир, инструменты и SEO Radar сохраняют свои точки публикации и измерения. См. [EDITORIAL_CALENDAR.md](EDITORIAL_CALENDAR.md).

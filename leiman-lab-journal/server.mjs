@@ -6,6 +6,9 @@
  */
 import http from 'node:http';
 import {renderEditorialVisual} from './editorial-visuals.mjs';
+import { createEditorialCalendar, CalendarError } from './editorial-calendar.mjs';
+import { telegramTransport } from './editorial-telegram.mjs';
+import { distributionWindows } from './growth-intelligence.mjs';
 import { createLiveRoom } from './live.mjs';
 import { liveLink, livePage } from './live-page.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -111,7 +114,37 @@ const INTELLIGENCE_FILE = path.join(DATA_DIR,'seo-intelligence.json');
 const INTERNATIONAL_FILE = path.join(DATA_DIR,'seo-international.json');
 const INSPECTION_FILE = path.join(DATA_DIR,'seo-inspection-map.json');
 const SEO_JOURNAL_FILE = path.join(DATA_DIR,'seo-activity.json');
-const seoResearch = createSeoResearch(DATA_DIR,{origin:PUBLIC_ORIGIN});
+const seoResearch = createSeoResearch(DATA_DIR, {
+  origin: PUBLIC_ORIGIN,
+  editorialCampaigns: () => editorialCalendar.campaigns(),
+  editorialIds: () => editorialCalendar.placementIds()
+});
+const editorialTelegram = telegramTransport({
+  token: process.env.TELEGRAM_BOT_TOKEN,
+  channel: process.env.TELEGRAM_CHANNEL
+});
+const editorialSending = process.env.EDITORIAL_TELEGRAM_SEND === 'true' &&
+  process.env.EDITORIAL_TELEGRAM_LEGACY_QUEUE === 'retired' && Boolean(ADMIN_PASSWORD);
+const editorialCalendar = createEditorialCalendar(DATA_DIR, {
+  articles: () => articles,
+  localePath: article => localeKeys.filter(lang => hasLocale(article, lang)).map(locale => ({
+    locale, path: articlePath(article.slug, locale),
+    date: article.translations?.[locale]?.translationPublished || article.date
+  })),
+  canonical: target => {
+    if (!target.startsWith('/') || target.startsWith('//')) return null;
+    const article = target.match(/^\/(?:(en|es|pt-br|ja|hi|id)\/)?articles\/([a-z0-9-]+)$/);
+    if (article) {
+      const lang = article[1] || 'ru', record = articleBySlug.get(article[2]);
+      return record && !record.draft && hasLocale(record, lang) ? { lang, slug: record.slug } : null;
+    }
+    const row = seoInventory().find(row => row.url === PUBLIC_ORIGIN + target);
+    return row ? { lang: row.lang } : null;
+  },
+  legacy: seoResearch.baseCampaigns,
+  metrics: campaigns => distributionWindows(campaigns, engagement.conversions, Date.now()),
+  telegram: editorialTelegram, enabled: editorialSending
+});
 const SEO_TECH_FILE=path.join(DATA_DIR,'seo-technical-audit.json');
 // Historical events recovered from the Railway runtime logs. These are operational
 // observations, not reconstructed raw query data.
@@ -367,7 +400,7 @@ function articleContents(a,lang){
 
 function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
   // All editorial pages use the paper design. Product interfaces retain their own theme.
-  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live|support)"/.test(bodyData);
+  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live|support|editorial-calendar)"/.test(bodyData);
   const instrumentShell = /data-page="(?:ai-index|income-desk|predictions|seo-radar|ai-film-awards|opportunities|organism)"/.test(bodyData);
   const structured = schema ? `<script type="application/ld+json">${jsonSafe(schema)}</script>` : '';
   return `<!doctype html>
@@ -400,7 +433,7 @@ ${!noindex && type!=='article' && !bodyData.includes('data-page="support"') && (
 <div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · ${fundPlanApproved ? supportLink(lang)+' · ' : ''}<a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
 </div></footer>
 ${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
-${lang === 'ru' && !bodyData.includes('data-page="live"') ? editorLoader : ''}
+${lang === 'ru' && !/data-page="(?:live|editorial-calendar)"/.test(bodyData) ? editorLoader : ''}
 </body></html>`;
 }
 
@@ -1172,6 +1205,35 @@ function analyticsView(origin) {
 
 async function adminApi(req, res, pathname) {
   if (!passwordOk(req)) { await new Promise(r => setTimeout(r, 800)); return sendJson(res, 401, { error: 'Неверный пароль' }); }
+  if (pathname === '/api/admin/editorial-calendar' && req.method === 'GET') {
+    try {
+      const start = new URL(req.url, PUBLIC_ORIGIN).searchParams.get('start') || undefined;
+      return sendJson(res, 200, editorialCalendar.view(start));
+    } catch (error) {
+      if (!(error instanceof CalendarError)) throw error;
+      return sendJson(res, error.status, { error: error.message });
+    }
+  }
+  if (pathname === '/api/admin/editorial-calendar/telegram' && req.method === 'GET') {
+    try { return sendJson(res, 200, await editorialTelegram.access()); }
+    catch { return sendJson(res, 502, { error: 'Проверка доступа Telegram не удалась' }); }
+  }
+  if (pathname === '/api/admin/editorial-calendar' && req.method === 'POST') {
+    if (!String(req.headers['content-type'] || '').startsWith('application/json')) return sendJson(res, 415, { error: 'JSON required' });
+    if (!sameSiteAnalytics(req)) return sendJson(res, 403, { error: 'Cross-site write blocked' });
+    const input = await readBody(req, 48_000);
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return sendJson(res, 400, { error: 'Некорректный запрос' });
+    let permit = null;
+    if (input.action === 'schedule' && input.auto === true && editorialSending) {
+      try { permit = await editorialTelegram.access(); }
+      catch { return sendJson(res, 502, { error: 'Проверка доступа Telegram не удалась' }); }
+    }
+    try { return sendJson(res, 200, { record: editorialCalendar.mutate(input, permit) }); }
+    catch (error) {
+      if (!(error instanceof CalendarError)) throw error;
+      return sendJson(res, error.status, { error: error.message });
+    }
+  }
   if (pathname === '/api/admin/seo-radar/research' && req.method === 'GET') {
     const intelligence=buildIntelligence(readJson(INTELLIGENCE_FILE),seoInventory(),readJson(INSPECTION_FILE),seoAttribution());
     const campaigns=published().flatMap(a=>(engagement.stats(a.slug).utm||[]).map(r=>({slug:a.slug,tag:r.tag,views:r.views,reads:r.reads})));
@@ -1815,6 +1877,22 @@ const server = http.createServer((req,res)=>{
     const template=readFileSync(path.join(PUBLIC,'assets','seo-radar-'+lang+'.html'),'utf8').replace('<!--SEO_ACTIVITY_ROWS-->',seoActivityHtml(lang)).replace('<!--DISTRIBUTION_ATLAS-->',atlasHtml(lang));
     return write(res,200,page({lang,alternates:[{lang:'ru',href:origin+'/seo-radar'},{lang:'en',href:origin+'/en/seo-radar'}],content:template,title:en?'SEO & Distribution Radar — Leiman Lab':'SEO Radar: индексация, видимость и дистрибуция — Leiman Lab',description:en?'Open SEO research dashboard: technical checks, distribution metrics, search visibility and documented experiments.':'Открытый радар SEO: технический аудит, дистрибуция, поисковая видимость и измеримые эксперименты.',canonical:origin+prefix+'/seo-radar',cover:origin+socialCover(articleBySlug.get('seo-distribution-system')),extraStylesheet:'/assets/seo-radar.css',bodyData:' data-page="seo-radar"'}),'text/html; charset=utf-8',{'Cache-Control':'no-store'});
   }
+  if (pathname === '/editorial-calendar') {
+    const content = `<main class="container calendar-shell">
+      <header class="calendar-mast"><p class="eyebrow">LEIMAN LAB / РЕДАКЦИЯ</p><h1>Редакционный календарь</h1></header>
+      <div id="calendar-workspace"></div>
+      <noscript>Для входа в редакционный календарь нужен JavaScript.</noscript>
+      <script type="module" src="${asset('/assets/editorial-calendar.js')}"></script>
+    </main>`;
+    return write(res, 200, page({
+      content, title: 'Редакционный календарь — LEIMAN LAB',
+      canonical: origin + '/editorial-calendar', noindex: true,
+      extraStylesheet: '/assets/editorial-calendar.css', bodyData: ' data-page="editorial-calendar"'
+    }), 'text/html; charset=utf-8', {
+      'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'self'; img-src 'self' https: data:; media-src 'self' https:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    });
+  }
   if(pathname==='/analytics'||pathname==='/analytics/')return write(res,200,analyticsView(origin),'text/html; charset=utf-8',{'Cache-Control':'no-store','X-Robots-Tag':'noindex'});
   if(pathname==='/api/public/analytics')return sendJson(res,200,publicAnalyticsSnapshot());
   if(pathname==='/')return write(res,200,home(origin));
@@ -2030,6 +2108,9 @@ for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => {
 server.listen(PORT,'0.0.0.0',()=>{
   console.log(`LEIMAN LAB listening on :${PORT} (${articles.length} articles)`);
   if (process.env.RAILWAY_ENVIRONMENT_NAME === 'production' && PUBLIC_ORIGIN === 'https://leimanlab.com') startSeoMaintenance();
+  if (editorialSending && editorialTelegram.configured) {
+    setInterval(() => editorialCalendar.tick().catch(() => console.warn('[Editorial calendar] Scheduler tick failed')), 45_000).unref();
+  }
   if (!SEARCH_CONSOLE_CREDENTIALS) return;
   for (const [name, check] of [['Search Analytics', searchConsole.performance()], ['URL Inspection', searchConsole.inspect('https://leimanlab.com/')]]) {
     check.then(() => console.log(`[SEO Radar] ${name} connected`)).catch(error => {
