@@ -133,3 +133,7 @@ npm start
 ## Growth Intelligence v2 · 2026-12-08
 
 Операции и методология [описаны в docs/GROWTH_INTELLIGENCE.md](docs/GROWTH_INTELLIGENCE.md). Закрытый Research Workspace в `/seo-radar` и `/en/seo-radar` объединяет Search Console, дистрибуцию, измеряемые конверсии, проверяемые наблюдения AI Visibility и еженедельный отчёт. Регрессионные проверки запускаются через `npm run test:distribution`.
+
+## Редакционный календарь
+
+Редактор → **Календарь**. Первый экран **Отложенные сообщения** открывает черновики Telegram S01 с датами и предпросмотром. Рабочие представления и порядок согласования описаны в [EDITORIAL_CALENDAR.md](docs/EDITORIAL_CALENDAR.md).

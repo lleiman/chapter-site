@@ -55,7 +55,7 @@ export function diagnose(entry){
  if(/discovered|crawled|not indexed|not on google|unknown/.test(text))return {code:'discovery',action:'Check crawlability, relevance, links and unique content; request review in Search Console only after substantive fixes.'};
  return {code:'review',action:'Inspect coverage reason and live page before any change.'};
 }
-export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.com'}={}){
+export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.com',editorialCampaigns=()=>[],editorialIds=()=>[] }={}){
  const root=join(dir,'seo-research'), archive=join(root,'daily'), ledger=join(root,'ledger.json');
  const read=(p,d=null)=>{try{return JSON.parse(readFileSync(p,'utf8'))}catch{return d}};
  const write=(p,d)=>{mkdirSync(p.slice(0,p.lastIndexOf('/')),{recursive:true});writeFileSync(p+'.tmp',JSON.stringify(d,null,2)+'\n',{mode:0o600});renameSync(p+'.tmp',p)};
@@ -90,6 +90,8 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
       ...campaignSeed.filter(c=>!campaigns.some(x=>x.id===c.id)),...campaigns]};
  };
 
+ const allCampaigns=l=>[...l.campaigns,...editorialCampaigns().filter(c=>!l.campaigns.some(x=>x.id===c.id||x.post===c.post||(c.evidence&&x.evidence===c.evidence)))];
+
  const snapSummary=s=>({day:s.day,archivedAt:s.archivedAt,window:s.raw.current,urls:s.inventory.length,checked:s.entries.filter(x=>x.index?.status?.verdict).length,pass:s.entries.filter(x=>x.index?.status?.verdict==='PASS').length,errors:s.entries.filter(x=>x.index?.error).length,queries:s.raw.queries?.rows?.length??0,observedPages:s.raw.pages?.rows?.length??0,clicks:sum(s.raw.pages?.rows||[],'clicks'),impressions:sum(s.raw.pages?.rows||[],'impressions'),views:s.audience?.totals?.views??null,reads:s.audience?.totals?.reads??null});
  function capture({raw,inspection,intelligence,audience,inventory,versions,activity}){
   const day=dayOf(now());
@@ -112,7 +114,7 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   const doctor=intelligence.entries.map(x=>({url:x.url,checkedAt:x.index?.checkedAt||null,coverage:x.index?.status?.coverageState||null,googleCanonical:x.index?.status?.googleCanonical||null,userCanonical:x.index?.status?.userCanonical||null,...diagnose(x)})).filter(x=>x.code!=='pass');
   const opportunities=intelligence.candidates.map(x=>({...x,source:'GSC',kind:'observed'}));
   const demand=themes.map(x=>({...x,source:'seed hypothesis',status:'unmeasured',trendsUrl:'https://trends.google.com/trends/explore?q='+encodeURIComponent(x.query)}));
-  const campaigns=l.campaigns.map(c=>({...c,lang:c.lang||localeFor(new URL(c.url).pathname),post:c.post||new URL(c.link).searchParams.get('utm_content'),
+  const campaigns=allCampaigns(l).map(c=>({...c,lang:c.lang||localeFor(new URL(c.url).pathname),post:c.post||new URL(c.link).searchParams.get('utm_content'),
     metrics:campaignStats.find(s=>s.slug===c.slug&&(s.tag===c.tag||s.tag===c.legacyTag))||null}));
   const comparisons=searchComparisons(history),signals=editorialSignals(intelligence);
   const stats=conversions?distributionWindows(campaigns,conversions,now()):[];
@@ -159,7 +161,7 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
  }
  function persistGrowth(history,intelligence,conversions){
   const l=state();
-  const report=weeklyGrowth({now:now(),comparisons:searchComparisons(history),signals:editorialSignals(intelligence),campaigns:l.campaigns,conversions,experiments:l.experiments});
+  const report=weeklyGrowth({now:now(),comparisons:searchComparisons(history),signals:editorialSignals(intelligence),campaigns:allCampaigns(l),conversions,experiments:l.experiments});
   if(!report.analyticsObserved&&!report.searchWindow?.complete)return null;
   const file=join(root,'reports','growth-'+report.end+'.json');
   if(read(file))return null;
@@ -172,7 +174,7 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
  function canonicalUrl(v){try{const u=new URL(v);if(u.origin===origin&&!u.hash&&(!u.search||u.pathname==='/research/sonic-ritual'&&u.search==='?lang=en')&&!u.username&&!u.password)return u.href}catch{}return ''}
  function evidenceUrl(v){try{const u=new URL(v);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return ''}
  function add(input,inventory){
-  const l=state(),kind=input?.kind,id=randomUUID(),at=new Date(now()).toISOString();
+  const l=state(),all=allCampaigns(l),kind=input?.kind,id=randomUUID(),at=new Date(now()).toISOString();
   const known=new Set(inventory.map(x=>x.url)),url=canonicalUrl(input?.url);
   let rec;
   if(kind==='demand'){
@@ -184,10 +186,10 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
    if(!known.has(url)||!Object.hasOwn(distributionMedia,channel)||!title||!['planned','published'].includes(status))throw Error('Invalid campaign');
    const slug=new URL(url).pathname.match(/\/articles\/([a-z0-9-]+)$/)?.[1]||null;
    const code=safe(input.code,60)||slug||'ll-'+id.slice(0,12),post=safe(input.post,60)||channel+'-'+id.slice(0,12);
-   if(!placementKey.test(post)||l.campaigns.some(c=>c.post===post))throw Error('Post ID must be unique');
+   if(!placementKey.test(post)||all.some(c=>c.post===post)||editorialIds().includes(post))throw Error('Post ID must be unique');
    const link=distributionLink(new URL(url).pathname+new URL(url).search,channel,code,post);
    const proof=evidenceUrl(input.evidence),publishedAt=validDate(input.date)&&input.date<=at.slice(0,10)?input.date:null;
-   if(status==='published'&&(!proof||!publishedAt||new URL(proof).origin===origin||l.campaigns.some(c=>c.evidence===proof)))throw Error('Published campaign needs a unique external post URL and actual publication date');
+   if(status==='published'&&(!proof||!publishedAt||new URL(proof).origin===origin||all.some(c=>c.evidence===proof)))throw Error('Published campaign needs a unique external post URL and actual publication date');
    rec={id,at,url,slug,lang:localeFor(new URL(url).pathname+new URL(url).search),title,channel,code,post,
     tag:[channel,distributionMedia[channel],code,post].join(' / '),link,status,
     publishedAt:status==='published'?publishedAt:null,evidence:status==='published'?proof:null};
@@ -195,10 +197,10 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   }else if(kind==='campaign_publish'){
    const i=l.campaigns.findIndex(c=>c.id===input.id),proof=evidenceUrl(input.evidence);
    if(i<0||!proof||!validDate(input.date)||input.date>at.slice(0,10)||new URL(proof).origin===origin||
-     l.campaigns.some((c,j)=>j!==i&&c.evidence===proof))throw Error('Invalid publication record');
+     all.some(c=>c.id!==input.id&&c.evidence===proof))throw Error('Invalid publication record');
    rec=l.campaigns[i]={...l.campaigns[i],status:'published',publishedAt:input.date,evidence:proof,updatedAt:at};
   }else if(kind==='campaign_reach'){
-   const c=l.campaigns.find(x=>x.id===input.id&&x.status==='published');
+   const c=all.find(x=>x.id===input.id&&x.status==='published');
    const metric=safe(input.metric,30),source=safe(input.source,60),evidence=evidenceUrl(input.evidence);
    const start=safe(input.start,10),end=safe(input.end,10);
    if(!c||!['reach','impressions','platform_clicks'].includes(metric)||!source||!evidence||
@@ -242,5 +244,5 @@ export function createSeoResearch(dir,{now=Date.now,origin='https://leimanlab.co
   if(Object.values(l).some(x=>x.length>5000))throw Error('Record capacity exceeded');
   write(ledger,l);return rec;
  }
- return {capture,getWorkspace,loadDay,add,report,persistReports,persistGrowth,loadGrowth};
+ return {capture,getWorkspace,loadDay,add,report,persistReports,persistGrowth,loadGrowth,baseCampaigns:()=>state().campaigns};
 }

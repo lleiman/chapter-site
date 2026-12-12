@@ -42,3 +42,5 @@ Read `docs/REGULATION_ROADMAP.md` before any regulation issue or tracker change.
 
 ## Serial editorial calendar and Telegram
 Before planning or publishing Telegram, visual essays or cross-program calendar changes, read [docs/SERIAL_EDITORIAL_SYSTEM.md](docs/SERIAL_EDITORIAL_SYSTEM.md), [docs/TELEGRAM_S01_LAUNCH_PACK.md](docs/TELEGRAM_S01_LAUNCH_PACK.md) and [docs/CODEX_TELEGRAM_SCHEDULER.md](docs/CODEX_TELEGRAM_SCHEDULER.md). Keep stable issue/episode IDs, season arcs, poll reveals and forecast resolution tasks; reconcile existing roadmaps and actual deployment. Native standalone formats are exceptions to article-announcement OG rules. Draft schedule is not publication; no autonomous production sending without explicit approval.
+
+Рабочее место, статусы, календарь и передача полномочий отправки описаны в [EDITORIAL_CALENDAR.md](docs/EDITORIAL_CALENDAR.md).

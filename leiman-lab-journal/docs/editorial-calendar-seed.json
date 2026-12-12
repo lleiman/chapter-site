@@ -1,0 +1,2049 @@
+{
+  "programs": {
+    "lab": "Открытая лаборатория / авторская практика",
+    "future": "FUTURE",
+    "mao": "MAO",
+    "local": "LOCAL AI",
+    "audio": "GENERATIVE AUDIO",
+    "reg": "REGULATION",
+    "ai": "AI INDEX",
+    "security": "SECURITY INTELLIGENCE",
+    "seo": "SEO / DISTRIBUTION",
+    "income": "INCOME INTELLIGENCE",
+    "prediction": "PREDICTION OS",
+    "cinema": "AI CINEMA / NULL",
+    "production": "Продакшен и дизайн",
+    "writing": "AI / авторский голос",
+    "technology": "Технологии",
+    "neuro": "NEURO · Архитектура сознания"
+  },
+  "seasons": [
+    {
+      "id": "S01",
+      "title": "Как мы понимаем мир",
+      "start": "2026-12-14",
+      "end": "2027-01-10",
+      "anchor": "FUTURE-001"
+    },
+    {
+      "id": "S02",
+      "title": "Кто принимает решения",
+      "start": "2027-01-11",
+      "end": "2027-02-07",
+      "anchor": "FUTURE-005"
+    },
+    {
+      "id": "S03",
+      "title": "Как создаётся форма",
+      "start": "2027-02-08",
+      "end": "2027-03-13",
+      "anchor": "MAO-001"
+    },
+    {
+      "id": "S04",
+      "title": "Экономика воображения",
+      "start": null,
+      "end": null,
+      "anchor": "905"
+    }
+  ],
+  "articlePrograms": {
+    "black-october": {
+      "program": "security"
+    },
+    "after-black-october": {
+      "program": "security"
+    },
+    "security-gap-ai-2026": {
+      "program": "security"
+    },
+    "warhound": {
+      "program": "technology"
+    },
+    "human-voice": {
+      "program": "writing"
+    },
+    "ai-index-2026": {
+      "program": "ai"
+    },
+    "ai-index-december-2026": {
+      "program": "ai"
+    },
+    "attention-economy-ai-2026": {
+      "program": "production"
+    },
+    "period-poluraspada-novogo": {
+      "program": "production"
+    },
+    "ai-film-competitions-2026": {
+      "program": "cinema"
+    },
+    "null-protocol-zero-record": {
+      "program": "cinema"
+    },
+    "ai-income-opportunities": {
+      "program": "income"
+    },
+    "seo-distribution-system": {
+      "program": "seo"
+    },
+    "seo-indexation-baseline": {
+      "program": "seo"
+    },
+    "mao-muscular-architecture": {
+      "program": "mao"
+    },
+    "mao-pump-paradox": {
+      "program": "mao"
+    },
+    "future-beyond-text": {
+      "program": "future"
+    },
+    "suno-sonic-ritual": {
+      "program": "audio",
+      "seriesId": "GA-001"
+    },
+    "local-ai-pc-compatibility": {
+      "program": "local",
+      "seriesId": "LOCAL-AI-001"
+    },
+    "california-ai-regulation-2026": {
+      "program": "reg",
+      "seriesId": "REGULATION-001"
+    }
+  },
+  "items": [
+    {
+      "id": "MAO-003",
+      "program": "mao",
+      "title": "Геометрия мышечного роста",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Regional growth and measurement limits.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Dec 3 planned",
+      "season": "S03"
+    },
+    {
+      "id": "MAO-004",
+      "program": "mao",
+      "title": "Амплитуда как инструмент архитектуры",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Joint angles vs muscle length, full and partial ROM.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Dec 6 planned",
+      "season": "S03"
+    },
+    {
+      "id": "MAO-005",
+      "program": "mao",
+      "title": "Цена большого веса",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Strength specificity and technique tradeoffs.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Dec 9 planned",
+      "season": "S03"
+    },
+    {
+      "id": "MAO-006",
+      "program": "mao",
+      "title": "Невидимая мускулатура",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Stabilization, recruitment, EMG limits.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Dec 12 planned",
+      "season": "S03"
+    },
+    {
+      "id": "MAO-007",
+      "program": "mao",
+      "title": "Время под напряжением",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Tempo, effort, fatigue; causal variables.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Dec 15 planned",
+      "season": "S03"
+    },
+    {
+      "id": "MAO-008",
+      "program": "mao",
+      "title": "Пределы мышечной массы",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Goal-dependent mass, relative strength and endurance.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Dec 18 planned",
+      "season": "S03"
+    },
+    {
+      "id": "MAO-009",
+      "program": "mao",
+      "title": "Морфологическая стабильность",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Acute variation, chronic change, aging.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Feb–Mar 2027"
+    },
+    {
+      "id": "MAO-010",
+      "program": "mao",
+      "title": "Кожа как часть архитектуры тела",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Elasticity, collagen, UV confounding.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Feb–Mar 2027"
+    },
+    {
+      "id": "MAO-011",
+      "program": "mao",
+      "title": "Синхронность тканевой адаптации",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Muscle, skin, tendon timescales; formalize H4.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Feb–Mar 2027"
+    },
+    {
+      "id": "MAO-012",
+      "program": "mao",
+      "title": "Вода и иллюзия объёма",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Glycogen, hydration, edema.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Feb–Mar 2027"
+    },
+    {
+      "id": "MAO-013",
+      "program": "mao",
+      "title": "Старение атлетического тела",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Longitudinal vs cross-sectional evidence.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Feb–Mar 2027"
+    },
+    {
+      "id": "MAO-014",
+      "program": "mao",
+      "title": "Циклы набора и потери массы",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Body-volume history, extrapolation limits.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Feb–Mar 2027"
+    },
+    {
+      "id": "MAO-015",
+      "program": "mao",
+      "title": "Геометрия телосложения",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Anthropometry and imaging.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Mar–Apr 2027"
+    },
+    {
+      "id": "MAO-016",
+      "program": "mao",
+      "title": "Анатомия пропорций",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Segment ratios, independent ratings; no universal beauty norm.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Mar–Apr 2027"
+    },
+    {
+      "id": "MAO-017",
+      "program": "mao",
+      "title": "Количественная симметрия",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Reliability and asymmetry.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Mar–Apr 2027"
+    },
+    {
+      "id": "MAO-018",
+      "program": "mao",
+      "title": "Функциональная ценность мышечной массы",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Relative strength and endurance.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Mar–Apr 2027"
+    },
+    {
+      "id": "MAO-019",
+      "program": "mao",
+      "title": "MAO Index",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Multi-domain profile, no unsupported composite weights.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Mar–Apr 2027"
+    },
+    {
+      "id": "MAO-020",
+      "program": "mao",
+      "title": "Digital Body Map",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Longitudinal visualization with uncertainty.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Mar–Apr 2027"
+    },
+    {
+      "id": "LOCAL-AI-002",
+      "program": "local",
+      "title": "Локальный ИИ на Mac",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Mac local LLM, unified memory",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Dec 7",
+      "season": "S02"
+    },
+    {
+      "id": "LOCAL-AI-003",
+      "program": "local",
+      "title": "Нейросети для видеокарт 4–8 ГБ",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "budget VRAM",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Dec 10",
+      "season": "S02"
+    },
+    {
+      "id": "LOCAL-AI-004",
+      "program": "local",
+      "title": "12–16 ГБ VRAM: рабочая станция",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "midrange GPU",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Dec 14",
+      "season": "S02"
+    },
+    {
+      "id": "LOCAL-AI-005",
+      "program": "local",
+      "title": "24 ГБ VRAM: текст, изображения, видео",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "24GB GPU",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Dec 17"
+    },
+    {
+      "id": "LOCAL-AI-006",
+      "program": "local",
+      "title": "Как запустить ИИ без интернета",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "installation and privacy",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Dec 21"
+    },
+    {
+      "id": "LOCAL-AI-007",
+      "program": "local",
+      "title": "Сколько памяти нужно нейросети",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "RAM, VRAM, quantization, KV cache",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Dec 24"
+    },
+    {
+      "id": "LOCAL-AI-008",
+      "program": "local",
+      "title": "Свой исследователь без облака",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "RAG, private PDFs, evidence",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Dec 28"
+    },
+    {
+      "id": "LOCAL-AI-009",
+      "program": "local",
+      "title": "Локальная нейросеть для кода",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "local coding agent",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 4"
+    },
+    {
+      "id": "LOCAL-AI-010",
+      "program": "local",
+      "title": "Генерация изображений дома",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "SD, FLUX, ComfyUI",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 7"
+    },
+    {
+      "id": "LOCAL-AI-011",
+      "program": "local",
+      "title": "Локальное видео",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Wan, local animation",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 11"
+    },
+    {
+      "id": "LOCAL-AI-012",
+      "program": "local",
+      "title": "Голос, субтитры и звук",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Whisper offline",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 14"
+    },
+    {
+      "id": "LOCAL-AI-013",
+      "program": "local",
+      "title": "Локальный ИИ или облако",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "electricity, subscription, GPU cost",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 18"
+    },
+    {
+      "id": "LOCAL-AI-014",
+      "program": "local",
+      "title": "Как собрать ПК для ИИ",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "hardware purchase",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 21"
+    },
+    {
+      "id": "LOCAL-AI-015",
+      "program": "local",
+      "title": "Лаборатория ИИ без интернета",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "production pipelines",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 25"
+    },
+    {
+      "id": "LOCAL-AI-016",
+      "program": "local",
+      "title": "Local AI Benchmark",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "compare hardware",
+      "roadmap": "LOCAL_AI_ROADMAP.md",
+      "roadmapTarget": "Jan 28"
+    },
+    {
+      "id": "GA-002",
+      "program": "audio",
+      "title": "Как создать концептуальный альбом в Suno",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Музыкальная библия, идентичность, треклист и альбомный шаблон",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null,
+      "season": "S03"
+    },
+    {
+      "id": "GA-003",
+      "program": "audio",
+      "title": "Как создавать саундтреки для кино с ИИ",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Cue sheet, точки акцентов, stems, диалоги, монтаж и кейс BADMAN при наличии разрешенных файлов",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "GA-004",
+      "program": "audio",
+      "title": "Психология музыкального восприятия",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Научная литература, эмоциональное восприятие, воспроизводимый listening test",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null,
+      "season": "S03"
+    },
+    {
+      "id": "GA-005",
+      "program": "audio",
+      "title": "Как создать узнаваемую музыкальную идентичность",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Мотив, тембр, Persona, проверка согласованности треков",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "GA-006",
+      "program": "audio",
+      "title": "Политональность и полиритмия",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Гармонические эксперименты; транскрипция и проверка вместо утверждений о точности",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "GA-007",
+      "program": "audio",
+      "title": "Генеративный саунд-дизайн",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Звуковые текстуры, переходы, эффекты и библиотека оригинальных звуков",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "GA-008",
+      "program": "audio",
+      "title": "Как соединить живой вокал и ИИ-музыку",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Запись, аранжировка, редактирование, согласие и права",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "GA-009",
+      "program": "audio",
+      "title": "Сведение и мастеринг музыки из Suno",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Разбор stems, баланс, loudness по ТЗ, артефакты и проверка экспорта",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "GA-010",
+      "program": "audio",
+      "title": "Как зарабатывать на генеративной музыке",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Лицензии, рынки и кейсы с проверенными затратами, без обещаний заработка",
+      "roadmap": "GENERATIVE_AUDIO_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "REGULATION-002",
+      "program": "reg",
+      "title": "SB 11/SB 13",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "SB 11/SB 13; pause mechanisms and independent verification",
+      "roadmap": "REGULATION_ROADMAP.md",
+      "roadmapTarget": null,
+      "season": "S02"
+    },
+    {
+      "id": "REGULATION-003",
+      "program": "reg",
+      "title": "EU AI Act: scope, obligations and implementation calendar",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "EU AI Act: scope, obligations and implementation calendar",
+      "roadmap": "REGULATION_ROADMAP.md",
+      "roadmapTarget": null,
+      "season": "S03"
+    },
+    {
+      "id": "REGULATION-004",
+      "program": "reg",
+      "title": "International AI governance: US, China, EU",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "International AI governance: US, China, EU; enforcement and coordination",
+      "roadmap": "REGULATION_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "REGULATION-005",
+      "program": "reg",
+      "title": "What can independent evaluators actually measure?",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "What can independent evaluators actually measure?",
+      "roadmap": "REGULATION_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "REGULATION-006",
+      "program": "reg",
+      "title": "Compute governance: measurement, classification, exceptions and enforcement",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Compute governance: measurement, classification, exceptions and enforcement",
+      "roadmap": "REGULATION_ROADMAP.md",
+      "roadmapTarget": null
+    },
+    {
+      "id": "FUTURE-002",
+      "program": "future",
+      "title": "Synthetic Senses",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Мышление, восприятие и самостоятельность в условиях технологических изменений.",
+      "roadmap": "FUTURE_ROADMAP.md",
+      "season": "S02"
+    },
+    {
+      "id": "FUTURE-003",
+      "program": "future",
+      "title": "Post-Individual Intelligence",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Мышление, восприятие и самостоятельность в условиях технологических изменений.",
+      "roadmap": "FUTURE_ROADMAP.md"
+    },
+    {
+      "id": "FUTURE-004",
+      "program": "future",
+      "title": "Architecture of Understanding",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Мышление, восприятие и самостоятельность в условиях технологических изменений.",
+      "roadmap": "FUTURE_ROADMAP.md",
+      "season": "S02"
+    },
+    {
+      "id": "FUTURE-005",
+      "program": "future",
+      "title": "Cognitive Sovereignty",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Мышление, восприятие и самостоятельность в условиях технологических изменений.",
+      "roadmap": "FUTURE_ROADMAP.md",
+      "season": "S02"
+    },
+    {
+      "id": "FUTURE-006",
+      "program": "future",
+      "title": "The Future of Language",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "narrative": "Мышление, восприятие и самостоятельность в условиях технологических изменений.",
+      "roadmap": "FUTURE_ROADMAP.md"
+    },
+    {
+      "id": "EXP-01",
+      "program": "mao",
+      "title": "Режим нагрузки",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "EXP-02",
+      "program": "mao",
+      "title": "Полная и частичная амплитуда",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "EXP-03",
+      "program": "mao",
+      "title": "Динамика пампа",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "EXP-04",
+      "program": "mao",
+      "title": "Возврат к исходному объёму",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "EXP-05",
+      "program": "mao",
+      "title": "Региональная толщина мышц",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "EXP-06",
+      "program": "mao",
+      "title": "Механика кожи",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "EXP-07",
+      "program": "mao",
+      "title": "Относительная сила и выносливость",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "EXP-08",
+      "program": "mao",
+      "title": "Сравнение MAO с контрольной программой",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проектирование. До сбора данных определить метод, согласие и этическую процедуру.",
+      "roadmap": "MAO_ROADMAP.md",
+      "canonicalIds": [
+        "MAO-001",
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "MAO-EXP-PROTOCOL",
+      "program": "mao",
+      "title": "Протокол пилота MAO",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Предрегистрация измерений и анализа.",
+      "roadmap": "MAO_ROADMAP.md",
+      "roadmapTarget": "Dec 21 target",
+      "canonicalIds": [
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "VE-001",
+      "program": "future",
+      "title": "Что мы называем пониманием?",
+      "kind": "visual",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Какие формы объяснения помогают переносить правило на новую задачу?",
+      "canonicalIds": [
+        "FUTURE-001"
+      ],
+      "visual": {
+        "interaction": "После одного примера читатель выбирает представление и решает новую задачу; затем видит модель и границы вывода.",
+        "gate": "Эквивалентная информация; точность, перенос и уверенность учитывать отдельно. Согласие и этическая проверка до сбора любых исследовательских данных.",
+        "method": "Паспорт данных и права → прототип взаимодействия → QA на телефоне и с клавиатуры → редактура RU/EN → выпуск → версия Research Kit и разбор."
+      }
+    },
+    {
+      "id": "VE-002",
+      "program": "audio",
+      "title": "Что мы слышим, когда знаем источник?",
+      "kind": "visual",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Меняет ли информация о происхождении воспринимаемое качество записи?",
+      "canonicalIds": [
+        "GA-001"
+      ],
+      "visual": {
+        "interaction": "Два клипа с одинаковым интерфейсом и нормализованной громкостью; затем раскрытие происхождения и контрпример.",
+        "gate": "Два оригинальных клипа с подтверждёнными правами, задокументированные источники и маскировка порядка.",
+        "method": "Паспорт данных и права → прототип взаимодействия → QA на телефоне и с клавиатуры → редактура RU/EN → выпуск → версия Research Kit и разбор."
+      }
+    },
+    {
+      "id": "VE-003",
+      "program": "mao",
+      "title": "Как объём возвращается к исходному",
+      "kind": "visual",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Как меняется временный объём после нагрузки?",
+      "canonicalIds": [
+        "MAO-002"
+      ],
+      "visual": {
+        "interaction": "Ручной выбор момента измерения, единицы и погрешность видимы на графике.",
+        "gate": "До получения проверенных измерений использовать только явно обозначенную схему.",
+        "method": "Паспорт данных и права → прототип взаимодействия → QA на телефоне и с клавиатуры → редактура RU/EN → выпуск → версия Research Kit и разбор."
+      }
+    },
+    {
+      "id": "TG-S01-E01",
+      "program": "future",
+      "title": "Как мы понимаем мир",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "FIELD NOTES",
+      "narrative": "Owner approve first-person intention; source journal FUTURE-001; no external asset, standard OG.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "TG-S01-E02",
+      "program": "future",
+      "title": "Два предмета стоят 110 рублей",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "HUMAN TEST",
+      "narrative": "Native quiz: 5 рублей [correct], 10 рублей, 15 рублей, 20 рублей.\nExplanation: x + (x + 100) = 110, x = 5. Classic cognitive reflection style problem; mathematical demonstration only, not a measure of a person's intelligence. No individual profiling.\nNext E03; reveal E03 16 Dec. If native quiz reveals immediately, E03 discusses mechanism instead of claiming delayed answer.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ],
+      "followUps": [
+        {
+          "kind": "reveal",
+          "offsetDays": 1,
+          "releaseId": "TG-S01-E03",
+          "criteria": "Разобрать арифметику. Числа голосований только при наличии источника."
+        }
+      ]
+    },
+    {
+      "id": "TG-S01-E03",
+      "program": "future",
+      "title": "Пять рублей",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "HUMAN TEST",
+      "narrative": "Record actual E02 votes, denominator, date if accessible; otherwise publish no figures. Never infer reasoning or diagnostic traits from choice. Reply to E02.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "TG-S01-E04",
+      "program": "future",
+      "title": "Какой способ объяснения вам удобнее?",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "BLIND TEST",
+      "narrative": "Poll: A / B / Одинаково / Ни один. Both are original constructed stimuli; preference comparison, not blinded authorship test, no randomized inference. Keep equal visibility; use monospace for B. Correct answer 18, disclose E05. For a true later blind audio test use two owner-cleared original clips, record generator/source and mask order; don't substitute unlabeled examples with claimed human authorship. При ручной публикации сохранить одинаковую видимость стимулов; использовать моноширинный набор для B.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ],
+      "followUps": [
+        {
+          "kind": "reveal",
+          "offsetDays": 1,
+          "releaseId": "TG-S01-E05",
+          "criteria": "Показать ответ 18 и исходные данные 12/24/18. Голоса — самоотбор."
+        }
+      ]
+    },
+    {
+      "id": "TG-S01-E05",
+      "program": "future",
+      "title": "Одни и те же числа",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "DATA PLAY",
+      "narrative": "Reply to E04. Graphic optional: render real 12/24/18 values on PAPER v2, horizontal bars, zero baseline, label unit and invented example; text equivalent above is complete. If votes accessible, add verified count and distribution, explicitly self-selected. No scientific effect claim. Next E07.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "TG-S01-E06",
+      "program": "lab",
+      "title": "Архив будущего. Экспонат №001",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "ABSURD",
+      "narrative": "Native text; optional original illustration: warm paper, archival specimen grid, monochrome calendar and red stamp «САТИРА», no fake institutional logos. No fact-check issue because explicitly fiction.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "TG-S01-E07",
+      "program": "prediction",
+      "title": "Прогноз №001. ИИ и кино",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "BET",
+      "narrative": "Poll: 0–20% / 21–40% / 41–60% / 61–80% / 81–100%. No stakes. Close 27 Dec 2026 12:00 MSK. Resolution by 15 Jan 2028: official festival program lists feature film (>=60 min) in main competitive selection during calendar year 2027; production team or documented credits confirm >50% of final screen time uses generative AI imagery. Ambiguous evidence = unresolved, not false. Check official festival archives and production documentation; don't treat marketing labels as proof. Record counts and midpoint approximation if used, no individual forecasts. Link Prediction OS only after actual route/link check; standalone works without link. Record close/review in calendar.",
+      "canonicalIds": [
+        "008"
+      ],
+      "followUps": [
+        {
+          "kind": "resolve",
+          "dueAt": "2028-01-15T09:00:00Z",
+          "criteria": "Официальная программа Канн, Берлина или Венеции за 2027 год: основной конкурс, фильм от 60 минут. Производственная документация или подтверждение создателей: генеративное изображение занимает более половины финального хронометража. При неоднозначных доказательствах оставить прогноз неразрешённым."
+        }
+      ]
+    },
+    {
+      "id": "TG-S01-E08",
+      "program": "future",
+      "title": "Открытая лаборатория: первая неделя",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "SUNDAY",
+      "narrative": "The recap only posts after E02–E07 actually published; substitute actual results if verified, otherwise no participation claims. Next week GENERATIVE AUDIO GA-001 / SONIC RITUAL, owner-cleared audio required before any claim about its origin.",
+      "canonicalIds": [
+        "GA-001"
+      ]
+    },
+    {
+      "id": "TG-S01-E09",
+      "program": "audio",
+      "title": "Что исследуем дальше?",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "format": "OPEN LAB",
+      "narrative": "Poll: Как мы понимаем информацию / Как меняется восприятие музыки / Что способен делать локальный ИИ / Насколько точны наши прогнозы.\n\nClose 23 Dec 12:00 MSK; publish actual votes and selected feasible experiment 24 Dec. Non-binding audience preference; editorial team confirms resources. Do not promise publication date before protocol ready.",
+      "canonicalIds": [
+        "GA-001"
+      ],
+      "followUps": [
+        {
+          "kind": "reveal",
+          "offsetDays": 3,
+          "releaseId": "TG-S01-E10",
+          "criteria": "Подтвердить закрытие опроса, фактическое число голосов, выбранный выполнимый эксперимент и решение редакции."
+        }
+      ]
+    },
+    {
+      "id": "TG-S01-E10",
+      "program": "audio",
+      "title": "OPEN LAB — итоги голосования",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "canonicalIds": [
+        "GA-001"
+      ],
+      "narrative": "Опубликовать фактическое число голосов и выбранный выполнимый эксперимент."
+    },
+    {
+      "id": "S01-SONIC-NOTE",
+      "program": "audio",
+      "title": "Практика SONIC RITUAL",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Сверить технику, права и ссылки на конструктор.",
+      "canonicalIds": [
+        "GA-001"
+      ]
+    },
+    {
+      "id": "S01-LISTENING",
+      "program": "audio",
+      "title": "Слепой тест восприятия музыки",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Заблокировано до подтверждения происхождения, прав и сопоставимости клипов.",
+      "canonicalIds": [
+        "GA-001"
+      ],
+      "followUps": [
+        {
+          "kind": "reveal",
+          "offsetDays": 1,
+          "releaseId": "S01-LISTENING-REVEAL",
+          "criteria": "Подтвердить происхождение и права, раскрыть маскировку и описать ограничения."
+        }
+      ]
+    },
+    {
+      "id": "S01-LISTENING-REVEAL",
+      "program": "audio",
+      "title": "Что изменилось после раскрытия источника",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Фактический разбор при наличии проведённого теста.",
+      "canonicalIds": [
+        "GA-001"
+      ]
+    },
+    {
+      "id": "S01-LOCAL-FIELD",
+      "program": "local",
+      "title": "Локальный инструмент: что остаётся на устройстве",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Проверить доступ к инструменту и ограничения примера.",
+      "canonicalIds": [
+        "LOCAL-AI-001"
+      ]
+    },
+    {
+      "id": "S01-REGULATION-NOTE",
+      "program": "reg",
+      "title": "Локальный контроль и независимая проверка",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Заново проверить статусы AB 1 и SB 27, версии и источники.",
+      "canonicalIds": [
+        "REGULATION-001"
+      ]
+    },
+    {
+      "id": "S01-CALIBRATION",
+      "program": "prediction",
+      "title": "Калибровка: как читать вероятностный прогноз",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Подготовить размеченный учебный пример и связать с первым прогнозом.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "S01-LIVE",
+      "program": "future",
+      "title": "Открытая лаборатория — разбор S01",
+      "kind": "live",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Согласовать спикера и проверить звук на мобильном. /live.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "S01-RECAP",
+      "program": "future",
+      "title": "Что изменило наше мнение",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Сверить закрытые вопросы и актуальные результаты.",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "SEO-S02-REPORT",
+      "program": "seo",
+      "title": "Видимость выпусков и сравнение источников",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": "S02",
+      "narrative": "Сравнить одинаковые окна, не приписывать отсутствующие данные каналам.",
+      "canonicalIds": [
+        "SEO-002"
+      ]
+    },
+    {
+      "id": "SEC-S02-REVIEW",
+      "program": "security",
+      "title": "Проверяемость и полномочия редакционных инструментов",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": "S02",
+      "narrative": "Только верифицируемые меры защиты и ограничения наблюдений.",
+      "canonicalIds": [
+        "013"
+      ]
+    },
+    {
+      "id": "AI-S03-UPDATE",
+      "program": "ai",
+      "title": "AI Index: срез практических возможностей",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Перепроверить лицензии, доступность, стоимость и версии.",
+      "canonicalIds": [
+        "905"
+      ]
+    },
+    {
+      "id": "DESIGN-S03",
+      "program": "production",
+      "title": "Форма, которая помогает читать данные",
+      "kind": "episode",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Авторская заметка с оригинальным примером и проверенными правами.",
+      "canonicalIds": [
+        "007"
+      ]
+    },
+    {
+      "id": "S03-LIVE",
+      "program": "mao",
+      "title": "Открытая лаборатория — визуальная форма и измерения",
+      "kind": "live",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Согласовать демонстрацию, спикера и мобильное воспроизведение.",
+      "canonicalIds": [
+        "MAO-002"
+      ]
+    },
+    {
+      "id": "INCOME-W01",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W02",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W03",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W04",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W05",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S02",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W06",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S02",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W07",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S02",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W08",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S02",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W09",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W10",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W11",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W12",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "INCOME-W13",
+      "program": "income",
+      "title": "Редакционная сверка регулярного выпуска Income Desk",
+      "kind": "checkpoint",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проверить существующий выпуск и дедлайны. Публикацию и охват фиксировать по факту.",
+      "canonicalIds": [
+        "009"
+      ]
+    },
+    {
+      "id": "NEURO-001",
+      "program": "neuro",
+      "title": "Когда мозг становится данными",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": "S01",
+      "narrative": "Критический разбор Universal Brain Model и карта методов измерения.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "NEURO-002",
+      "program": "neuro",
+      "title": "Что ИИ действительно может прочитать в мозге",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": "S02",
+      "narrative": "Сравнить задачи распознавания, реконструкции, моторного и языкового декодирования.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "NEURO-003",
+      "program": "neuro",
+      "title": "Универсален ли язык мышления?",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": "S03",
+      "narrative": "Проверка переносимости результатов между людьми и протокол разделения выборок.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "NEURO-004",
+      "program": "neuro",
+      "title": "Природа мысли",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": null,
+      "narrative": "Внутренняя речь, репрезентации и ограничения самоотчёта.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "NEURO-005",
+      "program": "neuro",
+      "title": "Можно ли записать сновидения?",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": null,
+      "narrative": "Развести стадии сна и ассоциации с отчётами о сновидениях.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "NEURO-006",
+      "program": "neuro",
+      "title": "Когнитивная приватность",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": null,
+      "narrative": "Модель угроз, согласие и проверка локальных норм.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "NEURO-007",
+      "program": "neuro",
+      "title": "Персональная модель мозга",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": null,
+      "narrative": "Исследовательская реализуемость, данные, оборудование, вычисления и этика.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "NEURO-008",
+      "program": "neuro",
+      "title": "ИИ как инструмент исследования сознания",
+      "kind": "article",
+      "owner": "Лев Лейман",
+      "season": null,
+      "narrative": "Воспроизводимость, границы выводов и следующие гипотезы.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "FUTURE-001"
+      ]
+    },
+    {
+      "id": "EXP-N01",
+      "program": "neuro",
+      "title": "Воспроизводимость на открытых данных",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "narrative": "Проверить лицензию, версии, срез и воспроизводимость выбранного публичного примера.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "NEURO-001"
+      ]
+    },
+    {
+      "id": "EXP-N02",
+      "program": "neuro",
+      "title": "Сравнение размеров модели",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "narrative": "Одинаковые данные, задача и базовые условия; фиксировать неопределённость и стоимость.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "NEURO-001"
+      ]
+    },
+    {
+      "id": "EXP-N03",
+      "program": "neuro",
+      "title": "Проверка на отложенных участниках",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "narrative": "Зафиксировать разбиение и ограничить предобработку обучающей выборкой.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "NEURO-001"
+      ]
+    },
+    {
+      "id": "EXP-N04",
+      "program": "neuro",
+      "title": "Проект протокола нейроданных и самоотчёта",
+      "kind": "experiment",
+      "owner": "Лев Лейман",
+      "narrative": "Согласие, конфиденциальность и применимая этическая проверка до сбора данных.",
+      "roadmap": "Draft PR №19 / NEURO_ROADMAP.md",
+      "canonicalIds": [
+        "NEURO-001"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "id": "tg-s01-e01",
+      "itemId": "TG-S01-E01",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-14T12:00:00+03:00",
+      "copy": "Как мы понимаем мир\n\nВ декабре я хочу начать в лаборатории серию небольших экспериментов о понимании. Будем пробовать разобраться в одном и том же материале разными способами: через текст, графику, звук и интерактивные модели.\n\nЗдесь будут задачи, слепые тесты и прогнозы, а результаты будем разбирать вместе. Если эксперимент окажется неудачным, покажем и это.\n\nОтправная точка — вопрос о том, как человек может осмысливать всё более сложные результаты работы машин.",
+      "verifyHistory": true,
+      "status": "draft",
+      "path": "/articles/future-beyond-text",
+      "campaign": "future-beyond-text"
+    },
+    {
+      "id": "tg-s01-e02",
+      "itemId": "TG-S01-E02",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-15T12:00:00+03:00",
+      "copy": "Два предмета стоят 110 рублей\n\nОдин стоит на 100 рублей дороже другого. Сколько стоит более дешёвый?",
+      "verifyHistory": true,
+      "status": "draft",
+      "poll": {
+        "question": "Один стоит на 100 рублей дороже другого. Сколько стоит более дешёвый?",
+        "options": [
+          "5 рублей",
+          "10 рублей",
+          "15 рублей",
+          "20 рублей"
+        ],
+        "correctIndex": 0,
+        "explanation": "x + (x + 100) = 110, x = 5."
+      }
+    },
+    {
+      "id": "tg-s01-e03",
+      "itemId": "TG-S01-E03",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-16T12:00:00+03:00",
+      "copy": "Пять рублей\n\nЕсли дешёвый предмет стоит 10 рублей, дорогой должен стоить 110. Вместе получится 120.\n\nПравильный ответ — 5 рублей: второй предмет тогда стоит 105.\n\nУ задачи есть полезная особенность: можно почувствовать уверенность ещё до того, как проверил арифметику. Уверенность и правильность в этом случае легко разделить.\n\nСледующий эксперимент будет про форму представления информации.",
+      "verifyHistory": true,
+      "status": "draft",
+      "replyTo": "tg-s01-e02",
+      "dependsOn": [
+        "tg-s01-e02"
+      ]
+    },
+    {
+      "id": "tg-s01-e04",
+      "itemId": "TG-S01-E04",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-17T12:00:00+03:00",
+      "copy": "Какой способ объяснения вам удобнее?\n\nA. У Анны 12 книг, у Бориса вдвое больше. Вера имеет на 6 книг меньше Бориса.\n\nB.\nАнна   12\nБорис  12 × 2\nВера   (12 × 2) − 6\n\nВ каком варианте вам проще найти количество книг Веры?",
+      "verifyHistory": true,
+      "status": "draft",
+      "poll": {
+        "question": "В каком варианте вам проще найти количество книг Веры?",
+        "options": [
+          "A",
+          "B",
+          "Одинаково",
+          "Ни один"
+        ],
+        "correctIndex": null,
+        "explanation": "",
+        "description": "A. У Анны 12 книг, у Бориса вдвое больше. Вера имеет на 6 книг меньше Бориса.\n\nB.\nАнна   12\nБорис  12 × 2\nВера   (12 × 2) − 6\n\nВ каком варианте вам проще найти количество книг Веры?",
+        "preformatted": "Анна   12\nБорис  12 × 2\nВера   (12 × 2) − 6"
+      }
+    },
+    {
+      "id": "tg-s01-e05",
+      "itemId": "TG-S01-E05",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-18T12:00:00+03:00",
+      "copy": "Одни и те же числа\n\nВера имеет 18 книг. В варианте A связи спрятаны в предложениях, в B они записаны как операции.\n\nА вот третий способ увидеть те же данные: \n\nАнна  ▪▪▪▪\nБорис ▪▪▪▪▪▪▪▪\nВера  ▪▪▪▪▪▪\n\nОдин квадрат = 3 книги. Это вымышленный пример, а не результаты опроса.\n\nВ дальнейшем попробуем менять способы представления одной задачи и отдельно смотреть на правильность ответа, скорость и субъективное ощущение ясности.",
+      "verifyHistory": true,
+      "status": "draft",
+      "replyTo": "tg-s01-e04",
+      "dependsOn": [
+        "tg-s01-e04"
+      ]
+    },
+    {
+      "id": "tg-s01-e06",
+      "itemId": "TG-S01-E06",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-19T12:00:00+03:00",
+      "copy": "Архив будущего. Экспонат №001\n\nКалендарь рабочих встреч, начало XXI века.\n\nСогласно сохранившимся записям, люди собирались вместе, чтобы решить, когда им следует собраться вместе в следующий раз.\n\nНазначение некоторых встреч до сих пор не установлено.\n\nВымышленная архивная заметка. Сатира.",
+      "verifyHistory": true,
+      "status": "draft"
+    },
+    {
+      "id": "tg-s01-e07",
+      "itemId": "TG-S01-E07",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-20T12:00:00+03:00",
+      "copy": "Прогноз №001. ИИ и кино\n\nКакова вероятность того, что до 31 декабря 2027 года хотя бы один полнометражный фильм с преимущественно сгенерированным ИИ визуальным рядом войдёт в основной конкурс Каннского, Берлинского или Венецианского международного кинофестиваля?\n\nУсловие: фильм от 60 минут, более половины экранного времени составляет генеративное изображение, что подтверждено создателями или производственной документацией. Проверим официальные программы фестивалей за 2027 год к 15 января 2028 года. При нехватке доказательств оставим прогноз неразрешённым.",
+      "verifyHistory": true,
+      "status": "draft",
+      "poll": {
+        "question": "Прогноз №001. ИИ и кино",
+        "options": [
+          "0–20%",
+          "21–40%",
+          "41–60%",
+          "61–80%",
+          "81–100%"
+        ],
+        "correctIndex": null,
+        "explanation": "",
+        "description": "Какова вероятность того, что до 31 декабря 2027 года хотя бы один полнометражный фильм с преимущественно сгенерированным ИИ визуальным рядом войдёт в основной конкурс Каннского, Берлинского или Венецианского международного кинофестиваля?\n\nУсловие: фильм от 60 минут, более половины экранного времени составляет генеративное изображение, что подтверждено создателями или производственной документацией. Проверим официальные программы фестивалей за 2027 год к 15 января 2028 года. При нехватке доказательств оставим прогноз неразрешённым.",
+        "closeAt": "2026-12-27T09:00:00Z"
+      }
+    },
+    {
+      "id": "tg-s01-e08",
+      "itemId": "TG-S01-E08",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-20T18:00:00+03:00",
+      "copy": "Открытая лаборатория: первая неделя\n\nНа этой неделе мы начали с задачи на арифметику и сравнили два способа записать одну и ту же информацию.\n\nНа следующей неделе перейдём к звуку: интересно, насколько сильно наше представление о происхождении музыки меняет её восприятие.\n\nОтдельно будем вести архив прогнозов, чтобы возвращаться к ним после того, как появятся ответы.",
+      "verifyHistory": true,
+      "status": "draft",
+      "dependsOn": [
+        "tg-s01-e02",
+        "tg-s01-e03",
+        "tg-s01-e04",
+        "tg-s01-e05",
+        "tg-s01-e06",
+        "tg-s01-e07"
+      ]
+    },
+    {
+      "id": "tg-s01-e09",
+      "itemId": "TG-S01-E09",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-21T12:00:00+03:00",
+      "copy": "Что исследуем дальше?\n\nВ лаборатории уже есть несколько возможных направлений визуального исследования.\n\nКакое из них вам хотелось бы пройти самостоятельно?",
+      "verifyHistory": true,
+      "status": "draft",
+      "poll": {
+        "question": "Какое исследование вам хотелось бы пройти самостоятельно?",
+        "options": [
+          "Как мы понимаем информацию",
+          "Как меняется восприятие музыки",
+          "Что способен делать локальный ИИ",
+          "Насколько точны наши прогнозы"
+        ],
+        "correctIndex": null,
+        "explanation": "",
+        "closeAt": "2026-12-23T09:00:00Z"
+      }
+    },
+    {
+      "id": "tg-s01-e10",
+      "itemId": "TG-S01-E10",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-24T12:00:00+03:00",
+      "dependsOn": [
+        "tg-s01-e09"
+      ],
+      "needsTask": "tg-s01-e09:close",
+      "status": "blocked"
+    },
+    {
+      "id": "s01-sonic-note-telegram",
+      "itemId": "S01-SONIC-NOTE",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-22T12:00:00+03:00",
+      "copy": "Упражнение на музыкальную режиссуру\n\nВыберите короткую сцену и опишите, что в ней должно измениться после вступления музыки. Подготовьте две версии с одним мотивом: в одной поменяйте тембр, в другой — ритм. Послушайте обе поверх одной и той же сцены и отметьте, где изменилось ощущение движения.\n\nРазбор SONIC RITUAL и конструктор:",
+      "status": "draft",
+      "verifyHistory": true,
+      "path": "/articles/suno-sonic-ritual",
+      "campaign": "suno-sonic-ritual"
+    },
+    {
+      "id": "s01-listening-telegram",
+      "itemId": "S01-LISTENING",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-26T12:00:00+03:00",
+      "status": "blocked"
+    },
+    {
+      "id": "s01-listening-reveal-telegram",
+      "itemId": "S01-LISTENING-REVEAL",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-27T12:00:00+03:00",
+      "dependsOn": [
+        "s01-listening-telegram"
+      ],
+      "status": "blocked",
+      "replyTo": "s01-listening-telegram"
+    },
+    {
+      "id": "s01-local-field-telegram",
+      "itemId": "S01-LOCAL-FIELD",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-29T12:00:00+03:00",
+      "copy": "Что остаётся на устройстве\n\nВозьмите небольшой документ без персональных данных. Придумайте три вопроса, ответы на которые можно сверить по тексту. Уточните, где запускается модель, куда приложение отправляет запросы и какие источники указывает в ответе. Эти три проверки пригодятся при выборе локального инструмента.\n\nКарта возможностей LOCAL AI:",
+      "status": "draft",
+      "verifyHistory": true,
+      "path": "/articles/local-ai-pc-compatibility",
+      "campaign": "local-ai-pc-compatibility"
+    },
+    {
+      "id": "s01-regulation-note-telegram",
+      "itemId": "S01-REGULATION-NOTE",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2026-12-30T12:00:00+03:00",
+      "copy": "Как проверять заявления об ИИ\n\nКто может увидеть данные, на которых основана оценка риска? Может ли независимый проверяющий повторить измерение? Где записано, что происходит после расхождения результатов?\n\nВ материале о двух калифорнийских законопроектах эти вопросы помогают прочитать предложения о независимой проверке:",
+      "status": "draft",
+      "verifyHistory": true,
+      "path": "/articles/california-ai-regulation-2026",
+      "campaign": "california-ai-regulation-2026"
+    },
+    {
+      "id": "s01-calibration-telegram",
+      "itemId": "S01-CALIBRATION",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2027-01-05T12:00:00+03:00",
+      "copy": "Как читать вероятность 70%\n\nВ учебном примере есть десять прогнозов, каждому присвоена вероятность 70%. Если сбылись семь, доля совпала с заявленной вероятностью. Десяти прогнозов мало, чтобы уверенно судить о калибровке. Возможность сравнения появляется, когда у прогнозов заранее записаны условия, срок и способ проверки.\n\nК первому прогнозу сезона вернёмся в январе 2028 года.",
+      "status": "draft",
+      "verifyHistory": true
+    },
+    {
+      "id": "s01-live-live",
+      "itemId": "S01-LIVE",
+      "channel": "live",
+      "locale": "ru",
+      "targetAt": "2027-01-08T12:00:00+03:00"
+    },
+    {
+      "id": "s01-recap-telegram",
+      "itemId": "S01-RECAP",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2027-01-10T12:00:00+03:00",
+      "dependsOn": [
+        "s01-calibration-telegram"
+      ]
+    },
+    {
+      "id": "seo-s02-report-ru",
+      "itemId": "SEO-S02-REPORT",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-01-25T12:00:00+03:00"
+    },
+    {
+      "id": "sec-s02-review-ru",
+      "itemId": "SEC-S02-REVIEW",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-03T12:00:00+03:00"
+    },
+    {
+      "id": "ai-s03-update-ru",
+      "itemId": "AI-S03-UPDATE",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-19T12:00:00+03:00"
+    },
+    {
+      "id": "design-s03-telegram",
+      "itemId": "DESIGN-S03",
+      "channel": "telegram",
+      "locale": "ru",
+      "targetAt": "2027-03-05T12:00:00+03:00"
+    },
+    {
+      "id": "s03-live-live",
+      "itemId": "S03-LIVE",
+      "channel": "live",
+      "locale": "ru",
+      "targetAt": "2027-03-12T12:00:00+03:00"
+    },
+    {
+      "id": "ve-001-ru",
+      "itemId": "VE-001",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-01-09T12:00:00+03:00"
+    },
+    {
+      "id": "ve-002-ru",
+      "itemId": "VE-002",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-01-30T12:00:00+03:00"
+    },
+    {
+      "id": "ve-003-ru",
+      "itemId": "VE-003",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-03-09T12:00:00+03:00"
+    },
+    {
+      "id": "local-ai-002-ru",
+      "itemId": "LOCAL-AI-002",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-01-12T12:00:00+03:00"
+    },
+    {
+      "id": "local-ai-003-ru",
+      "itemId": "LOCAL-AI-003",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-01-19T12:00:00+03:00"
+    },
+    {
+      "id": "local-ai-004-ru",
+      "itemId": "LOCAL-AI-004",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-02T12:00:00+03:00"
+    },
+    {
+      "id": "future-002-ru",
+      "itemId": "FUTURE-002",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-01-16T12:00:00+03:00"
+    },
+    {
+      "id": "future-004-ru",
+      "itemId": "FUTURE-004",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-05T12:00:00+03:00"
+    },
+    {
+      "id": "future-005-ru",
+      "itemId": "FUTURE-005",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-06T12:00:00+03:00"
+    },
+    {
+      "id": "regulation-002-ru",
+      "itemId": "REGULATION-002",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-01-22T12:00:00+03:00"
+    },
+    {
+      "id": "regulation-003-ru",
+      "itemId": "REGULATION-003",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-12T12:00:00+03:00"
+    },
+    {
+      "id": "mao-003-ru",
+      "itemId": "MAO-003",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-09T12:00:00+03:00"
+    },
+    {
+      "id": "mao-004-ru",
+      "itemId": "MAO-004",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-16T12:00:00+03:00"
+    },
+    {
+      "id": "mao-005-ru",
+      "itemId": "MAO-005",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-23T12:00:00+03:00"
+    },
+    {
+      "id": "mao-006-ru",
+      "itemId": "MAO-006",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-03-02T12:00:00+03:00"
+    },
+    {
+      "id": "mao-007-ru",
+      "itemId": "MAO-007",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-03-04T12:00:00+03:00"
+    },
+    {
+      "id": "mao-008-ru",
+      "itemId": "MAO-008",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-03-10T12:00:00+03:00"
+    },
+    {
+      "id": "ga-002-ru",
+      "itemId": "GA-002",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-13T12:00:00+03:00"
+    },
+    {
+      "id": "ga-004-ru",
+      "itemId": "GA-004",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-03-06T12:00:00+03:00"
+    },
+    {
+      "id": "mao-exp-protocol-ru",
+      "itemId": "MAO-EXP-PROTOCOL",
+      "channel": "journal",
+      "locale": "ru",
+      "targetAt": "2027-02-26T12:00:00+03:00"
+    },
+    {
+      "id": "income-w01-internal",
+      "itemId": "INCOME-W01",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2026-12-18T10:00:00+03:00"
+    },
+    {
+      "id": "income-w02-internal",
+      "itemId": "INCOME-W02",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2026-12-25T10:00:00+03:00"
+    },
+    {
+      "id": "income-w03-internal",
+      "itemId": "INCOME-W03",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-01T10:00:00+03:00"
+    },
+    {
+      "id": "income-w04-internal",
+      "itemId": "INCOME-W04",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-08T10:00:00+03:00"
+    },
+    {
+      "id": "income-w05-internal",
+      "itemId": "INCOME-W05",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-15T10:00:00+03:00"
+    },
+    {
+      "id": "income-w06-internal",
+      "itemId": "INCOME-W06",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-22T10:00:00+03:00"
+    },
+    {
+      "id": "income-w07-internal",
+      "itemId": "INCOME-W07",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-29T10:00:00+03:00"
+    },
+    {
+      "id": "income-w08-internal",
+      "itemId": "INCOME-W08",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-02-05T10:00:00+03:00"
+    },
+    {
+      "id": "income-w09-internal",
+      "itemId": "INCOME-W09",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-02-12T10:00:00+03:00"
+    },
+    {
+      "id": "income-w10-internal",
+      "itemId": "INCOME-W10",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-02-19T10:00:00+03:00"
+    },
+    {
+      "id": "income-w11-internal",
+      "itemId": "INCOME-W11",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-02-26T10:00:00+03:00"
+    },
+    {
+      "id": "income-w12-internal",
+      "itemId": "INCOME-W12",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-03-05T10:00:00+03:00"
+    },
+    {
+      "id": "income-w13-internal",
+      "itemId": "INCOME-W13",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-03-12T10:00:00+03:00"
+    },
+    {
+      "id": "s01-future-vc-01",
+      "itemId": "FUTURE-001",
+      "channel": "vc",
+      "locale": "ru",
+      "targetAt": "2027-01-07T12:00:00+03:00",
+      "path": "/articles/future-beyond-text",
+      "campaign": "future-beyond-text"
+    },
+    {
+      "id": "s01-local-linkedin-01",
+      "itemId": "LOCAL-AI-001",
+      "channel": "linkedin",
+      "locale": "en",
+      "targetAt": "2027-01-06T12:00:00+03:00",
+      "path": "/en/articles/local-ai-pc-compatibility",
+      "campaign": "local-ai-pc-compatibility"
+    },
+    {
+      "id": "neuro-001-internal",
+      "itemId": "NEURO-001",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2026-12-23T10:00:00+03:00",
+      "source": "Внутренний исследовательский слот. Сверка источников и готовности."
+    },
+    {
+      "id": "neuro-002-internal",
+      "itemId": "NEURO-002",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-20T10:00:00+03:00",
+      "source": "Внутренний исследовательский слот. Сверка источников и готовности."
+    },
+    {
+      "id": "neuro-003-internal",
+      "itemId": "NEURO-003",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-02-22T10:00:00+03:00",
+      "source": "Внутренний исследовательский слот. Сверка источников и готовности."
+    },
+    {
+      "id": "ga-003-internal",
+      "itemId": "GA-003",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-06T10:00:00+03:00",
+      "source": "Внутренний исследовательский слот. Сверка источников и готовности."
+    },
+    {
+      "id": "future-003-internal",
+      "itemId": "FUTURE-003",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-01-26T10:00:00+03:00",
+      "source": "Внутренний исследовательский слот. Сверка источников и готовности."
+    },
+    {
+      "id": "exp-n01-internal",
+      "itemId": "EXP-N01",
+      "channel": "internal",
+      "locale": "ru",
+      "targetAt": "2027-02-25T10:00:00+03:00",
+      "source": "Внутренний исследовательский слот. Сверка источников и готовности."
+    }
+  ],
+  "aliases": {
+    "GA-001": "019",
+    "LOCAL-AI-001": "906",
+    "REGULATION-001": "910"
+  }
+}

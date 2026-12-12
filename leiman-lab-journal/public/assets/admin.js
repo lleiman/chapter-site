@@ -114,6 +114,7 @@ function buildPanel() {
   <div class="ll-row">
     <div class="ll-status micro"></div>
     <div class="ll-actions">
+      <button class="button button-line" data-act="calendar" type="button">КАЛЕНДАРЬ</button>
       ${a?.draft ? '<button class="button button-primary" data-act="publish" type="button">ОПУБЛИКОВАТЬ</button>' : ''}
       ${pageType !== 'about' ? '<button class="button button-line" data-act="stats" type="button">СТАТИСТИКА</button>' : ''}
       ${pageType === 'article' ? '<button class="button button-line" data-act="announce" type="button">АНОНС</button>' : ''}
@@ -133,6 +134,13 @@ function buildPanel() {
   statusEl = panel.querySelector('.ll-status');
   panel.addEventListener('click', e => {
     const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'calendar') {
+      if (!dirty.size || confirm('Есть несохранённые правки. Открыть календарь?')) {
+        removeEventListener('beforeunload', beforeUnload);
+        location.assign('/editorial-calendar');
+      }
+      return;
+    }
     if (act === 'save') save();
     if (act === 'revert') revert();
     if (act === 'exit') toggle();

@@ -1,6 +1,7 @@
 /** Run: npm test. Zero dependencies. */
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { calendarTest, calendarWorkflowTest } from './editorial-calendar.mjs';
 import { organismUiTest } from './organism-ui.mjs';
 import { testIncomeEngine } from './income-engine.mjs';
 import { testInternationalSources } from './international-sources.mjs';
@@ -30,6 +31,8 @@ async function ready() {
 }
 async function main() {
   await ready();
+  await calendarWorkflowTest();
+  await calendarTest(origin, PASSWORD);
   await editorialVisualArchiveTest();
   for (const route of ['/', '/articles/warhound', '/articles/black-october', '/assets/site.css', '/assets/warhound-1200x630.png', '/assets/black-october-1200x630.png', '/favicon.svg', '/sitemap.xml', '/rss.xml', '/health']) {
     const response = await get(route);
