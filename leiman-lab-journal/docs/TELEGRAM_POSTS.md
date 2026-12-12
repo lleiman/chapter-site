@@ -50,3 +50,6 @@ https://leimanlab.com/articles/black-october?utm_source=telegram&utm_medium=mess
 
 ## Правило для всех новых анонсов
 Только канонический leimanlab.com и UTM согласно [DISTRIBUTION_RULES.md](DISTRIBUTION_RULES.md). Архивные посты не подтверждают фактическую атрибуцию исторических посещений.
+
+## 2026-12-12 · Serial native formats (pilot)
+The above compact format remains the standard for article announcements. For standalone quizzes, polls, audio, graphics, satire and follow-up posts, use [SERIAL_EDITORIAL_SYSTEM.md](SERIAL_EDITORIAL_SYSTEM.md); first set [TELEGRAM_S01_LAUNCH_PACK.md](TELEGRAM_S01_LAUNCH_PACK.md). Keep series continuity, explicit answers and verified outcome data; no forced links. See [CODEX_TELEGRAM_SCHEDULER.md](CODEX_TELEGRAM_SCHEDULER.md) for the unified calendar.
