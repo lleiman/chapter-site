@@ -84,7 +84,9 @@ Native text; optional original illustration: warm paper, archival specimen grid,
 ## TG-S01-E07 · 20 Dec 12:00 · BET / prediction
 **Прогноз №001. ИИ и кино**
 
-Какова вероятность того, что до 31 декабря 2027 года хотя бы один фильм с преимущественно сгенерированным ИИ визуальным рядом получит официальный конкурсный отбор в Каннском, Берлинском или Венецианском международном кинофестивале?
+Какова вероятность того, что до 31 декабря 2027 года хотя бы один полнометражный фильм с преимущественно сгенерированным ИИ визуальным рядом войдёт в основной конкурс Каннского, Берлинского или Венецианского международного кинофестиваля?
+
+Условие: фильм от 60 минут, более половины экранного времени составляет генеративное изображение, что подтверждено создателями или производственной документацией. Проверим официальные программы фестивалей за 2027 год к 15 января 2028 года. При нехватке доказательств оставим прогноз неразрешённым.
 
 Poll: 0–20% / 21–40% / 41–60% / 61–80% / 81–100%. No stakes. Close 27 Dec 2026 12:00 MSK. Resolution by 15 Jan 2028: official festival program lists feature film (>=60 min) in main competitive selection during calendar year 2027; production team or documented credits confirm >50% of final screen time uses generative AI imagery. Ambiguous evidence = unresolved, not false. Check official festival archives and production documentation; don't treat marketing labels as proof. Record counts and midpoint approximation if used, no individual forecasts. Link Prediction OS only after actual route/link check; standalone works without link. Record close/review in calendar.
 
