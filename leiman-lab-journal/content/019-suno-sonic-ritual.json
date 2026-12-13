@@ -15,7 +15,8 @@
   "deck": "Девять измерений музыкальной режиссуры. Промпты, альбомы, кино и звуковые миры — с AI Skill и интерактивным инструментом.",
   "description": "Как создавать музыку в Suno: авторские промпты, музыкальная драматургия, альбомы, саундтреки, бесплатный PDF-скил и конструктор SONIC RITUAL.",
   "seoTitle": "Как создавать музыку в Suno: промпты, альбомы и саундтреки",
-  "cover": "/assets/sonic-ritual-ru.svg",
+  "cover": "/assets/editorial/print-019.webp",
+  "legacyCover": "/assets/sonic-ritual-ru.svg",
   "tags": [
     "Suno",
     "генеративная музыка",
@@ -475,7 +476,8 @@
       "deck": "Nine dimensions of music direction, with project prompts, albums, film scores, an AI Skill and an interactive tool.",
       "description": "How to create music in Suno: music direction, prompts, concept albums, soundtracks, a free PDF AI skill and SONIC RITUAL composition builder.",
       "seoTitle": "How to create music in Suno: prompts, albums and film scores",
-      "cover": "/assets/sonic-ritual-en.svg",
+      "cover": "/assets/editorial/print-019.webp",
+      "legacyCover": "/assets/sonic-ritual-en.svg",
       "tags": [
         "Suno",
         "generative music",
@@ -817,7 +819,8 @@
       "deck": "Un método de dirección musical con nueve dimensiones, dos grabaciones originales, prompts, un constructor y recursos gratuitos para IA.",
       "description": "Un método de dirección musical con nueve dimensiones, dos grabaciones originales, prompts, un constructor y recursos gratuitos para IA.",
       "seoTitle": "SONIC RITUAL: cómo crear música en Suno, de la composición a la banda sonora",
-      "cover": "/assets/sonic-ritual-en.svg",
+      "cover": "/assets/editorial/print-019.webp",
+      "legacyCover": "/assets/sonic-ritual-en.svg",
       "section": "GENERATIVE AUDIO / GA-001",
       "readingMinutes": 6,
       "paragraphs": [
@@ -1038,7 +1041,8 @@
       "deck": "Método de direção musical em nove dimensões, duas gravações originais, prompts, ferramenta interativa e instruções gratuitas para IA.",
       "description": "Método de direção musical em nove dimensões, duas gravações originais, prompts, ferramenta interativa e instruções gratuitas para IA.",
       "seoTitle": "SONIC RITUAL: como criar música no Suno, da composição à trilha sonora",
-      "cover": "/assets/sonic-ritual-en.svg",
+      "cover": "/assets/editorial/print-019.webp",
+      "legacyCover": "/assets/sonic-ritual-en.svg",
       "section": "GENERATIVE AUDIO / GA-001",
       "readingMinutes": 6,
       "paragraphs": [
@@ -1259,7 +1263,8 @@
       "deck": "9つの音楽演出の視点、2つのオリジナル音源、プロンプト、作曲支援ツール、無料のAI向けスキル。",
       "description": "9つの音楽演出の視点、2つのオリジナル音源、プロンプト、作曲支援ツール、無料のAI向けスキル。",
       "seoTitle": "SONIC RITUAL：Sunoで音楽を作る方法、作曲から映画音楽まで",
-      "cover": "/assets/sonic-ritual-en.svg",
+      "cover": "/assets/editorial/print-019.webp",
+      "legacyCover": "/assets/sonic-ritual-en.svg",
       "section": "GENERATIVE AUDIO / GA-001",
       "readingMinutes": 6,
       "paragraphs": [
@@ -1480,7 +1485,8 @@
       "deck": "संगीत निर्देशन के नौ आयाम, दो मूल रिकॉर्डिंग, प्रॉम्प्ट, इंटरैक्टिव टूल और मुफ़्त AI निर्देश।",
       "description": "संगीत निर्देशन के नौ आयाम, दो मूल रिकॉर्डिंग, प्रॉम्प्ट, इंटरैक्टिव टूल और मुफ़्त AI निर्देश।",
       "seoTitle": "SONIC RITUAL: Suno में संगीत कैसे बनाएँ, रचना से फिल्म स्कोर तक",
-      "cover": "/assets/sonic-ritual-en.svg",
+      "cover": "/assets/editorial/print-019.webp",
+      "legacyCover": "/assets/sonic-ritual-en.svg",
       "section": "GENERATIVE AUDIO / GA-001",
       "readingMinutes": 6,
       "paragraphs": [
@@ -1701,7 +1707,8 @@
       "deck": "Metode pengarahan musik dengan sembilan dimensi, dua rekaman asli, prompt, alat interaktif, dan panduan AI gratis.",
       "description": "Metode pengarahan musik dengan sembilan dimensi, dua rekaman asli, prompt, alat interaktif, dan panduan AI gratis.",
       "seoTitle": "SONIC RITUAL: cara membuat musik di Suno, dari komposisi hingga musik film",
-      "cover": "/assets/sonic-ritual-en.svg",
+      "cover": "/assets/editorial/print-019.webp",
+      "legacyCover": "/assets/sonic-ritual-en.svg",
       "section": "GENERATIVE AUDIO / GA-001",
       "readingMinutes": 6,
       "paragraphs": [

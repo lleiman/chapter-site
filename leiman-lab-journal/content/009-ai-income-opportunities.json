@@ -21,7 +21,8 @@
   "description": "Исследование Leiman Lab о поиске заработка с помощью ИИ: вакансии, денежные призы, гранты, проверка допуска и ограничения пилота Income Intelligence.",
   "readingMinutes": 15,
   "featured": true,
-  "cover": "/assets/income-intelligence-cover.svg",
+  "cover": "/assets/editorial/print-009.webp",
+  "legacyCover": "/assets/income-intelligence-cover.svg",
   "editorialFigures": {
     "ru": [
       {

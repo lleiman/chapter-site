@@ -13,7 +13,8 @@
   "description": "Открытый эксперимент Leiman Lab: техническая доступность, индексация, поисковая видимость и дистрибуция. Первый кейс MAO.",
   "deck": "Открытый эксперимент Leiman Lab: техническая доступность, индексация, поисковая видимость и дистрибуция. Первый кейс MAO.",
   "readingMinutes": 5,
-  "cover": "/assets/seo-radar-001.svg",
+  "cover": "/assets/editorial/print-901.webp",
+  "legacyCover": "/assets/seo-radar-001.svg",
   "tags": [
     "SEO",
     "дистрибуция",

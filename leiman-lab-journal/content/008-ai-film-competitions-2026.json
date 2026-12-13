@@ -19,7 +19,8 @@
   "description": "Конкурсы ИИ-кино 2026–2027: призы до $1 млн, дедлайны, условия, регистрация, стратегия участия и калькулятор затрат. Исследование Leiman Lab.",
   "readingMinutes": 12,
   "featured": true,
-  "cover": "/assets/ai-film-awards-cover.svg",
+  "cover": "/assets/editorial/print-008.webp",
+  "legacyCover": "/assets/ai-film-awards-cover.svg",
   "editorialFigures": {
     "ru": [
       {

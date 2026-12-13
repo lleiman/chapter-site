@@ -14,7 +14,8 @@
   "cardTitle": "Warhound",
   "summary": "Палмер Лаки и Бен Ламм запустили стартап с $200 млн инвестиций. Он собирается клонировать служебных собак, редактировать их геном и оснащать оборудованием Anduril.",
   "readingMinutes": 5,
-  "cover": "/assets/warhound-1200x630.png",
+  "cover": "/assets/editorial/print-002.webp",
+  "legacyCover": "/assets/warhound-1200x630.png",
   "featured": true,
   "editorialFigures": {
     "ru": [

@@ -1,6 +1,6 @@
 /** Run: npm test. Zero dependencies. */
 import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { organismUiTest } from './organism-ui.mjs';
 import { testIncomeEngine } from './income-engine.mjs';
 import { testInternationalSources } from './international-sources.mjs';
@@ -28,9 +28,47 @@ async function ready() {
   }
   throw new Error(`Server not ready: ${errors}`);
 }
+async function archiveCoversTest() {
+  const checked = new Set();
+  for (const file of readdirSync('content').filter(name=>/^\d{3}-.*\.json$/.test(name))) {
+    const article = JSON.parse(readFileSync('content/' + file));
+    if (!article.legacyCover) continue;
+    const slug = article.slug;
+    assert.equal(article.cover, '/assets/editorial/print-'+file.slice(0,3)+'.webp');
+    const image = await get(article.cover);
+    assert.equal(image.status, 200);
+    assert.equal(image.headers.get('content-type').split(';')[0], 'image/webp');
+    const bytes = Buffer.from(await image.arrayBuffer());
+    assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    const digest = createHash('sha1').update(bytes).digest('hex').slice(0,10);
+    for (const [locale, edition] of Object.entries({ ru: article, ...article.translations })) {
+      const prefix = locale === 'ru' ? '' : '/' + locale;
+      const page = await html(prefix + '/articles/' + slug);
+      assert.equal(edition.cover || article.cover, article.cover);
+      assert.ok(page.includes(article.cover + '?v=' + digest), slug + ' / ' + locale + ' cover');
+      assert.ok(!page.includes(article.legacyCover));
+      const og = page.match(/property="og:image" content="([^"]+)"/)[1];
+      const ogLocale = edition.cover && prefix ? (locale !== 'en' && edition.cover === article.translations.en?.cover ? 'en' : locale) + '/' : '';
+      assert.equal(og, origin + '/og/' + ogLocale + slug + '.png?v=' + digest);
+      assert.ok(page.includes('/assets/editorial-figures.js?v='));
+      if (checked.has(og)) continue;
+      const raster = Buffer.from(await (await get(new URL(og).pathname)).arrayBuffer());
+      assert.equal(raster.toString('ascii', 1, 4), 'PNG');
+      assert.deepEqual([raster.readUInt32BE(16), raster.readUInt32BE(20)], [1200, 630]);
+      checked.add(og);
+    }
+  }
+  assert.ok(checked.size >= 18, 'archive covers and their localized social previews');
+  const css = await html('/assets/editorial-paper.css');
+  assert.match(css, /research-orbit > g\s*\{[^}]*transform-origin: center;[^}]*research-orbit-turn 96s linear infinite/);
+  assert.match(css, /is-paused \.research-orbit > g \{ animation-play-state: paused/);
+  console.log('✓ PAPER covers, language, OG hash and size, single-axis masthead motion');
+}
+
 async function main() {
   await ready();
   await editorialVisualArchiveTest();
+  await archiveCoversTest();
   for (const route of ['/', '/articles/warhound', '/articles/black-october', '/assets/site.css', '/assets/warhound-1200x630.png', '/assets/black-october-1200x630.png', '/favicon.svg', '/sitemap.xml', '/rss.xml', '/health']) {
     const response = await get(route);
     assert.equal(response.status, 200, `${route} should return 200`);
@@ -694,7 +732,7 @@ async function seoTests() {
   assert.ok(article.includes('/og/ai-index-2026.png?v='), 'AI Index OG PNG');
   const articleAlt=await html('/articles/after-black-october');
   assert.ok(articleAlt.includes('/og/after-black-october.png?v='), 'research OG PNG');
-  assert.match(articleAlt, /<figure class="feature-image"><img src="\/assets\/after-black-october-cover\.svg\?v=/);
+  assert.match(articleAlt, /<figure class="feature-image"><img src="\/assets\/editorial\/print-004\.webp\?v=/);
   for (const route of ['/og/ai-index-2026.png','/og/after-black-october.png','/og/future-beyond-text.png']) {
     const response=await get(route);
     assert.equal(response.status,200,'raster OG '+route);
@@ -767,7 +805,7 @@ async function aiIndexTests() {
   assert.ok(article.includes('Калькулятор') || article.includes('калькулятор'), 'AI Index article');
   assert.ok(article.includes('Я собрал AI Index'), 'article should use the first-person author voice');
   assert.ok(!article.includes('Мы собрали AI Index'), 'remove collective author voice');
-  assert.ok(article.includes('editorial-paper.css') && article.includes('ai-index-cover.svg'), 'shared paper styling and cover');
+  assert.ok(article.includes('editorial-paper.css') && article.includes('editorial/print-005.webp'), 'shared paper styling and cover');
   const home = await html('/');
   assert.ok(home.includes('href="/ai-index"') && home.includes('href="/articles/ai-index-2026"'), 'AI Index navigation and story card');
   const map = await html('/sitemap.xml');
@@ -820,7 +858,7 @@ async function featureTests() {
   const draftHtml = await draftPage.text();
   assert.ok(draftHtml.includes('draft-banner') && draftHtml.includes('content="noindex"'));
   for (const route of ['/', '/rubrics/ai', '/sitemap.xml', '/rss.xml', '/search?q=anduril', '/about']) assert.ok(!(await html(route)).includes('/articles/warhound'), `draft visible in ${route}`);
-  for (const route of ['/', '/rubrics/ai', '/rss.xml', '/search?q=zzzz', '/about', '/rubrics/mind']) assert.ok(!(await html(route)).includes('warhound-1200x630'), `draft cover leaks into ${route}`);
+  for (const route of ['/', '/rubrics/ai', '/rss.xml', '/search?q=zzzz', '/about', '/rubrics/mind']) assert.doesNotMatch(await html(route), /warhound-1200x630|editorial\/print-002\.webp/, `draft cover leaks into ${route}`);
   const { json: all } = await api('GET', '/api/admin/stats');
   assert.ok(all.articles.length >= 2); assert.equal(all.articles.find(a => a.slug === 'warhound').draft, true);
   await editArticle('warhound', { draft: '0' });
