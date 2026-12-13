@@ -18,7 +18,8 @@
   "deck": "Технологический нуар о личности, цифровом согласии и преступлении, которого никто не совершал.",
   "description": "Мир и пилот графического сериала NULL: связи с новостями, персонажи, сюжет и правила автоматического продолжения.",
   "readingMinutes": 10,
-  "cover": "/assets/null-protocol-cover.svg",
+  "cover": "/assets/editorial/print-012.webp",
+  "legacyCover": "/assets/null-protocol-cover.svg",
   "featured": true,
   "editorialFigures": {
     "ru": [

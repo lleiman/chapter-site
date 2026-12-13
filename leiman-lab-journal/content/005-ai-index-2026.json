@@ -18,7 +18,8 @@
   "description": "Исследование Leiman Lab, ноябрь 2026: проверяемые рекомендации по языковым, визуальным, видео- и аудиомоделям, ограничения, источники, тестовая методология.",
   "deck": "Рынок меняется быстрее привычек. Мы разобрали модели по задачам и собрали интерактивный инструмент, который помогает оценивать качество, доступность и конечную стоимость результата.",
   "readingMinutes": 12,
-  "cover": "/assets/ai-index-cover.svg",
+  "cover": "/assets/editorial/print-005.webp",
+  "legacyCover": "/assets/ai-index-cover.svg",
   "featured": false,
   "draft": false,
   "editorialFigures": {

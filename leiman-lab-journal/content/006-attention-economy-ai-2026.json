@@ -474,7 +474,8 @@
     }
   ],
   "sourceNote": "Attention Capital Framework и 90-дневный гайд — аналитическая модель Leiman Lab, а не валидированная шкала. Источники сверены 6 ноября 2026 года; экспериментальные эффекты не следует автоматически переносить на другие аудитории.",
-  "cover": "/assets/attention-economy-cover.svg",
+  "cover": "/assets/editorial/print-006.webp",
+  "legacyCover": "/assets/attention-economy-cover.svg",
   "headline": "Кому принадлежит внимание?",
   "updated": "2026-11-06",
   "translations": {

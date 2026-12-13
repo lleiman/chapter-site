@@ -14,7 +14,8 @@
   "description": "Декабрьский AI Index: новые модели ИИ, бесплатные API, открытые веса, локальные нейросети, лицензии и выбор инструментов для работы.",
   "deck": "Декабрьский AI Index: новые модели ИИ, бесплатные API, открытые веса, локальные нейросети, лицензии и выбор инструментов для работы.",
   "readingMinutes": 6,
-  "cover": "/assets/ai-index-002-ru.svg",
+  "cover": "/assets/editorial/print-905.webp",
+  "legacyCover": "/assets/ai-index-002-ru.svg",
   "tags": [
     "ИИ",
     "AI Index",
@@ -395,7 +396,8 @@
       "deck": "December AI Index: new AI models, free APIs, open weights, local AI, licensing and task-based tool selection.",
       "section": "RESEARCH / AI INDEX 002",
       "readingMinutes": 6,
-      "cover": "/assets/ai-index-002-en.svg",
+      "cover": "/assets/editorial/print-905.webp",
+      "legacyCover": "/assets/ai-index-002-en.svg",
       "tags": [
         "AI",
         "AI Index",
@@ -623,7 +625,8 @@
           "text": "Compara la misma tarea con varias herramientas y mide resultados aceptados, tiempo de operador y coste. Si un intento cuesta 0,10 USD y aceptas uno de cada cinco, el coste esperado de generación es 0,50 USD, sin mano de obra, bajo probabilidad constante e intentos independientes. El Research Kit incluye catálogo, comparación, selección y calculadora, también descargables en HTML. No hemos realizado pruebas comparativas propias."
         }
       ],
-      "cover": "/assets/ai-index-002-en.svg",
+      "cover": "/assets/editorial/print-905.webp",
+      "legacyCover": "/assets/ai-index-002-en.svg",
       "sources": [
         {
           "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
@@ -778,7 +781,8 @@
           "text": "Use tarefas iguais, registre resultados aceitos, tempo de trabalho e custo. Se cada tentativa custa US$ 0,10 e uma em cinco é aceita, o custo esperado é US$ 0,50 antes da mão de obra, com tentativas independentes e probabilidade constante. O Research Kit permite filtrar, comparar, escolher e calcular, inclusive em HTML offline. Não há testes comparativos próprios ainda."
         }
       ],
-      "cover": "/assets/ai-index-002-en.svg",
+      "cover": "/assets/editorial/print-905.webp",
+      "legacyCover": "/assets/ai-index-002-en.svg",
       "sources": [
         {
           "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
@@ -933,7 +937,8 @@
           "text": "同じ課題で採用できた成果物の割合、作業時間、費用を比べる。1回0.10ドルで5回に1回成功するなら、独立試行と一定の成功率を仮定した生成費用は成果物1件あたり0.50ドル（人件費別）。Research Kitでは検索、比較、候補選定、費用計算ができ、HTMLを保存してオフラインでも使える。研究所独自の比較実験はまだ行っていない。"
         }
       ],
-      "cover": "/assets/ai-index-002-en.svg",
+      "cover": "/assets/editorial/print-905.webp",
+      "legacyCover": "/assets/ai-index-002-en.svg",
       "sources": [
         {
           "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
@@ -1088,7 +1093,8 @@
           "text": "एक ही काम पर उपयोगी परिणामों का अनुपात, ऑपरेटर का समय और लागत मापें। हर प्रयास 0.10 डॉलर और सफलता दर 20% हो तो स्वतंत्र प्रयासों व स्थिर संभावना पर एक उपयोगी परिणाम की अपेक्षित लागत 0.50 डॉलर है, श्रम अलग। Research Kit में कैटलॉग, तुलना, विकल्प और कैलकुलेटर हैं; HTML ऑफलाइन भी चल सकता है। लैब ने अपने तुलनात्मक परीक्षण अभी नहीं किए हैं।"
         }
       ],
-      "cover": "/assets/ai-index-002-en.svg",
+      "cover": "/assets/editorial/print-905.webp",
+      "legacyCover": "/assets/ai-index-002-en.svg",
       "sources": [
         {
           "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",
@@ -1243,7 +1249,8 @@
           "text": "Bandingkan tugas yang sama dan catat hasil layak pakai, waktu operator serta biaya. Jika satu percobaan berharga US$0,10 dan satu dari lima berhasil, biaya generasi yang diharapkan US$0,50 per hasil, tanpa tenaga kerja, dengan peluang tetap dan percobaan independen. Research Kit menyediakan katalog, perbandingan, pemilihan dan kalkulator; HTML dapat digunakan offline. Lab belum melakukan pengujian komparatif sendiri."
         }
       ],
-      "cover": "/assets/ai-index-002-en.svg",
+      "cover": "/assets/editorial/print-905.webp",
+      "legacyCover": "/assets/ai-index-002-en.svg",
       "sources": [
         {
           "title": "Anthropic — Claude Fable 5.2 and Mythos 5.2",

@@ -17,7 +17,8 @@
   "deck": "Насколько опаснее становится интернет, когда у ИИ-агентов есть доступ к коду и ключам?",
   "description": "Что известно об октябрьских инцидентах с PHP, CrowdStrike, LiteLLM и Railway и при чём тут ИИ-агенты.",
   "readingMinutes": 6,
-  "cover": "/assets/black-october-1200x630.png",
+  "cover": "/assets/editorial/print-001.webp",
+  "legacyCover": "/assets/black-october-1200x630.png",
   "featured": false,
   "editorialFigures": {
     "ru": [

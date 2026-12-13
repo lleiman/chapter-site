@@ -5,7 +5,7 @@
  * Editor changes live in DATA_DIR (Railway volume) and take precedence over Git.
  */
 import http from 'node:http';
-import {renderEditorialVisual} from './editorial-visuals.mjs';
+import {renderEditorialVisual, renderSoundFigure} from './editorial-visuals.mjs';
 import { createLiveRoom } from './live.mjs';
 import { liveLink, livePage } from './live-page.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -156,6 +156,18 @@ function loadArticles() {
   for (const [slug, base] of gitArticles) {
     const edited = readJson(overrideFile(slug));
     const merged = edited ? { ...base, ...edited, translations: { ...(base.translations || {}), ...(edited.translations || {}) }, slug } : base;
+    // Old editor snapshots can include the former artwork. Keep custom covers and
+    // all authored fields. These display defaults are never written back on load.
+    if (edited && base.legacyCover && merged.cover === base.legacyCover) merged.cover = base.cover;
+    if (edited?.translations) {
+      for (const [locale, edition] of Object.entries(edited.translations)) {
+        const original = base.translations?.[locale];
+        const fallback = original?.cover || (base.legacyCover && merged.cover);
+        if (edition && fallback && (!edition.cover || edition.cover === original?.legacyCover || edition.cover === base.legacyCover)) {
+          merged.translations[locale] = { ...edition, cover: fallback };
+        }
+      }
+    }
     const updated=applyResearchUpdate(merged);
     const a=Array.isArray(updated.sources)?updated:{...updated,sources:[]};
     articles.push(a); articleBySlug.set(slug, a);
@@ -227,8 +239,7 @@ const socialCover = a => {
   const locale = a.lang || 'ru';
   const coverLocale = locale !== 'ru' && a.translations?.[locale]?.cover ? (locale !== 'en' && a.cover === a.translations?.en?.cover ? 'en' : locale) : (locale !== 'ru' && a.cover === a.translations?.en?.cover ? 'en' : '');
   const localised = !!coverLocale;
-  const src = !localised && a.slug === 'ai-index-2026' ? '/assets/ai-index-dark-og.svg' : a.cover;
-  const version = asset(src).split('?v=')[1] || '1';
+  const version = asset(a.cover).split('?v=')[1] || '1';
   return `/og/${localised ? coverLocale+'/' : ''}${a.slug}.png?v=${version}`;
 };
 const makeSocialSchema = (a, origin, lang = 'ru') => ({
@@ -399,6 +410,7 @@ ${!noindex && type!=='article' && !bodyData.includes('data-page="support"') && (
 <div><span class="footer-brand">LEIMAN LAB<span class="red-dot">.</span></span><div class="micro muted">RESEARCH · TECHNOLOGY · CREATIVE PRACTICE</div></div>
 <div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · ${fundPlanApproved ? supportLink(lang)+' · ' : ''}<a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
 </div></footer>
+${type==='article' ? `<script type="module" src="${asset('/assets/editorial-figures.js')}"></script>` : ''}
 ${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
 ${lang === 'ru' && !bodyData.includes('data-page="live"') ? editorLoader : ''}
 </body></html>`;
@@ -452,7 +464,6 @@ function rubricView(r, origin, lang = "ru") {
       : `<div class="rubric-empty"><p>В этой рубрике пока нет материалов. Первые появятся в Telegram-канале раньше, чем здесь.</p><a class="button button-line" href="https://t.me/aiadepts" target="_blank" rel="noopener noreferrer">TELEGRAM ↗</a></div>`}
   </section>
   </main>`;
-  const cover = list[0]?.cover || '/assets/black-october-1200x630.png';
   return page({ content: body, title: `${r.title} — Leiman Lab`, description: r.description, canonical: `${origin}/rubrics/${r.slug}`, cover: `${origin}${socialCover(list[0] || published()[0] || articles[0])}`, bodyData: ' data-page="rubric"', noindex:!list.length });
 }
 
@@ -636,9 +647,10 @@ function resourceBlock(block, i) {
 // data-edit keys: b.N — block text, b.N.M — list item, b.N.label / b.N.link.M — callout label / inline link label.
 function renderBlock(block, i) {
   const base=renderBlockContent(block,i);
-  const f=block.illustration;
-  const img=f && /^\/assets\/sonic-[a-z]+-(ru|en)\.svg$/.test(f.src||'') ? '<figure style="margin:28px 0"><img src="'+escaped(f.src)+'" alt="'+escaped(f.caption||'')+'" width="960" height="600" loading="lazy" style="width:100%;height:auto;display:block"><figcaption class="micro muted">'+escaped(f.caption||'')+'</figcaption></figure>' : '';
-  const guide=Array.isArray(block.guide)?'<ol>'+block.guide.map(t=>'<li>'+escaped(t)+'</li>').join('')+'</ol>':'';
+  const img=renderSoundFigure(block.illustration);
+  const steps = Array.isArray(block.guide) ? block.guide : [];
+  const numbered = steps.every((text, i) => text.startsWith((i+1)+'. '));
+  const guide = steps.length ? '<ol>'+steps.map(text=>'<li>'+escaped(numbered ? text.replace(/^\d+\.\s+/, '') : text)+'</li>').join('')+'</ol>' : '';
   const l=block.listening;
   const player=l && /^\/audio\/sonic-ritual\/(absence-in-the-void|badman-what-will-you-become)\.mp3$/.test(l.src||'') ? '<audio controls preload="none" style="width:100%" aria-label="'+escaped(l.title||'Audio')+'" src="'+escaped(l.src)+'"></audio>' : '';
   const listen=l?'<aside class="callout" id="listening-'+i+'"><div class="micro accent">LISTENING ROOM</div><h3>'+escaped(l.title||'')+'</h3><p>'+escaped(l.text||'')+'</p>'+player+(l.status?'<p class="micro muted">'+escaped(l.status)+'</p>':'')+'</aside>':'';
@@ -787,7 +799,9 @@ function paperCommentAnchors(a) {
   if(index!==a.paragraphs.length) {
     console.warn('paper comment block count mismatch',index,a.paragraphs.length);
   }
-  return annotated;
+  // Preserve the authored SVGs and comment indices. Allow keyboard panning in a narrow column.
+  return annotated.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, svg =>
+    '<div class="figure-scroll" tabindex="0" role="region" aria-label="Схема с горизонтальной прокруткой">'+svg+'</div>');
 }
 
 function paperResearchView(a, origin) {
@@ -885,7 +899,7 @@ function articleLead(a, lang, headline, deck, editable = false) {
     ${heading}
     <div class="article-lead-layout">
       <div class="article-lead-copy">${intro}${toolLink}</div>
-      <img class="article-lead-art" src="${escaped(asset(lead.image))}" width="${escaped(lead.width)}" height="${escaped(lead.height)}" alt="" fetchpriority="high">
+      <img class="article-lead-art"${lead.mode === 'print' ? ' data-mode="print"' : ''} src="${escaped(asset(lead.image))}" width="${escaped(lead.width)}" height="${escaped(lead.height)}" alt="" fetchpriority="high">
     </div>
   </div>`;
 }
@@ -937,7 +951,7 @@ function articleView(a, origin, lang = 'ru') {
       ${articleLead(a, lang, a.headline || a.title, a.deck || a.summary, true)}
       <div class="article-byline micro"><span>ЛЕВ ЛЕЙМАН</span><span class="thin-sep"></span><time datetime="${escaped(a.date)}">${escaped(a.dateLabel)}</time>${a.updated ? `<span class="thin-sep"></span><a href="#changes">ОБНОВЛЕНО <time datetime="${escaped(a.updated)}">${escaped(dateLabel(a.updated))}</time></a>` : ''}<span class="thin-sep"></span><span>${escaped(a.readingMinutes)} МИН</span><span class="thin-sep"></span><span><b data-stat="views">${fmt(stats.views)}</b> <span data-plural="views">${plural(stats.views, ['ПРОСМОТР', 'ПРОСМОТРА', 'ПРОСМОТРОВ'])}</span></span><span class="thin-sep"></span><a href="#comments">♥ <b data-stat="likes">${fmt(stats.likes)}</b> · <b data-stat="comments">${fmt(stats.comments)}</b> КОММ.</a></div>
     </header>
-    ${a.editorialLead?.image ? '' : `<div class="container feature-image"><img src="${escaped(asset(a.cover))}" width="1200" height="630" alt="Редакционная иллюстрация к статье ${escaped(a.cardTitle)}" fetchpriority="high">
+    ${a.editorialLead?.image ? '' : `<div class="container feature-image"><img src="${escaped(asset(a.cover))}" width="1200" height="630" alt="${english ? 'Editorial illustration for ' : 'Редакционная иллюстрация к статье '}${escaped(a.cardTitle)}" fetchpriority="high">
     <div class="image-caption micro">LEIMAN LAB / ${escaped(a.issue)} &nbsp; · &nbsp; EDITORIAL ILLUSTRATION</div></div>`}
     <div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">${formatLabel(a)}<br>${escaped(a.issue)} / 2026</div><div class="aside-divider"></div><div class="mono small">LEIMAN<br>LAB<span class="accent">.</span></div></aside>
     <div class="article-prose" itemprop="articleBody">${localeKeys.some(k=>!['ru','en'].includes(k)&&hasLocale(a,k))?researchLanguageNav(a,lang):''}${articleContents(a,lang)}${storyBox}${renderArticleBody(a,lang)}${isResearchArticle(a)?researchEmbed(a,lang):''}${contextualBox}
@@ -1945,7 +1959,7 @@ const server = http.createServer((req,res)=>{
   const ogArticle=rasterOg ? articleBySlug.get(rasterOg[2]) : null;
   const ogLocale=rasterOg?.[1];
   const ogLocalized=!!(ogLocale && ogArticle?.translations?.[ogLocale]?.cover && hasLocale(ogArticle,ogLocale));
-  const ogSource=ogArticle ? (ogLocalized ? ogArticle.translations[ogLocale].cover : ogArticle.slug==='ai-index-2026'?'/assets/ai-index-dark-og.svg':ogArticle.cover) : '';
+  const ogSource=ogArticle ? (ogLocalized ? ogArticle.translations[ogLocale].cover : ogArticle.cover) : '';
   if(ogArticle&&(!rasterOg[1]||ogLocalized)&&needsSocialRaster(ogSource)){
     const src=ogSource;
     if(!ogPngCache.has(src)){
@@ -2019,7 +2033,7 @@ const server = http.createServer((req,res)=>{
     catch{return write(res,404,'Not found','text/plain');}
   }
   const missing=`<main class="container not-found"><div class="eyebrow">404 / NOT FOUND</div><h1>СТРАНИЦА НЕ НАЙДЕНА.</h1><p>Такого материала в журнале нет.</p><a class="button button-primary" href="/">ВЕРНУТЬСЯ В ЖУРНАЛ ↗</a></main>`;
-  return write(res,404,page({content:missing,title:'404 — Leiman Lab',description:'Страница не найдена',canonical:origin+pathname,cover:origin+asset('/assets/black-october-1200x630.png'),noindex:true}));
+  return write(res,404,page({content:missing,title:'404 — Leiman Lab',description:'Страница не найдена',canonical:origin+pathname,cover:origin+socialCover(published()[0]||articles[0]),noindex:true}));
 });
 for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => {
   for (const [name, store] of [['engagement',engagement],['site analytics',siteAnalytics]]) {

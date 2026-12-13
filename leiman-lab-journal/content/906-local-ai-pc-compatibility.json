@@ -17,11 +17,13 @@
   "deck": "Карта возможностей локального ИИ: текст, документы, код, исследования, изображения, видео и речь. Проверь RAM, VRAM и конкретные сборки.",
   "section": "RESEARCH / LOCAL AI 001",
   "readingMinutes": 6,
-  "cover": "/assets/local-ai-001-ru.svg",
+  "cover": "/assets/editorial/print-906.webp",
+  "legacyCover": "/assets/local-ai-001-ru.svg",
   "editorialLead": {
-    "image": "/assets/local-ai-editorial-lead.webp",
-    "width": 1440,
-    "height": 960,
+    "image": "/assets/editorial/print-906.webp",
+    "width": 1600,
+    "height": 840,
+    "mode": "print",
     "toolLink": {
       "ru": "Проверить свой компьютер",
       "en": "Check your computer",
@@ -312,7 +314,8 @@
       "deck": "Discover candidates for local text, documents, coding, research, image generation, video and speech. Check RAM, VRAM and specific builds.",
       "section": "RESEARCH / LOCAL AI 001",
       "readingMinutes": 6,
-      "cover": "/assets/local-ai-001-en.svg",
+      "cover": "/assets/editorial/print-906.webp",
+      "legacyCover": "/assets/local-ai-001-en.svg",
       "paragraphs": [
         {
           "type": "lead",
@@ -483,7 +486,8 @@
           "text": "Separa VRAM de RAM; Apple Silicon comparte memoria unificada. Introduce memoria disponible y reserva en el perfil interactivo. El tamaño del archivo no incluye contexto, caché KV ni búferes. Comprueba la versión, el motor y la licencia. Registra memoria pico, velocidad y calidad en una tarea fija; llama-bench sirve para medir LLM. El laboratorio aún no ha medido estos equipos."
         }
       ],
-      "cover": "/assets/local-ai-001-en.svg",
+      "cover": "/assets/editorial/print-906.webp",
+      "legacyCover": "/assets/local-ai-001-en.svg",
       "sources": [
         {
           "title": "Ollama — Qwen 3.5 builds",
@@ -578,7 +582,8 @@
           "text": "Separe VRAM de RAM; Apple Silicon usa memória unificada. Informe memória disponível e reserva no perfil interativo. Arquivos de pesos não incluem contexto, cache KV ou buffers. Confira versão, motor e licença. Meça pico de memória, velocidade e qualidade em tarefa fixa; use llama-bench para LLM. Ainda não realizamos testes de hardware."
         }
       ],
-      "cover": "/assets/local-ai-001-en.svg",
+      "cover": "/assets/editorial/print-906.webp",
+      "legacyCover": "/assets/local-ai-001-en.svg",
       "sources": [
         {
           "title": "Ollama — Qwen 3.5 builds",
@@ -673,7 +678,8 @@
           "text": "GPUのVRAMとRAMは別に扱う。Apple Siliconはユニファイドメモリを共有する。ツールに利用可能なメモリと予備容量を入力する。ウェイトのファイルサイズ以外にコンテキスト、KVキャッシュ、バッファが必要である。モデル、実行環境、ライセンスを確認し、固定課題でピークメモリ、速度、品質を測る。LLMの速度はllama-benchで計測できる。研究所の実機測定は未実施。"
         }
       ],
-      "cover": "/assets/local-ai-001-en.svg",
+      "cover": "/assets/editorial/print-906.webp",
+      "legacyCover": "/assets/local-ai-001-en.svg",
       "sources": [
         {
           "title": "Ollama — Qwen 3.5 builds",
@@ -768,7 +774,8 @@
           "text": "RAM और VRAM अलग रखें; Apple Silicon में साझा unified memory है। टूल में उपलब्ध मेमोरी और रिजर्व भरें। वेट फाइल में context, KV cache और buffer शामिल नहीं हैं। मॉडल, रनटाइम और लाइसेंस जाँचें। निश्चित काम पर अधिकतम मेमोरी, गति और गुणवत्ता मापें; LLM गति के लिए llama-bench उपयोग करें। लैब के हार्डवेयर परीक्षण अभी नहीं हुए हैं।"
         }
       ],
-      "cover": "/assets/local-ai-001-en.svg",
+      "cover": "/assets/editorial/print-906.webp",
+      "legacyCover": "/assets/local-ai-001-en.svg",
       "sources": [
         {
           "title": "Ollama — Qwen 3.5 builds",
@@ -863,7 +870,8 @@
           "text": "Pisahkan VRAM dan RAM; Apple Silicon menggunakan unified memory bersama. Masukkan memori tersedia dan cadangan di alat interaktif. Berkas bobot tidak mencakup konteks, cache KV dan buffer. Periksa versi, runtime, lisensi, lalu ukur puncak memori, kecepatan dan kualitas pada tugas tetap. llama-bench membantu mengukur LLM. Lab belum melakukan tes perangkat."
         }
       ],
-      "cover": "/assets/local-ai-001-en.svg",
+      "cover": "/assets/editorial/print-906.webp",
+      "legacyCover": "/assets/local-ai-001-en.svg",
       "sources": [
         {
           "title": "Ollama — Qwen 3.5 builds",

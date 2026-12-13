@@ -19,7 +19,8 @@
   "seoTitle": "Кибербезопасность в эпоху ИИ: временной разрыв и защита бизнеса",
   "readingMinutes": 6,
   "featured": true,
-  "cover": "/assets/security-gap-ai-2026.svg",
+  "cover": "/assets/editorial/print-013.webp",
+  "legacyCover": "/assets/security-gap-ai-2026.svg",
   "story": "Security Intelligence",
   "editorialFigures": {
     "ru": [
@@ -436,7 +437,8 @@
       "sourceNote": "Evidence snapshot: 28 November 2026. The studies use different samples and periods. AI involvement in the individual November incidents has not been established. The cover is a conceptual illustration, not measured data.",
       "readingMinutes": 6,
       "translationPublished": "2026-11-28",
-      "cover": "/assets/security-gap-ai-2026-en.svg"
+      "cover": "/assets/editorial/print-013.webp",
+      "legacyCover": "/assets/security-gap-ai-2026-en.svg"
     }
   }
 }
