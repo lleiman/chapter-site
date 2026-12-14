@@ -110,6 +110,7 @@ async function main() {
   assert.ok(gsc.headers.get('content-type').startsWith('text/html'),'Google verification content-type');
   await seoTests();
   await incomeBilingualTests();
+  await documentaryRadarRoutesTest();
   await organismTests();
   organismUiTest();
   await testIncomeEngine();
@@ -1044,6 +1045,27 @@ finally {
   const exited = new Promise(resolve => child.once('exit', resolve));
   child.kill('SIGTERM'); await exited;
   rmSync(dataDir, { recursive: true, force: true });
+}
+
+async function documentaryRadarRoutesTest(){
+  for(const prefix of ['','/en']){
+    const response=await get(prefix+'/income-desk');
+    assert.equal(response.status,200);
+    const body=await response.text();
+    assert.ok(body.includes('href="#documentary-radar"'));
+    assert.ok(body.includes('id="documentary-radar"'));
+    assert.ok(body.includes('whickers-film-tv-2027'));
+    assert.ok(!body.includes('<!-- DOCUMENTARY_RADAR_SSR -->'));
+  }
+  const result=await get('/api/income/documentary?kind=distribution&stage=complete');
+  assert.equal(result.status,200);
+  const data=await result.json();
+  assert.equal(data.count,2);
+  assert.ok(data.records.every(item=>item.kind==='distribution'&&item.eligibilityStatus==='needs_review'));
+  assert.equal(data.monitoring.automaticSourceVerification,false);
+  const invalid=await (await get('/api/income/documentary?kind=unrecognised')).json();
+  assert.equal(invalid.count,0);
+  console.log('✓ documentary radar RU/EN, source-backed API and separate completed-film routes');
 }
 
 async function sonicRitualReleaseTest(){

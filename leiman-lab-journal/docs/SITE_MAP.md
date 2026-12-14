@@ -22,6 +22,7 @@ Routes observed in server.mjs/navigation. Dynamic products may depend on other s
 | /ai-film-awards | AI film awards/festivals; verify dates, eligibility and prizes. |
 | /predictions | Prediction OS; distinguish hypotheses, forecasts, outcomes, verified statistics. Never silently rewrite past predictions. |
 | /income-desk, /en/income-desk | Income Intelligence, grants, contracts, opportunities; deadlines and primary sources. |
+| /income-desk#documentary-radar, /en/income-desk#documentary-radar | Documentary funding, labs, markets, commissions and finished-film publication; official-source editorial registry, stage/type/status filters. See DOCUMENTARY_RADAR.md. |
 | /opportunities, /en/opportunities | Opportunity discovery/submission; privacy and source validation. |
 | /income-ops | Operations; inspect actual behavior and authorization before editing. |
 | /organism, /en/organism | Organism product; inspect source and preserve data/model semantics. |
