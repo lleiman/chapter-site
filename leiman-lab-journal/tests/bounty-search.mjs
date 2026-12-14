@@ -13,8 +13,8 @@ export async function testCashPrizeDiscovery(){
  const original={records:catalog.records.filter(x=>historicalIds.includes(x.id)).map(x=>({...x,sourceChecked:'2026-11-19'}))};
  const now=new Date('2026-11-19T10:00:00Z');
  // Independent December fixture tests newly verified prizes, expiry and stale verification.
- const activeIds=['runway-aif-2027-film','cognizant-agentic-web-2027','cascade-greenlight-2027','twilio-voice-ai-2027'];
- const december={records:catalog.records.filter(x=>historicalIds.includes(x.id)||activeIds.includes(x.id)).map(x=>({...x,sourceChecked:activeIds.includes(x.id)?'2026-12-13':'2026-11-19'}))};
+ const activeIds=['runway-aif-2027-film','cognizant-agentic-web-2027','cascade-greenlight-2027','twilio-voice-ai-2027','reelflix-series-2026','chroma-micro-drama-2027'];
+ const december={records:catalog.records.filter(x=>historicalIds.includes(x.id)||activeIds.includes(x.id)).map(x=>({...x,sourceChecked:activeIds.includes(x.id)?'2026-12-14':'2026-11-19'}))};
  const decemberNow=new Date('2026-12-14T00:00:00Z');
  assert.deepEqual(publishedCashAwards(december,{now:decemberNow}).map(x=>x.id).sort(),activeIds.slice().sort(),'only verified, unexpired December awards');
  const runway=december.records.find(x=>x.id==='runway-aif-2027-film');
