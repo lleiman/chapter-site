@@ -253,8 +253,25 @@ async function filmProfileRoutesTest() {
   assert.match(body,/UPEC · Producer/);
   assert.match(body,/Director: Kirill Pavlov/);
   assert.match(body,/Suno-assisted music direction/);
-  assert.equal((body.match(/Participants and access are still to be established\./g)||[]).length,1);
-  assert.match(body,/href="\/files\/leo-leiman-portfolio.pdf" download/);
+  assert.match(body,/Co-founder \/ General Producer/);
+  assert.match(body,/<video[^>]+controls playsinline preload="none"/);
+  assert.match(body,/<audio controls preload="none"/);
+  assert.doesNotMatch(body,/<(?:video|audio)[^>]*\bautoplay\b/);
+  assert.match(body,/youtube-nocookie\.com\/embed\/Y9wjN5D4rjc/);
+  assert.match(body,/href="https:\/\/www.youtube.com\/watch\?v=Y9wjN5D4rjc"/);
+  assert.doesNotMatch(body,/Probation|The Price of the View|Participants and access|Download profile/);
+  for(const anchor of ['work','upec','badman','about','contact'])assert.match(body,new RegExp('id="'+anchor+'"'));
+  for(const asset of ['adept-poster.jpg','adept-frame-01.jpg','adept-frame-02.jpg','upec-still.jpg','badman-waveform.svg']){
+    const result=await get('/assets/leo-leiman/'+asset);
+    assert.equal(result.status,200,asset);
+    assert.match(result.headers.get('content-type'),/image\//,asset);
+  }
+  const reel=await fetch(origin+'/assets/leo-leiman/adept-reel.mp4',{method:'HEAD'});
+  assert.equal(reel.status,200);
+  assert.equal(reel.headers.get('content-type'),'video/mp4');
+  assert.equal(reel.headers.get('accept-ranges'),'bytes');
+  assert.ok(Number(reel.headers.get('content-length'))>1000000);
+  assert.match(body,/\/assets\/film-profile\.js/);
   const pdf=await get('/files/leo-leiman-portfolio.pdf');
   assert.equal(pdf.status,200);
   assert.match(pdf.headers.get('content-type'),/application\/pdf/);
@@ -273,7 +290,7 @@ async function filmProfileRoutesTest() {
   assert.equal(redirect.status,308);
   assert.equal(redirect.headers.get('location'),'/leo-leiman?utm_source=test');
   assert.match(await html('/sitemap.xml'),/<loc>[^<]+\/leo-leiman<\/loc>/);
-  console.log('✓ film profile, honest credits, PDF and compact paper shell');
+  console.log('✓ image-led film profile, real media, honest credits, legacy PDF and compact paper shell');
 }
 
 async function editorialPaperThemeTest() {

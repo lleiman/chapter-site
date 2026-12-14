@@ -29,7 +29,7 @@ Routes observed in server.mjs/navigation. Dynamic products may depend on other s
 | /seo-radar, /en/seo-radar | SEO monitoring; distinguish real Search Console data from estimates, preserve private diagnostics/admin protections. |
 | /commons | Community/governance; inspect commons.mjs and permissions. |
 | /analytics | Aggregate publication stats, noindex; protect visitor data. |
-| /leo-leiman | English personal film profile: selected work, early documentary development, direct contact and three-page PDF. Compact PAPER shell; see LEO_LEIMAN_PROFILE.md. |
+| /leo-leiman | English author portfolio: large studio reel, UPEC producer case, BADMAN sound study, biography and direct contact. One page with work anchors; see LEO_LEIMAN_PROFILE.md. |
 | /about, /privacy, /en/privacy | Author and privacy information; match actual practices. |
 | /health, /robots.txt, /sitemap.xml, /rss.xml, /og/:slug.png | Health, discovery, feeds and previews. |
 Other projects (research book, Consciousness Map, expeditions) are not assumed active routes in this service. Add once located or explicitly mark planned.

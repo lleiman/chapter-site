@@ -11,7 +11,7 @@ import { createLiveRoom } from './live.mjs';
 import { liveLink, livePage } from './live-page.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import sharp from 'sharp';
-import { readFileSync, readdirSync, statSync, writeFileSync, renameSync, mkdirSync, unlinkSync, existsSync } from 'node:fs';
+import { createReadStream, readFileSync, readdirSync, realpathSync, statSync, writeFileSync, renameSync, mkdirSync, unlinkSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createEngagement, EngagementError, BOT_UA } from './engagement.mjs';
@@ -1011,7 +1011,48 @@ function translateArticleChrome(html) {
 function write(res, code, data, mime='text/html; charset=utf-8', more={}) {
   res.writeHead(code, {'Content-Type':mime,'X-Content-Type-Options':'nosniff',...more});res.end(data);
 }
-function mimeFor(file){return ({'.css':'text/css; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.js':'text/javascript; charset=utf-8','.zip':'application/zip','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8'})[path.extname(file)]||'application/octet-stream';}
+function mimeFor(file){return ({'.css':'text/css; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.js':'text/javascript; charset=utf-8','.zip':'application/zip','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8'})[path.extname(file).toLowerCase()]||'application/octet-stream';}
+function streamStaticVideo(req,res,file,size,mime) {
+  if(req.method!=='GET'&&req.method!=='HEAD')return write(res,405,'Method not allowed','text/plain',{'Allow':'GET, HEAD'});
+  const headers={'Content-Type':mime,'X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes','Cache-Control':'public,max-age=600'};
+  let start=0,end=size-1,status=200;
+  const range=typeof req.headers.range==='string'?req.headers.range:'';
+  // RFC 9110: ranges apply to GET. Unknown units and unsupported multipart ranges
+  // fall back to the full response. No validator is issued for If-Range to match.
+  if(req.method==='GET'&&req.headers['if-range']===undefined&&/^bytes=/i.test(range)&&!range.includes(',')) {
+    const parts=/^(\d*)-(\d*)$/.exec(range.slice(6).trim());
+    const unsatisfied=()=>write(res,416,'',mime,{...headers,'Content-Range':'bytes */'+size,'Content-Length':0});
+    if(!parts||(!parts[1]&&!parts[2])||size===0)return unsatisfied();
+    const length=BigInt(size);
+    if(parts[1]) {
+      const first=BigInt(parts[1]),last=parts[2]?BigInt(parts[2]):length-1n;
+      if(first>=length||last<first)return unsatisfied();
+      start=Number(first);end=Number(last<length?last:length-1n);
+    } else {
+      const suffix=BigInt(parts[2]);
+      if(suffix===0n)return unsatisfied();
+      start=Number(suffix<length?length-suffix:0n);
+    }
+    status=206;
+    headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+  }
+  headers['Content-Length']=end-start+1;
+  if(req.method==='HEAD'||size===0){res.writeHead(status,headers);return res.end();}
+  const stream=createReadStream(file,{start,end});
+  const cancel=()=>stream.destroy();
+  res.once('close',cancel);
+  stream.once('close',()=>res.off('close',cancel));
+  stream.once('error',()=>{
+    if(res.destroyed)return;
+    if(res.headersSent)res.destroy();
+    else write(res,404,'Video unavailable','text/plain');
+  });
+  stream.once('open',()=>{
+    if(res.destroyed){stream.destroy();return;}
+    res.writeHead(status,headers);
+    stream.pipe(res);
+  });
+}
 function xmlSafe(x){return escaped(x);}
 
 // ---------- On-site editor API ----------
@@ -2049,7 +2090,16 @@ const server = http.createServer((req,res)=>{
   if(pathname.startsWith('/assets/') || pathname==='/favicon.svg') {
     const staticFile=path.resolve(PUBLIC,'.'+pathname);
     if(!staticFile.startsWith(PUBLIC+path.sep))return write(res,403,'Forbidden','text/plain');
-    try { const s=statSync(staticFile);if(!s.isFile())throw Error('Not file');const data=readFileSync(staticFile);return write(res,200,data,mimeFor(staticFile),{'Cache-Control':pathname==='/assets/admin.js'?'no-cache':'public,max-age=600','Content-Length':data.length}); }
+    try {
+      if(/\.(mp4|webm)$/i.test(staticFile)) {
+        const videoFile=realpathSync(staticFile),assetsRoot=path.join(realpathSync(PUBLIC),'assets')+path.sep;
+        if(!videoFile.startsWith(assetsRoot))return write(res,403,'Forbidden','text/plain');
+        const s=statSync(videoFile);
+        if(!s.isFile()||!Number.isSafeInteger(s.size))throw Error('Not a regular video file');
+        return streamStaticVideo(req,res,videoFile,s.size,mimeFor(staticFile));
+      }
+      const s=statSync(staticFile);if(!s.isFile())throw Error('Not file');const data=readFileSync(staticFile);return write(res,200,data,mimeFor(staticFile),{'Cache-Control':pathname==='/assets/admin.js'?'no-cache':'public,max-age=600','Content-Length':data.length});
+    }
     catch{return write(res,404,'Not found','text/plain');}
   }
   const missing=`<main class="container not-found"><div class="eyebrow">404 / NOT FOUND</div><h1>СТРАНИЦА НЕ НАЙДЕНА.</h1><p>Такого материала в журнале нет.</p><a class="button button-primary" href="/">ВЕРНУТЬСЯ В ЖУРНАЛ ↗</a></main>`;

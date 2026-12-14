@@ -1,11 +1,11 @@
 {
   "name": "LEO LEIMAN",
   "role": "Director · Producer · Actor",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "title": "Leo Leiman — Director · Producer · Actor",
-  "description": "Film, performance and sound. Selected production work and independent documentary projects in development by Leo Leiman, co-founder of ADEPT Vision.",
-  "bio": "I co-founded ADEPT Vision and work in film production, performance and sound. I am developing independent documentary projects in Asia.",
-  "statement": "I am developing films about what it takes to leave a familiar life. The story begins with a practical change — a new job, a move, a decision about family land — and stays with the people who have to live with it.",
+  "description": "Selected work in film, production and sound by Leo Leiman. Co-founder and general producer at ADEPT Vision. Independent projects at Leiman Lab.",
+  "bio": "I work across film, performance and sound. I co-founded ADEPT Vision, where I serve as general producer, and created Leiman Lab as a space for independent research and experiments.",
+  "current": "I am currently developing documentary projects in Asia, alongside work in music and moving images.",
   "portrait": {
     "src": "/assets/leo-leiman/portrait.jpg",
     "alt": "Leo Leiman, portrait from the ADEPT Vision team archive",
@@ -14,8 +14,37 @@
   },
   "pdf": {
     "href": "/files/leo-leiman-portfolio.pdf",
-    "label": "Download profile · 3 pages",
-    "detail": "PDF"
+    "enabled": false,
+    "label": "Profile PDF"
+  },
+  "studio": {
+    "href": "https://adept.vision/uploads/showreel-hq.mp4",
+    "video": "/assets/leo-leiman/adept-reel.mp4",
+    "duration": "00:33",
+    "role": "Co-founder / General Producer",
+    "description": "A selection from the studio’s work in AI filmmaking, commercial production and visual experimentation. A collaborative body of work by ADEPT Vision and its creative teams.",
+    "poster": {
+      "src": "/assets/leo-leiman/adept-poster.jpg",
+      "alt": "A woman in a pale fur coat in a dark blue forest, with a distant figure behind her",
+      "width": 1600,
+      "height": 900
+    },
+    "stills": [
+      {
+        "src": "/assets/leo-leiman/adept-frame-01.jpg",
+        "alt": "Two figures in front of a burning gas station, from the ADEPT Vision studio reel",
+        "width": 1600,
+        "height": 900,
+        "caption": "Studio reel / Frame 01"
+      },
+      {
+        "src": "/assets/leo-leiman/adept-frame-02.jpg",
+        "alt": "A luminous green dragon eye surrounded by dark, moss-covered scales",
+        "width": 1600,
+        "height": 900,
+        "caption": "Studio reel / Frame 02"
+      }
+    ]
   },
   "works": [
     {
@@ -24,72 +53,57 @@
       "title": "Morning in the Big City",
       "client": "UPEC",
       "role": "Producer",
-      "description": "An AI-produced brand film built around four parallel stories.",
+      "description": "Four parallel stories in a city waking up. An AI-produced brand film for UPEC.",
       "credits": "Director: Kirill Pavlov · Production: ADEPT Vision · Agency: Ailove.",
+      "caption": "Утро большого города / Morning in the Big City — UPEC",
+      "embed": "https://www.youtube-nocookie.com/embed/Y9wjN5D4rjc",
       "image": {
         "src": "/assets/leo-leiman/upec-still.jpg",
-        "alt": "Still from Morning in the Big City for UPEC",
-        "width": 480,
-        "height": 360
+        "alt": "Two men shake hands beside a yellow sports car in a garage, from the UPEC film",
+        "width": 1280,
+        "height": 720
       },
       "links": [
         {
-          "label": "Watch film",
+          "label": "Watch on YouTube",
           "href": "https://www.youtube.com/watch?v=Y9wjN5D4rjc"
         },
         {
-          "label": "Credits",
+          "label": "Full credits",
           "href": "https://hub.skillout.pro/videos/fd8b1849-46d4-46c9-a749-064848c49104"
         }
       ]
     },
     {
       "id": "badman",
-      "category": "Music · Film project in development",
+      "category": "Sound study",
       "title": "BADMAN",
       "role": "Suno-assisted music direction",
-      "description": "What Will You Become — an original narrated sound experiment for a film project in development.",
-      "duration": "1:35",
+      "description": "Cold classical structure and heavy guitar pressure. A narrated sound experiment for a film project in development.",
+      "duration": "01:35",
+      "audio": "/audio/sonic-ritual/badman-what-will-you-become.mp3",
+      "waveform": "/assets/leo-leiman/badman-waveform.svg",
       "links": [
         {
-          "label": "Listen · 1:35",
+          "label": "Open audio",
           "href": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
         },
         {
-          "label": "Read about the process",
+          "label": "Notes on the process",
           "href": "/en/articles/suno-sonic-ritual"
         }
       ]
     }
   ],
-  "development": {
-    "title": "Documentary development",
-    "introduction": "In early research. Participants and access are still to be established.",
-    "concepts": [
-      {
-        "title": "Probation",
-        "location": "Japan",
-        "status": "Working title · In research",
-        "logline": "A former yakuza member tries to build an ordinary working life. The proposed film follows the gap between leaving a group and being accepted elsewhere."
-      },
-      {
-        "title": "The Price of the View",
-        "location": "Bali, Indonesia",
-        "status": "Working title · In research",
-        "logline": "A Balinese family decides whether to keep farming, lease its land or sell. The proposed film stays with the negotiations, obligations and consequences of that choice."
-      }
-    ]
-  },
   "contact": {
-    "heading": "Get in touch",
-    "text": "Seeking local researchers and producing partners for documentary development. Also open to directing, production and acting enquiries.",
+    "heading": "Get in touch.",
     "primary": {
-      "label": "Start a conversation",
+      "label": "Telegram",
       "href": "https://t.me/leimanleo"
     },
     "links": [
       {
-        "label": "Image & performance archive",
+        "label": "Instagram",
         "href": "https://www.instagram.com/leoleiman/"
       },
       {
@@ -97,10 +111,5 @@
         "href": "https://adept.vision/"
       }
     ]
-  },
-  "studio": {
-    "label": "ADEPT Vision studio reel",
-    "href": "https://adept.vision/uploads/showreel-hq.mp4",
-    "note": "Studio work; individual credits vary by project."
   }
 }
