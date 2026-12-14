@@ -12,7 +12,7 @@ const maxBytes=32*1024*1024;
 const scriptPath='/assets/film-profile.js';
 const audioPath='/audio/sonic-ritual/badman-what-will-you-become.mp3';
 const scriptId='film-profile-export-script';
-const mimeTypes={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.woff2':'font/woff2','.pdf':'application/pdf','.mp4':'video/mp4','.webm':'video/webm','.mp3':'audio/mpeg','.css':'text/css','.js':'text/javascript'};
+const mimeTypes={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.woff2':'font/woff2','.pdf':'application/pdf','.mp4':'video/mp4','.webm':'video/webm','.mp3':'audio/mpeg','.css':'text/css','.js':'text/javascript','.txt':'text/plain'};
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const escapeAttribute=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const decodeAttribute=value=>value.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[\da-f]+);/gi,entity=>{
@@ -82,6 +82,7 @@ export function buildStandaloneProfile(source,{localOrigin=defaultLocalOrigin}={
   const audioRoot=realpathSync(path.join(root,'media/sonic-ritual'));
   function approve(pathname,file=path.join(publicDir,pathname.slice(1)),boundary=publicRoot){resources.set(pathname,{file,boundary});}
   ['/favicon.svg','/assets/site.css','/assets/editorial-paper.css',scriptPath,
+    '/assets/fonts/ibm-plex-mono-regular.woff2','/assets/fonts/ibm-plex-mono-OFL.txt',
     ...['inter-cyrillic-ext-wght-normal.woff2','inter-cyrillic-wght-normal.woff2','inter-latin-ext-wght-normal.woff2','inter-latin-wght-normal.woff2'].map(name=>'/assets/fonts/'+name)
   ].forEach(pathname=>approve(pathname));
   const selected=[profile.portrait?.src,profile.studio?.poster?.src,profile.studio?.video,
@@ -209,6 +210,8 @@ export function buildStandaloneProfile(source,{localOrigin=defaultLocalOrigin}={
     return tag;
   });
   html=html.replace(/<\/head>/i,'<meta name="robots" content="noindex">\n</head>');
+  const fontLicense=readResource('/assets/fonts/ibm-plex-mono-OFL.txt',['text/plain']).bytes.toString('utf8');
+  html=html.replace(/<\/body>/i,'<template id="profile-font-license"><pre>'+escapeAttribute(fontLicense)+'</pre></template>\n</body>');
   html=html.replace(/<!--profile-export-script-(\d+)-->/g,(_match,index)=>scripts[Number(index)]);
 
   const executable=[...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)].filter(([block])=>attributes(/^<script\b[^>]*>/i.exec(block)[0]).get('type')!=='application/ld+json');

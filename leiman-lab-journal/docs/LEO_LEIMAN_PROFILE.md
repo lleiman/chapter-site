@@ -22,6 +22,23 @@ One page has Work, About and Contact navigation. Direct anchors are `#work`, `#u
 
 The website keeps native media controls as the fallback, loads no third-party player until a click, honors reduced-motion settings and exposes direct contact links. No contact form, tracking pixel, new analytics integration, invented email address or newsletter service has been added.
 
+## Typography correction · 2026-12-15
+
+The owner explicitly challenged the generic typography after the reference research. The earlier revision kept almost all roles in Inter and did not carry through the reference's sans/mono contrast. This is a scoped author-portfolio decision; Inter remains the journal typeface.
+
+Live computed styles and the actual CSS cascade were inspected on the public reference sites on 2026-12-15:
+
+| Reference | Verified typography |
+|---|---|
+| [Cinema After Death](https://www.altcinc.com/projects/cinema-after-death.html) | Main title: Arial/Helvetica/sans-serif, Regular 400, clamp(64px,10vw,152px), .96 line height, −.065em tracking. Chapter headings: system monospace, Regular 400, up to 54px, 1.08 line height, −.075em tracking. Prose: system monospace, 13px/1.7 desktop and 12px mobile. No @font-face in the five inspected page stylesheets. |
+| [Ash Thorp Art](https://ashthorp.art/) | Arial/Helvetica/sans-serif Regular 400. Main title: clamp(56px,6vw,96px), 1.05 line height, −.025em tracking. Navigation 13px desktop/12px mobile; some metadata use Courier New. Earlier Georgia rules are overridden in the final cascade. |
+
+Our implementation uses Arial Regular 400 for the name, BADMAN display title and contact invitation; IBM Plex Mono Regular 400 for project/chapter headings, prose, navigation and credits. IBM Plex Mono is our selected portable equivalent for the mono role, **not** the exact font detected on the reference. Project headings use clamp(2rem,3.8vw,3.375rem), 1.08 line height and −.04em tracking. Prose is 16px/1.75 with −.01em tracking; secondary labels are 12–14px. The reference's tiny labels and tightest mono tracking were not copied.
+
+The unmodified complete IBM Plex Mono Regular WOFF2 is served locally from `public/assets/fonts/ibm-plex-mono-regular.woff2`, 49,248 bytes; SHA-256 `ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350`. Official upstream: https://github.com/IBM/plex, `packages/plex-mono/fonts/complete/woff2/IBMPlexMono-Regular.woff2`. Full SIL Open Font License 1.1 accompanies it as `ibm-plex-mono-OFL.txt`. The standalone exporter embeds both the exact font and the full license in an inert template. No Google Fonts request is required. Arial uses installed Arial/Helvetica, then the platform sans fallback; its appearance therefore remains platform-dependent. Synthetic font weights are disabled within the profile component.
+
+The separate typography comparison PNG is a specimen rendered from the actual Inter and IBM font files, not a browser screenshot. Reference-site browser inspection does not constitute browser acceptance of our page. The visual QA/release limitations below remain in force.
+
 ## Public evidence and credit boundaries
 
 | Material or claim | Source | Use and boundary |
