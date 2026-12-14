@@ -124,6 +124,7 @@ async function main() {
   await incomeOpsRoutesTest();
   await allArticleTranslationsTest();
   await editorialPaperThemeTest();
+  await filmProfileRoutesTest();
   // REGULATION 001: all seven complete editions and bilingual rubric routes.
   {
     const slug='california-ai-regulation-2026';
@@ -240,8 +241,43 @@ async function allArticleTranslationsTest() {
 
 
 
+
+async function filmProfileRoutesTest() {
+  const res=await get('/leo-leiman');
+  assert.equal(res.status,200);
+  const body=await res.text();
+  assert.match(body,/<html lang="en">/);
+  assert.match(body,/<link rel="canonical" href="[^"]+\/leo-leiman">/);
+  assert.match(body,/data-page="profile" data-theme="paper"/);
+  assert.doesNotMatch(body,/class="site-header"|class="site-footer"|fund-page-end/);
+  assert.match(body,/UPEC · Producer/);
+  assert.match(body,/Director: Kirill Pavlov/);
+  assert.match(body,/Suno-assisted music direction/);
+  assert.equal((body.match(/Participants and access are still to be established\./g)||[]).length,1);
+  assert.match(body,/href="\/files\/leo-leiman-portfolio.pdf" download/);
+  const pdf=await get('/files/leo-leiman-portfolio.pdf');
+  assert.equal(pdf.status,200);
+  assert.match(pdf.headers.get('content-type'),/application\/pdf/);
+  assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
+  const image=Buffer.from(await (await get('/assets/leo-leiman/social.png')).arrayBuffer());
+  assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[1200,630]);
+  const schema=JSON.parse(body.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  assert.equal(schema['@type'],'ProfilePage');
+  assert.equal(schema.mainEntity.name,'Leo Leiman');
+  assert.equal(schema.inLanguage,'en');
+  const inventoryResponse=await fetch(origin+'/api/admin/seo-radar/intelligence',{headers:{'X-Admin-Password':PASSWORD}});
+  assert.equal(inventoryResponse.status,200);
+  const inventory=await inventoryResponse.json();
+  assert.equal(inventory.entries.find(row=>row.url.endsWith('/leo-leiman'))?.lang,'en');
+  const redirect=await fetch(origin+'/leo-leiman/?utm_source=test',{redirect:'manual'});
+  assert.equal(redirect.status,308);
+  assert.equal(redirect.headers.get('location'),'/leo-leiman?utm_source=test');
+  assert.match(await html('/sitemap.xml'),/<loc>[^<]+\/leo-leiman<\/loc>/);
+  console.log('✓ film profile, honest credits, PDF and compact paper shell');
+}
+
 async function editorialPaperThemeTest() {
-  const routes = ['/', '/en/', '/live', '/en/live', '/about', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao', '/rubrics/generative-audio', '/en/rubrics/generative-audio'];
+  const routes = ['/', '/en/', '/live', '/en/live', '/about', '/leo-leiman', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao', '/rubrics/generative-audio', '/en/rubrics/generative-audio'];
   for (const file of readdirSync('content').filter(f => /^\d{3}-.*\.json$/.test(f))) {
     const a=JSON.parse(readFileSync(path.join('content',file),'utf8'));
     if(a.draft) continue;

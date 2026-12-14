@@ -6,6 +6,7 @@
  */
 import http from 'node:http';
 import {renderEditorialVisual, renderSoundFigure} from './editorial-visuals.mjs';
+import {renderFilmProfile, filmProfileSchema} from './film-profile.mjs';
 import { createLiveRoom } from './live.mjs';
 import { liveLink, livePage } from './live-page.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -14,7 +15,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync, renameSync, mkdirSy
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createEngagement, EngagementError, BOT_UA } from './engagement.mjs';
-import {articleRoute,eventFacts,confirmationKinds} from './conversion-intelligence.mjs';
+import {articleRoute,eventFacts,confirmationKinds,localeFor} from './conversion-intelligence.mjs';
 import { createSiteAnalytics } from './site-analytics.mjs';
 import { articleAttribution, tagSource } from './traffic-sources.mjs';
 import { createCommons, CommonsError } from './commons.mjs';
@@ -40,6 +41,7 @@ import {localeNames,localeUI,localeOG,localeKeys,localeTag,articlePath,hasLocale
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const DIR = path.join(ROOT, 'content');
+const filmProfile = JSON.parse(readFileSync(path.join(DIR, 'leo-leiman.json'), 'utf8'));
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
@@ -378,9 +380,10 @@ function articleContents(a,lang){
   return '<nav class="article-contents" aria-label="'+label+'"><div class="micro muted">'+label+'</div>'+shortcuts+contents+'</nav>';
 }
 
-function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
+function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [], siteName = 'LEIMAN LAB' }) {
   // All editorial pages use the paper design. Product interfaces retain their own theme.
-  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live|support)"/.test(bodyData);
+  const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|profile|search|live|support)"/.test(bodyData);
+  const profileShell = bodyData.includes('data-page="profile"');
   const instrumentShell = /data-page="(?:ai-index|income-desk|predictions|seo-radar|ai-film-awards|opportunities|organism)"/.test(bodyData);
   const structured = schema ? `<script type="application/ld+json">${jsonSafe(schema)}</script>` : '';
   return `<!doctype html>
@@ -393,7 +396,7 @@ ${canonical === 'https://leimanlab.com/' ? `<meta name="msvalidate.01" content="
 <title>${escaped(title)}</title>
 <link rel="canonical" href="${escaped(canonical)}">${alternates.map(x => `<link rel="alternate" hreflang="${escaped(x.lang)}" href="${escaped(x.href)}">`).join('')}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="${escaped(type)}"><meta property="og:locale" content="${localeOG[lang] || 'ru_RU'}">
-<meta property="og:site_name" content="LEIMAN LAB">
+<meta property="og:site_name" content="${escaped(siteName)}">
 <meta property="og:title" content="${escaped(title)}">
 <meta property="og:description" content="${escaped(description)}">
 <meta property="og:url" content="${escaped(canonical)}">
@@ -402,16 +405,16 @@ ${canonical === 'https://leimanlab.com/' ? `<meta name="msvalidate.01" content="
 ${date ? `<meta property="article:published_time" content="${escaped(date)}">` : ''}${modified ? `<meta property="article:modified_time" content="${escaped(modified)}">` : ''}${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="stylesheet" href="${asset('/assets/site.css')}">${extraStylesheet ? `<link rel="stylesheet" href="${escaped(asset(extraStylesheet))}">` : ''}${paper || instrumentShell ? `<link rel="stylesheet" href="${escaped(asset('/assets/editorial-paper.css'))}">` : ''}${structured}
 </head><body${bodyData}${paper ? ' data-theme="paper"' : ''}${instrumentShell ? ' data-shell="instrument"' : ''}>
-<header class="site-header"><div class="container header-inner">
+${profileShell ? '' : `<header class="site-header"><div class="container header-inner">
 <a class="identity" href="${lang === 'en' ? '/en/' : '/'}" aria-label="Leiman Lab — home">${logo}<span class="wordmark">LEIMAN <b>LAB</b></span>${/data-page="home(?:-en)?"/.test(bodyData)?'<span class="masthead-shortmark" aria-hidden="true">LL.</span>':''}</a>
 ${primaryNav(lang, alternates)}
-</div></header>
+</div></header>`}
 ${content}
-${!noindex && type!=='article' && !bodyData.includes('data-page="support"') && (paper||instrumentShell) ? '<div class="container fund-page-end">'+supportLink(lang,true)+'</div>' : ''}
-<footer class="site-footer"><div class="container footer-inner">
+${!profileShell && !noindex && type!=='article' && !bodyData.includes('data-page="support"') && (paper||instrumentShell) ? '<div class="container fund-page-end">'+supportLink(lang,true)+'</div>' : ''}
+${profileShell ? '' : `<footer class="site-footer"><div class="container footer-inner">
 <div><span class="footer-brand">LEIMAN LAB<span class="red-dot">.</span></span><div class="micro muted">RESEARCH · TECHNOLOGY · CREATIVE PRACTICE</div></div>
 <div class="micro muted right">© 2026 ${lang === 'en' ? 'LEV LEIMAN' : 'ЛЕВ ЛЕЙМАН'}<br><a href="/commons">COMMONS</a> · <a href="/analytics">${lang === 'en' ? 'Statistics' : 'Статистика'}</a> · <a href="${lang === 'en' ? '/en/seo-radar' : '/seo-radar'}">SEO RADAR</a> · ${fundPlanApproved ? supportLink(lang)+' · ' : ''}<a href="/rss.xml">RSS</a> · <a href="https://t.me/aiadepts" rel="noopener">TELEGRAM</a> · <a href="https://t.me/leimanleo" rel="noopener">${lang === 'en' ? 'COMMERCIAL INQUIRIES' : 'СОТРУДНИЧЕСТВО'} ↗</a></div>
-</div></footer>
+</div></footer>`}
 ${type==='article' ? `<script type="module" src="${asset('/assets/editorial-figures.js')}"></script>` : ''}
 ${noindex ? '' : `<script src="${asset('/assets/site-analytics.js')}"></script>`}
 ${lang === 'ru' && !bodyData.includes('data-page="live"') ? editorLoader : ''}
@@ -1367,6 +1370,7 @@ function sitemapEntries() {
   return [
     {path:'/',lastmod:lastArticleDate,alts:[{lang:'ru',path:'/'},{lang:'en',path:'/en/'}]},
     ...aboutAlternates.map(({path})=>({path,alts:aboutAlternates})),
+    {path:'/leo-leiman',lastmod:filmProfile.updated},
     ...(fundPlanApproved?supportAlternates.map(({path})=>({path,alts:supportAlternates})):[]),
     ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-12-01',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
     {path:'/ai-index',lastmod:articleBySlug.get('ai-index-december-2026')?.updated||articleBySlug.get('ai-index-december-2026')?.date||articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
@@ -1397,7 +1401,7 @@ function seoInventory() {
   return [...new Set(sitemapEntries().map(e=>e.path))].map(p=>{
     const match=p.match(/^\/(?:(en|es|pt-br|ja|hi|id)\/)?articles\/([^/]+)$/),a=match&&articleBySlug.get(match[2]);
     const slug=a?.slug||'',cluster=slug==='mao-muscular-architecture'?'MAO':clusters[slug]||(a?.rubric==='mao'?'MAO':a?.rubric|| (p.includes('seo-radar')?'SEO & Distribution':p.includes('predictions')?'Prediction OS':p.includes('income-desk')||p.includes('opportunities')?'Income Intelligence':p.includes('ai-index')?'AI Index':p.includes('ai-film-awards')?'AI Film Awards':p.includes('/rubrics/mao')?'MAO':'Site'));
-    return {url:PUBLIC_ORIGIN+p,lang:match?.[1]||(p.startsWith('/en/')||p==='/research/sonic-ritual?lang=en'?'en':'ru'),cluster,title:a?(match?.[1]?a.translations?.[match[1]]?.title||a.title:a.title):p};
+    return {url:PUBLIC_ORIGIN+p,lang:localeFor(p),cluster,title:a?(match?.[1]?a.translations?.[match[1]]?.title||a.title:a.title):p};
   });
 }
 function seoAttribution() {
@@ -1984,6 +1988,14 @@ const server = http.createServer((req,res)=>{
   if(pathname==='/style.css')return write(res,301,'','text/plain',{Location:'/assets/site.css'});
   if(pathname==='/favicon.ico')return write(res,301,'','text/plain',{Location:'/favicon.svg'});
   if(/^\/(en\/)?support\/?$/.test(pathname))return write(res,200,supportView(origin,pathname.startsWith('/en/')?'en':'ru'));
+  if(pathname==='/leo-leiman/')return write(res,308,'','text/plain; charset=utf-8',{Location:'/leo-leiman'+url.search});
+  if(pathname==='/leo-leiman'){
+    const pdfAvailable=existsSync(path.join(PUBLIC,filmProfile.pdf.href));
+    return write(res,200,page({content:renderFilmProfile(filmProfile,{asset,pdfAvailable}),
+      title:filmProfile.title,description:filmProfile.description,canonical:origin+'/leo-leiman',
+      cover:origin+asset('/assets/leo-leiman/social.png'),bodyData:' data-page="profile"',lang:'en',
+      siteName:'LEO LEIMAN',schema:filmProfileSchema(filmProfile,origin)}));
+  }
   if(/^\/(en\/)?about\/?$/.test(pathname))return write(res,200,aboutView(origin,pathname.startsWith('/en/')?'en':'ru'));
   if(pathname==='/search'){
     const q=String(url.searchParams.get('q')||'').slice(0,120).trim();

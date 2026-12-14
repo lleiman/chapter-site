@@ -5,7 +5,8 @@ export const confirmationKinds = ['subscription_confirmed','commercial_inquiry',
 const hourMs=3_600_000;
 const retentionHours=400*24;
 export const articleRoute = /^\/(?:(en|es|pt-br|ja|hi|id)\/)?articles\/([a-z0-9-]+)$/;
-export const localeFor = page => articleRoute.exec(page)?.[1] || (/^\/en\//.test(page)||page.endsWith('?lang=en')?'en':'ru');
+const standaloneLocales = new Map([['/leo-leiman','en']]);
+export const localeFor = page => standaloneLocales.get(page.split(/[?#]/,1)[0].replace(/\/$/,'')) || articleRoute.exec(page)?.[1] || (/^\/en\//.test(page)||page.endsWith('?lang=en')?'en':'ru');
 export const eventFacts = (page,utm={}) => ({
   page,lang:page?localeFor(page):'unknown',source:sourceName(utm?.source||'unknown'),
   medium:cleanCode(utm?.medium),campaign:cleanCode(utm?.campaign),post:cleanCode(utm?.content),

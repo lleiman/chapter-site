@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {localeFor as profileLocaleFor} from '../conversion-intelligence.mjs';
+for(const route of ['/leo-leiman','/leo-leiman/','/leo-leiman?utm_source=external']) assert.equal(profileLocaleFor(route),'en');
+assert.equal(profileLocaleFor('/about'),'ru');
 import {sourceName,referrerSource,articleAttribution,tagSource} from '../traffic-sources.mjs';
 import {createSiteAnalytics} from '../site-analytics.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';import os from 'node:os';import path from 'node:path';

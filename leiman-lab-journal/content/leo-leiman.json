@@ -1,0 +1,106 @@
+{
+  "name": "LEO LEIMAN",
+  "role": "Director · Producer · Actor",
+  "updated": "2026-12-14",
+  "title": "Leo Leiman — Director · Producer · Actor",
+  "description": "Film, performance and sound. Selected production work and independent documentary projects in development by Leo Leiman, co-founder of ADEPT Vision.",
+  "bio": "I co-founded ADEPT Vision and work in film production, performance and sound. I am developing independent documentary projects in Asia.",
+  "statement": "I am developing films about what it takes to leave a familiar life. The story begins with a practical change — a new job, a move, a decision about family land — and stays with the people who have to live with it.",
+  "portrait": {
+    "src": "/assets/leo-leiman/portrait.jpg",
+    "alt": "Leo Leiman, portrait from the ADEPT Vision team archive",
+    "width": 640,
+    "height": 640
+  },
+  "pdf": {
+    "href": "/files/leo-leiman-portfolio.pdf",
+    "label": "Download profile · 3 pages",
+    "detail": "PDF"
+  },
+  "works": [
+    {
+      "id": "upec",
+      "category": "Commercial film",
+      "title": "Morning in the Big City",
+      "client": "UPEC",
+      "role": "Producer",
+      "description": "An AI-produced brand film built around four parallel stories.",
+      "credits": "Director: Kirill Pavlov · Production: ADEPT Vision · Agency: Ailove.",
+      "image": {
+        "src": "/assets/leo-leiman/upec-still.jpg",
+        "alt": "Still from Morning in the Big City for UPEC",
+        "width": 480,
+        "height": 360
+      },
+      "links": [
+        {
+          "label": "Watch film",
+          "href": "https://www.youtube.com/watch?v=Y9wjN5D4rjc"
+        },
+        {
+          "label": "Credits",
+          "href": "https://hub.skillout.pro/videos/fd8b1849-46d4-46c9-a749-064848c49104"
+        }
+      ]
+    },
+    {
+      "id": "badman",
+      "category": "Music · Film project in development",
+      "title": "BADMAN",
+      "role": "Suno-assisted music direction",
+      "description": "What Will You Become — an original narrated sound experiment for a film project in development.",
+      "duration": "1:35",
+      "links": [
+        {
+          "label": "Listen · 1:35",
+          "href": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
+        },
+        {
+          "label": "Read about the process",
+          "href": "/en/articles/suno-sonic-ritual"
+        }
+      ]
+    }
+  ],
+  "development": {
+    "title": "Documentary development",
+    "introduction": "In early research. Participants and access are still to be established.",
+    "concepts": [
+      {
+        "title": "Probation",
+        "location": "Japan",
+        "status": "Working title · In research",
+        "logline": "A former yakuza member tries to build an ordinary working life. The proposed film follows the gap between leaving a group and being accepted elsewhere."
+      },
+      {
+        "title": "The Price of the View",
+        "location": "Bali, Indonesia",
+        "status": "Working title · In research",
+        "logline": "A Balinese family decides whether to keep farming, lease its land or sell. The proposed film stays with the negotiations, obligations and consequences of that choice."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "text": "Seeking local researchers and producing partners for documentary development. Also open to directing, production and acting enquiries.",
+    "primary": {
+      "label": "Start a conversation",
+      "href": "https://t.me/leimanleo"
+    },
+    "links": [
+      {
+        "label": "Image & performance archive",
+        "href": "https://www.instagram.com/leoleiman/"
+      },
+      {
+        "label": "ADEPT Vision",
+        "href": "https://adept.vision/"
+      }
+    ]
+  },
+  "studio": {
+    "label": "ADEPT Vision studio reel",
+    "href": "https://adept.vision/uploads/showreel-hq.mp4",
+    "note": "Studio work; individual credits vary by project."
+  }
+}
