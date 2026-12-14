@@ -7,8 +7,19 @@ import {grantWithPublishedMoney,createFundedGrantRadar} from '../funded-grants.m
 import {createOpportunityIndex} from '../opportunity-index.mjs';
 
 export async function testCashPrizeDiscovery(){
- const original=JSON.parse(readFileSync('content/cash-awards.json','utf8'));
+ const catalog=JSON.parse(readFileSync('content/cash-awards.json','utf8'));
+ // Historical test fixture: do not compare future verification dates against a November clock.
+ const historicalIds=['runway-aif-2027-film','higgsfield-talent-2026','heygen-video-contest-2026','reddit-daily-game-2026','cognizant-agentic-web-2027'];
+ const original={records:catalog.records.filter(x=>historicalIds.includes(x.id)).map(x=>({...x,sourceChecked:'2026-11-19'}))};
  const now=new Date('2026-11-19T10:00:00Z');
+ // Independent December fixture tests newly verified prizes, expiry and stale verification.
+ const activeIds=['runway-aif-2027-film','cognizant-agentic-web-2027','cascade-greenlight-2027','twilio-voice-ai-2027','reelflix-series-2026','chroma-micro-drama-2027'];
+ const december={records:catalog.records.filter(x=>historicalIds.includes(x.id)||activeIds.includes(x.id)).map(x=>({...x,sourceChecked:activeIds.includes(x.id)?'2026-12-14':'2026-11-19'}))};
+ const decemberNow=new Date('2026-12-14T00:00:00Z');
+ assert.deepEqual(publishedCashAwards(december,{now:decemberNow}).map(x=>x.id).sort(),activeIds.slice().sort(),'only verified, unexpired December awards');
+ const runway=december.records.find(x=>x.id==='runway-aif-2027-film');
+ assert.equal(publishedCashAwards({records:[{...runway,sourceChecked:'2026-12-15'}]},{now:decemberNow}).length,0,'future verification rejected');
+ assert.equal(publishedCashAwards({records:[{...runway,sourceChecked:'2026-11-01'}]},{now:decemberNow}).length,0,'stale verification rejected');
  const awards=publishedCashAwards(original,{now});
  assert.equal(awards.length,5,'five fully cash-specified prizes from official sites');
  assert.ok(awards.every(x=>x.cashAward>0&&x.cashEvidence.startsWith('official_')));
