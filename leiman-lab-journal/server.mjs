@@ -22,6 +22,7 @@ import { createOpportunityIntake } from './opportunities.mjs';
 import { createIncomeEngine } from './income-engine.mjs';
 import { createGrantSearch } from './grant-search.mjs';
 import { loadCashAwards, renderCashAwards } from './cash-awards.mjs';
+import {loadDocumentaryRegistry,documentarySnapshot,renderDocumentaryRadar} from './documentary-radar.mjs';
 import { createFundedGrantRadar } from './funded-grants.mjs';
 import { createUkTenders } from './uk-tenders.mjs';
 import { createOpportunityIndex } from './opportunity-index.mjs';
@@ -91,6 +92,7 @@ if(process.env.NODE_ENV!=='test'){
  const periodicRefresh=setInterval(refreshOpportunityIndex,6*3600000);periodicRefresh.unref?.();
 }
 const incomeSources = JSON.parse(readFileSync(path.join(DIR,'income-sources.json'),'utf8'));
+const documentaryRegistry = loadDocumentaryRegistry(DIR);
 
 const plural = (n, [one, few, many]) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
 const fmt = n => n.toLocaleString('ru-RU');
@@ -1370,8 +1372,8 @@ function sitemapEntries() {
     {path:'/ai-index',lastmod:articleBySlug.get('ai-index-december-2026')?.updated||articleBySlug.get('ai-index-december-2026')?.date||articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
     {path:'/ai-film-awards',lastmod:'2026-11-10'},
     {path:'/predictions',lastmod:'2026-11-25'},
-    {path:'/income-desk',lastmod:'2026-11-19',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
-    {path:'/en/income-desk',lastmod:'2026-11-19',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
+    {path:'/income-desk',lastmod:'2026-12-14',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
+    {path:'/en/income-desk',lastmod:'2026-12-14',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
     {path:'/organism',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/organism'},{lang:'en',path:'/en/organism'}]},
     {path:'/en/organism',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/organism'},{lang:'en',path:'/en/organism'}]},
     {path:'/opportunities',lastmod:'2026-11-18',alts:[{lang:'ru',path:'/opportunities'},{lang:'en',path:'/en/opportunities'}]},
@@ -1596,6 +1598,10 @@ const server = http.createServer((req,res)=>{
       res.writeHead(status,{...headers,'Content-Length':end-start+1});
       return res.end(req.method==='HEAD'?undefined:audio.subarray(start,end+1));
     }catch{return write(res,404,'Audio unavailable','text/plain');}
+  }
+  if(apiPath==='/api/income/documentary' && req.method==='GET'){
+    const query=new URL(req.url,'http://localhost');
+    return sendJson(res,200,documentarySnapshot(documentaryRegistry,Object.fromEntries(query.searchParams)));
   }
   if(apiPath==='/api/income/index' && req.method==='GET'){
     const query=new URL(req.url,'http://localhost');
@@ -1855,7 +1861,9 @@ const server = http.createServer((req,res)=>{
   if(['/income-desk','/income-desk/','/en/income-desk','/en/income-desk/'].includes(pathname)) {
     const lang=pathname.startsWith('/en/')?'en':'ru';
     const pagePath=lang==='en'?'/en/income-desk':'/income-desk';
-    const content=readFileSync(path.join(PUBLIC,'assets','income-desk.'+lang+'.html'),'utf8').replace('<!-- CASH_AWARDS_SSR -->',renderCashAwards(loadCashAwards(DIR),lang));
+    const content=readFileSync(path.join(PUBLIC,'assets','income-desk.'+lang+'.html'),'utf8')
+      .replace('<!-- CASH_AWARDS_SSR -->',renderCashAwards(loadCashAwards(DIR),lang))
+      .replace('<!-- DOCUMENTARY_RADAR_SSR -->',renderDocumentaryRadar(documentaryRegistry,lang));
     return write(res,200,page({content,lang,
       title:lang==='en'?'Cash Prizes, Grants and Paid Jobs — Income Intelligence':'Денежные конкурсы, гранты и работа — Income Intelligence',
       description:lang==='en'?'Find cash-prize competitions, project grants with published funding amounts and jobs with disclosed salaries. Browse official sources and check eligibility.':'Денежные конкурсы, гранты с опубликованными суммами и вакансии с указанной зарплатой. Первичные источники, сроки и условия участия.',

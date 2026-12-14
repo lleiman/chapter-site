@@ -1,0 +1,553 @@
+{
+  "version": "2026-12-14",
+  "reviewedAt": "2026-12-14",
+  "records": [
+    {
+      "id": "whickers-film-tv-2027",
+      "kind": "funding",
+      "status": "open",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "The Whickers — Film & TV Funding Award 2027",
+        "en": "The Whickers — Film & TV Funding Award 2027"
+      },
+      "summary": {
+        "ru": "Финансирование первого авторского документального фильма от 50 минут.",
+        "en": "Funding for a first director-led documentary of at least 50 minutes."
+      },
+      "stage": {
+        "ru": "Поздняя разработка / начало производства",
+        "en": "Late development / early production"
+      },
+      "opensAt": "2026-11-24",
+      "deadline": "2027-01-22T12:00:00+00:00",
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Любая страна; первый фильм 50+ минут у каждого режиссёра/сорежиссёра. Нужен executive producer. Бюджет обычно до £600,000.",
+        "en": "Worldwide; first 50+ minute film for every director/co-director. An executive producer is required. Budget normally no more than £600,000."
+      },
+      "funding": {
+        "ru": "Главная награда £120,000; второе место — £25,000 на разработку. Средства перечисляются организации, а не физлицу. Бесплатная подача.",
+        "en": "Main award £120,000; runner-up £25,000 for development. Funds are paid to an organisation, not an individual. Free application."
+      },
+      "materials": {
+        "ru": "До 6 минут оригинального материала; английские субтитры; синопсис, бюджет в GBP, финансовый план, сведения об EP и получателе средств.",
+        "en": "Up to six minutes of original footage; English subtitles; synopsis, GBP budget, financing plan, EP and payment-entity details."
+      },
+      "nextStep": {
+        "ru": "Подтвердить доступ к герою и EP, снять сцену. Юрлицо можно обязаться создать при попадании в шорт-лист.",
+        "en": "Confirm subject access and an EP, then film a scene. Applicants may commit to establishing an entity if shortlisted."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://www.whickerawards.com/apply/film-and-tv/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production"
+      ],
+      "deadlineNote": {
+        "ru": "22 января 2027, 12:00 GMT (20:00 на Бали).",
+        "en": "22 January 2027, 12:00 GMT (20:00 Bali)."
+      }
+    },
+    {
+      "id": "sheffield-meetmarket-2027",
+      "kind": "pitch",
+      "status": "open",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Sheffield DocFest — MeetMarket 2027",
+        "en": "Sheffield DocFest — MeetMarket 2027"
+      },
+      "summary": {
+        "ru": "Международные встречи с финансирующими и дистрибуционными партнёрами; гарантированного гранта нет.",
+        "en": "International meetings with financing and distribution partners; no grant is guaranteed."
+      },
+      "stage": {
+        "ru": "Разработка / производство; отдельный трек rough cut",
+        "en": "Development / production; separate rough-cut track"
+      },
+      "opensAt": null,
+      "deadline": "2027-01-25T18:00:00+00:00",
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Международные проекты, включая дебюты: полный метр, телевизионный фильм или сериал. Нужны режиссёр и producer/EP; минимальное привлечённое финансирование не требуется.",
+        "en": "International projects, including first-time filmmakers: features, TV one-offs or series. Director and producer/EP required; no minimum existing finance."
+      },
+      "funding": {
+        "ru": "Поиск партнёров и денег через рынок. Подача и участие платные; поездка требует отдельного бюджета. Условия указывают £260 + VAT за участника при отборе. Сумма подачи £30, но страницы расходятся по включению VAT; уточнить до оплаты.",
+        "en": "A market for finding partners and finance. Submission and participation fees apply; travel requires a separate budget. Guidelines list £260 + VAT per selected participant. Entry is £30, but pages differ on whether VAT is included; confirm before paying."
+      },
+      "materials": {
+        "ru": "Предпочтительно 3-минутное превью; проект, режиссёрская мотивация, биографии, финансовый план. При отсутствии материала допускается релевантная предыдущая работа.",
+        "en": "Preferably a three-minute preview; project description, director statement, biographies and financing plan. Relevant previous work can substitute if project footage is unavailable."
+      },
+      "nextStep": {
+        "ru": "Собрать один проект с продюсером и конкретным запросом к рынку; заложить участие 10–11 июня 2027.",
+        "en": "Prepare one project with a producer and a specific market ask; plan to attend on 10–11 June 2027."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://www.sheffdocfest.com/meetmarket-entries"
+        },
+        {
+          "label": "Source 2",
+          "url": "https://www.sheffdocfest.com/meetmarket-application-guidelines"
+        }
+      ],
+      "stages": [
+        "development",
+        "production",
+        "post"
+      ],
+      "deadlineNote": {
+        "ru": "25 января 2027, 18:00 GMT (26 января, 02:00 на Бали).",
+        "en": "25 January 2027, 18:00 GMT (26 January, 02:00 Bali)."
+      }
+    },
+    {
+      "id": "pulitzer-global-reporting",
+      "kind": "funding",
+      "status": "rolling",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Pulitzer Center — Global Reporting Grants",
+        "en": "Pulitzer Center — Global Reporting Grants"
+      },
+      "summary": {
+        "ru": "Репортёрские расходы для короткой документальной истории с планом публикации.",
+        "en": "Reporting costs for a short documentary with a publication plan."
+      },
+      "stage": {
+        "ru": "Исследование / съёмка короткой журналистской документалки",
+        "en": "Reporting / production of a short journalistic documentary"
+      },
+      "opensAt": null,
+      "deadline": null,
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Журналисты и документалисты всех национальностей. Полнометражные фильмы не финансируются. До одобрения требуется подтверждённый интерес редакции.",
+        "en": "Journalists and documentary filmmakers of all nationalities. Feature films are not funded. An outlet commitment is required before approval."
+      },
+      "funding": {
+        "ru": "Большинство грантов на международные поездки — $5,000–10,000; размер зависит от бюджета. Это расходы на репортаж, не гарантированный полный бюджет фильма.",
+        "en": "Most international-travel grants are $5,000–10,000, depending on the budget. This covers reporting costs, not a guaranteed full film budget."
+      },
+      "materials": {
+        "ru": "Конкретная история, смета расходов, план распространения и письмо интереса/обязательства от издания.",
+        "en": "Specific story, expense budget, distribution plan and an outlet letter of interest/commitment."
+      },
+      "nextStep": {
+        "ru": "Сначала разработать короткий журналистский проект и получить интерес редакции; затем запросить бюджет исследования и съёмки.",
+        "en": "Develop a short journalistic project and secure editorial interest, then request reporting and filming costs."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/global-reporting-grants"
+        },
+        {
+          "label": "Source 2",
+          "url": "https://pulitzercenter.org/applying-reporting-grant-frequently-asked-questions"
+        }
+      ],
+      "stages": [
+        "idea",
+        "development",
+        "production"
+      ],
+      "deadlineNote": {
+        "ru": "Постоянный приём; фиксированного дедлайна нет.",
+        "en": "Rolling applications; no fixed deadline."
+      }
+    },
+    {
+      "id": "guardian-documentaries",
+      "kind": "commissioning",
+      "status": "rolling",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Guardian Documentaries",
+        "en": "Guardian Documentaries"
+      },
+      "summary": {
+        "ru": "Короткая документалистика.",
+        "en": "Short documentaries."
+      },
+      "stage": {
+        "ru": "Разработка / съёмки",
+        "en": "Development / production"
+      },
+      "opensAt": null,
+      "deadline": null,
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Проверить условия редакции.",
+        "en": "Check the editorial criteria."
+      },
+      "funding": {
+        "ru": "Бюджет не подтверждён.",
+        "en": "Budget unconfirmed."
+      },
+      "materials": {
+        "ru": "Тизер.",
+        "en": "Teaser."
+      },
+      "nextStep": {
+        "ru": "Проверить текущий приём.",
+        "en": "Check current availability."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://www.theguardian.com/news/article/2024/jul/02/pitching-to-guardian-documentaries-information-for-filmmakers"
+        }
+      ],
+      "stages": [
+        "development",
+        "production"
+      ],
+      "deadlineNote": {
+        "ru": "Уточнить у редакции.",
+        "en": "Confirm with the editor."
+      }
+    },
+    {
+      "id": "idfa-project-space-2027",
+      "kind": "lab",
+      "status": "upcoming",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "IDFA Project Space 2027",
+        "en": "IDFA Project Space 2027"
+      },
+      "summary": {
+        "ru": "Международная творческая лаборатория для первого или второго полнометражного документального фильма. Участие платное.",
+        "en": "International creative lab for a first or second documentary feature. Participation is paid."
+      },
+      "stage": {
+        "ru": "Поздняя разработка / производство / rough cut",
+        "en": "Late development / production / rough cut"
+      },
+      "opensAt": "2026-12-15",
+      "deadline": "2027-02-01T12:00:00+01:00",
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Первый или второй документальный полный метр от 60 минут. Короткий метр, сериалы и студенты киношкол не подходят. Нужен рабочий английский.",
+        "en": "First or second documentary feature of at least 60 minutes. Shorts, series and film-school students are ineligible. Working English required."
+      },
+      "funding": {
+        "ru": "Денежный грант не обещан. €1,400 + 21% VAT за одного или €1,800 + VAT за двоих; проживание включено, перелёт отдельно.",
+        "en": "No cash grant promised. €1,400 + 21% VAT for one participant or €1,800 + VAT for two; accommodation included, travel extra."
+      },
+      "materials": {
+        "ru": "Оригинальный материал проекта, описание, визуальный подход, график, биография и 2-минутное видео о режиссёре.",
+        "en": "Original project footage, description, visual approach, schedule, biography and a two-minute filmmaker introduction."
+      },
+      "nextStep": {
+        "ru": "Рассматривать после появления материала и бюджета участия; проверить набор с 15 декабря.",
+        "en": "Consider once footage and a participation budget exist; check the call from 15 December."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://professionals.idfa.nl/en/training-funding/training/idfa-project-space/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production",
+        "post"
+      ],
+      "deadlineNote": {
+        "ru": "Набор с 15 декабря 2026. Дедлайн 1 февраля 2027, 12:00 CET (19:00 на Бали).",
+        "en": "Opens 15 December 2026. Deadline 1 February 2027, 12:00 CET (19:00 Bali)."
+      }
+    },
+    {
+      "id": "catapult-development",
+      "kind": "funding",
+      "status": "watchlist",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Catapult Film Fund — Development Grant",
+        "en": "Catapult Film Fund — Development Grant"
+      },
+      "summary": {
+        "ru": "Раннее финансирование для создания материала, с которым привлекать следующий бюджет. Текущий набор закрыт; следующий не объявлен.",
+        "en": "Early funding to create material that unlocks further financing. Current call closed; next call not announced."
+      },
+      "stage": {
+        "ru": "Разработка / раннее производство",
+        "en": "Development / early production"
+      },
+      "opensAt": null,
+      "deadline": null,
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Международные режиссёры; фильм от 28 минут. Режиссёр не должен быть зачислен в академическое учреждение. Нужен производственный опыт и доступ к героям.",
+        "en": "International directors; films of at least 28 minutes. The director cannot be enrolled in an academic institution. Production experience and subject access required."
+      },
+      "funding": {
+        "ru": "$5,000–25,000; для получения нужен американский fiscal sponsor 501(c)(3), при подаче его можно ещё не иметь.",
+        "en": "$5,000–25,000; a US 501(c)(3) fiscal sponsor is required to receive funds, but not to apply."
+      },
+      "materials": {
+        "ru": "Заявка в два этапа, история и доступ, опыт команды, образец сильнейшей работы и план создания fundraising material.",
+        "en": "Two-step application, story and access, team experience, strongest work sample and a plan for fundraising material."
+      },
+      "nextStep": {
+        "ru": "Следить за новым набором. Перед подготовкой проверить, не исключает ли текущее обучение право подачи.",
+        "en": "Watch for the next call. Before preparing, check whether current academic enrollment makes the director ineligible."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://www.catapultfilmfund.org/how-to-apply/"
+        },
+        {
+          "label": "Source 2",
+          "url": "https://www.catapultfilmfund.org/how-to-apply/development/guidelines-and-eligibility/"
+        },
+        {
+          "label": "Source 3",
+          "url": "https://www.catapultfilmfund.org/how-to-apply/development/faq/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production"
+      ],
+      "deadlineNote": {
+        "ru": "Предыдущий набор завершён. Дата следующего не объявлена.",
+        "en": "Previous call closed. Next dates not announced."
+      }
+    },
+    {
+      "id": "sundance-documentary-fund",
+      "kind": "funding",
+      "status": "watchlist",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Sundance Institute — Documentary Fund",
+        "en": "Sundance Institute — Documentary Fund"
+      },
+      "summary": {
+        "ru": "Международная поддержка авторского полного метра. Набор закрыт; новый call обещан в начале 2027 без объявленной даты.",
+        "en": "International support for independent documentary features. Closed; a new call is expected to be announced in early 2027, with no date yet."
+      },
+      "stage": {
+        "ru": "Разработка с подтверждённым доступом / производство / постпродакшн",
+        "en": "Development with confirmed access / production / post-production"
+      },
+      "opensAt": null,
+      "deadline": null,
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Международные проекты от 52 минут; приоритет бюджетам до $1.2 млн. Первичное исследование без подтверждённых героев слишком раннее. Fiscal sponsor заранее не обязателен.",
+        "en": "Global projects of at least 52 minutes; budgets below $1.2 million prioritised. Initial research without confirmed participants is too early. No advance fiscal sponsor required."
+      },
+      "funding": {
+        "ru": "Грант; актуальную фиксированную сумму по стадии на проверенной странице не удалось подтвердить.",
+        "en": "Grant; a current fixed stage-specific amount could not be confirmed on the checked page."
+      },
+      "materials": {
+        "ru": "Англоязычная заявка, бюджет USD, подтверждённый доступ; в development материал рекомендован, в production требуется минимум 10 минут.",
+        "en": "English proposal, USD budget, confirmed access; footage encouraged for development, at least ten minutes required for production."
+      },
+      "nextStep": {
+        "ru": "Разрабатывать один сильный проект до нового конкурса: повторная подача того же проекта обычно не разрешается.",
+        "en": "Develop one strong project before the next call: resubmission of the same project is generally not allowed."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://www.sundance.org/documentary-fund/"
+        },
+        {
+          "label": "Source 2",
+          "url": "https://apply.sundance.org/prog/2027_documentary_fund_grant/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production",
+        "post"
+      ],
+      "deadlineNote": {
+        "ru": "Следующее объявление ожидается в начале 2027; точной даты нет.",
+        "en": "Next announcement expected in early 2027; no exact date."
+      }
+    },
+    {
+      "id": "docs-by-the-sea",
+      "kind": "lab",
+      "status": "watchlist",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Docs by the Sea — In-Docs",
+        "en": "Docs by the Sea — In-Docs"
+      },
+      "summary": {
+        "ru": "Лаборатории и форум документальных проектов Азии в Индонезии. Набор 2026 закрыт; условия 2027 ещё не подтверждены.",
+        "en": "Labs and forum for Asian documentary projects in Indonesia. The 2026 call is closed; 2027 terms are not yet confirmed."
+      },
+      "stage": {
+        "ru": "Разработка / короткий метр / монтаж / продюсирование",
+        "en": "Development / shorts / editing / producing"
+      },
+      "opensAt": null,
+      "deadline": null,
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Программа ориентирована на азиатские документальные команды. Проживание на Бали само по себе не подтверждает допуск; гражданство и роли сверить с новым call.",
+        "en": "A program for Asian documentary teams. Living in Bali alone does not establish eligibility; nationality and team-role rules need checking against the new call."
+      },
+      "funding": {
+        "ru": "Менторство, встречи и возможные партнёры/награды; автоматического денежного гранта от In-Docs нет.",
+        "en": "Mentorship, meetings and possible partners/awards; In-Docs does not provide an automatic direct cash grant."
+      },
+      "materials": {
+        "ru": "Пакет и требования нового конкурса пока не опубликованы на проверенной странице.",
+        "en": "The next call's package and requirements are not yet published on the checked page."
+      },
+      "nextStep": {
+        "ru": "Развивать связи с реальным азиатским продюсером и следить за новым набором через In-Docs.",
+        "en": "Build a genuine collaboration with an Asian producer and monitor the next In-Docs call."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://docsbythesea.org/"
+        },
+        {
+          "label": "Source 2",
+          "url": "https://docsbythesea.org/about/"
+        },
+        {
+          "label": "Source 3",
+          "url": "https://in-docs.org/id/contact-us/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production",
+        "post"
+      ],
+      "deadlineNote": {
+        "ru": "Набор 2026 закрыт. Набор 2027 не подтверждён.",
+        "en": "2026 call closed. 2027 call not confirmed."
+      }
+    },
+    {
+      "id": "nyt-op-docs",
+      "kind": "distribution",
+      "status": "rolling",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "The New York Times — Op-Docs",
+        "en": "The New York Times — Op-Docs"
+      },
+      "summary": {
+        "ru": "Редакционная публикация и лицензирование короткой документалки. Производство не финансируется.",
+        "en": "Editorial publication and licensing for a short documentary. Production is not financed."
+      },
+      "stage": {
+        "ru": "Предпочтительно rough cut / готовый фильм; питч только со снятым материалом",
+        "en": "Preferably rough cut / completed film; pitches require footage"
+      },
+      "opensAt": null,
+      "deadline": null,
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Международные авторы и языки. Предпочтительно менее 20 минут; свыше 30 минут не рассматривают. Текст без материала не принимают.",
+        "en": "International filmmakers and languages. Under 20 minutes preferred; films over 30 minutes are not reviewed. Text-only pitches are not accepted."
+      },
+      "funding": {
+        "ru": "Лицензионный гонорар, размер индивидуален; не грант на съёмки.",
+        "en": "A licensing fee, individually negotiated; not a production grant."
+      },
+      "materials": {
+        "ru": "Скринер/репрезентативный материал через форму; фактические источники для редакционной проверки. Требуется 30-дневная эксклюзивная цифровая премьера; лицензия бессрочная.",
+        "en": "Screener/representative footage through the form; factual sources for editorial verification. Requires a 30-day exclusive digital premiere; licensing is perpetual."
+      },
+      "nextStep": {
+        "ru": "Готовить сильный короткий монтаж; не публиковать фильм онлайн до согласования премьерных прав.",
+        "en": "Prepare a strong short cut; avoid online publication before checking premiere rights."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://thenewyorktimeshelpcenter.helpjuice.com/115003870867-Reader-Submissions/115014925188-Submit-an-Op-Docs-Film"
+        }
+      ],
+      "stages": [
+        "production",
+        "post",
+        "complete"
+      ],
+      "deadlineNote": {
+        "ru": "Форма приёма доступна; фиксированного дедлайна нет.",
+        "en": "Submission form available; no fixed deadline."
+      }
+    },
+    {
+      "id": "new-yorker-documentary",
+      "kind": "distribution",
+      "status": "rolling",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "The New Yorker — Documentary",
+        "en": "The New Yorker — Documentary"
+      },
+      "summary": {
+        "ru": "Редакционный отбор неопубликованного короткометражного фильма.",
+        "en": "Editorial consideration for an unpublished short film."
+      },
+      "stage": {
+        "ru": "Готовый фильм",
+        "en": "Completed film"
+      },
+      "opensAt": null,
+      "deadline": null,
+      "checkedAt": "2026-12-14",
+      "eligibility": {
+        "ru": "Неопубликованный фильм короче 40 минут.",
+        "en": "An unpublished film under 40 minutes."
+      },
+      "funding": {
+        "ru": "Финансирование съёмки и фиксированная сумма не заявлены.",
+        "en": "No production financing or fixed amount advertised."
+      },
+      "materials": {
+        "ru": "Приватный скринер и синопсис до 300 слов.",
+        "en": "Private screener and a synopsis of up to 300 words."
+      },
+      "nextStep": {
+        "ru": "После завершения отправить пакет на video@newyorker.com.",
+        "en": "After completion, send the package to video@newyorker.com."
+      },
+      "sources": [
+        {
+          "label": "Official guidelines",
+          "url": "https://www.newyorker.com/about/contact"
+        },
+        {
+          "label": "Source 2",
+          "url": "https://www.newyorker.com/culture/the-new-yorker-documentary/watch-the-new-yorker-documentary"
+        }
+      ],
+      "stages": [
+        "complete"
+      ],
+      "deadlineNote": {
+        "ru": "Приём по редакционной инструкции; фиксированного дедлайна нет.",
+        "en": "Submissions under the editorial guidelines; no fixed deadline."
+      }
+    }
+  ]
+}
