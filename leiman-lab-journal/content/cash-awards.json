@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13",
+  "version": "2026-12-14",
   "policy": "Cash prize amount MUST be explicitly identified as cash in organiser official rules, with noncash credits excluded. AKOOL $50k mixed reward omitted because published cash-only portion cannot be confirmed.",
   "records": [
     {
@@ -176,6 +176,56 @@
       "reasonRu": "Официальные денежные награды для голосовых ИИ-продуктов.",
       "cashEvidence": "official_devpost_cash_prize_table",
       "awardNotGuaranteed": true
+    },
+    {
+      "type": "competition",
+      "field": "AI FILM",
+      "cashCurrency": "USD",
+      "awardBasis": "first_prize",
+      "sourceChecked": "2026-12-14",
+      "cashEvidence": "official_organiser_prize_schedule",
+      "awardNotGuaranteed": true,
+      "id": "reelflix-series-2026",
+      "title": "ReelFlix AI Series Competition",
+      "issuer": "ReelFlix",
+      "cashAward": 50000,
+      "totalCashPool": null,
+      "deadlineDate": "2026-12-31",
+      "deadlineLabel": "Dec 31, 2026 · time zone unspecified",
+      "url": "https://reelflix.app/competition",
+      "rulesUrl": "https://reelflix.app/competition",
+      "priority": 90,
+      "summaryEn": "$50,000 / $30,000 / $20,000 for the three main prizes; up to five additional $1,000 runner-up awards. Distribution revenue is separate and not guaranteed.",
+      "summaryRu": "$50 000 / $30 000 / $20 000 за три главных места; дополнительно до пяти наград по $1 000. Доход от дистрибуции отдельно, не гарантирован.",
+      "requirementsEn": "Free entry; 18+, worldwide where legal; original AI-made vertical series, at least 20 episodes of about 90 seconds, 40+ for main prizes. English or subtitles, 720p+, commercial rights. Entry grants a non-exclusive distribution and promotion licence; winners receive a conditional 24-month distribution agreement. Deadline time zone unspecified.",
+      "requirementsRu": "Бесплатно; 18+, международный допуск там, где законно. Оригинальный ИИ-сериал 9:16, от 20 эпизодов по ~90 секунд, от 40 для главных наград; английский язык или субтитры, 720p+, коммерческие права. Подача предоставляет неисключительную лицензию на распространение и продвижение; победители получают договор на 24 месяца. Часовой пояс дедлайна не указан.",
+      "reasonEn": "Relevant for existing vertical drama producers; inspect licensing and cost before entry.",
+      "reasonRu": "Подходит для производителей готовых вертикальных сериалов; проверить лицензию и затраты."
+    },
+    {
+      "type": "competition",
+      "field": "AI FILM",
+      "cashCurrency": "USD",
+      "awardBasis": "first_prize",
+      "sourceChecked": "2026-12-14",
+      "cashEvidence": "official_organiser_prize_schedule",
+      "awardNotGuaranteed": true,
+      "id": "chroma-micro-drama-2027",
+      "title": "Chroma Awards · Micro-Drama (ReelShort)",
+      "issuer": "ElevenLabs / Chroma Awards",
+      "cashAward": 2000,
+      "totalCashPool": 3500,
+      "deadlineDate": "2027-01-07",
+      "deadlineLabel": "Jan 7, 2027 · 11:45 PM PT",
+      "url": "https://chromaawards.com/prizes/film-tv-reelshort-micro-drama-series",
+      "rulesUrl": "https://chromaawards.com/terms",
+      "priority": 83,
+      "summaryEn": "Micro-Drama: $2,000 / $1,000 / $500. Potential pitch and creator work with ReelShort are conditional, not a contract guarantee.",
+      "summaryRu": "Micro-Drama: $2 000 / $1 000 / $500. Возможность питча и работы с ReelShort условна; контракт не гарантирован.",
+      "requirementsEn": "Free entry; individuals or teams 18+ or local majority, not companies. Russia and comprehensively sanctioned jurisdictions excluded, plus other official exclusions. 9:16, episodes 1–3 min, combined at least 2 min; English subtitles or audio, public and download links.",
+      "requirementsRu": "Бесплатно; физлица или команды, 18+ либо возраст совершеннолетия, не от имени компании. Исключены резиденты России, территории под комплексными санкциями OFAC и другие лица по правилам. 9:16, эпизоды 1–3 мин, монтаж от 2 мин; английские субтитры или озвучка, публичная ссылка и скачивание.",
+      "reasonEn": "Low entry cost, named cash prizes and potential studio pitch.",
+      "reasonRu": "Нулевой взнос, конкретные денежные призы и возможный питч студии."
     }
   ]
 }
