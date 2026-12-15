@@ -6,6 +6,128 @@
   "description": "Selected work in film, production and sound by Leo Leiman. Co-founder and general producer at ADEPT Vision. Independent projects at Leiman Lab.",
   "bio": "I work across film, performance and sound. I co-founded ADEPT Vision, where I serve as general producer, and created Leiman Lab as a space for independent research and experiments.",
   "current": "I am currently developing documentary projects in Asia, alongside work in music and moving images.",
+  "featuredProject": {
+    "id": "last-people",
+    "title": "The Last of Us",
+    "subtitle": "Working title / Documentary development",
+    "status": "Film in development · AI visual study",
+    "credit": "Concept / Leo Leiman",
+    "description": "Three people continue work that may soon have no one to repeat it. A film about breath, gesture and language — and the moment they pass to another person.",
+    "formatNote": "AI visual development. Fictional characters. Still-image animatic. Original synthetic temp sound design.",
+    "stageNote": "A visual direction for a documentary project in development.",
+    "poster": {
+      "src": "/assets/last-people/frame-01.webp",
+      "alt": "AI-generated concept: an elderly sea diver seen from below on a dark volcanic shore",
+      "width": 1938,
+      "height": 811
+    },
+    "video": "/assets/last-people/last-people-animatic.mp4",
+    "chapters": [
+      {
+        "id": "breath",
+        "title": "Breath",
+        "frames": [
+          {
+            "src": "/assets/last-people/frame-01.webp",
+            "title": "Before the water",
+            "alt": "AI-generated concept: an elderly sea diver seen from below on a dark volcanic shore",
+            "width": 1938,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-02.webp",
+            "title": "Below the surface",
+            "alt": "AI-generated concept: the same diver descending beneath a pale underwater light",
+            "width": 1938,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-03.webp",
+            "title": "Learned by hand",
+            "alt": "AI-generated concept: wet weathered hands adjusting a diving-mask strap",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-04.webp",
+            "title": "The breath returns",
+            "alt": "AI-generated concept: the diver's face after surfacing, with a slight tired smile",
+            "width": 1938,
+            "height": 811
+          }
+        ]
+      },
+      {
+        "id": "form",
+        "title": "Form",
+        "frames": [
+          {
+            "src": "/assets/last-people/frame-05.webp",
+            "title": "Resistance",
+            "alt": "AI-generated concept: a craftsman's hands pressing a bronze disc against a wet polishing surface",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-06.webp",
+            "title": "The weight of a gesture",
+            "alt": "AI-generated concept: the elderly craftsman seen from below at his workbench",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-07.webp",
+            "title": "A room still in use",
+            "alt": "AI-generated concept: the small working figure inside a deep contemporary workshop",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-08.webp",
+            "title": "The unfinished reflection",
+            "alt": "AI-generated concept: his face reflected in an unfinished bronze mirror",
+            "width": 1939,
+            "height": 811
+          }
+        ]
+      },
+      {
+        "id": "voice",
+        "title": "Voice",
+        "frames": [
+          {
+            "src": "/assets/last-people/frame-09.webp",
+            "title": "Before a word",
+            "alt": "AI-generated concept: two empty chairs and an audio recorder by an open window",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-10.webp",
+            "title": "A world inside a voice",
+            "alt": "AI-generated concept: an elderly man pressing the recorder while beginning to speak",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-11.webp",
+            "title": "The difficult sound",
+            "alt": "AI-generated concept: a close portrait of his mouth and face forming a sound",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-12.webp",
+            "title": "Again",
+            "alt": "AI-generated concept: the man offering headphones to an unseen listener's hand",
+            "width": 1939,
+            "height": 811
+          }
+        ]
+      }
+    ],
+    "duration": "1:10"
+  },
   "portrait": {
     "src": "/assets/leo-leiman/portrait.jpg",
     "alt": "Leo Leiman, portrait from the ADEPT Vision team archive",

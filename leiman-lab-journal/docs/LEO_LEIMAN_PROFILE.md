@@ -6,7 +6,7 @@ Revised 2026-12-15. English personal portfolio at `/leo-leiman`, separate from t
 
 The owner rejected the first dossier-like layout, requested research into directors and artists, and explicitly approved Cinema After Death as a close reference: https://www.altcinc.com/projects/cinema-after-death.html. The new implementation adopts the useful composition principles: large project frames, restrained type, project-level credits and few navigation choices. It does not reuse ALT imagery, logos, project names or copy.
 
-One page has Work, About and Contact navigation. Direct anchors are `#work`, `#upec`, `#badman`, `#about` and `#contact`. There are no separate Director, Producer and Actor pages. The page presents existing work before the biography.
+One page has Work, About and Contact navigation. Direct anchors are `#work`, `#last-people`, `#adept`, `#upec`, `#badman`, `#about` and `#contact`. There are no separate Director, Producer and Actor pages. Following the owner's explicit request for new concept frames, The Last of Us visual study opens the work sequence, clearly labelled as development. Existing studio and producer work follows; the biography remains below the work.
 
 ## Structure and maintenance
 
@@ -17,7 +17,7 @@ One page has Work, About and Contact navigation. Direct anchors are `#work`, `#u
 - `public/assets/leo-leiman/`: confirmed reel, three reel stills, public portrait, UPEC thumbnail, audio waveform and social image.
 - `server.mjs`: existing profile route, canonical redirect and sitemap entry; MP4/WebM streaming for public assets now supports GET, HEAD and single byte ranges. Video realpaths must remain inside public/assets. Existing audio serving is unchanged.
 - `scripts/build-film-profile-assets.mjs`: reproduces the social image from the committed reel poster and the 400-bin RMS waveform from the committed BADMAN audio. Requires Sharp and ffmpeg; these generated assets are committed, not rebuilt at runtime.
-- `scripts/build-film-profile-preview.mjs`: exports the real public SSR result into an autonomous HTML file. Public CSS/fonts, photos, native MP4/audio and one allowlisted enhancement script are embedded. Analytics and other executable scripts are removed. UPEC uses its embedded poster and an explicit external YouTube link in the offline file, because a local source film is not available. Media downloads are not duplicated in outgoing audio links. Size budget: 32 MiB.
+- `scripts/build-film-profile-preview.mjs`: exports the real public SSR result into an autonomous HTML file. Public CSS/fonts, photos, native MP4/audio and one allowlisted enhancement script are embedded. Analytics and other executable scripts are removed. UPEC uses its embedded poster and an explicit external YouTube link in the offline file, because a local source film is not available. Media downloads are not duplicated in outgoing audio links. Size budget: 48 MiB, including both native films and the 12 concept frames.
 - `public/files/leo-leiman-portfolio.pdf`: the older three-page PDF remains available at its existing URL, but its download CTA is disabled in this iteration. Its concept/research content does not represent the revised visual portfolio. Do not claim it was redesigned together with this page.
 
 The website keeps native media controls as the fallback, loads no third-party player until a click, honors reduced-motion settings and exposes direct contact links. No contact form, tracking pixel, new analytics integration, invented email address or newsletter service has been added.
@@ -38,6 +38,18 @@ Our implementation uses Arial Regular 400 for the name, BADMAN display title and
 The unmodified complete IBM Plex Mono Regular WOFF2 is served locally from `public/assets/fonts/ibm-plex-mono-regular.woff2`, 49,248 bytes; SHA-256 `ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350`. Official upstream: https://github.com/IBM/plex, `packages/plex-mono/fonts/complete/woff2/IBMPlexMono-Regular.woff2`. Full SIL Open Font License 1.1 accompanies it as `ibm-plex-mono-OFL.txt`. The standalone exporter embeds both the exact font and the full license in an inert template. No Google Fonts request is required. Arial uses installed Arial/Helvetica, then the platform sans fallback; its appearance therefore remains platform-dependent. Synthetic font weights are disabled within the profile component.
 
 The separate typography comparison PNG is a specimen rendered from the actual Inter and IBM font files, not a browser screenshot. Reference-site browser inspection does not constitute browser acceptance of our page. The visual QA/release limitations below remain in force.
+
+## The Last of Us / Last People · visual study
+
+The owner requested generated cinema frames and previews using Cinema After Death's composition and low, wide-angle portraits as a reference. The new study has twelve original generated frames in three movements: Breath (sea diver), Form (metal-mirror craftsman), Voice (oral-language keeper). All three characters are fictional visual casting. They are not named subjects from the separate documentary research catalogue, and no participation, access, exact cultural status or unique-survivor claim is established by these images.
+
+The 18 mm, 35 mm and 65 mm descriptions are generation/art-direction targets, not camera EXIF or verified lenses used by Ash Thorp. Frame aspect ratios are approximately 2.39:1. Original PNGs are 1938 or 1939 × 811; web derivatives preserve the entire frame and dimensions. `scripts/build-last-people-assets.mjs /path/to/masters` reproduces WebP encoding. No third-party reference imagery, music, voices or film clips are used as deliverable media.
+
+`content/leo-leiman.json.featuredProject` owns the titles, captions, alt text, dimensions, status and media paths. `public/assets/last-people/frame-01.webp` through `frame-12.webp` form the gallery; `last-people-animatic.mp4` is the still-image animatic. Native playback is click-initiated. The gallery supports keyboard navigation and remains ordinary image links without JS. Its images retain their native proportions. The existing font system remains Arial Regular / IBM Plex Mono Regular.
+
+The film is an explicitly labelled 70-second still-image animatic, not generated moving footage or a finished documentary. Eleven stills use a small digital scale change; frame 09 is held. The temporary sound design is an original synthetic composition without field recordings or speech. Public credits say Concept / Leo Leiman and disclose AI visual development, fictional characters, still-image animatic and original synthetic temp sound design. Original images, actual generation prompts, sequence data, audio and a reproducible render script accompany the separate production package. The package is not exposed through public site files.
+
+The profile social card now derives from the featured study's poster. It shows the complete frame with PAPER typography; no face is cropped for the social card.
 
 ## Public evidence and credit boundaries
 

@@ -8,7 +8,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const publicDir=path.join(root,'public');
 const publicOrigin='https://leimanlab.com';
 const defaultLocalOrigin='http://127.0.0.1:38257';
-const maxBytes=32*1024*1024;
+const maxBytes=48*1024*1024;
 const scriptPath='/assets/film-profile.js';
 const audioPath='/audio/sonic-ritual/badman-what-will-you-become.mp3';
 const scriptId='film-profile-export-script';
@@ -92,6 +92,14 @@ export function buildStandaloneProfile(source,{localOrigin=defaultLocalOrigin}={
     if(!pathname.startsWith('/assets/leo-leiman/')||path.posix.normalize(pathname)!==pathname||/[\\?#\0]/.test(pathname))throw new Error('Invalid profile asset path');
     approve(pathname);
   });
+  const study=profile.featuredProject;
+  if(study){
+    const studyAssets=[study.poster?.src,study.video,...(study.chapters||[]).flatMap(chapter=>(chapter.frames||[]).map(frame=>frame.src))].filter(Boolean);
+    studyAssets.forEach(pathname=>{
+      if(!/^\/assets\/last-people\/(?:frame-(?:0[1-9]|1[0-2])\.webp|last-people-animatic\.mp4)$/.test(pathname))throw new Error('Invalid film-study asset path');
+      approve(pathname);
+    });
+  }
   approve(audioPath,path.join(root,'media/sonic-ritual/badman-what-will-you-become.mp3'),audioRoot);
   if(profile.pdf?.enabled&&profile.pdf.href==='/files/leo-leiman-portfolio.pdf')approve(profile.pdf.href);
 
@@ -245,7 +253,7 @@ export function buildStandaloneProfile(source,{localOrigin=defaultLocalOrigin}={
   }
   if(html.includes(localOrigin)||/\bfile:\/\/|\/workspace\/|\/home\//i.test(html))throw new Error('Local path or origin remained in export');
   const size=Buffer.byteLength(html);
-  if(size>maxBytes)throw new Error('Profile export exceeds 32 MiB: '+size);
+  if(size>maxBytes)throw new Error('Profile export exceeds 48 MiB: '+size);
   return {html,size,assets:[...cached.values()].map(({pathname,mime,bytes,sha256})=>({pathname,mime,bytes:bytes.length,sha256}))};
 }
 

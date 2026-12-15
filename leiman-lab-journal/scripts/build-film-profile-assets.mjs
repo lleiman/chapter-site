@@ -5,9 +5,15 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const target=root+'public/assets/leo-leiman/';
-const photo=await sharp(target+'adept-poster.jpg').resize(1128,370,{fit:'cover'}).toBuffer();
-const layout='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#F2F0E9"/><text x="33" y="139" font-family="Arial,sans-serif" font-weight="400" font-size="110" letter-spacing="-6" fill="#181817">Leo Leiman</text><text x="39" y="192" font-family="monospace" font-size="20" fill="#55514A">Director · Producer · Actor</text><text x="1163" y="605" text-anchor="end" font-family="monospace" font-size="12" fill="#55514A">SELECTED WORK / ADEPT VISION</text></svg>';
-await sharp(Buffer.from(layout)).composite([{input:photo,left:36,top:220}]).png({compressionLevel:9}).toFile(target+'social.png');
+const profile=JSON.parse(readFileSync(root+'content/leo-leiman.json','utf8'));
+const study=profile.featuredProject;
+const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
+const poster=study?.poster?.src||profile.studio.poster.src;
+if(!/^\/assets\/(?:last-people|leo-leiman)\/[\w.-]+$/.test(poster))throw new Error('Invalid public profile poster');
+const photo=await sharp(root+'public'+poster).resize(1128,470,{fit:'contain',background:'#F2F0E9'}).toBuffer();
+const label=study?study.title.toUpperCase()+' / AI VISUAL STUDY':'SELECTED WORK / ADEPT VISION';
+const layout='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#F2F0E9"/><text x="33" y="100" font-family="Arial,sans-serif" font-weight="400" font-size="88" letter-spacing="-5" fill="#181817">Leo Leiman</text><text x="39" y="132" font-family="monospace" font-size="18" fill="#55514A">Director · Producer · Actor</text><text x="1163" y="132" text-anchor="end" font-family="monospace" font-size="12" fill="#55514A">'+escape(label)+'</text></svg>';
+await sharp(Buffer.from(layout)).composite([{input:photo,left:36,top:145}]).png({compressionLevel:9}).toFile(target+'social.png');
 
 const audio=root+'media/sonic-ritual/badman-what-will-you-become.mp3';
 readFileSync(audio); // Fail clearly if the committed source is absent.

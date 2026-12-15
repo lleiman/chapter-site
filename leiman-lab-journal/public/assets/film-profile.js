@@ -57,17 +57,42 @@
   });
   const dialog=document.querySelector('.profile-lightbox');
   if(!dialog||typeof dialog.showModal!=='function')return;
+  const links=[...document.querySelectorAll('[data-profile-frame]')];
+  const img=dialog.querySelector('img');
+  const caption=dialog.querySelector('.profile-lightbox-caption');
+  const navigation=dialog.querySelector('.profile-lightbox-navigation');
+  const count=dialog.querySelector('[data-profile-count]');
   let opener;
-  document.querySelectorAll('[data-profile-frame]').forEach(link=>link.addEventListener('click',event=>{
+  let gallery=[];
+  let current=0;
+  const showFrame=index=>{
+    current=(index+gallery.length)%gallery.length;
+    const link=gallery[current];
+    img.src=link.href;
+    img.alt=link.querySelector('img')?.alt||'';
+    caption.textContent=link.dataset.profileCaption||img.alt;
+    count.textContent=String(current+1).padStart(2,'0')+' / '+String(gallery.length).padStart(2,'0');
+    navigation.hidden=gallery.length<2;
+  };
+  links.forEach(link=>link.addEventListener('click',event=>{
     if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
+    stopOthers(null);
     opener=link;
-    const img=dialog.querySelector('img');
-    img.src=link.href;
-    img.alt=link.querySelector('img').alt;
+    gallery=links.filter(item=>item.dataset.profileGallery===link.dataset.profileGallery);
+    showFrame(gallery.indexOf(link));
     dialog.showModal();
   }));
-  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.querySelector('.profile-lightbox-close').addEventListener('click',()=>dialog.close());
+  dialog.querySelector('[data-profile-prev]').addEventListener('click',()=>showFrame(current-1));
+  dialog.querySelector('[data-profile-next]').addEventListener('click',()=>showFrame(current+1));
+  dialog.addEventListener('keydown',event=>{
+    if(!dialog.open||event.metaKey||event.ctrlKey||event.altKey||gallery.length<2)return;
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault();
+      showFrame(current+(event.key==='ArrowRight'?1:-1));
+    }
+  });
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-  dialog.addEventListener('close',()=>{opener?.focus();});
+  dialog.addEventListener('close',()=>{img.removeAttribute('src');opener?.focus();});
 })();
