@@ -1,0 +1,237 @@
+{
+  "name": "LEO LEIMAN",
+  "role": "Director · Producer · Actor",
+  "updated": "2026-12-15",
+  "title": "Leo Leiman — Director · Producer · Actor",
+  "description": "Selected work in film, production and sound by Leo Leiman. Co-founder and general producer at ADEPT Vision. Independent projects at Leiman Lab.",
+  "bio": "I work across film, performance and sound. I co-founded ADEPT Vision, where I serve as general producer, and created Leiman Lab as a space for independent research and experiments.",
+  "current": "I am currently developing documentary projects in Asia, alongside work in music and moving images.",
+  "featuredProject": {
+    "id": "last-people",
+    "title": "The Last of Us",
+    "subtitle": "Working title / Documentary development",
+    "status": "Film in development · AI visual study",
+    "credit": "Concept / Leo Leiman",
+    "description": "Three people continue work that may soon have no one to repeat it. A film about breath, gesture and language — and the moment they pass to another person.",
+    "formatNote": "AI visual development. Fictional characters. Still-image animatic. Original synthetic temp sound design.",
+    "stageNote": "A visual direction for a documentary project in development.",
+    "poster": {
+      "src": "/assets/last-people/frame-01.webp",
+      "alt": "AI-generated concept: an elderly sea diver seen from below on a dark volcanic shore",
+      "width": 1938,
+      "height": 811
+    },
+    "video": "/assets/last-people/last-people-animatic.mp4",
+    "chapters": [
+      {
+        "id": "breath",
+        "title": "Breath",
+        "frames": [
+          {
+            "src": "/assets/last-people/frame-01.webp",
+            "title": "Before the water",
+            "alt": "AI-generated concept: an elderly sea diver seen from below on a dark volcanic shore",
+            "width": 1938,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-02.webp",
+            "title": "Below the surface",
+            "alt": "AI-generated concept: the same diver descending beneath a pale underwater light",
+            "width": 1938,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-03.webp",
+            "title": "Learned by hand",
+            "alt": "AI-generated concept: wet weathered hands adjusting a diving-mask strap",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-04.webp",
+            "title": "The breath returns",
+            "alt": "AI-generated concept: the diver's face after surfacing, with a slight tired smile",
+            "width": 1938,
+            "height": 811
+          }
+        ]
+      },
+      {
+        "id": "form",
+        "title": "Form",
+        "frames": [
+          {
+            "src": "/assets/last-people/frame-05.webp",
+            "title": "Resistance",
+            "alt": "AI-generated concept: a craftsman's hands pressing a bronze disc against a wet polishing surface",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-06.webp",
+            "title": "The weight of a gesture",
+            "alt": "AI-generated concept: the elderly craftsman seen from below at his workbench",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-07.webp",
+            "title": "A room still in use",
+            "alt": "AI-generated concept: the small working figure inside a deep contemporary workshop",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-08.webp",
+            "title": "The unfinished reflection",
+            "alt": "AI-generated concept: his face reflected in an unfinished bronze mirror",
+            "width": 1939,
+            "height": 811
+          }
+        ]
+      },
+      {
+        "id": "voice",
+        "title": "Voice",
+        "frames": [
+          {
+            "src": "/assets/last-people/frame-09.webp",
+            "title": "Before a word",
+            "alt": "AI-generated concept: two empty chairs and an audio recorder by an open window",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-10.webp",
+            "title": "A world inside a voice",
+            "alt": "AI-generated concept: an elderly man pressing the recorder while beginning to speak",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-11.webp",
+            "title": "The difficult sound",
+            "alt": "AI-generated concept: a close portrait of his mouth and face forming a sound",
+            "width": 1939,
+            "height": 811
+          },
+          {
+            "src": "/assets/last-people/frame-12.webp",
+            "title": "Again",
+            "alt": "AI-generated concept: the man offering headphones to an unseen listener's hand",
+            "width": 1939,
+            "height": 811
+          }
+        ]
+      }
+    ],
+    "duration": "1:10"
+  },
+  "portrait": {
+    "src": "/assets/leo-leiman/portrait.jpg",
+    "alt": "Leo Leiman, portrait from the ADEPT Vision team archive",
+    "width": 640,
+    "height": 640
+  },
+  "pdf": {
+    "href": "/files/leo-leiman-portfolio.pdf",
+    "enabled": false,
+    "label": "Profile PDF"
+  },
+  "studio": {
+    "href": "https://adept.vision/uploads/showreel-hq.mp4",
+    "video": "/assets/leo-leiman/adept-reel.mp4",
+    "duration": "00:33",
+    "role": "Co-founder / General Producer",
+    "description": "A selection from the studio’s work in AI filmmaking, commercial production and visual experimentation. A collaborative body of work by ADEPT Vision and its creative teams.",
+    "poster": {
+      "src": "/assets/leo-leiman/adept-poster.jpg",
+      "alt": "A woman in a pale fur coat in a dark blue forest, with a distant figure behind her",
+      "width": 1600,
+      "height": 900
+    },
+    "stills": [
+      {
+        "src": "/assets/leo-leiman/adept-frame-01.jpg",
+        "alt": "Two figures in front of a burning gas station, from the ADEPT Vision studio reel",
+        "width": 1600,
+        "height": 900,
+        "caption": "Studio reel / Frame 01"
+      },
+      {
+        "src": "/assets/leo-leiman/adept-frame-02.jpg",
+        "alt": "A luminous green dragon eye surrounded by dark, moss-covered scales",
+        "width": 1600,
+        "height": 900,
+        "caption": "Studio reel / Frame 02"
+      }
+    ]
+  },
+  "works": [
+    {
+      "id": "upec",
+      "category": "Commercial film",
+      "title": "Morning in the Big City",
+      "client": "UPEC",
+      "role": "Producer",
+      "description": "Four parallel stories in a city waking up. An AI-produced brand film for UPEC.",
+      "credits": "Director: Kirill Pavlov · Production: ADEPT Vision · Agency: Ailove.",
+      "caption": "Утро большого города / Morning in the Big City — UPEC",
+      "embed": "https://www.youtube-nocookie.com/embed/Y9wjN5D4rjc",
+      "image": {
+        "src": "/assets/leo-leiman/upec-still.jpg",
+        "alt": "Two men shake hands beside a yellow sports car in a garage, from the UPEC film",
+        "width": 1280,
+        "height": 720
+      },
+      "links": [
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=Y9wjN5D4rjc"
+        },
+        {
+          "label": "Full credits",
+          "href": "https://hub.skillout.pro/videos/fd8b1849-46d4-46c9-a749-064848c49104"
+        }
+      ]
+    },
+    {
+      "id": "badman",
+      "category": "Sound study",
+      "title": "BADMAN",
+      "role": "Suno-assisted music direction",
+      "description": "Cold classical structure and heavy guitar pressure. A narrated sound experiment for a film project in development.",
+      "duration": "01:35",
+      "audio": "/audio/sonic-ritual/badman-what-will-you-become.mp3",
+      "waveform": "/assets/leo-leiman/badman-waveform.svg",
+      "links": [
+        {
+          "label": "Open audio",
+          "href": "/audio/sonic-ritual/badman-what-will-you-become.mp3"
+        },
+        {
+          "label": "Notes on the process",
+          "href": "/en/articles/suno-sonic-ritual"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "heading": "Get in touch.",
+    "primary": {
+      "label": "Telegram",
+      "href": "https://t.me/leimanleo"
+    },
+    "links": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/leoleiman/"
+      },
+      {
+        "label": "ADEPT Vision",
+        "href": "https://adept.vision/"
+      }
+    ]
+  }
+}

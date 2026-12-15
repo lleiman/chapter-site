@@ -124,6 +124,7 @@ async function main() {
   await incomeOpsRoutesTest();
   await allArticleTranslationsTest();
   await editorialPaperThemeTest();
+  await filmProfileRoutesTest();
   // REGULATION 001: all seven complete editions and bilingual rubric routes.
   {
     const slug='california-ai-regulation-2026';
@@ -240,8 +241,60 @@ async function allArticleTranslationsTest() {
 
 
 
+
+async function filmProfileRoutesTest() {
+  const res=await get('/leo-leiman');
+  assert.equal(res.status,200);
+  const body=await res.text();
+  assert.match(body,/<html lang="en">/);
+  assert.match(body,/<link rel="canonical" href="[^"]+\/leo-leiman">/);
+  assert.match(body,/data-page="profile" data-theme="paper"/);
+  assert.doesNotMatch(body,/class="site-header"|class="site-footer"|fund-page-end/);
+  assert.match(body,/UPEC · Producer/);
+  assert.match(body,/Director: Kirill Pavlov/);
+  assert.match(body,/Suno-assisted music direction/);
+  assert.match(body,/Co-founder \/ General Producer/);
+  assert.match(body,/<video[^>]+controls playsinline preload="none"/);
+  assert.match(body,/<audio controls preload="none"/);
+  assert.doesNotMatch(body,/<(?:video|audio)[^>]*\bautoplay\b/);
+  assert.match(body,/youtube-nocookie\.com\/embed\/Y9wjN5D4rjc/);
+  assert.match(body,/href="https:\/\/www.youtube.com\/watch\?v=Y9wjN5D4rjc"/);
+  assert.doesNotMatch(body,/Probation|The Price of the View|Participants and access|Download profile/);
+  for(const anchor of ['work','upec','badman','about','contact'])assert.match(body,new RegExp('id="'+anchor+'"'));
+  for(const asset of ['adept-poster.jpg','adept-frame-01.jpg','adept-frame-02.jpg','upec-still.jpg','badman-waveform.svg']){
+    const result=await get('/assets/leo-leiman/'+asset);
+    assert.equal(result.status,200,asset);
+    assert.match(result.headers.get('content-type'),/image\//,asset);
+  }
+  const reel=await fetch(origin+'/assets/leo-leiman/adept-reel.mp4',{method:'HEAD'});
+  assert.equal(reel.status,200);
+  assert.equal(reel.headers.get('content-type'),'video/mp4');
+  assert.equal(reel.headers.get('accept-ranges'),'bytes');
+  assert.ok(Number(reel.headers.get('content-length'))>1000000);
+  assert.match(body,/\/assets\/film-profile\.js/);
+  const pdf=await get('/files/leo-leiman-portfolio.pdf');
+  assert.equal(pdf.status,200);
+  assert.match(pdf.headers.get('content-type'),/application\/pdf/);
+  assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
+  const image=Buffer.from(await (await get('/assets/leo-leiman/social.png')).arrayBuffer());
+  assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[1200,630]);
+  const schema=JSON.parse(body.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  assert.equal(schema['@type'],'ProfilePage');
+  assert.equal(schema.mainEntity.name,'Leo Leiman');
+  assert.equal(schema.inLanguage,'en');
+  const inventoryResponse=await fetch(origin+'/api/admin/seo-radar/intelligence',{headers:{'X-Admin-Password':PASSWORD}});
+  assert.equal(inventoryResponse.status,200);
+  const inventory=await inventoryResponse.json();
+  assert.equal(inventory.entries.find(row=>row.url.endsWith('/leo-leiman'))?.lang,'en');
+  const redirect=await fetch(origin+'/leo-leiman/?utm_source=test',{redirect:'manual'});
+  assert.equal(redirect.status,308);
+  assert.equal(redirect.headers.get('location'),'/leo-leiman?utm_source=test');
+  assert.match(await html('/sitemap.xml'),/<loc>[^<]+\/leo-leiman<\/loc>/);
+  console.log('✓ image-led film profile, real media, honest credits, legacy PDF and compact paper shell');
+}
+
 async function editorialPaperThemeTest() {
-  const routes = ['/', '/en/', '/live', '/en/live', '/about', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao', '/rubrics/generative-audio', '/en/rubrics/generative-audio'];
+  const routes = ['/', '/en/', '/live', '/en/live', '/about', '/leo-leiman', '/rubrics/future', '/en/rubrics/future', '/rubrics/mao', '/en/rubrics/mao', '/rubrics/generative-audio', '/en/rubrics/generative-audio'];
   for (const file of readdirSync('content').filter(f => /^\d{3}-.*\.json$/.test(f))) {
     const a=JSON.parse(readFileSync(path.join('content',file),'utf8'));
     if(a.draft) continue;
