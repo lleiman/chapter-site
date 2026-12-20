@@ -226,6 +226,31 @@
       "requirementsRu": "Бесплатно; физлица или команды, 18+ либо возраст совершеннолетия, не от имени компании. Исключены резиденты России, территории под комплексными санкциями OFAC и другие лица по правилам. 9:16, эпизоды 1–3 мин, монтаж от 2 мин; английские субтитры или озвучка, публичная ссылка и скачивание.",
       "reasonEn": "Low entry cost, named cash prizes and potential studio pitch.",
       "reasonRu": "Нулевой взнос, конкретные денежные призы и возможный питч студии."
+    },
+    {
+      "id": "adc-capcut-ai-2027",
+      "title": "ADC 106th · AI Filmmaking – CapCut AI",
+      "issuer": "The One Club / ADC",
+      "type": "competition",
+      "field": "AI FILM",
+      "cashAward": 8000,
+      "cashCurrency": "USD",
+      "awardBasis": "first_prize",
+      "totalCashPool": 36000,
+      "deadlineDate": "2027-03-05",
+      "deadlineLabel": "Mar 5, 2027 · category GMT-5; general calendar 11:59 PM PT (confirm time)",
+      "url": "https://adcawards.org/ai-filmmaking-capcut-ai/",
+      "rulesUrl": "https://adcawards.org/ai-filmmaking-capcut-ai/",
+      "sourceChecked": "2026-12-20",
+      "priority": 88,
+      "summaryEn": "$8,000 Gold, three $4,000 Silver, six $2,000 Bronze, $2,000 Social Impact and an additional $2,000 social performance award. $36,000 aggregate cash pool, not individual payout.",
+      "summaryRu": "$8 000 Gold, три Silver по $4 000, шесть Bronze по $2 000, $2 000 Social Impact и дополнительная награда $2 000 за social performance. $36 000 — общий денежный фонд.",
+      "requirementsEn": "Free entry; professionals/studios aged 18+, students ineligible. Original film at least 1 minute, at least 60% created in CapCut Video Studio, public social post and project link/screen recording, workflow description. Up to three entries. Confirm region/platform access and actual deadline clock; credit application by Feb 20.",
+      "requirementsRu": "Бесплатно; профессионалы и студии, 18+, студенты исключены. Оригинальный фильм от минуты; не менее 60% в CapCut Video Studio, публичный пост и ссылка на проект/запись экрана, описание процесса. До трёх работ. Проверить региональную доступность и точный час закрытия; запрос кредитов до 20 февраля.",
+      "reasonEn": "Officially stated cash prizes and relevant AI filmmaking brief; platform usage and student restriction matter.",
+      "reasonRu": "Официальные денежные призы и релевантный бриф ИИ-кино; ограничения по платформе и обучению.",
+      "cashEvidence": "official_organiser_prize_schedule",
+      "awardNotGuaranteed": true
     }
   ]
 }

@@ -4,7 +4,7 @@ import {loadDocumentaryRegistry,documentarySnapshot,documentaryState,renderDocum
 const registry=loadDocumentaryRegistry(new URL('../content',import.meta.url).pathname);
 const now=Date.parse('2026-12-20T12:00:00Z');
 const snapshot=documentarySnapshot(registry,{},now);
-assert.equal(snapshot.records.length,12);
+assert.equal(snapshot.records.length,13);
 assert.ok(snapshot.records.every(item=>item.eligibilityStatus==='needs_review'));
 assert.equal(snapshot.monitoring.automaticSourceVerification,false);
 const whickers=snapshot.records.find(item=>item.id==='whickers-film-tv-2027');
@@ -27,13 +27,13 @@ const ideaFunding=documentarySnapshot(registry,{kind:'funding',stage:'idea'},now
 assert.deepEqual(ideaFunding.records.map(item=>item.id),['pulitzer-global-reporting']);
 const finished=documentarySnapshot(registry,{kind:'distribution',stage:'complete'},now);
 assert.equal(finished.records.length,2);
-assert.equal(documentarySnapshot(registry,{status:'open'},now).records.length,5);
+assert.equal(documentarySnapshot(registry,{status:'open'},now).records.length,6);
 assert.equal(documentarySnapshot(registry,{q:'несуществующая программа'},now).count,0);
 for(const lang of ['ru','en']){
   const html=renderDocumentaryRadar(registry,lang,now);
   assert.ok(html.includes('id="documentary-radar"'));
   assert.ok(html.includes('data-doc-filters hidden'),'Controls should only appear when filtering works');
-  assert.equal((html.match(/class="id-doc-card"/g)||[]).length,12);
+  assert.equal((html.match(/class="id-doc-card"/g)||[]).length,13);
   assert.ok(!html.includes('undefined'));
   assert.ok(html.includes('rel="noopener noreferrer"'));
   assert.ok(html.includes(lang==='ru'?'Набор объявлен':'Announced opening'));

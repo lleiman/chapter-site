@@ -656,6 +656,61 @@
         "ru": "31 декабря 2026; время и часовой пояс не указаны.",
         "en": "31 December 2026; closing time and time zone unspecified."
       }
+    },
+    {
+      "id": "artdocfest-riga-pitching-2027",
+      "kind": "pitch",
+      "status": "open",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Artdocfest / Riga Pitching 2027",
+        "en": "Artdocfest / Riga Pitching 2027"
+      },
+      "summary": {
+        "ru": "Питчинг независимого документального кино с проектными грантами среди финалистов; до 12 проектов.",
+        "en": "Independent documentary pitching session with project grants among finalists; up to 12 projects."
+      },
+      "stage": {
+        "ru": "Разработка / производство",
+        "en": "Development / production"
+      },
+      "opensAt": "2026-11-01",
+      "deadline": "2027-02-01",
+      "checkedAt": "2026-12-20",
+      "eligibility": {
+        "ru": "Авторы из Восточной Европы, Центральной Азии и Южного Кавказа; в исключительных случаях другие страны при прямой связи темы с регионом. Условия въезда и визы отдельно. Индивидуальный допуск не установлен.",
+        "en": "Authors from Eastern Europe, Central Asia and the South Caucasus; exceptions for other countries with direct thematic relevance to these regions. Border and visa requirements separate. Personal eligibility not established."
+      },
+      "funding": {
+        "ru": "Проектные гранты на разработку/производство, услуги, оборудование, права и другие расходы; индивидуальная сумма и сбор за подачу не указаны. Проезд и проживание отобранных финалистов покрываются; права на фильм не переходят.",
+        "en": "Project grants for development/production, services, equipment, rights clearance and other costs; individual amounts and entry fee unspecified. Travel/accommodation covered for selected finalists; no transfer of film rights."
+      },
+      "materials": {
+        "ru": "Форма на странице организатора; точные требования к пакету и хронометражу не подтверждены.",
+        "en": "Application form on organiser page; exact package and running time not confirmed."
+      },
+      "nextStep": {
+        "ru": "Проверить связь автора и темы с регионом, уточнить требования формы; финальный очный питч в марте 2027.",
+        "en": "Check author and project connection to the region and form requirements; in-person final pitching in March 2027."
+      },
+      "sources": [
+        {
+          "label": "Official rules and form",
+          "url": "https://artdocfest.com/en/content/na-pitching/"
+        },
+        {
+          "label": "Official announcement",
+          "url": "https://www.artdocfest.com/en/news/pitching-2027-anonce/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production"
+      ],
+      "deadlineNote": {
+        "ru": "1 февраля 2027 включительно; час закрытия и часовой пояс не указаны. Отбор объявят 15 февраля.",
+        "en": "1 February 2027 inclusive; closing time and zone unspecified. Selection announced 15 February."
+      }
     }
   ]
 }
