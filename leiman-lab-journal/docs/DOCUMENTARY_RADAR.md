@@ -17,7 +17,7 @@ Each record carries bilingual title, summary, stage, eligibility, support/costs,
 
 At response time, a passed deadline becomes closed. An open or rolling record checked more than 14 days ago becomes unverified. Reaching an announced opening date requires a new source check; the app does not automatically claim the call is open. The app does not silently rewrite source evidence or reset `checkedAt`. All applicant eligibility remains needs_review: a programme's global scope does not prove one applicant's eligibility. Residence, nationality, producer role, legal entity, academic enrollment and country of registration are distinct.
 
-Whickers and MeetMarket are the initially confirmed dated calls. Pulitzer covers reporting expenses for short journalism, not a full feature budget. Project Space is a paid lab. Catapult and Sundance are watchlist. NYT Op-Docs and The New Yorker are routes for publication/licensing, not shooting grants. The Guardian entry links a standing pitch guide; current commissioning capacity and budget remain unconfirmed.
+Whickers and MeetMarket are the initially confirmed dated calls. Pulitzer covers reporting expenses for short journalism, not a full feature budget. Project Space is a paid lab. Catapult has an announced January–February 2027 call; Sundance remains watchlist. NYT Op-Docs and The New Yorker are routes for publication/licensing, not shooting grants. The Guardian entry links a standing pitch guide; current commissioning capacity and budget remain unconfirmed.
 
 ## Monitoring and maintenance
 
@@ -34,3 +34,7 @@ Required documentation read: both AGENTS.md files, SITE_MAP, EDITORIAL_RULES, MA
 Release target: existing `journal-web` in `leiman-lab-journal`, source branch `leiman-lab-journal`, app root `/leiman-lab-journal`. No new service, domain, credentials or volume migration. `/data` overrides, visitor events, briefs and indexed records are preserved. Check live-room inactivity before merging because an application restart ends an active room.
 
 Run `npm ci`, `npm run check`, `npm test`, `npm run test:distribution`, then verify live RU/EN section, API filters, responsive UI, source links, canonical/hreflang/OG and health. Store verified deployment SHA and results in the handoff; a Git push alone is not a live release.
+
+## Evidence update — 20 December 2026
+
+Partial review: Project Space is open; Catapult Development has an announced 6 January–5 February 2027 cycle, not yet open. Added IBF Classic (project grant) and Beldocs (pitch market). Updated only records checked against organiser sources; retained all prior records and the last full-review date. IBF Classic uses an applicant-local deadline and Beldocs does not publish a closing clock; both are stored as date-only with explanatory notes. AI awards: BLOOM JPY prizes are not USD calculator inputs; AKOOL is a mixed award, excluded from confirmed cash calculations. Cash registry review dates refreshed for Runway, Cognizant and Twilio. Production remains on the 10 December deployment; draft changes are not a release. Full local npm checks unavailable because GitHub DNS resolution failed; require successful CI, live-room check and verified production deploy before reporting publication.
