@@ -1,0 +1,585 @@
+{
+  "slug": "cinema-after-death",
+  "issue": "FUTURE-007",
+  "publicationType": "field-note",
+  "rubric": "future",
+  "section": "FUTURE / КИНО И ЛИЧНОСТЬ",
+  "date": "2026-12-24",
+  "dateLabel": "24 DEC 2026",
+  "title": "Кино после смерти",
+  "headline": "Кино после смерти",
+  "seoTitle": "Кино после смерти: Вэл Килмер, ИИ и цифровые актёры",
+  "cardTitle": "Кино после смерти",
+  "summary": "Посмертная роль Вэла Килмера, цифровые двойники и право на последнюю роль. Как меняются актёрский труд, согласие и экономика кино.",
+  "description": "Вэл Килмер и посмертные роли: чем цифровой образ отличается от актёрской игры, кто даёт согласие и как ИИ меняет экономику кино.",
+  "deck": "Цифровые двойники и будущее актёрской профессии",
+  "readingMinutes": 10,
+  "cover": "/assets/editorial/print-911.webp",
+  "coverCaption": "Редакционная иллюстрация, созданная с помощью ИИ. Не кадр из фильма; изображён вымышленный персонаж.",
+  "tags": [
+    "FUTURE",
+    "Кино",
+    "Цифровая личность",
+    "Вэл Килмер",
+    "Искусственный интеллект"
+  ],
+  "story": "Жизнь после смерти",
+  "paragraphs": [
+    {
+      "type": "lead",
+      "text": "Вэл Килмер не снялся ни в одной сцене фильма As Deep as the Grave. Его выбрали на роль священника Финтана ещё при жизни, но болезнь помешала приехать на площадку. После смерти актёра создатели фильма включили в картину его цифровую реплику. [1]"
+    },
+    {
+      "type": "p",
+      "text": "Семья предоставила архивные материалы и разрешила использование образа; по словам продюсеров, его использование было оплачено. В декабре появился новый фрагмент фильма. [2] Выход картины режиссёр обещает в 2027 году. Это заявленный план, точная дата премьеры пока не подтверждена. [3]"
+    },
+    {
+      "type": "p",
+      "text": "Фраза «Килмер снялся после смерти» скрывает устройство этой работы. Его внешность присутствует в новом исполнении, которое создавали другие. Кинематограф получил возможность продолжать экранную карьеру человека без его участия в следующих решениях."
+    },
+    {
+      "type": "h2",
+      "text": "Архив получает новые роли"
+    },
+    {
+      "type": "p",
+      "text": "У записи есть связь с состоявшимся событием. Актёр произнёс реплику, выдержал паузу, повернулся к партнёру; камера сохранила выбранный дубль. Монтаж мог изменить смысл сцены, но исходное исполнение произошло."
+    },
+    {
+      "type": "p",
+      "text": "Цифровая реконструкция позволяет создавать реплики и действия, которых человек никогда не исполнял. Его прошлое становится материалом для новых произведений. При этом степень участия оригинального актёра может быть совершенно разной: от завершения начатой им сцены до роли в сценарии, написанном спустя годы после его смерти."
+    },
+    {
+      "type": "p",
+      "text": "Такое продолжение удобно называть цифровым бессмертием. Термин описывает устойчивость публичного образа. Из способности воспроизвести лицо и голос не следует сохранение памяти, намерений или субъективного опыта человека."
+    },
+    {
+      "type": "h2",
+      "text": "Три случая, которые нельзя смешивать"
+    },
+    {
+      "type": "p",
+      "text": "В «Форсаже 7» (2015) требовалось завершить начатую Полом Уокером работу. Wētā использовала существующие съёмки, сканы его братьев и композитинг. У проекта уже были персонаж и исполнение, к которым можно было обращаться. [5]"
+    },
+    {
+      "type": "p",
+      "text": "В Rogue One (2016) появился новый Таркин с внешностью Питера Кушинга. Гай Генри сыграл Таркина на площадке; его исполнение стало основой цифровой реконструкции ILM. Узнаваемое лицо принадлежало одному человеку; новую сцену сыграл другой. [6]"
+    },
+    {
+      "type": "p",
+      "text": "В «Чужом: Ромул» (2024) внешность Иэна Холма использовали для андроида Рука. Это другой персонаж, хотя он напоминает Эша из первого фильма. Результат объединил аниматронику Legacy Effects, работу живого исполнителя и цифровую обработку Metaphysic с применением машинного обучения. [7]"
+    },
+    {
+      "type": "p",
+      "text": "Килмер продолжает эту историю. Генеративный ИИ расширяет набор доступных средств, но возвращение умерших актёров началось раньше. Поэтому новизну стоит искать в том, насколько воспроизводимым станет процесс создания следующих ролей и как будут распределяться полномочия внутри него."
+    },
+    {
+      "type": "p",
+      "text": "Есть и отдельная категория — полностью синтетический персонаж без конкретного человеческого оригинала. Там отсутствует наследник известного лица, зато остаются вопросы происхождения материалов, труда создателей и прав на готового персонажа. Объединять все эти случаи словом «ИИ-актёр» удобно для рекламы и мало полезно для анализа."
+    },
+    {
+      "type": "h2",
+      "text": "Лицо, игра и имя в титрах"
+    },
+    {
+      "type": "p",
+      "text": "Актёрская работа включает решения: как слушать партнёра, где задержать ответ, когда нарушить ожидаемый ритм. В цифровом производстве эти решения могут распределяться между исполнителем, режиссёром, аниматорами, монтажёром и системой генерации. Узнаваемость звезды сама по себе не показывает, кто внёс каждый вклад."
+    },
+    {
+      "type": "p",
+      "text": "Случай Гая Генри делает проблему видимой. Когда результат описывают только как возвращение Кушинга, работа человека, сыгравшего новую сцену, исчезает из объяснения. Имя звезды привлекает внимание; признание нового исполнения может достаться другому участнику, если производство ясно обозначит его роль."
+    },
+    {
+      "type": "p",
+      "text": "Это не делает цифровую сцену автоматически слабой. Убедительное исполнение возможно и при распределённом авторстве. Но зрителю предлагают две разные вещи: новую работу определённого актёра или новое произведение с его внешностью. Реклама должна позволять различить их."
+    },
+    {
+      "type": "p",
+      "text": "В правилах 99-го «Оскара», объявленных в мае 2026 года, к актёрским номинациям допускаются роли, указанные в официальных титрах и доказуемо исполненные людьми с их согласием. Это ограничение конкретной категории наград; фильмы с цифровыми эффектами не исключаются из конкурса целиком. [8]"
+    },
+    {
+      "type": "h2",
+      "text": "Экономика знакомого лица"
+    },
+    {
+      "type": "p",
+      "text": "В мае 2024 года CAA и Veritone объявили о партнёрстве вокруг theCAAvault — защищённого хранилища цифровых материалов артистов, включая сканы и записи голоса. Это инфраструктура управления доступом к образу; само её существование ещё не показывает размер рынка посмертных ролей. [9]"
+    },
+    {
+      "type": "p",
+      "text": "Экономическая привлекательность такого архива понятна. Продюсер получает возможность использовать лицо с накопленной известностью. Правообладатель может лицензировать новые появления, а производственная команда — повторно применять подготовленные материалы. Возникает потенциальный доход, связанный с контролем над образом и условиями его использования."
+    },
+    {
+      "type": "p",
+      "text": "Однако цифровой исполнитель не становится бесплатным после первого сканирования. Для оценки проекта нужно учитывать лицензию, права на исходные записи, подготовку данных, исполнение движений и речи, генерацию, ручную доводку, монтаж и согласования. Часть расходов может сокращаться, другая — появляться заново. Объявить экономию без сравнимых смет было бы преждевременно."
+    },
+    {
+      "type": "p",
+      "text": "Известность тоже не гарантирует спрос. Знакомое лицо способно заинтересовать аудиторию и одновременно вызвать отторжение. У повторного использования есть риск: оно может обесценивать образ, на котором построена лицензия. Правообладателю иногда выгоднее отказаться от фильма, чем продать ещё одно появление."
+    },
+    {
+      "type": "p",
+      "text": "Поэтому конкуренция молодых актёров с умершими звёздами — обоснованный сценарий для обсуждения, но пока недостаточное описание всей отрасли. Чтобы проверить его, нужны данные о кастинге, оплате живых исполнителей, стоимости цифровых сцен и доходах выпущенных картин. Количество громких анонсов этих данных не заменяет."
+    },
+    {
+      "type": "p",
+      "text": "Самый существенный возможный сдвиг — перераспределение переговорной силы. Участник, контролирующий узнаваемый образ, сможет получать доход отдельно от того, кто создаёт следующую сцену. Для актёров и производственных команд это вопрос условий работы уже на этапе договора."
+    },
+    {
+      "type": "h2",
+      "text": "Согласие на роль имеет границы"
+    },
+    {
+      "type": "p",
+      "text": "У истории Килмера есть существенное обстоятельство: он хотел участвовать именно в этом проекте. Поддержка семьи тоже имеет значение. Такие основания сильнее, чем произвольное помещение умершей звезды в чужую рекламу."
+    },
+    {
+      "type": "p",
+      "text": "Но намерение сыграть роль при жизни ещё не описывает условия её посмертного исполнения. Согласие на сценарий, разрешение создавать цифровую реплику и согласование конкретного результата — разные решения. По опубликованным сообщениям нельзя восстановить все договорённости Килмера."
+    },
+    {
+      "type": "p",
+      "text": "SAG-AFTRA в заявлении от 20 марта 2026 года указала, что, согласно сообщениям прессы, семейное согласие было получено. Профсоюз при этом напомнил о договорных и правовых требованиях к репликам. Это публичная позиция организации, а не опубликованный аудит договора фильма. [4]"
+    },
+    {
+      "type": "p",
+      "text": "Правила уже существуют. В Калифорнии Civil Code §3344.1 предусматривает ответственность за определённые неразрешённые использования цифровой реплики умершего. Согласие даёт обладатель соответствующих прав, которым не обязательно является родственник. Есть исключения, включая критику, пародию, новости и некоторые исторические или биографические изображения. [10]"
+    },
+    {
+      "type": "p",
+      "text": "В соглашении SAG-AFTRA 2026 года согласие на использование реплики, данное актёром при жизни, сохраняет силу после смерти, если оно прямо не ограничено. Когда необходимого согласия нет, предусмотрено обращение к уполномоченному представителю, а при оговорённых обстоятельствах — к профсоюзу. Эти договорные положения действуют в пределах охватываемых ими производств. [11]"
+    },
+    {
+      "type": "p",
+      "text": "Из этого следует практическая задача для артиста: заранее определить границы цифровой карьеры. Один фильм или серия проектов; допустимые изменения возраста и речи; использование в рекламе; срок разрешения; человек, согласующий новые сценарии; основания для прекращения дальнейших выпусков. Точная юридическая конструкция зависит от страны и договора."
+    },
+    {
+      "type": "p",
+      "text": "При этом право прекратить создание новых сцен нужно отличать от попытки изъять уже выпущенный фильм. Эти действия затрагивают разные обязательства и интересы. Обещание «удалить цифровую личность по желанию» слишком расплывчато для работающего соглашения."
+    },
+    {
+      "type": "h2",
+      "text": "У технологии есть оправданные применения"
+    },
+    {
+      "type": "p",
+      "text": "Завершение прерванной работы может сохранять замысел фильма и труд команды. Восстановление конкретного персонажа в согласованных пределах тоже может быть осмысленным художественным решением. Запретить любую реконструкцию означало бы заранее исключить такие случаи."
+    },
+    {
+      "type": "p",
+      "text": "Критерий проходит через обстоятельства использования. Кто определил границы, насколько результат соответствует разрешённой задаче, чей труд создал исполнение, что сообщено зрителю. Согласованный эпизод и бессрочная лицензия на любые будущие роли требуют разной оценки, даже если технически создаются похожим способом."
+    },
+    {
+      "type": "p",
+      "text": "Такой подход оставляет место для художественного эксперимента и одновременно не позволяет выдавать доступ к архиву за право делать с образом всё что угодно."
+    },
+    {
+      "type": "h2",
+      "text": "Будущее кино: четыре сценария без назначенной даты"
+    },
+    {
+      "type": "p",
+      "text": "Первый сценарий — расширение вспомогательной работы с цифровыми репликами: возрастные изменения, отдельные сложные сцены, завершение прерванного производства. Его развитие зависит от качества, стоимости и согласованных условий. Для такого применения не требуется превращать умершую звезду в постоянного участника новых фильмов."
+    },
+    {
+      "type": "p",
+      "text": "Второй — регулярное лицензирование посмертных ролей. Он становится вероятнее, если правообладатели предоставляют понятные разрешения, производство обеспечивает стабильный результат, а зрители принимают его. Ограничителями останутся цена, репутация и художественная уместность. Признаком сложившейся модели будут повторные коммерчески успешные проекты с прозрачными условиями, а не один эффектный трейлер."
+    },
+    {
+      "type": "p",
+      "text": "Третий — рост ценности подтверждённого человеческого участия для части аудитории. Живая импровизация, физическое мастерство и встреча исполнителей в одном пространстве могут стать отдельными аргументами в пользу фильма. Это гипотеза о спросе. Проверять её нужно поведением зрителей: выбором сеансов, покупкой билетов и готовностью платить, а не только ответами в опросах."
+    },
+    {
+      "type": "p",
+      "text": "Четвёртый — фильмы с изменяемым составом исполнителей. Техническая замена лица ещё не создаёт полноценный продукт такого рода. Потребуются права на каждую версию, сохранение драматургии, контроль качества и понятная экономика. Возможность выбрать актёра может понравиться зрителю; может оказаться и менее ценной, чем цельная режиссёрская версия."
+    },
+    {
+      "type": "p",
+      "text": "Эти сценарии способны сосуществовать. Массовое развлекательное производство, авторское кино, реклама и интерактивные проекты могут установить разные отношения с цифровыми исполнителями. Оснований назначать всему кинематографу единую дату перехода нет."
+    },
+    {
+      "type": "h2",
+      "text": "Биография, которую продолжают другие"
+    },
+    {
+      "type": "p",
+      "text": "Посмертный образ затрагивает и психологию восприятия. Зритель может знать, что видит реконструкцию, и всё же связывать её с человеком, чьи прежние роли ему дороги. Здесь возникает исследовательский вопрос: какая часть реакции относится к самой сцене, а какая — к знанию о происхождении лица."
+    },
+    {
+      "type": "p",
+      "text": "Проверить это можно экспериментально: показывать один и тот же короткий фрагмент с разными описаниями способа производства и измерять оценку исполнения, эмоциональную вовлечённость и доверие. Эффект формулировки нельзя заранее принимать за доказанный. Такой дизайн также требует раскрытия экспериментальной манипуляции участникам после исследования."
+    },
+    {
+      "type": "p",
+      "text": "Соседнюю область исследуют авторы работы Griefbots, Deadbots, Postmortem Avatars — Томаш Холланек и Катажина Новачик-Басиньска. Их статья 2024 года рассматривает согласие сторон, прозрачность и возможность завершить взаимодействие с симуляцией умершего. Основа работы — три спекулятивных сценария; она не доказывает, что подобные системы неизбежно вызывают зависимость. [12]"
+    },
+    {
+      "type": "p",
+      "text": "Разговорный бот близкого человека и актёр в фильме — разные ситуации. Однако для обеих полезно различать интересы умершего, хранителей его материалов и тех, кто встречается с реконструкцией. Их желания не обязаны совпадать."
+    },
+    {
+      "type": "p",
+      "text": "У публичного человека со временем может возникнуть обширная посмертная фильмография. В неё войдут произведения, которые он не обсуждал и не видел. Название «вторая биография» обозначает здесь историю новых культурных интерпретаций, а не новые прожитые события."
+    },
+    {
+      "type": "h2",
+      "text": "Право на последнюю роль"
+    },
+    {
+      "type": "p",
+      "text": "Возможность продолжать образ требует права устанавливать предел его продолжению. Для одних актёров таким пределом станет завершение конкретного фильма. Другие захотят разрешать новые роли через доверенного представителя. Кто-то предпочтёт оставить будущему только собственные записи."
+    },
+    {
+      "type": "p",
+      "text": "Развитие кино будет зависеть от того, насколько ясно эти решения войдут в производственный процесс. Узнаваемое лицо не должно скрывать тех, кто создал следующую сцену. Имя в титрах должно помогать понять участие человека, а согласие — обозначать конкретные полномочия."
+    },
+    {
+      "type": "p",
+      "text": "У цифрового актёра может оказаться длинная карьера. У человека должно оставаться право заранее определить, где она закончится."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Variety — обстоятельства выбора Килмера и отсутствие съёмок с ним, март 2026.",
+      "url": "https://au.variety.com/2026/film/news/val-kilmer-ai-film-as-deep-as-the-grave-34406/"
+    },
+    {
+      "title": "ABC News / Good Morning America — новый фрагмент и сведения продюсеров о согласии и вознаграждении, 3 декабря 2026.",
+      "url": "https://www.goodmorningamerica.com/news/story/ai-generated-val-kilmer-featured-new-clip-upcoming-138629027"
+    },
+    {
+      "title": "Reuters — заявление режиссёра о планах выпуска в 2027 году, 2 декабря 2026.",
+      "url": "https://www.reuters.com/lifestyle/filmmakers-aim-release-val-kilmer-ai-generated-performance-next-year-2026-12-02/"
+    },
+    {
+      "title": "SAG-AFTRA — заявление о цифровой реплике Вэла Килмера, 20 марта 2026.",
+      "url": "https://www.sagaftra.org/sag-aftra-statement-regarding-val-kilmer-digital-replication"
+    },
+    {
+      "title": "Wētā FX — производственный разбор Furious 7.",
+      "url": "https://www.wetafx.co.nz/films/filmography/furious-7"
+    },
+    {
+      "title": "ILM — Джон Нолл о производстве Rogue One, 18 декабря 2026.",
+      "url": "https://www.ilm.com/john-knoll-rogue-one-star-wars-vfx-interview/"
+    },
+    {
+      "title": "befores & afters — интервью с создателями Рука в Alien: Romulus, 1 ноября 2024.",
+      "url": "https://beforesandafters.com/2024/11/01/the-making-of-rook-in-alien-romulus/"
+    },
+    {
+      "title": "Academy — правила 99-го «Оскара», 1 мая 2026.",
+      "url": "https://press.oscars.org/news/awards-rules-and-campaign-promotional-regulations-approved-99th-oscarsr"
+    },
+    {
+      "title": "Veritone — официальное сообщение о партнёрстве с CAA и theCAAvault, 14 мая 2024.",
+      "url": "https://investors.veritone.com/news-events/press-releases/detail/321/veritone-announces-strategic-partnership-with-creative-artists-agency-for-the-launch-of-thecaavault"
+    },
+    {
+      "title": "California Civil Code §3344.1 — действующий официальный текст о цифровых репликах умерших.",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=3344.1."
+    },
+    {
+      "title": "SAG-AFTRA / AMPTP — Memorandum of Agreement 2026, раздел 64, с. 126–129.",
+      "url": "https://www.sagaftra.org/sites/default/files/2026-05/2026%20Theatrical-Television%20MOA.pdf"
+    },
+    {
+      "title": "Hollanek, T.; Nowaczyk-Basińska, K. Griefbots, Deadbots, Postmortem Avatars. Philosophy & Technology, 37:63, 2024.",
+      "url": "https://www.repository.cam.ac.uk/items/bc2f1612-f989-4a92-9d1a-7105a3757d7b"
+    }
+  ],
+  "sourcesLabel": "ИСТОЧНИКИ",
+  "sourceNote": "Факты и доступные публичные источники проверены 24 декабря 2026 года. Экономические сценарии и предлагаемое исследование — редакционная аналитика; они не представлены как состоявшиеся результаты. Оценка художественного качества полного As Deep as the Grave не проводилась.",
+  "coverAlt": "Крупный фрагмент лица вымышленного актёра, разделённый полосами киноплёнки; красная линия ведёт к пустому кадру.",
+  "authorName": "Лео Лейман",
+  "translations": {
+    "en": {
+      "title": "Cinema After Death",
+      "headline": "Cinema After Death",
+      "seoTitle": "Cinema After Death: Val Kilmer, AI and Digital Actors",
+      "cardTitle": "Cinema After Death",
+      "summary": "Val Kilmer’s posthumous role, digital doubles and the right to a final performance. How consent, acting labor and film economics are changing.",
+      "description": "Val Kilmer and posthumous roles: digital likenesses, human performance, consent, authorship and the changing economics of cinema.",
+      "deck": "Digital doubles and the future of acting",
+      "section": "FUTURE / CINEMA AND IDENTITY",
+      "authorName": "Leo Leiman",
+      "readingMinutes": 12,
+      "translationPublished": "2026-12-24",
+      "tags": [
+        "FUTURE",
+        "Cinema",
+        "Digital identity",
+        "Val Kilmer",
+        "Artificial intelligence"
+      ],
+      "coverCaption": "AI-generated editorial illustration. It depicts a fictional character and is not a frame from the film.",
+      "coverAlt": "A close-up of a fictional actor’s face divided by strips of film; a red line leads to an empty frame.",
+      "paragraphs": [
+        {
+          "type": "lead",
+          "text": "Val Kilmer never filmed a scene for As Deep as the Grave. He was cast as Father Fintan during his lifetime, but illness prevented him from reaching the set. After his death, the filmmakers incorporated a digital replica of the actor into the film. [1]"
+        },
+        {
+          "type": "p",
+          "text": "His family supplied archival material and authorized the use of his likeness; according to the producers, payment was made for that use. A new excerpt from the film appeared in December. [2] The director says it will be released in 2027. That remains an announced plan: an exact premiere date has yet to be confirmed. [3]"
+        },
+        {
+          "type": "p",
+          "text": "The phrase “Kilmer acted after his death” conceals how this work was made. His likeness appears in a new performance created by other people. Cinema can now extend a person's screen career without their participation in the decisions that follow."
+        },
+        {
+          "type": "h2",
+          "text": "The archive takes on new roles"
+        },
+        {
+          "type": "p",
+          "text": "A recording is connected to an event that took place. An actor delivered a line, held a pause, turned toward a scene partner; the camera preserved the chosen take. Editing might have altered the meaning of the scene, but the original performance happened."
+        },
+        {
+          "type": "p",
+          "text": "Digital reconstruction makes it possible to create dialogue and actions a person never performed. Their past becomes material for new works. The original actor's involvement can vary enormously, from a scene they began performing to a role in a screenplay written years after their death."
+        },
+        {
+          "type": "p",
+          "text": "It is convenient to call this continuation digital immortality. The term describes the persistence of a public image. The ability to reproduce a face and a voice does not establish that a person's memories, intentions or subjective experience have survived."
+        },
+        {
+          "type": "h2",
+          "text": "Three cases that need to be distinguished"
+        },
+        {
+          "type": "p",
+          "text": "Furious 7 (2015) required the completion of work Paul Walker had already begun. Wētā used existing footage, scans of his brothers and compositing. The production had a character and a performance it could refer back to. [5]"
+        },
+        {
+          "type": "p",
+          "text": "Rogue One (2016) featured a new Tarkin with Peter Cushing's likeness. Guy Henry played Tarkin on set; his performance became the basis for ILM's digital reconstruction. The familiar face belonged to one person; the new scene was performed by another. [6]"
+        },
+        {
+          "type": "p",
+          "text": "In Alien: Romulus (2024), Ian Holm's likeness was used for the android Rook. Rook is a different character, although he resembles Ash from the first film. The result combined animatronics by Legacy Effects, the work of a living performer and digital processing by Metaphysic using machine learning. [7]"
+        },
+        {
+          "type": "p",
+          "text": "Kilmer's case continues this history. Generative AI expands the available tools, but the return of deceased actors began earlier. The development to watch is how repeatable the process of creating subsequent roles becomes, and how authority is distributed within it."
+        },
+        {
+          "type": "p",
+          "text": "A separate category is the entirely synthetic character with no specific human original. In that case there is no heir to a familiar face, though questions remain about the origins of the materials, the creators' labor and the rights to the finished character. Grouping all these cases under “AI actor” is convenient for publicity and of little use for analysis."
+        },
+        {
+          "type": "h2",
+          "text": "The face, the performance and the credit"
+        },
+        {
+          "type": "p",
+          "text": "Acting involves decisions: how to listen to a scene partner, where to delay a response, when to break an expected rhythm. In digital production, these decisions may be distributed among a performer, director, animators, editor and generative system. A star's recognizability does not reveal who contributed what."
+        },
+        {
+          "type": "p",
+          "text": "Guy Henry's case makes the problem visible. When the result is described solely as Cushing's return, the person who performed the new scene disappears from the account. The star's name attracts attention; recognition for the new performance may reach another participant if the production clearly identifies their role."
+        },
+        {
+          "type": "p",
+          "text": "None of this automatically makes a digital scene weak. A convincing performance is possible with distributed authorship. Yet audiences are being offered two distinct things: new work by a particular actor, or a new work that uses the actor's likeness. Publicity should make the distinction legible."
+        },
+        {
+          "type": "p",
+          "text": "The rules for the 99th Academy Awards, announced in May 2026, require roles entered in the acting categories to be credited in the film's legal billing and demonstrably performed by humans with their consent. This restriction applies to a particular awards category; films with digital effects are not excluded from the competition as a whole. [8]"
+        },
+        {
+          "type": "h2",
+          "text": "The economics of a familiar face"
+        },
+        {
+          "type": "p",
+          "text": "In May 2024, CAA and Veritone announced a partnership around theCAAvault, a secure repository of artists' digital materials, including scans and voice recordings. It provides infrastructure for managing access to a likeness. Its existence does not, by itself, indicate the size of the market for posthumous roles. [9]"
+        },
+        {
+          "type": "p",
+          "text": "The economic appeal of such an archive is understandable. A producer gains the possibility of using a face with established recognition. A rights holder can license new appearances, while a production team can reuse materials it has prepared. Potential revenue emerges from control over the likeness and the conditions of its use."
+        },
+        {
+          "type": "p",
+          "text": "A digital performer does not become free after the first scan, however. Assessing a project means accounting for the license, rights to the source recordings, data preparation, movement and speech performances, generation, manual refinement, editing and approvals. Some costs may fall while others arise. Declaring savings without comparable budgets would be premature."
+        },
+        {
+          "type": "p",
+          "text": "Fame does not guarantee demand either. A familiar face can attract an audience and also provoke rejection. Repeated use carries a risk: it may diminish the value of the image on which the license depends. A rights holder may sometimes benefit more from declining a film than from selling another appearance."
+        },
+        {
+          "type": "p",
+          "text": "Competition between young actors and deceased stars is therefore a reasonable scenario to discuss, but an insufficient account of the industry as a whole. Testing it requires data on casting, the pay of living performers, the cost of digital scenes and the revenues of released films. The number of high-profile announcements cannot substitute for that evidence."
+        },
+        {
+          "type": "p",
+          "text": "The most consequential possible shift is a redistribution of bargaining power. Whoever controls a recognizable likeness may earn revenue independently of whoever creates the next scene. For actors and production teams, this is a question of working conditions that begins with the contract."
+        },
+        {
+          "type": "h2",
+          "text": "Consent to a role has limits"
+        },
+        {
+          "type": "p",
+          "text": "An essential circumstance in Kilmer's case is that he wanted to participate in this particular project. His family's support also matters. These are stronger grounds than arbitrarily placing a deceased star in someone else's advertisement."
+        },
+        {
+          "type": "p",
+          "text": "But an intention to play a role during one's lifetime does not establish the terms of its posthumous performance. Agreeing to a screenplay, authorizing a digital replica and approving a particular result are different decisions. Published reports do not allow us to reconstruct all of Kilmer's agreements."
+        },
+        {
+          "type": "p",
+          "text": "In its statement of 20 March 2026, SAG-AFTRA said that, according to press reports, the family's consent had been obtained. The union also reiterated the contractual and legal requirements governing replicas. This is the organization's public position, rather than a published audit of the film's contract. [4]"
+        },
+        {
+          "type": "p",
+          "text": "Rules already exist. California Civil Code §3344.1 provides for liability for certain unauthorized uses of a deceased person's digital replica. Consent comes from the holder of the relevant rights, who is not necessarily a relative. Exceptions include criticism, parody, news and certain historical or biographical portrayals. [10]"
+        },
+        {
+          "type": "p",
+          "text": "Under the 2026 SAG-AFTRA agreement, consent to the use of a replica given during a performer's lifetime remains effective after death unless expressly limited. Where the necessary consent is absent, the provisions require recourse to an authorized representative or, in specified circumstances, the union. These contractual provisions apply within the productions they cover. [11]"
+        },
+        {
+          "type": "p",
+          "text": "This creates a practical task for artists: defining the boundaries of a digital career in advance. One film or a series of projects; permissible changes to age and speech; advertising use; the duration of permission; who approves new scripts; grounds for ending further releases. The precise legal arrangement depends on the country and the contract."
+        },
+        {
+          "type": "p",
+          "text": "The right to stop the creation of new scenes also needs to be distinguished from an attempt to withdraw a film already released. Those actions involve different obligations and interests. A promise to “delete a digital identity on request” is too imprecise to serve as a workable agreement."
+        },
+        {
+          "type": "h2",
+          "text": "The technology has legitimate uses"
+        },
+        {
+          "type": "p",
+          "text": "Completing interrupted work can preserve a film's intended vision and the labor of its team. Reconstructing a particular character within agreed boundaries can also be a meaningful artistic choice. Prohibiting every reconstruction would rule out those cases in advance."
+        },
+        {
+          "type": "p",
+          "text": "The assessment depends on the circumstances of use. Who established the boundaries, how closely the result follows the authorized task, whose labor created the performance, and what the audience is told. An agreed scene and an unlimited license for any future role call for different judgments, even when they are made using similar techniques."
+        },
+        {
+          "type": "p",
+          "text": "This approach leaves room for artistic experimentation while preventing access to an archive from being treated as permission to do anything with a likeness."
+        },
+        {
+          "type": "h2",
+          "text": "The future of cinema: four scenarios without a fixed date"
+        },
+        {
+          "type": "p",
+          "text": "The first scenario is an expansion of supporting uses for digital replicas: changes of age, individual complex scenes and the completion of interrupted productions. Its development depends on quality, cost and agreed terms. These uses do not require a deceased star to become a permanent participant in new films."
+        },
+        {
+          "type": "p",
+          "text": "The second is the regular licensing of posthumous roles. It becomes more likely if rights holders provide clear permissions, production delivers consistent results and audiences accept them. Price, reputation and artistic suitability will remain constraints. Evidence of an established model would be repeated commercially successful projects with transparent terms, rather than a single striking trailer."
+        },
+        {
+          "type": "p",
+          "text": "The third is a rise in the value of verified human participation for some audiences. On-set improvisation, physical skill and performers meeting in the same space may become distinct reasons to choose a film. This is a hypothesis about demand. It needs to be tested through audience behavior: the screenings people choose, the tickets they buy and their willingness to pay, as well as their answers to surveys."
+        },
+        {
+          "type": "p",
+          "text": "The fourth is films with a changeable cast. The technical replacement of a face does not yet create a fully developed product of this kind. It would require rights for every version, the preservation of the drama, quality control and viable economics. Viewers may enjoy choosing an actor; they may also find it less valuable than a coherent director's version."
+        },
+        {
+          "type": "p",
+          "text": "These scenarios can coexist. Mainstream entertainment, art-house cinema, advertising and interactive projects may develop different relationships with digital performers. There is no basis for assigning the whole of cinema a single date of transition."
+        },
+        {
+          "type": "h2",
+          "text": "A biography continued by others"
+        },
+        {
+          "type": "p",
+          "text": "A posthumous likeness also concerns the psychology of perception. Viewers may know they are watching a reconstruction and still associate it with someone whose earlier roles matter to them. This raises a research question: how much of the response belongs to the scene itself, and how much to knowledge of the face's origins."
+        },
+        {
+          "type": "p",
+          "text": "This can be tested experimentally: show the same short clip with different descriptions of how it was produced, then measure assessments of the performance, emotional engagement and trust. The effect of the wording cannot be treated as established in advance. Such a design also requires participants to be informed of the experimental manipulation after the study."
+        },
+        {
+          "type": "p",
+          "text": "A neighboring field is examined by Tomasz Hollanek and Katarzyna Nowaczyk-Basińska in Griefbots, Deadbots, Postmortem Avatars. Their 2024 article considers the parties' consent, transparency and the possibility of ending an interaction with a simulation of the deceased. The work is based on three speculative scenarios; it does not establish that such systems inevitably cause dependency. [12]"
+        },
+        {
+          "type": "p",
+          "text": "A conversational bot of a loved one and an actor in a film are different situations. In both, however, it is useful to distinguish the interests of the deceased, the custodians of their materials and those who encounter the reconstruction. Their wishes need not coincide."
+        },
+        {
+          "type": "p",
+          "text": "A public figure could eventually acquire an extensive posthumous filmography. It would include works they never discussed or saw. Here, “a second biography” describes a history of new cultural interpretations, rather than newly lived events."
+        },
+        {
+          "type": "h2",
+          "text": "The right to a final role"
+        },
+        {
+          "type": "p",
+          "text": "The ability to extend a likeness requires a right to set limits on its continuation. For some actors, that limit will be the completion of a particular film. Others will want to authorize new roles through a trusted representative. Some will prefer to leave the future only the recordings they made themselves."
+        },
+        {
+          "type": "p",
+          "text": "The development of cinema will depend on how clearly these decisions enter the production process. A recognizable face should not conceal those who created the next scene. A credit should help explain a person's participation, and consent should specify the authority it grants."
+        },
+        {
+          "type": "p",
+          "text": "A digital actor may have a long career. The person should retain the right to decide in advance where it ends."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Variety — Kilmer's casting and the absence of footage shot with him, March 2026.",
+          "url": "https://au.variety.com/2026/film/news/val-kilmer-ai-film-as-deep-as-the-grave-34406/"
+        },
+        {
+          "title": "ABC News / Good Morning America — the new excerpt and the producers' account of consent and compensation, 3 December 2026.",
+          "url": "https://www.goodmorningamerica.com/news/story/ai-generated-val-kilmer-featured-new-clip-upcoming-138629027"
+        },
+        {
+          "title": "Reuters — the director's statement about plans for a 2027 release, 2 December 2026.",
+          "url": "https://www.reuters.com/lifestyle/filmmakers-aim-release-val-kilmer-ai-generated-performance-next-year-2026-12-02/"
+        },
+        {
+          "title": "SAG-AFTRA — statement on Val Kilmer's digital replica, 20 March 2026.",
+          "url": "https://www.sagaftra.org/sag-aftra-statement-regarding-val-kilmer-digital-replication"
+        },
+        {
+          "title": "Wētā FX — production account of Furious 7.",
+          "url": "https://www.wetafx.co.nz/films/filmography/furious-7"
+        },
+        {
+          "title": "ILM — John Knoll on the production of Rogue One, 18 December 2026.",
+          "url": "https://www.ilm.com/john-knoll-rogue-one-star-wars-vfx-interview/"
+        },
+        {
+          "title": "befores & afters — interview with the creators of Rook in Alien: Romulus, 1 November 2024.",
+          "url": "https://beforesandafters.com/2024/11/01/the-making-of-rook-in-alien-romulus/"
+        },
+        {
+          "title": "Academy — rules for the 99th Academy Awards, 1 May 2026.",
+          "url": "https://press.oscars.org/news/awards-rules-and-campaign-promotional-regulations-approved-99th-oscarsr"
+        },
+        {
+          "title": "Veritone — official announcement of the partnership with CAA and theCAAvault, 14 May 2024.",
+          "url": "https://investors.veritone.com/news-events/press-releases/detail/321/veritone-announces-strategic-partnership-with-creative-artists-agency-for-the-launch-of-thecaavault"
+        },
+        {
+          "title": "California Civil Code §3344.1 — current official text on digital replicas of deceased persons.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=3344.1."
+        },
+        {
+          "title": "SAG-AFTRA / AMPTP — 2026 Memorandum of Agreement, section 64, pp. 126–129.",
+          "url": "https://www.sagaftra.org/sites/default/files/2026-05/2026%20Theatrical-Television%20MOA.pdf"
+        },
+        {
+          "title": "Hollanek, T.; Nowaczyk-Basińska, K. Griefbots, Deadbots, Postmortem Avatars. Philosophy & Technology, 37:63, 2024.",
+          "url": "https://www.repository.cam.ac.uk/items/bc2f1612-f989-4a92-9d1a-7105a3757d7b"
+        }
+      ],
+      "sourcesLabel": "SOURCES",
+      "sourceNote": "Facts and available public sources were checked on 24 December 2026. The economic scenarios and proposed study are editorial analysis; they are not presented as established findings. No assessment of the artistic quality of the complete As Deep as the Grave has been made. Full AI-assisted English translation."
+    }
+  }
+}
