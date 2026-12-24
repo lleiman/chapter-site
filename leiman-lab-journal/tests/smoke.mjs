@@ -67,6 +67,7 @@ async function archiveCoversTest() {
 
 async function main() {
   await ready();
+  await articleVisualCompositionTest();
   await editorialVisualArchiveTest();
   await archiveCoversTest();
   for (const route of ['/', '/articles/warhound', '/articles/black-october', '/assets/site.css', '/assets/warhound-1200x630.png', '/assets/black-october-1200x630.png', '/favicon.svg', '/sitemap.xml', '/rss.xml', '/health']) {
@@ -1076,6 +1077,38 @@ async function sonicRitualReleaseTest(){
    const audio=await get(route);assert.equal(audio.status,200);assert.equal(audio.headers.get('content-type'),'audio/mpeg');assert.equal(audio.headers.get('accept-ranges'),'bytes');assert.equal((await audio.arrayBuffer()).byteLength,size);
  }
  console.log('✓ SONIC RITUAL RU/EN, rubric and downloads');
+}
+
+async function articleVisualCompositionTest(){
+ const article=JSON.parse(readFileSync('content/911-cinema-after-death.json','utf8'));
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ for(const lang of ['ru','en']){
+   const edition=lang==='ru'?article:article.translations.en;
+   const body=await html((lang==='ru'?'':'/en')+'/articles/'+article.slug);
+   const spans=[...body.matchAll(/<span data-edit="b\.(\d+)" data-multiline="[01]">([\s\S]*?)<\/span>/g)];
+   assert.deepEqual(spans.map(([,index,text])=>[Number(index),text]),edition.paragraphs.map((p,i)=>[i,esc(p.text)]),'visual additions preserve every editable paragraph and comment index: '+lang);
+   assert.match(body,/<nav class="article-contents"[^>]*><details><summary>/);
+   assert.equal((body.match(/class="editorial-emphasis"/g)||[]).length,1);
+   assert.equal((body.match(/class="editorial-reply"/g)||[]).length,2);
+   assert.equal((body.match(/data-figure-kind="image"/g)||[]).length,2);
+   assert.ok(body.includes('editorial-figure-items editorial-figure-records'));
+   for(const reply of article.editorialReplies[lang]){
+     assert.equal(edition.paragraphs.filter(p=>p.type==='p'&&p.text.startsWith(reply.anchor)).length,1);
+     assert.ok(edition.sources.some(source=>source.url===reply.source));
+     assert.ok(body.includes(esc(reply.quotation)));
+   }
+   for(const figure of article.editorialFigures[lang]){
+     const heading=edition.paragraphs.findIndex(p=>p.type==='h2'&&p.text===figure.afterHeading);
+     assert.ok(heading>=0,'verified placement: '+figure.title);
+     const next=edition.paragraphs.findIndex((p,i)=>i>heading&&p.type==='h2');
+     const at=body.indexOf('<div class="editorial-figure-title">'+esc(figure.title));
+     assert.ok(at>body.indexOf('data-edit="b.'+(next<0?edition.paragraphs.length-1:next-1)+'"'));
+     if(next>=0)assert.ok(at<body.indexOf('<h2 id="section-'+next+'">'));
+     for(const n of figure.sourceRefs||[])assert.ok(body.includes('href="'+esc(edition.sources[n-1].url)+'" title="'+esc(edition.sources[n-1].title)+'"'));
+     if(figure.src)assert.equal((await get(figure.src)).status,200);
+   }
+ }
+ console.log('✓ Article visual composition, sources and unchanged paragraph/comment anchors RU/EN');
 }
 
 async function editorialVisualArchiveTest(){
