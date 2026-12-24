@@ -235,7 +235,9 @@
     },
     {
       "type": "p",
-      "text": "У цифрового актёра может оказаться длинная карьера. У человека должно оставаться право заранее определить, где она закончится."
+      "text": "У цифрового актёра может оказаться длинная карьера. У человека должно оставаться право заранее определить, где она закончится.",
+      "emphasis": true,
+      "emphasisLabel": "Лео Лейман · авторская позиция"
     }
   ],
   "sources": [
@@ -286,6 +288,16 @@
     {
       "title": "Hollanek, T.; Nowaczyk-Basińska, K. Griefbots, Deadbots, Postmortem Avatars. Philosophy & Technology, 37:63, 2024.",
       "url": "https://www.repository.cam.ac.uk/items/bc2f1612-f989-4a92-9d1a-7105a3757d7b"
+    },
+    {
+      "title": "Seanwilliamcarney / Wikimedia Commons — Val Kilmer performing at Pehrspace, 5 September 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Actor_Val-Kilmer_performing_at_Pehrspace_2011.jpg",
+      "type": "archive"
+    },
+    {
+      "title": "Creative Commons Attribution-ShareAlike 4.0 International — photo licence",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "type": "license"
     }
   ],
   "sourcesLabel": "ИСТОЧНИКИ",
@@ -525,7 +537,9 @@
         },
         {
           "type": "p",
-          "text": "A digital actor may have a long career. The person should retain the right to decide in advance where it ends."
+          "text": "A digital actor may have a long career. The person should retain the right to decide in advance where it ends.",
+          "emphasis": true,
+          "emphasisLabel": "Leo Leiman · author’s view"
         }
       ],
       "sources": [
@@ -576,10 +590,248 @@
         {
           "title": "Hollanek, T.; Nowaczyk-Basińska, K. Griefbots, Deadbots, Postmortem Avatars. Philosophy & Technology, 37:63, 2024.",
           "url": "https://www.repository.cam.ac.uk/items/bc2f1612-f989-4a92-9d1a-7105a3757d7b"
+        },
+        {
+          "title": "Seanwilliamcarney / Wikimedia Commons — Val Kilmer performing at Pehrspace, 5 September 2011",
+          "url": "https://commons.wikimedia.org/wiki/File:Actor_Val-Kilmer_performing_at_Pehrspace_2011.jpg",
+          "type": "archive"
+        },
+        {
+          "title": "Creative Commons Attribution-ShareAlike 4.0 International — photo licence",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "type": "license"
         }
       ],
       "sourcesLabel": "SOURCES",
       "sourceNote": "Facts and available public sources were checked on 24 December 2026. The economic scenarios and proposed study are editorial analysis; they are not presented as established findings. No assessment of the artistic quality of the complete As Deep as the Grave has been made. Full AI-assisted English translation."
     }
+  },
+  "editorialFigures": {
+    "ru": [
+      {
+        "kind": "image",
+        "afterHeading": "Архив получает новые роли",
+        "title": "Архив живого исполнения",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Вэл Килмер выступает с микрофоном на небольшой сцене Pehrspace в 2011 году.",
+        "caption": "Вэл Килмер исполняет монолог на Sean Carnage Monday Nights в Pehrspace, 5 сентября 2011 года. Фото: Seanwilliamcarney / Wikimedia Commons, CC BY-SA 4.0.",
+        "sourceRefs": [
+          13,
+          14
+        ],
+        "src": "/assets/editorial/cinema-kilmer-2011.webp"
+      },
+      {
+        "kind": "comparison",
+        "afterHeading": "Три случая, которые нельзя смешивать",
+        "title": "Что создают заново",
+        "caption": "Сопоставление производственных задач и участия исполнителей. Оно не раскрывает полный процесс создания каждой сцены.",
+        "sourceRefs": [
+          5,
+          6,
+          7,
+          1,
+          2,
+          3
+        ],
+        "items": [
+          {
+            "label": "«Форсаж 7» · 2015",
+            "fields": [
+              {
+                "label": "Задача",
+                "value": "Завершить начатую роль"
+              },
+              {
+                "label": "Основа исполнения",
+                "value": "Съёмки Уокера, сканы его братьев и работа Wētā. [5]"
+              }
+            ]
+          },
+          {
+            "label": "Rogue One · 2016",
+            "fields": [
+              {
+                "label": "Задача",
+                "value": "Сыграть новые сцены Таркина"
+              },
+              {
+                "label": "Основа исполнения",
+                "value": "Игра Гая Генри и цифровая реконструкция ILM. [6]"
+              }
+            ]
+          },
+          {
+            "label": "«Чужой: Ромул» · 2024",
+            "fields": [
+              {
+                "label": "Задача",
+                "value": "Создать нового персонажа, Рука"
+              },
+              {
+                "label": "Основа исполнения",
+                "value": "Живой исполнитель, аниматроника и цифровая обработка. [7]"
+              }
+            ]
+          },
+          {
+            "label": "As Deep as the Grave · план выпуска: 2027",
+            "fields": [
+              {
+                "label": "Задача",
+                "value": "Реализовать роль, которую Килмер не успел сыграть"
+              },
+              {
+                "label": "Основа исполнения",
+                "value": "Архив Килмера и работа команды с генеративным ИИ. Сам актёр в фильме не снимался. [1][2]"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "image",
+        "afterHeading": "Экономика знакомого лица",
+        "title": "Присутствие без исполнителя",
+        "alt": "Пустое актёрское кресло перед экраном с изображением вымышленного исполнителя.",
+        "caption": "Пустое актёрское кресло и продолжающийся экранный образ. Концептуальная иллюстрация, созданная с помощью ИИ; персонаж вымышленный.",
+        "src": "/assets/editorial/cinema-empty-chair.webp",
+        "width": 1586,
+        "height": 992
+      }
+    ],
+    "en": [
+      {
+        "kind": "image",
+        "afterHeading": "The archive takes on new roles",
+        "title": "An archive of a live performance",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Val Kilmer holding a microphone on the small Pehrspace stage in 2011.",
+        "caption": "Val Kilmer performs a monologue at Sean Carnage Monday Nights at Pehrspace, 5 September 2011. Photo: Seanwilliamcarney / Wikimedia Commons, CC BY-SA 4.0.",
+        "sourceRefs": [
+          13,
+          14
+        ],
+        "src": "/assets/editorial/cinema-kilmer-2011.webp"
+      },
+      {
+        "kind": "comparison",
+        "afterHeading": "Three cases that need to be distinguished",
+        "title": "What is being created anew",
+        "caption": "A comparison of production tasks and performer involvement. It does not describe the complete process behind each scene.",
+        "sourceRefs": [
+          5,
+          6,
+          7,
+          1,
+          2,
+          3
+        ],
+        "items": [
+          {
+            "label": "Furious 7 · 2015",
+            "fields": [
+              {
+                "label": "Task",
+                "value": "Complete a role already begun"
+              },
+              {
+                "label": "Basis of the performance",
+                "value": "Walker’s footage, scans of his brothers and Wētā’s work. [5]"
+              }
+            ]
+          },
+          {
+            "label": "Rogue One · 2016",
+            "fields": [
+              {
+                "label": "Task",
+                "value": "Perform new scenes as Tarkin"
+              },
+              {
+                "label": "Basis of the performance",
+                "value": "Guy Henry’s acting and ILM’s digital reconstruction. [6]"
+              }
+            ]
+          },
+          {
+            "label": "Alien: Romulus · 2024",
+            "fields": [
+              {
+                "label": "Task",
+                "value": "Create a new character, Rook"
+              },
+              {
+                "label": "Basis of the performance",
+                "value": "A living performer, animatronics and digital processing. [7]"
+              }
+            ]
+          },
+          {
+            "label": "As Deep as the Grave · planned release: 2027",
+            "fields": [
+              {
+                "label": "Task",
+                "value": "Realize a role Kilmer never got to perform"
+              },
+              {
+                "label": "Basis of the performance",
+                "value": "Kilmer’s archive and the production team’s work with generative AI. Kilmer himself never filmed the role. [1][2]"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "image",
+        "afterHeading": "The economics of a familiar face",
+        "title": "Presence without the performer",
+        "alt": "An empty actor’s chair in front of a screen showing a fictional performer.",
+        "caption": "An empty actor’s chair and a screen image that persists. AI-generated conceptual illustration featuring a fictional character.",
+        "src": "/assets/editorial/cinema-empty-chair.webp",
+        "width": 1586,
+        "height": 992
+      }
+    ]
+  },
+  "editorialReplies": {
+    "ru": [
+      {
+        "anchor": "Фраза «Килмер снялся после смерти»",
+        "quotation": "Он всегда с оптимизмом смотрел на новые технологии как на инструмент, расширяющий возможности рассказывать истории.",
+        "name": "Мерседес Килмер",
+        "context": "Дочь актёра · заявление о фильме, март 2026 · перевод редакции",
+        "source": "https://au.variety.com/2026/film/news/val-kilmer-ai-film-as-deep-as-the-grave-34406/",
+        "sourceLabel": "Variety · источник цитаты"
+      },
+      {
+        "anchor": "SAG-AFTRA в заявлении от 20 марта",
+        "quotation": "Любое использование цифровых реплик должно быть прозрачным, надлежащим образом разрешённым и полностью учитывать права исполнителей и правообладателей их наследия.",
+        "name": "SAG-AFTRA",
+        "context": "Публичное заявление, 20 марта 2026 · фрагмент, перевод редакции",
+        "source": "https://www.sagaftra.org/sag-aftra-statement-regarding-val-kilmer-digital-replication",
+        "sourceLabel": "Официальное заявление"
+      }
+    ],
+    "en": [
+      {
+        "anchor": "The phrase “Kilmer acted after his death”",
+        "quotation": "He always looked at emerging technologies with optimism as a tool to expand the possibilities of storytelling.",
+        "name": "Mercedes Kilmer",
+        "context": "The actor’s daughter · statement about the film, March 2026",
+        "source": "https://au.variety.com/2026/film/news/val-kilmer-ai-film-as-deep-as-the-grave-34406/",
+        "sourceLabel": "Variety · quotation source"
+      },
+      {
+        "anchor": "In its statement of 20 March 2026",
+        "quotation": "Any use of digital replicas must be transparent, properly authorized and fully aligned with the rights of performers and their estates.",
+        "name": "SAG-AFTRA",
+        "context": "Public statement, 20 March 2026 · excerpt",
+        "source": "https://www.sagaftra.org/sag-aftra-statement-regarding-val-kilmer-digital-replication",
+        "sourceLabel": "Official statement"
+      }
+    ]
   }
 }

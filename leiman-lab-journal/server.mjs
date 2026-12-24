@@ -375,7 +375,7 @@ function articleContents(a,lang){
   const label=lang==='ru'?'Содержание':lang==='en'?'Contents':({es:'Contenido','pt-br':'Sumário',ja:'目次',hi:'विषय-सूची',id:'Daftar isi'}[lang]||'Contents');
   const shortcuts=quickLinks.length?'<ul class="article-shortcuts">'+quickLinks.map(([text,href])=>'<li><a href="'+href+'">'+text+'</a></li>').join('')+'</ul>':'';
   const contents=headings.length?'<ol>'+headings.map(({b,i})=>'<li><a href="#section-'+i+'">'+escaped(b.text)+'</a></li>').join('')+'</ol>':'';
-  return '<nav class="article-contents" aria-label="'+label+'"><div class="micro muted">'+label+'</div>'+shortcuts+contents+'</nav>';
+  return '<nav class="article-contents" aria-label="'+label+'"><details><summary><span>'+label+'</span><span class="contents-count" aria-hidden="true">'+headings.length+'</span></summary>'+shortcuts+contents+'</details></nav>';
 }
 
 function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
@@ -659,16 +659,22 @@ function renderBlock(block, i) {
   return base+img+guide+listen;
 }
 
-function editorialFigure(figure) {
+function editorialFigure(figure, sources=[]) {
   const {kind,title,caption,items,src,alt,width,height}=figure;
+  const sourceLinks=refs=>Array.isArray(refs)?refs.filter((n,i,list)=>Number.isSafeInteger(n)&&n>0&&list.indexOf(n)===i&&/^https:\/\//i.test(sources[n-1]?.url||''))
+    .map(n=>`<a href="${escaped(sources[n-1].url)}" title="${escaped(sources[n-1].title)}" target="_blank" rel="noopener noreferrer">[${n}]</a>`).join(' '):'';
+  const references=refs=>{const links=sourceLinks(refs);return links?`<span class="figure-sources">${links}</span>`:'';};
   let visual;
   if (kind==='image' && /^\/assets\/editorial\/[a-z0-9-]+\.webp$/.test(src||'') &&
       Number.isSafeInteger(width) && Number.isSafeInteger(height) && width>0 && height>0) {
     visual=`<img src="${escaped(asset(src))}" alt="${escaped(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
   } else if (['sequence','comparison'].includes(kind) && items?.length) {
     const tag=kind==='sequence'?'ol':'ul';
-    visual=`<${tag} class="editorial-figure-items">${items.map(({label,detail})=>
-      `<li><strong>${escaped(label)}</strong><span>${escaped(detail)}</span></li>`).join('')}</${tag}>`;
+    const records=kind==='comparison'&&items.some(item=>Array.isArray(item.fields)&&item.fields.length);
+    visual=`<${tag} class="editorial-figure-items${records?' editorial-figure-records':''}">${items.map(({label,detail,fields,sourceRefs})=>{
+      const heading=`<strong>${escaped(label)}</strong>${detail?`<span>${escaped(detail)}</span>`:''}${references(sourceRefs)}`;
+      return `<li>${records?`<div class="figure-item-heading">${heading}</div>`:heading}${Array.isArray(fields)&&fields.length?`<dl class="editorial-figure-fields">${fields.map(field=>`<div><dt>${escaped(field.label)}</dt><dd>${escaped(field.value)}</dd></div>`).join('')}</dl>`:''}</li>`;
+    }).join('')}</${tag}>`;
   } else if (kind==='metrics' && items?.length) {
     visual=`<dl class="editorial-figure-metrics">${items.map(({label,value,detail,total})=>{
       const ratio=Number.isFinite(total)&&total>0&&Number.isFinite(value)&&value>=0&&value<=total;
@@ -681,7 +687,7 @@ function editorialFigure(figure) {
   return `<figure class="editorial-figure" data-figure-kind="${kind}">
     <div class="editorial-figure-title">${escaped(title)}</div>
     ${visual}
-    <figcaption>${escaped(caption)}</figcaption>
+    <figcaption>${escaped(caption)}${references(figure.sourceRefs)}</figcaption>
   </figure>`;
 }
 
@@ -726,42 +732,61 @@ function editorialInteractive(a, lang, heading) {
 function renderArticleBody(a, lang) {
   const figures=a.editorialFigures?.[lang]||[];
   const byHeading=new Map();
+  const byAnchor=new Map();
   for (const figure of figures) {
+    if(typeof figure.afterAnchor==='string'&&figure.afterAnchor.trim()){
+      const key=figure.afterAnchor;
+      byAnchor.set(key,(byAnchor.get(key)||[]).concat(figure));
+      continue;
+    }
     const key=figure.afterHeading||'';
     byHeading.set(key,(byHeading.get(key)||[]).concat(figure));
   }
+  const renderFigure=figure=>editorialFigure(figure,a.sources);
+  const afterBlock=block=>{
+    if(!['p','lead'].includes(block.type))return '';
+    let html='';
+    for(const [anchor,items] of byAnchor){
+      if(block.text?.startsWith(anchor)){
+        html+=items.map(renderFigure).join('');
+        byAnchor.delete(anchor);
+      }
+    }
+    return html;
+  };
   const flush=(key)=>{
     const section=byHeading.get(key)||[];
     byHeading.delete(key);
-    return section.map(editorialFigure).join('')+editorialInteractive(a,lang,key)+renderEditorialVisual(a.slug,lang,key);
+    return section.map(renderFigure).join('')+editorialInteractive(a,lang,key)+renderEditorialVisual(a.slug,lang,key);
   };
   const replies=a.editorialReplies?.[lang]||[];
-  const author=lang==='ru'?'Лев Лейман':'Lev Leiman';
+  const author=a.authorName||(lang==='ru'?'Лев Лейман':'Lev Leiman');
   let heading='';
   const blocks=a.paragraphs.map((block,i)=>{
     const rendered=lang==='ru'||lang==='en'?renderBlock(block,i):renderInternationalBlock(block,i,lang);
     if(block.type!=='h2'){
+      const visual=afterBlock(block);
       const reply=block.type==='p'&&replies.find(item=>block.text?.startsWith(item.anchor));
-      if(!reply)return rendered;
+      if(!reply)return rendered+visual;
       if(reply.kind==='source-summary'){
         const source=(a.sources||[]).find(item=>item.url===reply.source);
-        return source?editorialReply(rendered,{...reply,source:source.url}):rendered;
+        return (source?editorialReply(rendered,{...reply,source:source.url}):rendered)+visual;
       }
-      if(!reply.quotation)return editorialReply(rendered,{name:author,author:true});
+      if(!reply.quotation)return editorialReply(rendered,{name:author,author:true})+visual;
       const source=(a.sources||[]).find(item=>item.url===reply.source);
-      return source?rendered+editorialReply(`<p>${escaped(reply.quotation)}</p>`,{...reply,source:source.url}):rendered;
+      return rendered+(source?editorialReply(`<p>${escaped(reply.quotation)}</p>`,{...reply,source:source.url}):'')+visual;
     }
     const previous=flush(heading);
     heading=block.text;
     return previous+rendered;
   });
-  return blocks.join('\n')+flush(heading)+[...byHeading.values()].flat().map(editorialFigure).join('');
+  return blocks.join('\n')+flush(heading)+[...byHeading.values()].flat().map(renderFigure).join('');
 }
 function renderBlockContent(block, i) {
   const t = `<span data-edit="b.${i}" data-multiline="${block.type==='p'?1:0}">${escaped(block.text)}</span>`;
   switch(block.type) {
     case 'lead': return `<p class="body-lead">${t}${inlineLinks(block, i)}</p>`;
-    case 'p': return `<p>${t}${inlineLinks(block, i)}</p>`;
+    case 'p': return `<p${block.emphasis===true?' class="editorial-emphasis"':''}>${block.emphasis===true&&block.emphasisLabel?`<span class="emphasis-label">${escaped(block.emphasisLabel)}</span>`:''}${t}${inlineLinks(block, i)}</p>`;
     case 'resource': return resourceBlock(block, i);
     case 'prompt': return '<figure class="callout"><figcaption class="micro accent">'+escaped(block.label||'PROMPT')+'</figcaption><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,monospace;margin:12px 0 0">'+escaped(block.text)+'</pre></figure>';
     case 'sonic-kit': {
