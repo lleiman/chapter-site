@@ -1,4 +1,11 @@
 // Progressive enhancement only. Labels, values, diagrams and disclosures are SSR.
+// Keep the caption and its separate link when the publisher's image is offline.
+for (const image of document.querySelectorAll('.editorial-figure .photo-preview img')) {
+  const removePreview = () => image.closest('.photo-preview')?.remove();
+  image.addEventListener('error', removePreview, { once: true });
+  if (image.complete && image.naturalWidth === 0) removePreview();
+}
+
 for (const figure of document.querySelectorAll('[data-figure-kind="dependency-map"]')) {
   const details = [...figure.querySelectorAll('details')];
   for (const panel of details) {

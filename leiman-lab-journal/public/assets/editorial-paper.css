@@ -766,9 +766,72 @@ body[data-theme="paper"] .editorial-figure a {
   text-underline-offset: .2em;
 }
 body[data-theme="paper"] .editorial-figure figcaption a { padding: 0; }
-body[data-theme="paper"] .editorial-figure :is(summary, input):focus-visible {
+body[data-theme="paper"] .editorial-figure :is(summary, input, a):focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 2px;
+}
+
+/* Photo essays. Match the original proportions so two frames share a baseline
+   without cutting off the image. Reading order is unchanged on narrow screens. */
+body[data-theme="paper"] .editorial-figure a.figure-photo {
+  display: block;
+  padding: 0;
+  background: var(--panel);
+  text-decoration: none;
+}
+body[data-theme="paper"] .figure-photo.photo-original { cursor: zoom-in; }
+body[data-theme="paper"] .editorial-figure[data-figure-kind="feature"] { border-top: 0; }
+body[data-theme="paper"] .editorial-figure .figure-report {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: 28px;
+  padding-block: 20px 16px;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.56;
+}
+body[data-theme="paper"] .figure-report .editorial-figure-title {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(23px, 3.75cqw, 30px);
+  letter-spacing: -.04em;
+}
+body[data-theme="paper"] .figure-report .editorial-figure-title::before { display: none; }
+body[data-theme="paper"] .figure-kicker {
+  margin-bottom: 9px;
+  color: var(--red);
+  font: 600 11px/1.55 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+body[data-theme="paper"] .editorial-figure .figure-credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-top: 6px;
+}
+body[data-theme="paper"] .editorial-figure .figure-credits .figure-sources { margin-top: 0; }
+body[data-theme="paper"] .editorial-figure .figure-credits a {
+  padding-block: 11px;
+  color: var(--red);
+}
+body[data-theme="paper"] .editorial-figure .figure-credits a:hover { color: var(--paper); }
+body[data-theme="paper"] .figure-pair { display: flex; gap: 16px; }
+body[data-theme="paper"] .figure-pair figure {
+  flex: var(--photo-ratio) 1 0%;
+  min-width: 0;
+  margin: 0;
+}
+body[data-theme="paper"] .figure-pair figcaption { color: var(--soft); }
+@container (max-width: 615px) {
+  body[data-theme="paper"] .editorial-figure .figure-report {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 16px 10px;
+  }
+  body[data-theme="paper"] .figure-pair { display: block; }
+  body[data-theme="paper"] .figure-pair figure + figure { margin-top: 10px; }
 }
 
 /* Use equal columns for short comparisons and a continuous numbered sequence
