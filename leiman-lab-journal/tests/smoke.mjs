@@ -1090,22 +1090,42 @@ async function articleVisualCompositionTest(){
    assert.match(body,/<nav class="article-contents"[^>]*><details><summary>/);
    assert.equal((body.match(/class="editorial-emphasis"/g)||[]).length,1);
    assert.equal((body.match(/class="editorial-reply"/g)||[]).length,2);
-   assert.equal((body.match(/data-figure-kind="image"/g)||[]).length,2);
+   const figures=article.editorialFigures[lang];
+   assert.equal((body.match(/class="editorial-figure"/g)||[]).length,figures.length);
+   assert.ok(figures.some(f=>f.kind==='feature')&&figures.some(f=>f.kind==='diptych'));
+   assert.doesNotMatch(body,/<(?:video|audio|iframe)\b/i);
    assert.ok(body.includes('editorial-figure-items editorial-figure-records'));
    for(const reply of article.editorialReplies[lang]){
      assert.equal(edition.paragraphs.filter(p=>p.type==='p'&&p.text.startsWith(reply.anchor)).length,1);
      assert.ok(edition.sources.some(source=>source.url===reply.source));
      assert.ok(body.includes(esc(reply.quotation)));
    }
-   for(const figure of article.editorialFigures[lang]){
-     const heading=edition.paragraphs.findIndex(p=>p.type==='h2'&&p.text===figure.afterHeading);
-     assert.ok(heading>=0,'verified placement: '+figure.title);
-     const next=edition.paragraphs.findIndex((p,i)=>i>heading&&p.type==='h2');
-     const at=body.indexOf('<div class="editorial-figure-title">'+esc(figure.title));
-     assert.ok(at>body.indexOf('data-edit="b.'+(next<0?edition.paragraphs.length-1:next-1)+'"'));
-     if(next>=0)assert.ok(at<body.indexOf('<h2 id="section-'+next+'">'));
-     for(const n of figure.sourceRefs||[])assert.ok(body.includes('href="'+esc(edition.sources[n-1].url)+'" title="'+esc(edition.sources[n-1].title)+'"'));
-     if(figure.src)assert.equal((await get(figure.src)).status,200);
+   for(const figure of figures){
+     const matches=edition.paragraphs.flatMap((p,i)=>(
+       figure.afterAnchor?['p','lead'].includes(p.type)&&p.text.startsWith(figure.afterAnchor)
+         :p.type==='h2'&&p.text===figure.afterHeading
+     )?[i]:[]);
+     assert.equal(matches.length,1,'unique placement: '+figure.title);
+     let end=matches[0]+1;
+     if(!figure.afterAnchor)while(end<spans.length&&edition.paragraphs[end].type!=='h2')end++;
+     const section=body.slice(spans[end-1].index,spans[end]?.index??body.indexOf('<section class="sources"'));
+     assert.ok(section.includes('<div class="editorial-figure-title">'+esc(figure.title)+'</div>'),figure.title);
+     for(const part of [figure,...(figure.items||[])]){
+       for(const n of part.sourceRefs||[])if(n!==part.linkRef)assert.ok(section.includes('href="'+esc(edition.sources[n-1].url)+'" title="'+esc(edition.sources[n-1].title)+'"'));
+       if(!part.src)continue;
+       assert.ok(part.alt&&section.includes('alt="'+esc(part.alt)+'"'));
+       assert.ok(section.includes('width="'+part.width+'" height="'+part.height+'" loading="lazy"'));
+       if(part.linkRef)assert.ok(section.includes('class="figure-source-link" href="'+esc(edition.sources[part.linkRef-1].url)+'"')&&section.includes(esc(part.linkLabel)+' ↗'));
+       if(part.src.startsWith('/')){
+         assert.equal((await get(part.src)).status,200);
+         assert.ok(section.includes('class="figure-photo photo-original" href="'+part.src+'?v='));
+       }else{
+         const original=new URL(edition.sources[part.linkRef-1].url);
+         assert.ok(part.src.startsWith('https://i.ytimg.com/vi/'+original.searchParams.get('v')+'/'));
+         assert.ok(section.includes('class="figure-photo photo-preview" href="'+esc(original.href)+'"'));
+         assert.ok(section.includes('src="'+esc(part.src)+'"')&&section.includes('referrerpolicy="no-referrer"'));
+       }
+     }
    }
  }
  console.log('✓ Article visual composition, sources and unchanged paragraph/comment anchors RU/EN');
