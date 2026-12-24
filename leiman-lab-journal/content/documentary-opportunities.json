@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14",
+  "version": "2026-12-20",
   "reviewedAt": "2026-12-14",
   "records": [
     {
@@ -21,7 +21,7 @@
       },
       "opensAt": "2026-11-24",
       "deadline": "2027-01-22T12:00:00+00:00",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-20",
       "eligibility": {
         "ru": "Любая страна; первый фильм 50+ минут у каждого режиссёра/сорежиссёра. Нужен executive producer. Бюджет обычно до £600,000.",
         "en": "Worldwide; first 50+ minute film for every director/co-director. An executive producer is required. Budget normally no more than £600,000."
@@ -72,7 +72,7 @@
       },
       "opensAt": null,
       "deadline": "2027-01-25T18:00:00+00:00",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-20",
       "eligibility": {
         "ru": "Международные проекты, включая дебюты: полный метр, телевизионный фильм или сериал. Нужны режиссёр и producer/EP; минимальное привлечённое финансирование не требуется.",
         "en": "International projects, including first-time filmmakers: features, TV one-offs or series. Director and producer/EP required; no minimum existing finance."
@@ -128,7 +128,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-20",
       "eligibility": {
         "ru": "Журналисты и документалисты всех национальностей. Полнометражные фильмы не финансируются. До одобрения требуется подтверждённый интерес редакции.",
         "en": "Journalists and documentary filmmakers of all nationalities. Feature films are not funded. An outlet commitment is required before approval."
@@ -219,7 +219,7 @@
     {
       "id": "idfa-project-space-2027",
       "kind": "lab",
-      "status": "upcoming",
+      "status": "open",
       "eligibilityStatus": "needs_review",
       "title": {
         "ru": "IDFA Project Space 2027",
@@ -235,7 +235,7 @@
       },
       "opensAt": "2026-12-15",
       "deadline": "2027-02-01T12:00:00+01:00",
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-20",
       "eligibility": {
         "ru": "Первый или второй документальный полный метр от 60 минут. Короткий метр, сериалы и студенты киношкол не подходят. Нужен рабочий английский.",
         "en": "First or second documentary feature of at least 60 minutes. Shorts, series and film-school students are ineligible. Working English required."
@@ -249,8 +249,8 @@
         "en": "Original project footage, description, visual approach, schedule, biography and a two-minute filmmaker introduction."
       },
       "nextStep": {
-        "ru": "Рассматривать после появления материала и бюджета участия; проверить набор с 15 декабря.",
-        "en": "Consider once footage and a participation budget exist; check the call from 15 December."
+        "ru": "Подготовить оригинальный материал и бюджет платного участия; подать до 1 февраля.",
+        "en": "Prepare original footage and budget for paid participation; apply by 1 February."
       },
       "sources": [
         {
@@ -264,45 +264,45 @@
         "post"
       ],
       "deadlineNote": {
-        "ru": "Набор с 15 декабря 2026. Дедлайн 1 февраля 2027, 12:00 CET (19:00 на Бали).",
-        "en": "Opens 15 December 2026. Deadline 1 February 2027, 12:00 CET (19:00 Bali)."
+        "ru": "Приём открыт с 15 декабря 2026. Дедлайн 1 февраля 2027, 12:00 CET (19:00 на Бали).",
+        "en": "Open from 15 December 2026. Deadline 1 February 2027, 12:00 CET (19:00 Bali)."
       }
     },
     {
       "id": "catapult-development",
       "kind": "funding",
-      "status": "watchlist",
+      "status": "upcoming",
       "eligibilityStatus": "needs_review",
       "title": {
         "ru": "Catapult Film Fund — Development Grant",
         "en": "Catapult Film Fund — Development Grant"
       },
       "summary": {
-        "ru": "Раннее финансирование для создания материала, с которым привлекать следующий бюджет. Текущий набор закрыт; следующий не объявлен.",
-        "en": "Early funding to create material that unlocks further financing. Current call closed; next call not announced."
+        "ru": "Раннее финансирование материала для привлечения следующего бюджета; новый набор объявлен на 6 января – 5 февраля 2027.",
+        "en": "Early support for fundraising material; the next call is announced for 6 January–5 February 2027."
       },
       "stage": {
         "ru": "Разработка / раннее производство",
         "en": "Development / early production"
       },
-      "opensAt": null,
-      "deadline": null,
-      "checkedAt": "2026-12-14",
+      "opensAt": "2027-01-06",
+      "deadline": "2027-02-05T17:00:00-08:00",
+      "checkedAt": "2026-12-20",
       "eligibility": {
         "ru": "Международные режиссёры; фильм от 28 минут. Режиссёр не должен быть зачислен в академическое учреждение. Нужен производственный опыт и доступ к героям.",
         "en": "International directors; films of at least 28 minutes. The director cannot be enrolled in an academic institution. Production experience and subject access required."
       },
       "funding": {
-        "ru": "$5,000–25,000; для получения нужен американский fiscal sponsor 501(c)(3), при подаче его можно ещё не иметь.",
-        "en": "$5,000–25,000; a US 501(c)(3) fiscal sponsor is required to receive funds, but not to apply."
+        "ru": "$5,000–25,000 на проект; не физлицу. Для получения нужен американский fiscal sponsor 501(c)(3), при подаче его можно ещё не иметь. Регистрация Submittable бесплатна; отдельный сбор не подтверждён.",
+        "en": "$5,000–25,000 for the project, not the individual. A US 501(c)(3) fiscal sponsor is required to receive funds, not to apply. Submittable registration is free; separate application fee unconfirmed."
       },
       "materials": {
         "ru": "Заявка в два этапа, история и доступ, опыт команды, образец сильнейшей работы и план создания fundraising material.",
         "en": "Two-step application, story and access, team experience, strongest work sample and a plan for fundraising material."
       },
       "nextStep": {
-        "ru": "Следить за новым набором. Перед подготовкой проверить, не исключает ли текущее обучение право подачи.",
-        "en": "Watch for the next call. Before preparing, check whether current academic enrollment makes the director ineligible."
+        "ru": "Проверить начало приёма 6 января и ограничения по обучению; не подавать до подтверждения открытия.",
+        "en": "Recheck actual opening on 6 January and academic-enrolment restrictions before applying."
       },
       "sources": [
         {
@@ -323,8 +323,8 @@
         "production"
       ],
       "deadlineNote": {
-        "ru": "Предыдущий набор завершён. Дата следующего не объявлена.",
-        "en": "Previous call closed. Next dates not announced."
+        "ru": "6 января – 5 февраля 2027, 17:00 PST (6 февраля, 09:00 на Бали); час открытия не указан.",
+        "en": "6 January–5 February 2027, 5 pm PST (6 February, 9 am Bali); opening time unspecified."
       }
     },
     {
@@ -346,7 +346,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-20",
       "eligibility": {
         "ru": "Международные проекты от 52 минут; приоритет бюджетам до $1.2 млн. Первичное исследование без подтверждённых героев слишком раннее. Fiscal sponsor заранее не обязателен.",
         "en": "Global projects of at least 52 minutes; budgets below $1.2 million prioritised. Initial research without confirmed participants is too early. No advance fiscal sponsor required."
@@ -402,7 +402,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-20",
       "eligibility": {
         "ru": "Программа ориентирована на азиатские документальные команды. Проживание на Бали само по себе не подтверждает допуск; гражданство и роли сверить с новым call.",
         "en": "A program for Asian documentary teams. Living in Bali alone does not establish eligibility; nationality and team-role rules need checking against the new call."
@@ -547,6 +547,169 @@
       "deadlineNote": {
         "ru": "Приём по редакционной инструкции; фиксированного дедлайна нет.",
         "en": "Submissions under the editorial guidelines; no fixed deadline."
+      }
+    },
+    {
+      "id": "idfa-bertha-classic-2027",
+      "kind": "funding",
+      "status": "open",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "IDFA Bertha Fund Classic 2027",
+        "en": "IDFA Bertha Fund Classic 2027"
+      },
+      "summary": {
+        "ru": "Гранты независимому авторскому документальному кино на разработку, производство и монтаж; один цикл в 2027 году.",
+        "en": "Grants for independent creative documentaries in development, production and post-production; one 2027 cycle."
+      },
+      "stage": {
+        "ru": "Разработка / производство / постпродакшн",
+        "en": "Development / production / post-production"
+      },
+      "opensAt": null,
+      "deadline": "2027-02-10",
+      "checkedAt": "2026-12-20",
+      "eligibility": {
+        "ru": "Режиссёр должен происходить из страны официального списка и жить и работать в стране списка. Заявитель — режиссёр или основной продюсер из списка; в production/post основной продюсер также должен быть базирован в стране списка. Для Бахрейна, Гонконга, России, Саудовской Аравии и ОАЭ — только политические темы или права человека внутри соответствующей страны. Сериалы, учебные фильмы и иммерсивные проекты не допускаются.",
+        "en": "Director must be from, live and work in an eligible country. Director or main producer from the list applies; production/post main producer must also be based in an eligible country. Bahrain, Hong Kong, Russia, Saudi Arabia and UAE entries must address domestic political or human-rights topics. Series, curricular films and immersive projects excluded."
+      },
+      "funding": {
+        "ru": "До €7,500 на разработку или €25,000 на производство/пост на проект. Расходы в странах списка после отбора; не личная выплата. Наличие взноса не подтверждено.",
+        "en": "Up to €7,500 for development or €25,000 for production/post per project, for eligible-country expenses after selection; not personal income. Entry fee unconfirmed."
+      },
+      "materials": {
+        "ru": "Разработка: 3–10 минут оригинального материала; производство: 10–20 минут; пост: около 20 минут rough cut. Английские субтитры. Итоговая длина фильма в проверенных условиях не указана.",
+        "en": "Development: 3–10 minutes of original footage; production: 10–20 minutes; post: around 20 minutes of rough cut. English subtitles. Final film length not specified in reviewed guidelines."
+      },
+      "nextStep": {
+        "ru": "Сверить текущий список стран и роли команды, затем подготовить материалы. Персональный допуск не установлен.",
+        "en": "Check the current country list and team roles before preparing materials. Individual eligibility not established."
+      },
+      "sources": [
+        {
+          "url": "https://professionals.idfa.nl/en/training-funding/funding/ibf-classic/",
+          "label": "Official guidelines"
+        },
+        {
+          "url": "https://professionals.idfa.nl/stories/idfa-bertha-fund-ibf-classic-2027/",
+          "label": "17 December opening announcement"
+        }
+      ],
+      "stages": [
+        "development",
+        "production",
+        "post"
+      ],
+      "deadlineNote": {
+        "ru": "10 февраля 2027, 23:59 в часовом поясе заявителя. Открытие подтверждено объявлением от 17 декабря; точный час открытия неизвестен. Машинное поле хранит календарную дату.",
+        "en": "10 February 2027, 23:59 applicant-local time. Opening confirmed by 17 December announcement; exact opening time unknown. Machine field stores a calendar date."
+      }
+    },
+    {
+      "id": "beldocs-pitching-forum-2027",
+      "kind": "pitch",
+      "status": "open",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Beldocs Pitching Forum 2027",
+        "en": "Beldocs Pitching Forum 2027"
+      },
+      "summary": {
+        "ru": "Питчинг в Белграде 22–26 апреля; с 2027 года также короткие документальные проекты и отбор в DocuTok Lab.",
+        "en": "Belgrade pitching forum on 22–26 April; now also short documentary projects and optional DocuTok Lab selection."
+      },
+      "stage": {
+        "ru": "Разработка / производство / постпродакшн",
+        "en": "Development / production / post-production"
+      },
+      "opensAt": null,
+      "deadline": "2026-12-31",
+      "checkedAt": "2026-12-20",
+      "eligibility": {
+        "ru": "Основное производство или копродукция из Албании, Армении, Азербайджана, Боснии и Герцеговины, Хорватии, Эстонии, Грузии, Косово, Латвии, Литвы, Молдовы, Черногории, Северной Македонии, Сербии, Словении или Украины. Один проект из других стран только по приглашению. Короткий метр до 30 минут или полный метр.",
+        "en": "Main production or co-production from Albania, Armenia, Azerbaijan, Bosnia and Herzegovina, Croatia, Estonia, Georgia, Kosovo, Latvia, Lithuania, Moldova, Montenegro, North Macedonia, Serbia, Slovenia or Ukraine. One outside-region project by invitation only. Shorts up to 30 min or features."
+      },
+      "funding": {
+        "ru": "Партнёрские призы и контакты индустрии, суммы и взнос не подтверждены. Гарантированного гранта нет.",
+        "en": "Partner prizes and industry contacts; amounts and fees unconfirmed. No guaranteed grant."
+      },
+      "materials": {
+        "ru": "Заявка через официальную форму; выбрать Development или Progress и указать интерес к DocuTok Lab при необходимости. Полный состав пакета требует проверки формы.",
+        "en": "Use the official application form; select Development or Progress and indicate DocuTok Lab interest if applicable. Full package requirements need form review."
+      },
+      "nextStep": {
+        "ru": "Проверить юрисдикцию производства и наличие подходящего сопродюсера; оценить расходы на поездку.",
+        "en": "Check production jurisdiction and eligible co-producer, then estimate travel costs."
+      },
+      "sources": [
+        {
+          "url": "https://www.beldocs.rs/en/beldocs-pitching-forum-2027-call/",
+          "label": "Official call"
+        }
+      ],
+      "stages": [
+        "development",
+        "production",
+        "post"
+      ],
+      "deadlineNote": {
+        "ru": "31 декабря 2026; время и часовой пояс не указаны.",
+        "en": "31 December 2026; closing time and time zone unspecified."
+      }
+    },
+    {
+      "id": "artdocfest-riga-pitching-2027",
+      "kind": "pitch",
+      "status": "open",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Artdocfest / Riga Pitching 2027",
+        "en": "Artdocfest / Riga Pitching 2027"
+      },
+      "summary": {
+        "ru": "Питчинг независимого документального кино с проектными грантами среди финалистов; до 12 проектов.",
+        "en": "Independent documentary pitching session with project grants among finalists; up to 12 projects."
+      },
+      "stage": {
+        "ru": "Разработка / производство",
+        "en": "Development / production"
+      },
+      "opensAt": "2026-11-01",
+      "deadline": "2027-02-01",
+      "checkedAt": "2026-12-20",
+      "eligibility": {
+        "ru": "Авторы из Восточной Европы, Центральной Азии и Южного Кавказа; в исключительных случаях другие страны при прямой связи темы с регионом. Условия въезда и визы отдельно. Индивидуальный допуск не установлен.",
+        "en": "Authors from Eastern Europe, Central Asia and the South Caucasus; exceptions for other countries with direct thematic relevance to these regions. Border and visa requirements separate. Personal eligibility not established."
+      },
+      "funding": {
+        "ru": "Проектные гранты на разработку/производство, услуги, оборудование, права и другие расходы; индивидуальная сумма и сбор за подачу не указаны. Проезд и проживание отобранных финалистов покрываются; права на фильм не переходят.",
+        "en": "Project grants for development/production, services, equipment, rights clearance and other costs; individual amounts and entry fee unspecified. Travel/accommodation covered for selected finalists; no transfer of film rights."
+      },
+      "materials": {
+        "ru": "Форма на странице организатора; точные требования к пакету и хронометражу не подтверждены.",
+        "en": "Application form on organiser page; exact package and running time not confirmed."
+      },
+      "nextStep": {
+        "ru": "Проверить связь автора и темы с регионом, уточнить требования формы; финальный очный питч в марте 2027.",
+        "en": "Check author and project connection to the region and form requirements; in-person final pitching in March 2027."
+      },
+      "sources": [
+        {
+          "label": "Official rules and form",
+          "url": "https://artdocfest.com/en/content/na-pitching/"
+        },
+        {
+          "label": "Official announcement",
+          "url": "https://www.artdocfest.com/en/news/pitching-2027-anonce/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production"
+      ],
+      "deadlineNote": {
+        "ru": "1 февраля 2027 включительно; час закрытия и часовой пояс не указаны. Отбор объявят 15 февраля.",
+        "en": "1 February 2027 inclusive; closing time and zone unspecified. Selection announced 15 February."
       }
     }
   ]
