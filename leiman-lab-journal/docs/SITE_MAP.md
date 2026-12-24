@@ -92,3 +92,7 @@ Host input and uploads were verified via the live UI (-3.6 dBFS, 19,147 accepted
 
 ### 2026-12-11 — audio viewer recovery and artwork
 Audio playback regressed on desktop after defaulting to the media-element route. Restore direct Web Audio as default; expose both routes and Enable sound before connecting. Use the previously generated artwork in the audio-only stage with a reduced-motion-aware ON AIR indicator and as versioned 1200×630 OG PNG. Keep host capture and relay unchanged; verify desktop and phone audibility separately after fresh reload. Real-device playback remains to be confirmed.
+
+## Cinema After Death / 24 December 2026
+
+FUTURE-007 adds `/articles/cinema-after-death` and the complete English edition `/en/articles/cinema-after-death` to the existing FUTURE rubric. It is the owner-selected homepage feature. The source is `content/911-cinema-after-death.json`, with 12 sources, bounded scenarios and a clearly labelled AI-generated illustration of a fictional character. There is no audio/video playback, new product route, external publishing service or change to existing article content. See `FUTURE_ROADMAP.md` for the Research Kit decision and `STATE_AND_HANDOFF.md` for verified release status.

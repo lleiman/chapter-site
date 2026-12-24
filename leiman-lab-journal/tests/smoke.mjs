@@ -162,9 +162,9 @@ async function main() {
     assert.ok(body.includes('class="orbit-control"') && body.includes('/assets/research-orbit.js'));
     assert.ok(body.includes('class="masthead-feature-link"'),route+' featured cover missing');
 
-    assert.match(body, /class="masthead-feature-link" href="(?:\/en)?\/articles\/future-beyond-text"/);
+    assert.match(body, /class="masthead-feature-link" href="(?:\/en)?\/articles\/cinema-after-death"/);
     assert.match(body, /\/assets\/editorial\/future-proof\.webp\?v=/);
-    assert.match(body, /property="og:image" content="[^"]+\/og\/future-beyond-text\.png\?v=/);
+    assert.match(body, /property="og:image" content="[^"]+\/og\/cinema-after-death\.png\?v=/);
     assert.ok(body.includes('href="/files/sonic-ritual-ai-skill-en.pdf" download'));
     assert.ok(body.includes('href="/files/local-ai-research-kit.html" download'));
     assert.ok(!body.includes('ПРОСМ. · ♥'),'public cards should not expose counts');

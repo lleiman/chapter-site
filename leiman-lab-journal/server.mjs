@@ -256,7 +256,7 @@ const makeSocialSchema = (a, origin, lang = 'ru') => ({
   ...(a.updated ? {dateModified: a.updated} : {}),
   inLanguage: lang === 'en' ? 'en-US' : 'ru-RU',
   ...(a.tags?.length ? {keywords: a.tags.join(', ')} : {}),
-  author: {'@type':'Person', name: lang === 'en' ? 'Lev Leiman' : 'Лев Лейман', url:origin+'/about'},
+  author: {'@type':'Person', name: a.authorName || (lang === 'en' ? 'Lev Leiman' : 'Лев Лейман'), url:origin+'/about'},
   publisher: {'@type':'Organization', name:'Leiman Lab', url:origin+'/', logo:{'@type':'ImageObject',url:origin+'/assets/leiman-lab-monogram.png'}}
 });
 
@@ -327,7 +327,7 @@ function coverFeature(a,lang){
 }
 
 function featuredResearch(list) {
-  return ['future-beyond-text','suno-sonic-ritual','local-ai-pc-compatibility','ai-index-december-2026']
+  return ['cinema-after-death','future-beyond-text','suno-sonic-ritual','local-ai-pc-compatibility','ai-index-december-2026']
     .map(slug=>list.find(a=>a.slug===slug)).find(Boolean)||list[0];
 }
 
@@ -951,10 +951,10 @@ function articleView(a, origin, lang = 'ru') {
     <header class="container article-head"><a class="back mono" href="${english ? '/en/' : '/'}">← JOURNAL / LEIMAN LAB</a>
       <div class="article-overline"><span class="pill micro">${formatLabel(a)} ${escaped(a.issue)}</span>${rubricBySlug.has(a.rubric) ? `<a class="micro rubric-link" href="${english && ['mao','future','generative-audio','regulation'].includes(a.rubric) ? '/en' : ''}\/rubrics/${escaped(a.rubric)}">${escaped(english ? ({ai:'AI & TECHNOLOGY',mind:'MIND & PSYCHOLOGY',business:'BUSINESS & PRODUCTION',art:'ART & EXPERIMENTS',mao:'MAO · BODY ARCHITECTURE',future:'FUTURE','generative-audio':'GENERATIVE AUDIO',regulation:'REGULATION'}[a.rubric] || 'RESEARCH') : rubricBySlug.get(a.rubric).title.toUpperCase())}</a>` : ''}<span class="micro muted">${escaped(a.section)}</span></div>
       ${articleLead(a, lang, a.headline || a.title, a.deck || a.summary, true)}
-      <div class="article-byline micro"><span>ЛЕВ ЛЕЙМАН</span><span class="thin-sep"></span><time datetime="${escaped(a.date)}">${escaped(a.dateLabel)}</time>${a.updated ? `<span class="thin-sep"></span><a href="#changes">ОБНОВЛЕНО <time datetime="${escaped(a.updated)}">${escaped(dateLabel(a.updated))}</time></a>` : ''}<span class="thin-sep"></span><span>${escaped(a.readingMinutes)} МИН</span><span class="thin-sep"></span><span><b data-stat="views">${fmt(stats.views)}</b> <span data-plural="views">${plural(stats.views, ['ПРОСМОТР', 'ПРОСМОТРА', 'ПРОСМОТРОВ'])}</span></span><span class="thin-sep"></span><a href="#comments">♥ <b data-stat="likes">${fmt(stats.likes)}</b> · <b data-stat="comments">${fmt(stats.comments)}</b> КОММ.</a></div>
+      <div class="article-byline micro"><span>${escaped(a.authorName || 'ЛЕВ ЛЕЙМАН')}</span><span class="thin-sep"></span><time datetime="${escaped(a.date)}">${escaped(a.dateLabel)}</time>${a.updated ? `<span class="thin-sep"></span><a href="#changes">ОБНОВЛЕНО <time datetime="${escaped(a.updated)}">${escaped(dateLabel(a.updated))}</time></a>` : ''}<span class="thin-sep"></span><span>${escaped(a.readingMinutes)} МИН</span><span class="thin-sep"></span><span><b data-stat="views">${fmt(stats.views)}</b> <span data-plural="views">${plural(stats.views, ['ПРОСМОТР', 'ПРОСМОТРА', 'ПРОСМОТРОВ'])}</span></span><span class="thin-sep"></span><a href="#comments">♥ <b data-stat="likes">${fmt(stats.likes)}</b> · <b data-stat="comments">${fmt(stats.comments)}</b> КОММ.</a></div>
     </header>
-    ${a.editorialLead?.image ? '' : `<div class="container feature-image"><img src="${escaped(asset(a.cover))}" width="1200" height="630" alt="${english ? 'Editorial illustration for ' : 'Редакционная иллюстрация к статье '}${escaped(a.cardTitle)}" fetchpriority="high">
-    <div class="image-caption micro">LEIMAN LAB / ${escaped(a.issue)} &nbsp; · &nbsp; EDITORIAL ILLUSTRATION</div></div>`}
+    ${a.editorialLead?.image ? '' : `<div class="container feature-image"><img src="${escaped(asset(a.cover))}" width="1200" height="630" alt="${escaped(a.coverAlt || ((english ? 'Editorial illustration for ' : 'Редакционная иллюстрация к статье ') + a.cardTitle))}" fetchpriority="high">
+    <div class="image-caption micro">LEIMAN LAB / ${escaped(a.issue)} &nbsp; · &nbsp; ${escaped(a.coverCaption || 'EDITORIAL ILLUSTRATION')}</div></div>`}
     <div class="content-layout container"><aside class="article-sidebar"><div class="micro muted">${formatLabel(a)}<br>${escaped(a.issue)} / 2026</div><div class="aside-divider"></div><div class="mono small">LEIMAN<br>LAB<span class="accent">.</span></div></aside>
     <div class="article-prose" itemprop="articleBody">${localeKeys.some(k=>!['ru','en'].includes(k)&&hasLocale(a,k))?researchLanguageNav(a,lang):''}${articleContents(a,lang)}${storyBox}${renderArticleBody(a,lang)}${isResearchArticle(a)?researchEmbed(a,lang):''}${contextualBox}
       <section class="sources" id="article-sources"><div class="sources-head"><span class="eyebrow" data-edit="sourcesLabel">${escaped(a.sourcesLabel || 'ИСТОЧНИКИ / SOURCES')}</span><span class="micro muted">${(a.sources || []).length} LINKS</span></div>
