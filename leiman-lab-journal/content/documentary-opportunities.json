@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-20",
-  "reviewedAt": "2026-12-14",
+  "version": "2026-12-28",
+  "reviewedAt": "2026-12-28",
   "records": [
     {
       "id": "whickers-film-tv-2027",
@@ -21,7 +21,7 @@
       },
       "opensAt": "2026-11-24",
       "deadline": "2027-01-22T12:00:00+00:00",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Любая страна; первый фильм 50+ минут у каждого режиссёра/сорежиссёра. Нужен executive producer. Бюджет обычно до £600,000.",
         "en": "Worldwide; first 50+ minute film for every director/co-director. An executive producer is required. Budget normally no more than £600,000."
@@ -72,7 +72,7 @@
       },
       "opensAt": null,
       "deadline": "2027-01-25T18:00:00+00:00",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Международные проекты, включая дебюты: полный метр, телевизионный фильм или сериал. Нужны режиссёр и producer/EP; минимальное привлечённое финансирование не требуется.",
         "en": "International projects, including first-time filmmakers: features, TV one-offs or series. Director and producer/EP required; no minimum existing finance."
@@ -128,7 +128,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Журналисты и документалисты всех национальностей. Полнометражные фильмы не финансируются. До одобрения требуется подтверждённый интерес редакции.",
         "en": "Journalists and documentary filmmakers of all nationalities. Feature films are not funded. An outlet commitment is required before approval."
@@ -175,8 +175,8 @@
         "en": "Guardian Documentaries"
       },
       "summary": {
-        "ru": "Короткая документалистика.",
-        "en": "Short documentaries."
+        "ru": "Редакционный заказ коротких авторских документальных фильмов 10–30 минут; фактическая доступность бюджета не подтверждена.",
+        "en": "Editorial commissioning route for 10–30 minute documentary shorts; current budget availability is unconfirmed."
       },
       "stage": {
         "ru": "Разработка / съёмки",
@@ -184,18 +184,18 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-28",
       "eligibility": {
-        "ru": "Проверить условия редакции.",
-        "en": "Check the editorial criteria."
+        "ru": "Авторы 18+ из разных стран; самостоятельные фильмы, не сериалы. Нужен материал или трейлер, доступ к героям и журналистская основа.",
+        "en": "Filmmakers aged 18+ internationally; standalone films, not series. Footage or trailer, access and journalistic grounding required."
       },
       "funding": {
         "ru": "Бюджет не подтверждён.",
         "en": "Budget unconfirmed."
       },
       "materials": {
-        "ru": "Тизер.",
-        "en": "Teaser."
+        "ru": "Описание истории, доступа, героев и режиссёрского подхода, материал или трейлер.",
+        "en": "Story, access, characters, approach, and footage or trailer."
       },
       "nextStep": {
         "ru": "Проверить текущий приём.",
@@ -212,8 +212,8 @@
         "production"
       ],
       "deadlineNote": {
-        "ru": "Уточнить у редакции.",
-        "en": "Confirm with the editor."
+        "ru": "Фиксированного срока нет; действующая редакционная инструкция, не подтверждение свободного бюджета.",
+        "en": "No fixed deadline; standing editorial guidance, not proof of available budget."
       }
     },
     {
@@ -235,7 +235,7 @@
       },
       "opensAt": "2026-12-15",
       "deadline": "2027-02-01T12:00:00+01:00",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Первый или второй документальный полный метр от 60 минут. Короткий метр, сериалы и студенты киношкол не подходят. Нужен рабочий английский.",
         "en": "First or second documentary feature of at least 60 minutes. Shorts, series and film-school students are ineligible. Working English required."
@@ -287,7 +287,7 @@
       },
       "opensAt": "2027-01-06",
       "deadline": "2027-02-05T17:00:00-08:00",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Международные режиссёры; фильм от 28 минут. Режиссёр не должен быть зачислен в академическое учреждение. Нужен производственный опыт и доступ к героям.",
         "en": "International directors; films of at least 28 minutes. The director cannot be enrolled in an academic institution. Production experience and subject access required."
@@ -346,7 +346,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Международные проекты от 52 минут; приоритет бюджетам до $1.2 млн. Первичное исследование без подтверждённых героев слишком раннее. Fiscal sponsor заранее не обязателен.",
         "en": "Global projects of at least 52 minutes; budgets below $1.2 million prioritised. Initial research without confirmed participants is too early. No advance fiscal sponsor required."
@@ -402,7 +402,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Программа ориентирована на азиатские документальные команды. Проживание на Бали само по себе не подтверждает допуск; гражданство и роли сверить с новым call.",
         "en": "A program for Asian documentary teams. Living in Bali alone does not establish eligibility; nationality and team-role rules need checking against the new call."
@@ -462,7 +462,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Международные авторы и языки. Предпочтительно менее 20 минут; свыше 30 минут не рассматривают. Текст без материала не принимают.",
         "en": "International filmmakers and languages. Under 20 minutes preferred; films over 30 minutes are not reviewed. Text-only pitches are not accepted."
@@ -514,7 +514,7 @@
       },
       "opensAt": null,
       "deadline": null,
-      "checkedAt": "2026-12-14",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Неопубликованный фильм короче 40 минут.",
         "en": "An unpublished film under 40 minutes."
@@ -568,10 +568,10 @@
       },
       "opensAt": null,
       "deadline": "2027-02-10",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
-        "ru": "Режиссёр должен происходить из страны официального списка и жить и работать в стране списка. Заявитель — режиссёр или основной продюсер из списка; в production/post основной продюсер также должен быть базирован в стране списка. Для Бахрейна, Гонконга, России, Саудовской Аравии и ОАЭ — только политические темы или права человека внутри соответствующей страны. Сериалы, учебные фильмы и иммерсивные проекты не допускаются.",
-        "en": "Director must be from, live and work in an eligible country. Director or main producer from the list applies; production/post main producer must also be based in an eligible country. Bahrain, Hong Kong, Russia, Saudi Arabia and UAE entries must address domestic political or human-rights topics. Series, curricular films and immersive projects excluded."
+        "ru": "Все режиссёры должны иметь гражданство страны списка, жить и работать в стране списка. Для производства/поста основной продюсер также базируется в стране списка. Россия, Бахрейн, Гонконг, Саудовская Аравия и ОАЭ: только политика или права человека внутри соответствующей страны. Бразилия и Мексика — только разработка. Для стран с двумя звёздочками необходимо также доказать место рождения. Сверить официальный список.",
+        "en": "All directors must hold nationality of an eligible country and live and work in an eligible country. For production/post, the main producer must also be based in an eligible country. Russia, Bahrain, Hong Kong, Saudi Arabia and UAE: domestic politics or human rights only. Brazil and Mexico: development only. Double-asterisk territories require proof of birth there as well. Consult the official list."
       },
       "funding": {
         "ru": "До €7,500 на разработку или €25,000 на производство/пост на проект. Расходы в странах списка после отбора; не личная выплата. Наличие взноса не подтверждено.",
@@ -593,6 +593,10 @@
         {
           "url": "https://professionals.idfa.nl/stories/idfa-bertha-fund-ibf-classic-2027/",
           "label": "17 December opening announcement"
+        },
+        {
+          "label": "Official 2027 country list",
+          "url": "https://cdn2.assets-servd.host/idfa-cms/production/uploads/Professionals-Training-and-Funding/IBF-Classic-Country-List-2027.pdf?dm=1796220486"
         }
       ],
       "stages": [
@@ -624,7 +628,7 @@
       },
       "opensAt": null,
       "deadline": "2026-12-31",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Основное производство или копродукция из Албании, Армении, Азербайджана, Боснии и Герцеговины, Хорватии, Эстонии, Грузии, Косово, Латвии, Литвы, Молдовы, Черногории, Северной Македонии, Сербии, Словении или Украины. Один проект из других стран только по приглашению. Короткий метр до 30 минут или полный метр.",
         "en": "Main production or co-production from Albania, Armenia, Azerbaijan, Bosnia and Herzegovina, Croatia, Estonia, Georgia, Kosovo, Latvia, Lithuania, Moldova, Montenegro, North Macedonia, Serbia, Slovenia or Ukraine. One outside-region project by invitation only. Shorts up to 30 min or features."
@@ -645,6 +649,10 @@
         {
           "url": "https://www.beldocs.rs/en/beldocs-pitching-forum-2027-call/",
           "label": "Official call"
+        },
+        {
+          "label": "Official Industry Days announcement",
+          "url": "https://www.beldocs.rs/en/beldocs-industry-days-2027-call/"
         }
       ],
       "stages": [
@@ -676,7 +684,7 @@
       },
       "opensAt": "2026-11-01",
       "deadline": "2027-02-01",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-28",
       "eligibility": {
         "ru": "Авторы из Восточной Европы, Центральной Азии и Южного Кавказа; в исключительных случаях другие страны при прямой связи темы с регионом. Условия въезда и визы отдельно. Индивидуальный допуск не установлен.",
         "en": "Authors from Eastern Europe, Central Asia and the South Caucasus; exceptions for other countries with direct thematic relevance to these regions. Border and visa requirements separate. Personal eligibility not established."
@@ -710,6 +718,57 @@
       "deadlineNote": {
         "ru": "1 февраля 2027 включительно; час закрытия и часовой пояс не указаны. Отбор объявят 15 февраля.",
         "en": "1 February 2027 inclusive; closing time and zone unspecified. Selection announced 15 February."
+      }
+    },
+    {
+      "id": "catapult-accelerator-tech-society-2027",
+      "kind": "funding",
+      "status": "upcoming",
+      "eligibilityStatus": "needs_review",
+      "title": {
+        "ru": "Catapult Project Accelerator — Technology & Society 2027",
+        "en": "Catapult Project Accelerator — Technology & Society 2027"
+      },
+      "summary": {
+        "ru": "Поддержка ранних документальных проектов о влиянии технологий на общество, демократию и права человека.",
+        "en": "Early-stage documentaries exploring technology’s impact on society, democracy and human rights."
+      },
+      "stage": {
+        "ru": "Разработка / раннее производство",
+        "en": "Development / early production"
+      },
+      "opensAt": "2027-01-06T00:00:00-08:00",
+      "deadline": "2027-02-05T17:00:00-08:00",
+      "checkedAt": "2026-12-28",
+      "eligibility": {
+        "ru": "Режиссёр 18+, не зачислен в учебное заведение; опыт в основной производственной роли, права и творческий контроль. Фильм от 28 минут. Приоритет международным историям; США рассматриваются индивидуально.",
+        "en": "Director 18+, not enrolled in an academic institution; prior principal production experience, rights and creative control. At least 28 minutes. International stories prioritized; US projects considered individually."
+      },
+      "funding": {
+        "ru": "До $50 000 на проект и стратегическое консультирование; до четырёх проектов. Выплата через организацию 501(c)(3), не физлицу. Регистрация Submittable бесплатна; отдельный сбор не подтверждён.",
+        "en": "Up to $50,000 per project and strategic advice; up to four projects. Funds via a 501(c)(3) organisation, not an individual. Submittable registration free; separate fee unconfirmed."
+      },
+      "materials": {
+        "ru": "Двухэтапная заявка: история, творческий подход, команда, бюджет и план финансирования, образцы прежних работ, раскрытие использования ИИ.",
+        "en": "Two-step application: story, approach, team, budget and fundraising plan, previous work samples, AI disclosure."
+      },
+      "nextStep": {
+        "ru": "Проверить фактическое открытие 6 января, требования к обучению и fiscal sponsor.",
+        "en": "Verify opening on 6 January, enrolment rules and fiscal sponsorship."
+      },
+      "sources": [
+        {
+          "label": "Official programme and application dates",
+          "url": "https://www.catapultfilmfund.org/how-to-apply/Initiatives/"
+        }
+      ],
+      "stages": [
+        "development",
+        "production"
+      ],
+      "deadlineNote": {
+        "ru": "6 января 2027, 00:00 PST — 5 февраля, 17:00 PST (6 февраля, 09:00 на Бали).",
+        "en": "6 January 2027, midnight PST to 5 February, 5 pm PST (6 February, 9 am Bali)."
       }
     }
   ]
