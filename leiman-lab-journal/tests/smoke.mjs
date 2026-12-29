@@ -1,5 +1,6 @@
 /** Run: npm test. Zero dependencies. */
 import { spawn } from 'node:child_process';
+import {registry as humanAtlasRegistry} from '../human-atlas.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { organismUiTest } from './organism-ui.mjs';
 import { testIncomeEngine } from './income-engine.mjs';
@@ -67,6 +68,22 @@ async function archiveCoversTest() {
 
 async function main() {
   await ready();
+  assert.equal(humanAtlasRegistry.length,197);
+  assert.equal(new Set(humanAtlasRegistry.map(c=>c.code)).size,197);
+  assert.deepEqual([0,1,2,3,4,5].map(r=>humanAtlasRegistry.filter(c=>c.r===r).length),[54,49,45,23,12,14]);
+  for(const [route,lang] of [['/human-atlas','ru'],['/en/human-atlas','en']]){
+    const res=await get(route);assert.equal(res.status,200);const body=await res.text();
+    assert.ok(body.includes('<html lang="'+lang+'"'));assert.ok(body.includes('id="ha-country-form"'));
+    assert.ok(body.includes('rel="canonical" href="'+origin+route+'"'));
+    assert.ok(body.includes('hreflang="'+(lang==='ru'?'en':'ru')+'"'));
+    const script=body.match(/<script>\((function runtime[\s\S]*?)<\/script>/);
+    assert.ok(script);new Function('('+script[1]);
+  }
+  const atlasCover=await get('/og/human-atlas.png');assert.equal(atlasCover.status,200);
+  const atlasBytes=Buffer.from(await atlasCover.arrayBuffer());assert.deepEqual([atlasBytes.readUInt32BE(16),atlasBytes.readUInt32BE(20)],[1200,630]);
+  const atlasMap=await (await get('/sitemap.xml')).text();assert.ok(atlasMap.includes(origin+'/human-atlas'));assert.ok(atlasMap.includes(origin+'/en/human-atlas'));
+  for(const route of ['/','/en/'])assert.ok((await (await get(route)).text()).includes('HUMAN ATLAS'));
+  console.log('✓ Human Atlas registry, routes, locale, client syntax, OG and discovery');
   await articleVisualCompositionTest();
   await editorialVisualArchiveTest();
   await archiveCoversTest();
