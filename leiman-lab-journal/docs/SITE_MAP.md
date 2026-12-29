@@ -18,6 +18,7 @@ Routes observed in server.mjs/navigation. Dynamic products may depend on other s
 | /live, /en/live | Public live room for computer audio, camera or screen. Publishing and comments require the editor password. |
 | /articles/:slug, /en/articles/:slug | Article SSR, sources, revisions, comments, social metadata. |
 | /rubrics/:slug, /tags/:tag, /en/tags/:tag, /search | Discovery and classification; published-only lists. |
+| /human-atlas, /en/human-atlas | HUMAN ATLAS v1: 197-entry project registry plus Antarctica, approximate map, browser-local field log, backup import/export, scenario budget. No live visa/fare feed, no public author travel history yet. See HUMAN_ATLAS.md. |
 | /ai-index | Model and use-case comparison; verify versions, prices, benchmarks, licenses. |
 | /ai-film-awards | AI film awards/festivals; verify dates, eligibility and prizes. |
 | /predictions | Prediction OS; distinguish hypotheses, forecasts, outcomes, verified statistics. Never silently rewrite past predictions. |
