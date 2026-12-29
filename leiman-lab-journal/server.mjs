@@ -5,6 +5,7 @@
  * Editor changes live in DATA_DIR (Railway volume) and take precedence over Git.
  */
 import http from 'node:http';
+import {renderHumanAtlas,humanAtlasCover} from './human-atlas.mjs';
 import {renderEditorialVisual, renderSoundFigure} from './editorial-visuals.mjs';
 import { createLiveRoom } from './live.mjs';
 import { liveLink, livePage } from './live-page.mjs';
@@ -348,7 +349,8 @@ function discoverySections(list,lang){
     [en?'AI FILM AWARDS (RU)':'AI FILM AWARDS','/ai-film-awards','Конкурсы и фестивали ИИ-кино.','AI film competitions and festivals.'],
     ['OPPORTUNITIES',prefix+'/opportunities','Каталог возможностей финансирования.','Funding and work opportunities directory.'],
     ['SEO RADAR',prefix+'/seo-radar','Публичное исследование поисковой видимости.','Public research on search visibility.'],
-    ['ORGANISM',prefix+'/organism','Экспериментальная модель системы.','Experimental system model.']
+    ['ORGANISM',prefix+'/organism','Экспериментальная модель системы.','Experimental system model.'],
+    ['HUMAN ATLAS',prefix+'/human-atlas','197 стран, карта путешествий и полевой журнал.','197 countries, travel map and field log.']
   ];
   const rule=(id,title)=>'<div class="section-rule"><h2>'+title+' <span class="accent">/</span></h2><span class="micro muted">'+id+'</span></div>';
   return coverFeature(featuredResearch(list),lang)+
@@ -381,7 +383,7 @@ function articleContents(a,lang){
 function page({ content, title, description, canonical, cover, type = 'website', date, modified, schema, bodyData = '', noindex = false, extraStylesheet = '', lang = 'ru', alternates = [] }) {
   // All editorial pages use the paper design. Product interfaces retain their own theme.
   const paper = type === 'article' || /data-page="(?:home|home-en|rubric|list|about|search|live|support)"/.test(bodyData);
-  const instrumentShell = /data-page="(?:ai-index|income-desk|predictions|seo-radar|ai-film-awards|opportunities|organism)"/.test(bodyData);
+  const instrumentShell = /data-page="(?:ai-index|income-desk|predictions|seo-radar|ai-film-awards|opportunities|organism|human-atlas)"/.test(bodyData);
   const structured = schema ? `<script type="application/ld+json">${jsonSafe(schema)}</script>` : '';
   return `<!doctype html>
 <html lang="${lang}"><head>
@@ -1448,6 +1450,7 @@ function sitemapEntries() {
     ...['/seo-radar','/en/seo-radar'].map(p=>({path:p,lastmod:'2026-12-01',alts:[{lang:'ru',path:'/seo-radar'},{lang:'en',path:'/en/seo-radar'}]})),
     {path:'/ai-index',lastmod:articleBySlug.get('ai-index-december-2026')?.updated||articleBySlug.get('ai-index-december-2026')?.date||articleBySlug.get('ai-index-2026')?.updated||'2026-11-04'},
     {path:'/ai-film-awards',lastmod:'2026-11-10'},
+    ...['/human-atlas','/en/human-atlas'].map(p=>({path:p,lastmod:'2026-12-29',alts:[{lang:'ru',path:'/human-atlas'},{lang:'en',path:'/en/human-atlas'}]})),
     {path:'/predictions',lastmod:'2026-11-25'},
     {path:'/income-desk',lastmod:'2026-12-14',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
     {path:'/en/income-desk',lastmod:'2026-12-14',alts:[{lang:'ru',path:'/income-desk'},{lang:'en',path:'/en/income-desk'}]},
@@ -1995,6 +1998,21 @@ const server = http.createServer((req,res)=>{
       <p>${en?'You can delete the submission with the one-time deletion token returned after submission, or contact the operator to request access, correction or deletion. Withdrawing consent will not affect processing already performed before withdrawal. Do not include sensitive information in your CV.':'Анкету можно удалить с помощью кода, выданного после отправки, или обратиться к владельцу сайта за доступом, исправлением и удалением данных. Отзыв согласия не отменяет обработку, законно выполненную до отзыва. Не включайте чувствительные данные в CV.'}</p>
       <p><a href="${en?'/en/opportunities':'/opportunities'}">${en?'← Back to Income Intelligence':'← Назад в Income Intelligence'}</a></p></main>`;
     return write(res,200,page({content,title:(en?'Privacy Notice':'Политика приватности')+' — Leiman Lab',description:en?'Income Intelligence CV intake, consent, retention and deletion.':'Обработка CV, согласие, хранение и удаление данных пилота Income Intelligence.',canonical:current,cover:origin+'/og/ai-income-opportunities.png',lang,alternates:[{lang:'ru',href:origin+'/privacy'},{lang:'en',href:origin+'/en/privacy'}]}));
+  }
+  if(pathname==='/og/human-atlas.png'){
+    try {
+      if(!ogPngCache.has('human-atlas'))ogPngCache.set('human-atlas',sharp(Buffer.from(humanAtlasCover())).png().toBuffer());
+      ogPngCache.get('human-atlas').then(data=>write(res,200,req.method==='HEAD'?'':data,'image/png',{'Content-Length':data.length,'Cache-Control':'public,max-age=86400'})).catch(()=>write(res,500,'Preview unavailable','text/plain'));
+      return;
+    }catch{return write(res,500,'Preview unavailable','text/plain');}
+  }
+  if(['/human-atlas','/human-atlas/','/en/human-atlas','/en/human-atlas/'].includes(pathname)){
+    const en=pathname.startsWith('/en/'), lang=en?'en':'ru', route=en?'/en/human-atlas':'/human-atlas';
+    if(pathname.endsWith('/'))return write(res,308,'','text/plain; charset=utf-8',{Location:route});
+    const title=en?'Human Atlas: 197 countries, one human experience · Leiman Lab':'Human Atlas: 197 стран, карта путешествий и полевой журнал · Leiman Lab';
+    const description=en?'A documentary field research project with an interactive world map, country tracker, expedition budget and private field log.':'Документальный исследовательский проект: интерактивная карта мира, 197 стран, бюджет экспедиций и личный полевой журнал.';
+    const canonical=origin+route;
+    return write(res,200,page({content:renderHumanAtlas(lang),title,description,canonical,cover:origin+'/og/human-atlas.png',lang,bodyData:' data-page="human-atlas"',alternates:[{lang:'ru',href:origin+'/human-atlas'},{lang:'en',href:origin+'/en/human-atlas'}],schema:{'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:lang,dateModified:'2026-12-29'}}));
   }
   if(pathname==='/ai-film-awards'||pathname==='/ai-film-awards/'){
     const content=readFileSync(path.join(PUBLIC,'assets','ai-film-awards.html'),'utf8');
