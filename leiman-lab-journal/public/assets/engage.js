@@ -12,7 +12,8 @@ const visitor = store.get('ll-visitor') || (crypto.randomUUID ? crypto.randomUUI
 store.set('ll-visitor', visitor);
 
 const state = { comments: [], liked: false };
-const fmt = n => Number(n).toLocaleString('ru-RU');
+const english = document.documentElement.lang === 'en';
+const fmt = n => Number(n).toLocaleString(english ? 'en-US' : 'ru-RU');
 const editing = () => document.body.classList.contains('ll-editing');
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -36,7 +37,7 @@ const plural = (n, [one, few, many]) => { const m10 = n % 10, m100 = n % 100; re
 function setStat(name, value) {
   if (typeof value !== 'number') return;
   document.querySelectorAll(`[data-stat="${name}"]`).forEach(node => { node.textContent = fmt(value); });
-  if (WORDS[name]) document.querySelectorAll(`[data-plural="${name}"]`).forEach(node => { node.textContent = plural(value, WORDS[name]); });
+  if (WORDS[name]) document.querySelectorAll(`[data-plural="${name}"]`).forEach(node => { node.textContent = english && name === 'views' ? (value === 1 ? 'VIEW' : 'VIEWS') : plural(value, WORDS[name]); });
 }
 function setCounts(c) { setStat('views', c.views); setStat('likes', c.likes); setStat('comments', c.comments); }
 
